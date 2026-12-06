@@ -1,0 +1,673 @@
+#!/usr/bin/env python3
+"""《精锐纪元》v0.3.1 端到端自动化门禁：含暴雪原生 natives.galaxy 核验、18关纯净 MPQ、统一刷新池与每图随机 BUFF/机制校验。"""
+from __future__ import annotations
+
+import json
+import re
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "launcher" / "server"))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import catalog
+import sc2_site
+
+
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def _http_json(url: str, method: str = "GET", body: dict | None = None) -> tuple[int, dict]:
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    headers = {"Content-Type": "application/json"} if data is not None else {}
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read().decode("utf-8"))
+
+
+def _split_top_args(s: str) -> list[str]:
+    if not s.strip():
+        return []
+    args, cur, d, in_s, esc = [], [], 0, False, False
+    for ch in s:
+        if esc:
+            cur.append(ch)
+            esc = False
+            continue
+        if ch == "\\" and in_s:
+            cur.append(ch)
+            esc = True
+            continue
+        if ch == '"':
+            in_s = not in_s
+            cur.append(ch)
+            continue
+        if not in_s:
+            if ch == "(":
+                d += 1
+            elif ch == ")":
+                d -= 1
+            elif ch == "," and d == 0:
+                args.append("".join(cur).strip())
+                cur = []
+                continue
+        cur.append(ch)
+    if cur:
+        args.append("".join(cur).strip())
+    return args
+
+
+def _check_galaxy_against_blizzard_natives(code_only: str) -> None:
+    """若本机可探测到 SC2，直接从 CASC 加载 natives.galaxy & NativeLib.galaxy 校验函数名和参数个数。"""
+    sc2_info = sc2_site.detect_sc2(ROOT)
+    if not sc2_info.get("found"):
+        return
+    import extract_casc_maps as e
+
+    casc = e.LocalSC2CASC(Path(sc2_info["path"]))
+    try:
+        rd = casc.read_by_ckey(casc.root_ckey)
+        hdr_ver = struct.unpack_from("<III", rd, 0)[1]
+        pos = 12 + (8 if hdr_ver == 2 else 0)
+        mi_off, _mi_cnt, _mi_sz, ck_off, ck_cnt, _fn_cnt, _ck_sz = struct.unpack_from("<7I", rd, pos)
+        mis = [struct.unpack_from("<IIIII", rd, mi_off + i * 20) for i in range(3)]
+        fn_to_ck = [0]
+        for i in range(ck_cnt):
+            if struct.unpack_from("<I", rd, ck_off + i * 24)[0] & 0x80000000:
+                fn_to_ck.append(i + 1)
+        sdb = e.load_mar_db(rd, mis[1][3], mis[1][1])
+
+        all_defs = ""
+        for rel, fidx in sdb.enumerate_all():
+            rl = rel.lower().replace("\\", "/")
+            if rl.endswith(".galaxy") and ("natives" in rl or "nativelib" in rl):
+                if fidx < len(fn_to_ck) - 1:
+                    for ci in range(fn_to_ck[fidx], fn_to_ck[fidx + 1]):
+                        blob = casc.read_by_ckey(rd[ck_off + ci * 24 + 4 : ck_off + ci * 24 + 20])
+                        if blob:
+                            all_defs += "\n" + blob.decode("utf-8", errors="replace")
+    finally:
+        casc.close()
+
+    fn_sigs: dict[str, tuple[str, int]] = {}
+    for m in re.finditer(r"^\s*(?:native\s+)?(?:static\s+)?(\w+)\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*;", all_defs, re.M):
+        args = [a.strip() for a in m.group(3).split(",") if a.strip()]
+        fn_sigs[m.group(2)] = (m.group(1), len(args))
+    for m in re.finditer(r"^\s*(?:static\s+)?(\w+)\s+(libNtve_[A-Za-z0-9_]+)\s*\(([^)]*)\)\s*(?:\{|;)", all_defs, re.M):
+        args = [a.strip() for a in m.group(3).split(",") if a.strip()]
+        fn_sigs[m.group(2)] = (m.group(1), len(args))
+
+    own_fns = set(re.findall(r"^\s*(?:static\s+)?(?:void|bool|int|fixed|string|unit|point)\s+([A-Za-z_]\w*)\s*\(", code_only, re.M))
+    kw = {"if", "while", "for", "return", "else"}
+    for m in re.finditer(r"\b([A-Za-z_]\w*)\s*\(", code_only):
+        name = m.group(1)
+        if name in kw or name in own_fns:
+            continue
+        p = m.end()
+        d, in_s, esc = 1, False, False
+        i = p
+        while i < len(code_only) and d > 0:
+            ch = code_only[i]
+            if esc:
+                esc = False
+            elif ch == "\\" and in_s:
+                esc = True
+            elif ch == '"':
+                in_s = not in_s
+            elif not in_s:
+                if ch == "(":
+                    d += 1
+                elif ch == ")":
+                    d -= 1
+            i += 1
+        n_args = len(_split_top_args(code_only[p : i - 1]))
+        assert name in fn_sigs, f"EliteEpoch.galaxy 调用了不存在的暴雪原生函数: {name}()"
+        exp_n = fn_sigs[name][1]
+        assert n_args == exp_n, f"EliteEpoch.galaxy 调用 {name}() 参数数量错误: got {n_args}, expected {exp_n}"
+
+
+def _check_galaxy_c89(galaxy_text: str) -> None:
+    """静态检查 EliteEpoch.galaxy 是否存在违反 SC2 C89 或安全规则的语法。"""
+    code_only = "\n".join(re.sub(r"//.*$", "", ln) for ln in galaxy_text.splitlines())
+    assert not re.search(r"(?<![+-])(\+\+|--)(?![+-])", code_only), "Galaxy 禁用 ++ / -- 运算符"
+    assert not re.search(r"\bswitch\s*\(", code_only), "Galaxy 禁用 switch 语句"
+    assert not re.search(r"\bfor\s*\(\s*(?:int|string|bool|fixed|unit)\b", code_only), "Galaxy 禁用 for 内联声明"
+    assert "UnitGroupLoopBegin(" not in code_only, "禁止使用不可重入的 UnitGroupLoopBegin，请改用 UnitGroupCount/UnitGroupUnit"
+
+    type_decl_re = re.compile(
+        r"^(?:int|fixed|bool|string|unit|unitgroup|point|trigger|bank|region|color)(?:\s*\[\s*\d+\s*\])?\s+[A-Za-z_]\w*\s*;"
+    )
+    in_fn = False
+    depth = 0
+    seen_stmt = False
+    for lineno, raw_line in enumerate(galaxy_text.splitlines(), 1):
+        line = re.sub(r"//.*$", "", raw_line).strip()
+        if not line:
+            continue
+        if not in_fn:
+            if re.match(r"^(?:static\s+)?(?:void|bool|int|fixed|string|unit)\s+[A-Za-z_]\w*\s*\(.*\)\s*\{$", line):
+                in_fn = True
+                depth = 1
+                seen_stmt = False
+            continue
+        opens = line.count("{")
+        closes = line.count("}")
+        if depth == 1 and type_decl_re.match(line):
+            assert not seen_stmt, f"Galaxy C89 违规：第 {lineno} 行在可执行语句之后声明局部变量: {line}"
+        elif not (depth == 1 and line == "}"):
+            seen_stmt = True
+        depth += opens - closes
+        if depth <= 0:
+            in_fn = False
+            depth = 0
+
+    _check_galaxy_against_blizzard_natives(code_only)
+
+
+def check_mod_and_manifests() -> None:
+    meta = json.loads((ROOT / "metadata.json").read_text(encoding="utf-8"))
+    pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    assert meta["version"] == "0.3.1"
+    assert meta["miyin"]["format"] == 3
+    assert meta["miyin"]["companion"]["version"] == 1
+    assert pkg["panel"]["health"]["path"] == "/api/health"
+
+    mod = ROOT / "Mods" / "EliteEpoch.SC2Mod"
+    for xml_file in (
+        mod / "ComponentList.SC2Components",
+        mod / "DocumentInfo",
+        mod / "Base.SC2Data" / "GameData" / "AbilData.xml",
+        mod / "Base.SC2Data" / "GameData" / "UnitData.xml",
+        mod / "Base.SC2Data" / "GameData" / "ActorData.xml",
+        mod / "Base.SC2Data" / "GameData" / "ModelData.xml",
+        mod / "Base.SC2Data" / "GameData" / "ButtonData.xml",
+        mod / "Base.SC2Data" / "GameData" / "BehaviorData.xml",
+    ):
+        ET.parse(xml_file)
+
+    unit_root = ET.parse(mod / "Base.SC2Data" / "GameData" / "UnitData.xml").getroot()
+    actor_root = ET.parse(mod / "Base.SC2Data" / "GameData" / "ActorData.xml").getroot()
+    model_root = ET.parse(mod / "Base.SC2Data" / "GameData" / "ModelData.xml").getroot()
+    button_root = ET.parse(mod / "Base.SC2Data" / "GameData" / "ButtonData.xml").getroot()
+    behavior_root = ET.parse(mod / "Base.SC2Data" / "GameData" / "BehaviorData.xml").getroot()
+
+    allowed_actor_parents = {
+        "GenericUnitStandard",
+        "GenericUnitBase",
+        "GenericUnitMorph",
+        "GenericUnitMinimal",
+        "TerranBuilding",
+        "TerranBuildingEx",
+    }
+    allowed_model_parents = {
+        "Unit",
+        "Building",
+        "BuildingDeath",
+        "UnitDeath",
+        "Portrait",
+        "LaunchFX",
+        "ImpactFX",
+        "MissileFX",
+        "PersistentSpellFX",
+    }
+
+    actor_models: dict[str, str] = {}
+    all_dds_refs: set[str] = set()
+    for act in actor_root.findall("CActorUnit"):
+        aid = act.attrib.get("id", "")
+        par = act.attrib.get("parent")
+        if par is not None:
+            assert par in allowed_actor_parents, f"ActorData.xml 中 {aid} 使用了非 default=\"1\" 的 parent=\"{par}\"（会导致游戏内变球）"
+        uname = act.attrib.get("unitName")
+        if uname:
+            mdl_el = act.find("Model")
+            assert mdl_el is not None and mdl_el.attrib.get("value"), f"ActorData.xml 中 {uname} 缺少显式 <Model>"
+            actor_models[uname] = mdl_el.attrib["value"]
+        for tag_name in ("UnitIcon", "HeroIcon", "LifeArmorIcon"):
+            el = act.find(tag_name)
+            if el is not None and el.attrib.get("value"):
+                all_dds_refs.add(el.attrib["value"])
+        for tag_name in ("GroupIcon", "Wireframe"):
+            parent_el = act.find(tag_name)
+            if parent_el is not None:
+                img_el = parent_el.find("Image")
+                if img_el is not None and img_el.attrib.get("value"):
+                    all_dds_refs.add(img_el.attrib["value"])
+
+    for btn in button_root.findall("CButton"):
+        ic = btn.find("Icon")
+        if ic is not None and ic.attrib.get("value"):
+            all_dds_refs.add(ic.attrib["value"])
+
+    model_m3s: dict[str, str] = {}
+    for mdl in model_root.findall("CModel"):
+        mid = mdl.attrib.get("id", "")
+        par = mdl.attrib.get("parent")
+        if par is not None:
+            assert par in allowed_model_parents, f"ModelData.xml 中 {mid} 使用了非 default=\"1\" 的 parent=\"{par}\""
+        path_el = mdl.find("Model")
+        assert path_el is not None and path_el.attrib.get("value", "").lower().endswith(".m3"), f"ModelData.xml 中 {mid} 缺少显式 .m3 路径"
+        model_m3s[mid] = path_el.attrib["value"]
+
+    custom_units_checked: set[str] = set()
+    cmd_unit = None
+    for cu in unit_root.findall("CUnit"):
+        uid = cu.attrib.get("id", "")
+        assert "parent" not in cu.attrib, f"UnitData.xml 中 {uid} 禁止使用 parent 属性，必须独立定义或纯差量覆盖"
+        if uid.startswith("EE_"):
+            custom_units_checked.add(uid)
+            assert cu.find("Race") is not None and cu.find("Race").attrib.get("value") == "Terr", f"{uid} 缺少 Race=Terr"
+            assert cu.find("LifeStart") is not None and cu.find("LifeMax") is not None, f"{uid} 缺少完整生命字段"
+            assert len(cu.findall("AbilArray")) >= 1 and len(cu.findall("CardLayouts")) >= 1, f"{uid} 缺少 AbilArray 或 CardLayouts"
+            assert uid in actor_models, f"自定义单位 {uid} 缺少 CActorUnit(unitName={uid}) 绑定"
+            assert actor_models[uid] in model_m3s, f"自定义单位 {uid} 引用的模型 {actor_models[uid]} 未在 ModelData.xml 定义"
+        if uid == "EE_TerranCommander":
+            cmd_unit = cu
+    assert custom_units_checked == {"EE_EliteHub", "EE_TerranCommander", "EE_RoyalMedic"}
+    assert cmd_unit is not None, "UnitData.xml 缺少 EE_TerranCommander"
+    hero_flag = next((f for f in cmd_unit.findall("FlagArray") if f.attrib.get("index") == "Hero"), None)
+    assert hero_flag is not None and hero_flag.attrib.get("value") == "1", "EE_TerranCommander 缺少 Hero=1 标记"
+    assert cmd_unit.find("WeaponArray") is not None and cmd_unit.find("WeaponArray").attrib.get("Link") == "CommandoRifle", "EE_TerranCommander 缺少 CommandoRifle 武器"
+    assert all(b.attrib.get("Link") != "HeroDeathPrevention" for b in cmd_unit.findall("BehaviorArray")), "EE_TerranCommander 不得携带 HeroDeathPrevention"
+
+    mod_rel_files = {p.relative_to(mod).as_posix().lower() for p in mod.rglob("*") if p.is_file()}
+    sc2_info = sc2_site.detect_sc2(ROOT)
+    casc_paths: set[str] = set()
+    if sc2_info.get("found"):
+        import extract_casc_maps as e
+        casc = e.LocalSC2CASC(Path(sc2_info["path"]))
+        try:
+            rd = casc.read_by_ckey(casc.root_ckey)
+            hdr_ver = struct.unpack_from("<III", rd, 0)[1]
+            pos = 12 + (8 if hdr_ver == 2 else 0)
+            mi_off = struct.unpack_from("<7I", rd, pos)[0]
+            mis = [struct.unpack_from("<IIIII", rd, mi_off + i * 20) for i in range(3)]
+            sdb = e.load_mar_db(rd, mis[1][3], mis[1][1])
+            casc_paths = {rel.lower().replace("\\", "/") for rel, _ in sdb.enumerate_all()}
+        finally:
+            casc.close()
+
+    for mid, m3_path in model_m3s.items():
+        norm_m3 = m3_path.lower().replace("\\", "/")
+        assert norm_m3 in mod_rel_files or norm_m3 in casc_paths, f"ModelData.xml 中 {mid} 的 .m3 路径既不在 Mod 内也不在本地 CASC: {m3_path}"
+
+    assert "EE_RaynorSnipeBeam" in model_m3s, "ModelData.xml 缺少 EE_RaynorSnipeBeam 光束模型"
+    cmd_actor = next((a for a in actor_root.findall("CActorUnit") if a.attrib.get("id") == "EE_TerranCommander"), None)
+    assert cmd_actor is not None, "ActorData.xml 缺少 EE_TerranCommander"
+    assert any(
+        on.attrib.get("Terms") == "ActorCreation" and "::global.RaynorCommando" in on.attrib.get("Send", "")
+        for on in cmd_actor.findall("On")
+    ), "EE_TerranCommander 缺少 RefSet ::global.RaynorCommando ::Self"
+    snipe_beam_actor = next((b for b in actor_root.findall("CActorBeamSimple") if b.attrib.get("id") == "EE_RaynorSnipeBeam"), None)
+    assert snipe_beam_actor is not None and snipe_beam_actor.attrib.get("parent") == "BeamSimpleAnimationStyleOneShot", "ActorData.xml 缺少 EE_RaynorSnipeBeam"
+    hl = snipe_beam_actor.find("HostLaunch")
+    assert hl is not None and hl.attrib.get("Subject") == "EE_TerranCommander", "EE_RaynorSnipeBeam 未绑定 Subject=EE_TerranCommander"
+
+    vet_el = next((v for v in behavior_root.findall("CBehaviorVeterancy") if v.attrib.get("id") == "EE_Veterancy"), None)
+    assert vet_el is not None, "BehaviorData.xml 缺少 EE_Veterancy"
+    vet_levels = vet_el.findall("VeterancyLevelArray")
+    assert [el.attrib.get("MinVeterancyXP") for el in vet_levels[1:]] == ["800", "2000", "3800"], "EE_Veterancy 经验阈值必须为 800/2000/3800"
+    for rk_idx in (1, 2):
+        mod_el = vet_levels[rk_idx].find("Modification")
+        assert mod_el is not None and "LifeArmorBonus" not in mod_el.attrib, f"EE_Veterancy Rank {rk_idx} 不得叠加 LifeArmorBonus"
+        assert mod_el.find("VitalMaxAdditiveMultiplierArray") is not None, f"EE_Veterancy Rank {rk_idx} 应采用百分比生命成长"
+    r3_mod = vet_levels[3].find("Modification")
+    assert r3_mod is not None and r3_mod.attrib.get("LifeArmorBonus") == "1", "EE_Veterancy Rank 3 护甲应为 +1"
+    assert r3_mod.find("VitalMaxAdditiveMultiplierArray") is not None, "EE_Veterancy Rank 3 应采用百分比生命成长"
+
+    unit_hp_map = {cu.attrib.get("id", ""): cu.find("LifeMax").attrib.get("value") for cu in unit_root.findall("CUnit") if cu.find("LifeMax") is not None}
+    expected_elite_hps = {
+        "EE_RoyalMedic": "165",
+        "WarPig": "115",
+        "HammerSecurity": "280",
+        "DevilDog": "260",
+        "SiegeBreaker": "360",
+        "SpartanCompany": "320",
+        "HelsAngelFighter": "310",
+        "DuskWing": "300",
+        "DukesRevenge": "1100",
+    }
+    for eid, ehp in expected_elite_hps.items():
+        assert unit_hp_map.get(eid) == ehp, f"UnitData.xml {eid} 基础生命预期 {ehp}，实际 {unit_hp_map.get(eid)}"
+
+    beh_ids = {b.attrib.get("id", "") for b in behavior_root.findall("CBehaviorBuff")}
+    for expected_ally_buff in (
+        "EE_Ally_Command",
+        "EE_Ally_SoloCommand",
+        "EE_Ally_Aegis",
+        "EE_Ally_Banner",
+        "EE_Ally_ArmoryBase",
+        "EE_Ally_ArmoryTier",
+        "EE_Ally_MechSurge",
+        "EE_Ally_MechFortify",
+        "EE_Ally_CampBoost",
+        "EE_Ally_EventOverdrive",
+        "EE_EnemyThreatTier",
+        "EE_EnemyThreatArmor",
+        "EE_EnemyShield_Light",
+        "EE_EnemyShield_Heavy",
+        "EE_Mut_Avenger",
+        "EE_Mut_VampBase",
+        "EE_Mut_VampFrenzy",
+        "EE_Mut_LongRange",
+        "EE_Mech_DarkChamp",
+        "EE_Mech_RadEnemy",
+        "EE_Mech_RadPlayer",
+        "EE_Mod_MarauderBrawler",
+        "EE_Mod_FirebatNova",
+        "EE_Mod_MedicOverdose",
+        "EE_AuraMedicOverdose",
+        "EE_Mod_TankRapid",
+        "EE_Mod_VikingHeavy",
+        "EE_Rank_WarPig1",
+        "EE_Rank_WarPig3",
+        "EE_Rank_Hammer1",
+        "EE_Rank_HammerBarrier",
+        "EE_Rank_Hammer3",
+        "EE_Rank_Medic1",
+        "EE_Aura_DawnArmor",
+        "EE_Rank_Firebat1",
+        "EE_Rank_FirebatOverload",
+        "EE_Rank_Tank1",
+        "EE_Rank_Goliath1",
+        "EE_Rank_GoliathRepair",
+        "EE_Rank_Viking1",
+        "EE_Rank_PhoenixShield",
+        "EE_Rank_Banshee1",
+        "EE_Rank_Banshee2",
+        "EE_Rank_BansheeCloak",
+        "EE_Aura_PrideCommand",
+        "EE_Rank_Pride3",
+        "EE_Rank_PrideMatrix",
+    ):
+        assert expected_ally_buff in beh_ids, f"BehaviorData.xml 缺少联军 Buff: {expected_ally_buff}"
+
+    for dds_ref in sorted(all_dds_refs):
+        norm_dds = dds_ref.lower().replace("\\", "/")
+        assert norm_dds in mod_rel_files or norm_dds in casc_paths, f"图标路径缺失: {dds_ref}"
+
+    for m3_file in (mod / "Assets").rglob("*.m3"):
+        raw = m3_file.read_bytes()
+        for m in re.findall(rb"[A-Za-z0-9_\\/\-\. ]+\.dds", raw, flags=re.I):
+            norm_tex = m.decode("ascii", errors="ignore").replace("\\", "/").lstrip("/").lower()
+            assert norm_tex in mod_rel_files or norm_tex in casc_paths, f"{m3_file.name} 缺少贴图: {norm_tex}"
+
+    galaxy = (mod / "Base.SC2Data" / "EliteEpoch.galaxy").read_text(encoding="utf-8")
+    _check_galaxy_c89(galaxy)
+    for token in (
+        "void EliteEpoch_Init()",
+        "void EE_RecordMissionOutcome(int outcomeCode)",
+        "void EE_ObjectiveSetState(int obj, int state)",
+        "int EE_ObjectiveGetState(int obj)",
+        "CampaignMode(PlayerGroupAll(), false)",
+        "MeleeSetOption(",
+        "unit EE_ReplaceHeroWithTerran(unit oldHero)",
+        "EE_ConvertNonTerranUnits()",
+        "EE_EnsureEliteHub()",
+        "EE_ApplyRegularTechs()",
+        "EE_ApplyDifficultyAndSpeed()",
+        "EE_RunBattlefieldMechanics()",
+        "EE_DistributeSharedXP(",
+        "UnitTypePlacementFromPoint(",
+        "TechTreeUpgradeAddLevel(",
+        "ObjectiveCreate(",
+        "ObjectiveShow(",
+        "MissionOutcome",
+        "libNtve_gf_PlayerInCinematicMode(g_eePlayer)",
+        "EE_IsAIAllyPlayer(",
+        "EE_ScanAndBuffAIAllies()",
+        "EE_RunAllyAndCoalitionEffects()",
+        "TechTreeUpgradeCount(",
+        "StringWord(msg, 15)",
+        "EE_SpawnEnemyRaidSquad(",
+        "EE_RunEnemyPressureAndHazards()",
+        "EE_MarkDarkChampion()",
+        "OrderTargetingPoint(",
+        "StringWord(msg, 16)",
+        "EE_InitAndMaintainCoalitionEscort()",
+        "EE_OnUnitTrained_Func",
+        "CatalogFieldValueSet(",
+        "TriggerAddEventUnitTrainProgress(",
+        "EE_ApplyRankSkills(",
+        "EE_ProcessEliteRankSkills(",
+        "EE_FireEliteAutoStrike(",
+    ):
+        assert token in galaxy, f"EliteEpoch.galaxy 缺少关键符号: {token}"
+
+    sc2_launcher_py = (ROOT / "launcher" / "server" / "sc2_launcher.py").read_text(encoding="utf-8")
+    assert '"-displayMode", "0"' not in sc2_launcher_py, "sc2_launcher.py 禁止硬编码 -displayMode 0"
+    assert "_preferred_display_mode" in sc2_launcher_py and "missionOutcome" in sc2_launcher_py
+    print("[PASS] 1/3 弥音清单 + default=\"1\" 继承规范 + 全克哈 .m3/.dds 贴图闭包 + T技能特效 + natives.galaxy 核验通过")
+
+
+def check_attached_maps() -> None:
+    import mpyq
+    assert len(catalog.MISSIONS) == 18
+    for m in catalog.MISSIONS:
+        mpath = ROOT / "Maps" / m["mapRelPath"]
+        assert mpath.is_file(), f"缺少单文件 MPQ 地图: {mpath}"
+        arch = mpyq.MPQArchive(str(mpath))
+        doc = arch.read_file(b"DocumentInfo").decode("utf-8", errors="replace")
+        hdr = arch.read_file(b"DocumentHeader") or b""
+        script = arch.read_file(b"MapScript.galaxy").decode("utf-8", errors="replace")
+        assert "EliteEpoch.SC2Mod" in doc
+        assert b"EliteEpoch.SC2Mod" in hdr
+        assert b"Archipelago" not in hdr
+        assert 'include "EliteEpoch"' in script
+        assert "EliteEpoch_Init();" in script
+        assert "EE_RecordMissionOutcome(1);" in script, f"{m['mapRelPath']} 缺少 EE_RecordMissionOutcome(1) 胜利挂钩"
+        assert "EE_RecordMissionOutcome(2);" in script, f"{m['mapRelPath']} 缺少 EE_RecordMissionOutcome(2) 战败挂钩"
+        assert "libSwaC_gf_SetMissionObjectiveProgress2(" not in script, (
+            f"{m['mapRelPath']} 仍残留 libSwaC_gf_SetMissionObjectiveProgress2"
+        )
+        assert not re.search(r"(?<!EE_)\bObjectiveSetState\s*\(", script), (
+            f"{m['mapRelPath']} 仍残留原生 ObjectiveSetState"
+        )
+        assert not re.search(r"(?<!EE_)\bObjectiveGetState\s*\(", script), (
+            f"{m['mapRelPath']} 仍残留原生 ObjectiveGetState"
+        )
+        if m["race"] == "zerg":
+            assert "EE_ReplaceHeroWithTerran(" in script
+            assert "libSwaC_gf_SetHeroPanelUnit(1, gv_kerrigan);" in script
+    print(f"[PASS] 2/3 全部 {len(catalog.MISSIONS)} 张纯净单文件 MPQ 地图（含虫心英雄/面板钩子与0外部依赖）校验通过")
+
+
+def check_bridge_http() -> None:
+    port = _free_port()
+    tmp_data = tempfile.mkdtemp(prefix="ee_selftest_v31_")
+    proc = subprocess.Popen(
+        [sys.executable, "-B", str(ROOT / "launcher" / "server" / "bridge.py"), "--port", str(port), "--no-open", "--data-dir", tmp_data],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    base = f"http://127.0.0.1:{port}"
+    try:
+        ready = False
+        for _ in range(30):
+            try:
+                code, health = _http_json(f"{base}/api/health")
+                if code == 200 and health.get("ok") is True and health.get("service", {}).get("ready") is True:
+                    ready = True
+                    break
+            except Exception:
+                time.sleep(0.15)
+        assert ready, "bridge /api/health 未能在超时内就绪"
+
+        code, st = _http_json(f"{base}/api/state")
+        assert code == 200 and st["ok"] is True
+        prof = st["data"]["profile"]
+        nodes = prof["run"]["nodes"]
+        assert len(nodes) == 22
+
+        # 校验每张战斗/精英/Boss 节点必带随机 BUFF 与随机战区机制，且绝不重复关卡
+        combat_nodes = [n for n in nodes if n["type"] in ("combat", "elite", "boss")]
+        mids = [n["missionId"] for n in combat_nodes]
+        assert len(mids) == len(set(mids)), "星图存在重复关卡"
+        for cn in combat_nodes:
+            assert len(cn.get("mutators", [])) >= 1, f"{cn['id']} 缺少随机 BUFF"
+            assert (len(cn.get("mechanics", [])) >= 1 or bool(cn.get("specialMechanic"))), f"{cn['id']} 缺少战区机制"
+
+        # 校验统一全池刷新：1 次调用同时刷新 3 池且只扣 1 次免费刷新
+        draft = prof["run"]["draft"]
+        assert draft["freeRerolls"] == 1
+        old_u = list(draft["unitOffers"])
+        old_r = list(draft["regularOffers"])
+        code, rr1 = _http_json(f"{base}/api/draft/reroll", "POST", {"pool": "all", "usePaid": False})
+        assert code == 200 and rr1["usedFree"] is True
+        d2 = rr1["profile"]["run"]["draft"]
+        assert d2["freeRerolls"] == 0
+        assert d2["unitOffers"] != old_u or d2["regularOffers"] != old_r
+
+        # 军费统一全池刷新
+        code, rr2 = _http_json(f"{base}/api/draft/reroll", "POST", {"pool": "all", "usePaid": False})
+        assert code == 200 and rr2["usedFree"] is False and rr2["cost"] == 70
+
+        # 不同种子生成的同关卡具备随机机制/BUFF差异性
+        code, nr1 = _http_json(f"{base}/api/run/new", "POST", {"seed": 111222, "keepUnlocks": True})
+        code, nr2 = _http_json(f"{base}/api/run/new", "POST", {"seed": 333444, "keepUnlocks": True})
+        sig1 = [(n["missionId"], n.get("mutators"), n.get("mechanics"), n.get("specialMechanic")) for n in nr1["profile"]["run"]["nodes"] if n["missionId"]]
+        sig2 = [(n["missionId"], n.get("mutators"), n.get("mechanics"), n.get("specialMechanic")) for n in nr2["profile"]["run"]["nodes"] if n["missionId"]]
+        assert sig1 != sig2
+
+        # 验证每推进一步获得 +1 次统一免费刷新 + 遗物3选1
+        from state import ProfileStore
+        store_tmp = ProfileStore(Path(tmp_data) / "pkg_probe")
+        store_tmp._path = Path(tmp_data) / "Save" / "profile.json"
+        store_tmp.data = store_tmp._load()
+        f1_node = next(n for n in store_tmp.data["run"]["nodes"] if n["floor"] == 1 and n["status"] == "available")
+        res_f1 = store_tmp.record_mission_result(f1_node["missionId"], "victory", 30, 1, 2, 1, 200, node_id=f1_node["id"])
+        assert res_f1["profile"]["run"]["draft"]["freeRerolls"] == 2
+        assert store_tmp._open_relic_draft_unlocked() is True
+        picked = store_tmp.pick_relic(store_tmp.data["run"]["pendingRelicDraft"][0])
+        assert picked["profile"]["masks"]["relic"] != 0
+
+        # 校验全 18 张友军关卡标记、1层温和开局、半价池与常规改造掩码
+        ally_missions = [m for m in catalog.MISSIONS if m.get("hasAlly")]
+        assert len(ally_missions) == 18, f"预期全 18 张友军关卡，实际 {len(ally_missions)}"
+        assert len(catalog.REGULAR_UPGRADES) == 26
+        store_tmp.grant_test_credits(1200)
+        camp_node = next(n for n in store_tmp.data["run"]["nodes"] if n["type"] == "camp")
+        camp_node["status"] = "available"
+        res_camp = store_tmp.resolve_non_combat_node(camp_node["id"], "coalition_pact")
+        assert res_camp["profile"]["run"]["nextAllyBoost"] == 1
+        ev_node = next(n for n in store_tmp.data["run"]["nodes"] if n["type"] == "event")
+        ev_node["status"] = "available"
+        ev_node["eventId"] = "coalition_liaison"
+        res_ev1 = store_tmp.resolve_non_combat_node(ev_node["id"], "ally_overdrive")
+        assert res_ev1["profile"]["run"]["nextAllyBoost"] == 2
+        ev_node["status"] = "available"
+        res_ev2 = store_tmp.resolve_non_combat_node(ev_node["id"], "ally_relic")
+        assert any(r in res_ev2["profile"]["run"]["relics"] for r in ("relic_coalition_banner", "relic_ally_medbay"))
+
+        store_tmp.data["ownedPerks"].append("doc_allied_command")
+        store_tmp.data["equippedPerks"].append("doc_allied_command")
+        store_tmp.data["ownedRegular"].extend(["spc_ally_armory", "mod_marine_pair", "mod_marauder_brawler"])
+        store_tmp.data["equippedRegular"].extend(["spc_ally_armory", "mod_marine_pair", "mod_marauder_brawler"])
+        test_masks = store_tmp.compute_masks(extra_mechanics=["mech_ally_surge"])
+        assert (test_masks["perkB"] & 64) == 64
+        assert (test_masks["regular"] & 262144) == 262144
+        assert (test_masks["regular"] & 1048576) == 1048576
+        assert (test_masks["regular"] & 2097152) == 2097152
+        assert (test_masks["relic"] & (65536 | 131072)) != 0
+        assert (test_masks["mech"] & 1024) == 1024
+
+        # 验证每次刷新半价随机 0~2 项及半价扣费精准生效
+        for _ in range(10):
+            rr_hp = store_tmp.reroll_pool("all", use_paid=True)
+            hp_ids = rr_hp["profile"]["run"]["draft"].get("halfPriceIds", [])
+            assert 0 <= len(hp_ids) <= 2, f"halfPriceIds 数量超限: {hp_ids}"
+            if hp_ids:
+                target_id = hp_ids[0]
+                d_cur = rr_hp["profile"]["run"]["draft"]
+                before_cr = int(store_tmp.data["credits"])
+                if target_id in d_cur["unitOffers"] and target_id not in store_tmp.data["unlockedUnits"]:
+                    exp_cost = store_tmp.effective_cost(int(catalog.unit_index()[target_id]["unlockCost"]), half_price=True)
+                    store_tmp.unlock_unit(target_id)
+                    assert int(store_tmp.data["credits"]) == before_cr - exp_cost
+                    break
+                if target_id in d_cur["perkOffers"] and target_id not in store_tmp.data["ownedPerks"]:
+                    exp_cost = store_tmp.effective_cost(int(catalog.perk_index()[target_id]["cost"]), half_price=True)
+                    store_tmp.buy_perk(target_id)
+                    assert int(store_tmp.data["credits"]) == before_cr - exp_cost
+                    break
+                if target_id in d_cur["regularOffers"] and target_id not in store_tmp.data["ownedRegular"]:
+                    exp_cost = store_tmp.effective_cost(int(catalog.regular_index()[target_id]["cost"]), half_price=True)
+                    store_tmp.buy_regular(target_id)
+                    assert int(store_tmp.data["credits"]) == before_cr - exp_cost
+                    break
+
+        # 校验四维敌军威胁体系（14突变/15机制/7契约/8层温和梯度/1层无纯高危）
+        assert len(catalog.MUTATORS) == 14
+        assert len(catalog.MECHANICS) == 15
+        assert len(catalog.CONTRACTS) == 7
+        assert len(catalog.THREAT_TIERS) == 8
+        mut_idx = catalog.mutator_index()
+        mech_idx = catalog.mechanic_index()
+        for f1n in [n for n in nodes if n["floor"] == 1]:
+            assert all(mut_idx[x]["polarity"] != "challenge" for x in f1n["mutators"]), f"1层不应有高危突变: {f1n}"
+            assert all(mech_idx[x].get("polarity") != "hazard" for x in f1n["mechanics"]), f"1层不应有高危机制: {f1n}"
+        boss_node = next(n for n in nodes if n["type"] == "boss")
+        assert boss_node.get("threatLevel") == 8
+        assert len(boss_node["mutators"]) == 2 and all(mut_idx[x]["polarity"] == "challenge" for x in boss_node["mutators"])
+        assert any(mech_idx[x].get("polarity") == "hazard" for x in boss_node["mechanics"])
+        elite_nodes = [n for n in nodes if n["type"] == "elite"]
+        for en in elite_nodes:
+            assert en.get("threatLevel") == en["floor"]
+            assert mut_idx[en["mutators"][0]]["polarity"] == "challenge"
+
+        enemy_masks = store_tmp.compute_masks(
+            extra_contract="enemy_shield",
+            extra_mutators=["mut_avenger"],
+            extra_mechanics=["mech_enemy_barrage"],
+        )
+        assert (enemy_masks["contract"] & 16) == 16
+        assert (enemy_masks["mutator"] & 256) == 256
+        assert (enemy_masks["mech"] & 4096) == 4096
+
+        # 校验 9 精锐升星技能文案结构与 100~200 人口上限扩容
+        assert prof["supplyCap"] == 100
+        assert len(catalog.UNITS) == 9
+        for u_item in catalog.UNITS:
+            assert u_item.get("baseStats"), f"{u_item['id']} 缺少 baseStats"
+            assert len(u_item.get("rankSkills", [])) == 3, f"{u_item['id']} 缺少 3 阶升星技能"
+        for cap_val in (80, 100, 120, 150, 200):
+            updated_cap = store_tmp.update_settings({"supplyCap": cap_val})
+            assert updated_cap["supplyCap"] == cap_val
+
+        with urllib.request.urlopen(f"{base}/", timeout=5) as resp:
+            html = resp.read().decode("utf-8")
+            assert "统一一键全池刷新" in html and "免费刷新全部补给池" in html
+        print("[PASS] 3/3 本地桥 v0.3.1 全接口（统一全池刷新 / 每图随机BUFF+机制 / 遗物 / UI）校验通过")
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+
+
+def main() -> int:
+    check_mod_and_manifests()
+    check_attached_maps()
+    check_bridge_http()
+    print("\n=== ALL v0.3.1 CHECKS PASSED (3/3) ===")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

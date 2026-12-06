@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <!-- 自定义单位 Actor：严格只继承暴雪 default="1" 原生模板 (TerranBuilding / GenericUnitStandard) -->
+    <CActorUnit id="EE_EliteHub" parent="TerranBuilding" unitName="EE_EliteHub">
+        <Model value="EE_EliteHub"/>
+        <BuildModel value="EE_EliteHub"/>
+        <PlacementModel value="EE_EliteHub"/>
+        <PortraitModel value="AdjutantPortrait"/>
+        <Macros value="QueueAnim"/>
+        <CreepHeightClass value="Medium"/>
+        <DeathArray index="Normal" ModelLink="EE_EliteHubDeath" SoundLink="MercCompound_Explode"/>
+        <DeathArray index="UnderConstruction" ModelLink="TerranBuildingDeath" SoundLink="MercCompound_Explode"/>
+        <UnitFlags index="ShowBlobShadow" value="0"/>
+        <BarWidth value="135"/>
+        <BarOffset value="120"/>
+        <NameOffset value="150"/>
+        <UnitIcon value="Assets\Textures\btn-building-terran-merccompound.dds"/>
+        <HeroIcon value="Assets\Textures\btn-building-terran-merccompound.dds"/>
+        <GroupIcon>
+            <Image value="Assets\Textures\wireframe-terran-merccompound.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image value="Assets\Textures\wireframe-terran-merccompound.dds"/>
+        </Wireframe>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-buildingarmor.dds"/>
+        <SoundArray index="Ready" value="MercCompound_What"/>
+        <SoundArray index="Construction" value="Terran_ConstructionWhat"/>
+        <Aliases value="_UnitHuge"/>
+    </CActorUnit>
+
+    <CActorUnit id="EE_RoyalMedic" parent="GenericUnitStandard" unitName="EE_RoyalMedic">
+        <Model value="EE_RoyalMedic"/>
+        <BuildModel value="EE_RoyalMedic"/>
+        <PlacementModel value="EE_RoyalMedic"/>
+        <PortraitModel value="MedicPortrait"/>
+        <On Terms="Abil.heal.SourceChannelStart" Send="$Spell PlayForever"/>
+        <On Terms="Abil.heal.SourceChannelStop" Send="AnimClear Spell"/>
+        <Macros value="UnloadDropAnim"/>
+        <DeathArray index="Normal" ModelLink="MedicDeath" SoundLink="Medic_Explode"/>
+        <DeathArray index="Blast" ModelLink="MedicDeath"/>
+        <WalkAnimMoveSpeed value="2.25"/>
+        <BarWidth value="36"/>
+        <BarOffset value="20"/>
+        <UnitIcon value="Assets\Textures\btn-unit-terran-medic-mengsk-coop.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-medic-mengsk-coop.dds"/>
+        <GroupIcon>
+            <Image value="Assets\Textures\Wireframe-Terran-medic.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image value="Assets\Textures\Wireframe-Terran-medic.dds"/>
+        </Wireframe>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel0.dds"/>
+        <SoundArray index="Birth" value="Medic_Birth"/>
+        <SoundArray index="Ready" value="Medic_Ready"/>
+        <SoundArray index="Help" value="Medic_Help"/>
+        <SoundArray index="What" value="Medic_What"/>
+        <SoundArray index="Yes" value="Medic_Yes"/>
+        <SoundArray index="Attack" value="Medic_Attack"/>
+        <SoundArray index="Pissed" value="Medic_Pissed"/>
+        <SoundArray index="Movement" value="Medic_Movement"/>
+        <SoundArray index="Turning" value="Medic_Turning"/>
+        <Aliases value="_UnitSmall"/>
+    </CActorUnit>
+
+    <CActorUnit id="EE_TerranCommander" parent="GenericUnitStandard" unitName="EE_TerranCommander">
+        <Model value="EE_TerranCommander"/>
+        <BuildModel value="EE_TerranCommander"/>
+        <PlacementModel value="EE_TerranCommander"/>
+        <PortraitModel value="EE_KorhalMarinePortrait"/>
+        <WalkAnimMoveSpeed value="2.25"/>
+        <StandAnimTurnTime value="5"/>
+        <On Terms="ActorCreation" Send="RefSet ::global.RaynorCommando ::Self"/>
+        <On Terms="Signal.*.DestroySplat" Target="RaynorSnipeSplat" Send="Destroy"/>
+        <On Terms="Abil.RaynorSnipe.SourcePrepStart" Send="AnimGroupApply Work Stand,Work,Start Stand,Work,End"/>
+        <On Terms="Abil.RaynorSnipe.SourceCastStop" Send="$Spell NonLooping"/>
+        <On Terms="AnimDone; AnimName Spell" Send="AnimGroupRemove Work"/>
+        <DeathArray index="Normal" ModelLink="EE_TerranCommander" SoundLink="Raynor_Explode"/>
+        <DeathArray index="Fire" ModelLink="RaynorCommandoFire" SoundLink="Uni_DeathFXFire"/>
+        <BarWidth value="55"/>
+        <BarOffset value="50"/>
+        <UnitIcon value="Assets\Textures\btn-unit-terran-SoKmarine.dds"/>
+        <HeroIcon value="Assets\Textures\ui-heroicon-raynor.dds"/>
+        <GroupIcon>
+            <Image value="Assets\Textures\Wireframe-Terran-Marine-Raynorhev.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image value="Assets\Textures\Wireframe-Terran-Marine-Raynorhev.dds"/>
+        </Wireframe>
+        <UnitBorderNormalColor value="150,150,150"/>
+        <UnitBorderSubgroupColor value="255,255,255"/>
+        <SoundArray index="Birth" value="Raynor_Birth"/>
+        <SoundArray index="Ready" value="Raynor_Ready"/>
+        <SoundArray index="Help" value="Raynor_Help"/>
+        <SoundArray index="What" value="Raynor_What"/>
+        <SoundArray index="Yes" value="Raynor_Yes"/>
+        <SoundArray index="Attack" value="Raynor_Attack"/>
+        <SoundArray index="Pissed" value="Raynor_Pissed"/>
+        <SoundArray index="Movement" value="Raynor_Movement"/>
+        <SoundArray index="Turning" value="Raynor_Turning"/>
+        <SoundArray index="Board" value="Raynor_Board"/>
+        <AbilSoundArray AbilCmd="RaynorSnipe,Execute" Sound="Raynor_SnipeVO"/>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel0.dds"/>
+        <ModelFlags index="SuppressPlayerDecals" value="1"/>
+        <Aliases value="_UnitSmall"/>
+    </CActorUnit>
+
+    <!-- 泰伦远征指挥官 T 技能 (RaynorSnipe / 穿透弹) 激光束特效：绑定至 EE_TerranCommander 武器挂点 -->
+    <CActorSiteOpLocalOffset id="EE_SOpRaynorSnipeOffset">
+        <LocalOffset value="0.000000,-12.000000,0.000000"/>
+    </CActorSiteOpLocalOffset>
+    <CActorBeamSimple id="EE_RaynorSnipeBeam" parent="BeamSimpleAnimationStyleOneShot">
+        <Model value="EE_RaynorSnipeBeam"/>
+        <HostLaunch Subject="EE_TerranCommander"/>
+        <HostLaunchSiteOps Ops="SOpAttachWeapon" HoldPosition="1" HoldRotation="1"/>
+        <HostImpact Subject="EE_TerranCommander"/>
+        <HostImpactSiteOps Ops="SOpAttachWeapon EE_SOpRaynorSnipeOffset" HoldPosition="1" HoldRotation="1"/>
+        <On Terms="Effect.RaynorSnipeCreatePersistent.Start" Send="Create"/>
+    </CActorBeamSimple>
+
+    <!-- 同步 8 个皇家精锐兵种头像与图标（纯差量覆盖现有暴雪 CActorUnit，无 parent 属性） -->
+    <CActorUnit id="KelmorianMiner">
+        <PortraitModel value="EE_KorhalMarinePortrait"/>
+        <UnitIcon value="Assets\Textures\btn-unit-terran-SoKmarine.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-SoKmarine.dds"/>
+    </CActorUnit>
+    <CActorUnit id="HammerSecurity">
+        <UnitIcon value="Assets\Textures\btn-unit-terran-maraudermengsk.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-maraudermengsk.dds"/>
+    </CActorUnit>
+    <CActorUnit id="DevilDog">
+        <UnitIcon value="Assets\Textures\BTN_Incinerator.dds"/>
+        <HeroIcon value="Assets\Textures\BTN_Incinerator.dds"/>
+    </CActorUnit>
+    <CActorUnit id="SiegeBreaker">
+        <UnitIcon value="Assets\Textures\btn-unit-terran-siegetankmengsk.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-siegetankmengsk.dds"/>
+    </CActorUnit>
+    <CActorUnit id="SpartanCompany">
+        <UnitIcon value="Assets\Textures\btn-unit-terran-goliath-mengsk-coop.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-goliath-mengsk-coop.dds"/>
+    </CActorUnit>
+    <CActorUnit id="WreckingCrewFighter">
+        <UnitIcon value="Assets\Textures\btn-unit-terran-vikingmengskfighter.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-vikingmengskfighter.dds"/>
+    </CActorUnit>
+    <CActorUnit id="DuskWingBanshee">
+        <UnitIcon value="Assets\Textures\btn-unit-terran-banshee-mengsk.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-banshee-mengsk.dds"/>
+    </CActorUnit>
+    <CActorUnit id="DukesRevenge">
+        <UnitIcon value="Assets\Textures\btn-unit-terran-battlecruisermengsk.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-battlecruisermengsk.dds"/>
+    </CActorUnit>
+</Catalog>

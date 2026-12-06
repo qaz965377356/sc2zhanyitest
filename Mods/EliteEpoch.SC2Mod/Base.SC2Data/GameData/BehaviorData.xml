@@ -1,0 +1,793 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <!-- ===== 精锐专属：原生蒙斯克式老兵经验条 (0★ -> 1★ -> 2★ -> 3★) ===== -->
+    <CBehaviorVeterancy id="EE_Veterancy">
+        <EditorCategories value="AbilityorEffectType:Units"/>
+        <VeterancyLevelArray RankNameSchema="Behavior/RankName/EE_Rank0"/>
+        <VeterancyLevelArray MinVeterancyXP="800" RankNameSchema="Behavior/RankName/EE_Rank1">
+            <Modification AttackSpeedMultiplier="1.12">
+                <VitalMaxAdditiveMultiplierArray index="Life" value="0.25"/>
+                <VitalRegenArray index="Life" value="1.5"/>
+                <DamageDealtFraction index="Melee" value="0.18"/>
+                <DamageDealtFraction index="Ranged" value="0.18"/>
+                <DamageDealtFraction index="Splash" value="0.18"/>
+                <DamageDealtFraction index="Spell" value="0.18"/>
+            </Modification>
+        </VeterancyLevelArray>
+        <VeterancyLevelArray MinVeterancyXP="2000" RankNameSchema="Behavior/RankName/EE_Rank2">
+            <Modification AttackSpeedMultiplier="1.12">
+                <VitalMaxAdditiveMultiplierArray index="Life" value="0.25"/>
+                <VitalRegenArray index="Life" value="2"/>
+                <DamageDealtFraction index="Melee" value="0.2"/>
+                <DamageDealtFraction index="Ranged" value="0.2"/>
+                <DamageDealtFraction index="Splash" value="0.2"/>
+                <DamageDealtFraction index="Spell" value="0.2"/>
+            </Modification>
+        </VeterancyLevelArray>
+        <VeterancyLevelArray MinVeterancyXP="3800" RankNameSchema="Behavior/RankName/EE_Rank3">
+            <Modification LifeArmorBonus="1" AttackSpeedMultiplier="1.15" MoveSpeedMultiplier="1.1">
+                <VitalMaxAdditiveMultiplierArray index="Life" value="0.3"/>
+                <VitalRegenArray index="Life" value="3"/>
+                <VitalRegenArray index="Shields" value="2.5"/>
+                <DamageDealtFraction index="Melee" value="0.25"/>
+                <DamageDealtFraction index="Ranged" value="0.25"/>
+                <DamageDealtFraction index="Splash" value="0.25"/>
+                <DamageDealtFraction index="Spell" value="0.25"/>
+            </Modification>
+        </VeterancyLevelArray>
+        <XPFraction index="Kills" value="0"/>
+        <BehaviorFlags index="Permanent" value="1"/>
+    </CBehaviorVeterancy>
+
+    <!-- ===== 动态战术光环与触发 Buff ===== -->
+    <CBehaviorBuff id="EE_AuraMedic">
+        <Alignment value="Positive"/>
+        <Duration value="2.2"/>
+        <Modification AttackSpeedMultiplier="1.12">
+            <VitalRegenArray index="Life" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <CBehaviorBuff id="EE_AuraAce">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification AttackSpeedMultiplier="1.15">
+            <DamageDealtFraction index="Melee" value="0.1"/>
+            <DamageDealtFraction index="Ranged" value="0.1"/>
+            <DamageDealtFraction index="Splash" value="0.1"/>
+            <DamageDealtFraction index="Spell" value="0.1"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <CBehaviorBuff id="EE_KillFrenzy">
+        <Alignment value="Positive"/>
+        <Duration value="4.0"/>
+        <MaxStackCount value="3"/>
+        <Modification AttackSpeedMultiplier="1.15" MoveSpeedMultiplier="1.06">
+            <DamageDealtFraction index="Melee" value="0.1"/>
+            <DamageDealtFraction index="Ranged" value="0.1"/>
+            <DamageDealtFraction index="Splash" value="0.1"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 9 种泰伦精锐专属词条 Buff (27 项) ===== -->
+    <!-- 1. 战地豪猪 (WarPig) -->
+    <CBehaviorBuff id="EE_T_Marine_Stim">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.2" MoveSpeedMultiplier="1.15"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Marine_Gauss">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5">
+            <DamageDealtFraction index="Ranged" value="0.18"/>
+            <DamageDealtFraction index="Splash" value="0.18"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Marine_Shield">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="40"/>
+            <VitalRegenArray index="Shields" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- 2. 重锤安保 (HammerSecurity) -->
+    <CBehaviorBuff id="EE_T_Marauder_Concuss">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.15" MoveSpeedMultiplier="1.08">
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Marauder_Nano">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1">
+            <VitalMaxArray index="Life" value="40"/>
+            <VitalRegenArray index="Life" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Marauder_Siege">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.2">
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- 3. 皇家战地天使 (EE_RoyalMedic) -->
+    <CBehaviorBuff id="EE_T_Medic_Energy">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <VitalMaxArray index="Life" value="35"/>
+            <VitalRegenArray index="Energy" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_EmergencyShield">
+        <Alignment value="Positive"/>
+        <Duration value="5.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="35"/>
+            <VitalRegenArray index="Shields" value="5"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- 4. 恶魔烈犬 (DevilDog) -->
+    <CBehaviorBuff id="EE_T_Firebat_Napalm">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="0.8">
+            <DamageDealtFraction index="Ranged" value="0.22"/>
+            <DamageDealtFraction index="Splash" value="0.22"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Firebat_Juggernaut">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1">
+            <VitalMaxArray index="Life" value="60"/>
+            <VitalRegenArray index="Life" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Firebat_Inferno">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.25" MoveSpeedMultiplier="1.18"/>
+    </CBehaviorBuff>
+
+    <!-- 5. 破城者 (SiegeBreaker) -->
+    <CBehaviorBuff id="EE_T_Tank_Mobility">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="1.25" AttackSpeedMultiplier="1.15" TimeScale="1.4"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Tank_Barrel">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="2">
+            <DamageDealtFraction index="Ranged" value="0.22"/>
+            <DamageDealtFraction index="Splash" value="0.22"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Tank_Reactive">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1" ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="75"/>
+            <VitalRegenArray index="Life" value="3"/>
+            <VitalRegenArray index="Shields" value="5"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- 6. 斯巴达连队 (SpartanCompany) -->
+    <CBehaviorBuff id="EE_T_Goliath_FireControl">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.2" WeaponRange="1.5"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Goliath_Heavy">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1" MoveSpeedMultiplier="1.12">
+            <VitalMaxArray index="Life" value="50"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- 7. 地狱天使 (HelsAngel) -->
+    <CBehaviorBuff id="EE_T_Viking_Radar">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="2" MoveSpeedMultiplier="1.2">
+            <DamageDealtFraction index="Ranged" value="0.18"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Viking_Anvil">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1">
+            <VitalMaxArray index="Life" value="45"/>
+            <VitalRegenArray index="Life" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Viking_Salvo">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.22"/>
+    </CBehaviorBuff>
+
+    <!-- 8. 暮光之翼 (DuskWing) -->
+    <CBehaviorBuff id="EE_T_Banshee_Cloak">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <VitalMaxArray index="Life" value="35"/>
+            <VitalRegenArray index="Energy" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Banshee_Shockwave">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5">
+            <DamageDealtFraction index="Ranged" value="0.22"/>
+            <DamageDealtFraction index="Splash" value="0.22"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Banshee_Thruster">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="1.25" AttackSpeedMultiplier="1.2"/>
+    </CBehaviorBuff>
+
+    <!-- 9. 公爵的复仇 (DukesRevenge) -->
+    <CBehaviorBuff id="EE_T_BC_Yamato">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5">
+            <VitalRegenArray index="Energy" value="5"/>
+            <DamageDealtFraction index="Ranged" value="0.2"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_BC_Aegis">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1" ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="180"/>
+            <VitalRegenArray index="Shields" value="8"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_BC_Flagship">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.22" MoveSpeedMultiplier="1.2"/>
+    </CBehaviorBuff>
+
+    <!-- ===== 通用精锐战法 Buff ===== -->
+    <CBehaviorBuff id="EE_Doc_Executioner">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1">
+            <DamageDealtFraction index="Melee" value="0.12"/>
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+            <DamageDealtFraction index="Splash" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Doc_RapidUnit">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="1.12"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Doc_HubHaste">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification TimeScale="1.25"/>
+    </CBehaviorBuff>
+
+    <!-- ===== 常规特别机制 Buff ===== -->
+    <CBehaviorBuff id="EE_Spc_ScvCombat">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1" AttackSpeedMultiplier="1.5">
+            <VitalMaxArray index="Life" value="45"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Spc_NanoShield">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="30"/>
+            <VitalRegenArray index="Shields" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 肉鸽遗物 Buff ===== -->
+    <CBehaviorBuff id="EE_Relic_PhaseCore">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <VitalMaxArray index="Shields" value="30"/>
+            <VitalRegenArray index="Shields" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Relic_HubHaste">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification TimeScale="1.3"/>
+    </CBehaviorBuff>
+
+    <!-- ===== 随机战场突变因子 Buff ===== -->
+    <CBehaviorBuff id="EE_Mut_Bloodlust">
+        <Alignment value="Neutral"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.2" MoveSpeedMultiplier="1.15"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mut_IronTide">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.2"/>
+            <DamageDealtFraction index="Ranged" value="0.2"/>
+            <DamageDealtFraction index="Splash" value="0.2"/>
+            <DamageDealtFraction index="Spell" value="0.2"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mut_RapidSwarm">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.25" MoveSpeedMultiplier="1.25"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mut_RegenShell">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="2">
+            <VitalRegenArray index="Life" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mut_EnemyArmor2">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="2"/>
+    </CBehaviorBuff>
+
+    <!-- ===== 10 项通用战区机制 & 16 项专属地图机制 Buff ===== -->
+    <CBehaviorBuff id="EE_Mech_Chrono">
+        <Alignment value="Positive"/>
+        <Duration value="12.0"/>
+        <Modification AttackSpeedMultiplier="1.35" MoveSpeedMultiplier="1.2"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mech_EmpBoost">
+        <Alignment value="Positive"/>
+        <Duration value="8.0"/>
+        <Modification AttackSpeedMultiplier="1.3"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mech_Adrenaline">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification AttackSpeedMultiplier="1.25">
+            <VitalMaxArray index="Shields" value="25"/>
+            <VitalRegenArray index="Shields" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mech_BountyBoss">
+        <Alignment value="Negative"/>
+        <Modification LifeArmorBonus="1" AttackSpeedMultiplier="1.15"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_SMech_Move18">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="1.18"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_SMech_Outbreak">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.18"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_SMech_LavaDmg">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.16"/>
+            <DamageDealtFraction index="Ranged" value="0.16"/>
+            <DamageDealtFraction index="Splash" value="0.16"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 战区高风险契约（敌军强化） ===== -->
+    <CBehaviorBuff id="EE_EnemyIron">
+        <Alignment value="Negative"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.2"/>
+            <DamageDealtFraction index="Ranged" value="0.2"/>
+            <DamageDealtFraction index="Splash" value="0.2"/>
+            <DamageDealtFraction index="Spell" value="0.2"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_EnemyHaste">
+        <Alignment value="Negative"/>
+        <Modification AttackSpeedMultiplier="1.25" MoveSpeedMultiplier="1.25"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_EnemyArmor">
+        <Alignment value="Negative"/>
+        <Modification LifeArmorBonus="2">
+            <VitalRegenArray index="Life" value="2"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 友军关卡联军协同 Buff ===== -->
+    <CBehaviorBuff id="EE_Ally_Command">
+        <Alignment value="Positive"/>
+        <Modification AttackSpeedMultiplier="1.25" LifeArmorBonus="1">
+            <DamageDealtFraction index="Melee" value="0.25"/>
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+            <DamageDealtFraction index="Splash" value="0.25"/>
+            <DamageDealtFraction index="Spell" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_SoloCommand">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.15">
+            <DamageDealtFraction index="Melee" value="0.15"/>
+            <DamageDealtFraction index="Ranged" value="0.15"/>
+            <DamageDealtFraction index="Splash" value="0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_Aegis">
+        <Alignment value="Positive"/>
+        <Modification>
+            <VitalMaxArray index="Shields" value="40"/>
+            <VitalRegenArray index="Shields" value="4"/>
+            <VitalRegenArray index="Life" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_Banner">
+        <Alignment value="Positive"/>
+        <Modification AttackSpeedMultiplier="1.2">
+            <DamageDealtFraction index="Melee" value="0.3"/>
+            <DamageDealtFraction index="Ranged" value="0.3"/>
+            <DamageDealtFraction index="Splash" value="0.3"/>
+            <DamageDealtFraction index="Spell" value="0.3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_ArmoryBase">
+        <Alignment value="Positive"/>
+        <Modification LifeArmorBonus="1" MoveSpeedMultiplier="1.15"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_ArmoryTier">
+        <Alignment value="Positive"/>
+        <MaxStackCount value="4"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.1"/>
+            <DamageDealtFraction index="Ranged" value="0.1"/>
+            <DamageDealtFraction index="Splash" value="0.1"/>
+            <DamageDealtFraction index="Spell" value="0.1"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_MechSurge">
+        <Alignment value="Positive"/>
+        <Duration value="12.0"/>
+        <Modification AttackSpeedMultiplier="1.35" MoveSpeedMultiplier="1.2">
+            <DamageDealtFraction index="Melee" value="0.25"/>
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+            <DamageDealtFraction index="Splash" value="0.25"/>
+            <DamageDealtFraction index="Spell" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_MechFortify">
+        <Alignment value="Positive"/>
+        <Modification>
+            <VitalRegenArray index="Life" value="5"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_CampBoost">
+        <Alignment value="Positive"/>
+        <Modification>
+            <VitalRegenArray index="Life" value="5"/>
+            <DamageDealtFraction index="Melee" value="0.35"/>
+            <DamageDealtFraction index="Ranged" value="0.35"/>
+            <DamageDealtFraction index="Splash" value="0.35"/>
+            <DamageDealtFraction index="Spell" value="0.35"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Ally_EventOverdrive">
+        <Alignment value="Positive"/>
+        <Modification AttackSpeedMultiplier="1.2" LifeArmorBonus="1">
+            <DamageDealtFraction index="Melee" value="0.5"/>
+            <DamageDealtFraction index="Ranged" value="0.5"/>
+            <DamageDealtFraction index="Splash" value="0.5"/>
+            <DamageDealtFraction index="Spell" value="0.5"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 四维敌军威胁压迫 / 合作突变 / 高危机制 Buff（已温和回调） ===== -->
+    <CBehaviorBuff id="EE_EnemyThreatTier">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="7"/>
+        <Modification AttackSpeedMultiplier="1.02">
+            <DamageDealtFraction index="Melee" value="0.04"/>
+            <DamageDealtFraction index="Ranged" value="0.04"/>
+            <DamageDealtFraction index="Splash" value="0.04"/>
+            <DamageDealtFraction index="Spell" value="0.04"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_EnemyThreatArmor">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="1"/>
+        <Modification LifeArmorBonus="1"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_EnemyShield_Light">
+        <Alignment value="Negative"/>
+        <Modification>
+            <VitalMaxArray index="Shields" value="15"/>
+            <VitalRegenArray index="Shields" value="1.5"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_EnemyShield_Heavy">
+        <Alignment value="Negative"/>
+        <Modification ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="60"/>
+            <VitalRegenArray index="Shields" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mut_Avenger">
+        <Alignment value="Negative"/>
+        <MaxStackCount value="3"/>
+        <Modification AttackSpeedMultiplier="1.12" MoveSpeedMultiplier="1.08">
+            <DamageDealtFraction index="Melee" value="0.12"/>
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+            <DamageDealtFraction index="Splash" value="0.12"/>
+            <DamageDealtFraction index="Spell" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mut_VampBase">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.12"/>
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+            <DamageDealtFraction index="Splash" value="0.12"/>
+            <DamageDealtFraction index="Spell" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mut_VampFrenzy">
+        <Alignment value="Negative"/>
+        <Duration value="5.0"/>
+        <Modification AttackSpeedMultiplier="1.2" MoveSpeedMultiplier="1.12">
+            <DamageDealtFraction index="Melee" value="0.12"/>
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+            <DamageDealtFraction index="Splash" value="0.12"/>
+            <DamageDealtFraction index="Spell" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mut_LongRange">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5">
+            <DamageDealtFraction index="Melee" value="0.15"/>
+            <DamageDealtFraction index="Ranged" value="0.15"/>
+            <DamageDealtFraction index="Splash" value="0.15"/>
+            <DamageDealtFraction index="Spell" value="0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mech_DarkChamp">
+        <Alignment value="Negative"/>
+        <Modification AttackSpeedMultiplier="1.18" MoveSpeedMultiplier="1.12" LifeArmorBonus="1">
+            <VitalMaxArray index="Shields" value="100"/>
+            <VitalRegenArray index="Shields" value="5"/>
+            <DamageDealtFraction index="Melee" value="0.25"/>
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+            <DamageDealtFraction index="Splash" value="0.25"/>
+            <DamageDealtFraction index="Spell" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mech_RadEnemy">
+        <Alignment value="Negative"/>
+        <Duration value="10.0"/>
+        <Modification AttackSpeedMultiplier="1.3">
+            <VitalMaxArray index="Shields" value="40"/>
+            <VitalRegenArray index="Shields" value="4"/>
+            <DamageDealtFraction index="Melee" value="0.25"/>
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+            <DamageDealtFraction index="Splash" value="0.25"/>
+            <DamageDealtFraction index="Spell" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mech_RadPlayer">
+        <Alignment value="Positive"/>
+        <Duration value="10.0"/>
+        <Modification AttackSpeedMultiplier="1.3"/>
+    </CBehaviorBuff>
+
+    <!-- ===== 6 项常规兵种取舍改造 Buff ===== -->
+    <CBehaviorBuff id="EE_Mod_MarauderBrawler">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="-2" AttackSpeedMultiplier="1.45" MoveSpeedMultiplier="1.15">
+            <VitalMaxArray index="Life" value="50"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mod_FirebatNova">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="0.85" WeaponRange="1.2">
+            <VitalMaxArray index="Life" value="80"/>
+            <DamageDealtFraction index="Ranged" value="0.35"/>
+            <DamageDealtFraction index="Splash" value="0.35"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mod_MedicOverdose">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="1.2">
+            <VitalMaxArray index="Life" value="-15"/>
+            <VitalRegenArray index="Energy" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_AuraMedicOverdose">
+        <Alignment value="Positive"/>
+        <Duration value="2.2"/>
+        <Modification AttackSpeedMultiplier="1.18"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mod_TankRapid">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.4" MoveSpeedMultiplier="1.25" TimeScale="1.5">
+            <DamageDealtFraction index="Ranged" value="-0.15"/>
+            <DamageDealtFraction index="Splash" value="-0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Mod_VikingHeavy">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="0.88" WeaponRange="2">
+            <VitalMaxArray index="Shields" value="40"/>
+            <VitalRegenArray index="Shields" value="3"/>
+            <DamageDealtFraction index="Ranged" value="0.3"/>
+            <DamageDealtFraction index="Splash" value="0.3"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 9 种皇家精锐 3 阶升星专属技能 Buff ===== -->
+    <CBehaviorBuff id="EE_Rank_WarPig1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1" MoveSpeedMultiplier="1.1"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_WarPig3">
+        <Alignment value="Positive"/>
+        <Modification AttackSpeedMultiplier="1.2">
+            <VitalMaxArray index="Shields" value="50"/>
+            <VitalRegenArray index="Shields" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Hammer1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_HammerBarrier">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="120"/>
+            <VitalRegenArray index="Shields" value="8"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Hammer3">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.3">
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+            <DamageDealtFraction index="Splash" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Medic1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="1.15">
+            <VitalRegenArray index="Energy" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Aura_DawnArmor">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification LifeArmorBonus="1">
+            <VitalRegenArray index="Life" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Firebat1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="0.8">
+            <VitalMaxArray index="Life" value="60"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_FirebatOverload">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="120"/>
+            <VitalRegenArray index="Shields" value="10"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Tank1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5" TimeScale="1.35"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Goliath1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5" AttackSpeedMultiplier="1.15"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_GoliathRepair">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification LifeArmorBonus="1"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Viking1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5" MoveSpeedMultiplier="1.18"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_PhoenixShield">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="120"/>
+            <VitalRegenArray index="Shields" value="10"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Banshee1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="1.18">
+            <VitalRegenArray index="Energy" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Banshee2">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_BansheeCloak">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification MoveSpeedMultiplier="1.3">
+            <VitalMaxArray index="Shields" value="100"/>
+            <VitalRegenArray index="Shields" value="8"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Aura_PrideCommand">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification AttackSpeedMultiplier="1.15">
+            <DamageDealtFraction index="Melee" value="0.15"/>
+            <DamageDealtFraction index="Ranged" value="0.15"/>
+            <DamageDealtFraction index="Splash" value="0.15"/>
+            <DamageDealtFraction index="Spell" value="0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Pride3">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="2">
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+            <DamageDealtFraction index="Splash" value="0.25"/>
+            <DamageDealtFraction index="Spell" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_PrideMatrix">
+        <Alignment value="Positive"/>
+        <Duration value="7.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="300"/>
+            <VitalRegenArray index="Shields" value="12"/>
+        </Modification>
+    </CBehaviorBuff>
+</Catalog>

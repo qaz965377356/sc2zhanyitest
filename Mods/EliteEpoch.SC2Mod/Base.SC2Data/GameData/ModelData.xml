@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <!-- 新建自定义单位模型：仅允许继承 default="1" 原生模板 (Building / BuildingDeath / Unit / Portrait) -->
+    <CModel id="EE_EliteHub" parent="Building" Race="Terran">
+        <Model value="Assets\COOP\Mengsk\Buildings\GhostAcademy_Mengsk_COOP\GhostAcademy_Mengsk_COOP.m3"/>
+        <SelectionLayer value="2"/>
+        <SelectionRadius value="1.900000"/>
+        <SquibTypeDefault value="Metal"/>
+        <Radius value="1.500000"/>
+        <ShadowRadius value="1.900000"/>
+        <ScaleMax value="1.150000,1.150000,1.150000"/>
+        <ScaleMin value="1.150000,1.150000,1.150000"/>
+    </CModel>
+    <CModel id="EE_EliteHubDeath" parent="BuildingDeath" Race="Terran">
+        <Model value="Assets\COOP\Mengsk\Buildings\GhostAcademy_Mengsk_COOP_Death\GhostAcademy_Mengsk_COOP_Death.m3"/>
+        <LowQualityModel value="TerranBuildingDeath"/>
+        <ScaleMax value="1.150000,1.150000,1.150000"/>
+        <ScaleMin value="1.150000,1.150000,1.150000"/>
+    </CModel>
+    <CModel id="EE_TerranCommander" parent="Unit" Race="Terran">
+        <Model value="Assets\Units\Terran\Marine\SonsOfKorhalMarine\SonsofKorhalMarine.m3"/>
+        <SquibTypeDefault value="Flesh"/>
+        <Occlusion value="Show"/>
+        <Radius value="0.450000"/>
+        <SelectionRadius value="0.450000"/>
+        <ShadowRadius value="0.450000"/>
+        <ScaleMax value="1.250000,1.250000,1.250000"/>
+        <ScaleMin value="1.250000,1.250000,1.250000"/>
+        <TechPurchaseCamera value="Star2CameraMid04"/>
+        <UnitGlossaryCamera value="Star2CameraMid04"/>
+        <PlanetPanelCamera value="Star2CameraMid04"/>
+    </CModel>
+    <CModel id="EE_RoyalMedic" parent="Unit" Race="Terran">
+        <Model value="Assets\Units\Terran\Medic\Medic_Mengsk_Coop.m3"/>
+        <SquibTypeDefault value="Flesh"/>
+        <Occlusion value="Show"/>
+        <Radius value="0.375000"/>
+        <SelectionRadius value="0.375000"/>
+        <ShadowRadius value="0.375000"/>
+        <ScaleMax value="1.120000,1.120000,1.120000"/>
+        <ScaleMin value="1.120000,1.120000,1.120000"/>
+        <TechPurchaseCamera value="TechPurchaseInfantry"/>
+        <UnitGlossaryCamera value="Star2CameraMid03"/>
+        <PlanetPanelCamera value="Star2CameraMid03"/>
+    </CModel>
+    <CModel id="EE_KorhalMarinePortrait" parent="Portrait" Race="Terran">
+        <Model value="Assets\Portraits\Terran\Marine\Shadow_MarineMercenaryPortrait.m3"/>
+    </CModel>
+
+    <!-- 全皇家精锐换装克哈皇家卫队模型：纯差量覆盖现有暴雪 CModel（无 parent 属性） -->
+    <CModel id="WarPig">
+        <Model value="Assets\Units\Terran\Marine\RoyalGuard_ Warwolf.m3"/>
+        <ScaleMax value="1.120000,1.120000,1.120000"/>
+        <ScaleMin value="1.120000,1.120000,1.120000"/>
+    </CModel>
+    <CModel id="HammerSecurity">
+        <Model value="Assets\COOP\Mengsk\Units\Marauder_Mengsk_COOP\Marauder_Mengsk_COOP.m3"/>
+    </CModel>
+    <CModel id="DevilDog">
+        <Model value="Assets\Units\Terran\Incinerator\Incinerator.m3"/>
+        <ScaleMax value="1.050000,1.050000,1.050000"/>
+        <ScaleMin value="1.050000,1.050000,1.050000"/>
+    </CModel>
+    <CModel id="SiegeBreaker">
+        <Model value="Assets\COOP\Mengsk\Units\SiegeTank_Mengsk_COOP\SiegeTank_Mengsk_COOP.m3"/>
+        <ScaleMax value="0.820000,0.820000,0.820000"/>
+        <ScaleMin value="0.820000,0.820000,0.820000"/>
+    </CModel>
+    <CModel id="SiegeBreakerSieged">
+        <Model value="Assets\COOP\Mengsk\Units\SiegeTank_Mengsk_COOP_Sieged\SiegeTank_Mengsk_COOP_Sieged.m3"/>
+        <ScaleMax value="0.820000,0.820000,0.820000"/>
+        <ScaleMin value="0.820000,0.820000,0.820000"/>
+    </CModel>
+    <CModel id="SiegeBreakerSiegedMorph">
+        <Model value="Assets\COOP\Mengsk\Units\SiegeTank_Mengsk_COOP_Morph\SiegeTank_Mengsk_COOP_Morph.m3"/>
+        <ScaleMax value="0.820000,0.820000,0.820000"/>
+        <ScaleMin value="0.820000,0.820000,0.820000"/>
+    </CModel>
+    <CModel id="SpartanCompany">
+        <Model value="Assets\Units\Terran\Goliath\Goliath_Mengsk_Coop.m3"/>
+    </CModel>
+    <CModel id="HelsAngelFighter">
+        <Model value="Assets\COOP\Mengsk\Units\Viking_Mengsk_COOP_Fighter\Viking_Mengsk_COOP_Fighter.m3"/>
+    </CModel>
+    <CModel id="HelsAngelAssault">
+        <Model value="Assets\COOP\Mengsk\Units\Viking_Mengsk_COOP_Assault\Viking_Mengsk_COOP_Assault.m3"/>
+    </CModel>
+    <CModel id="WreckingCrewMorph">
+        <Model value="Assets\COOP\Mengsk\Units\Viking_Mengsk_COOP_Morph\Viking_Mengsk_COOP_Morph.m3"/>
+    </CModel>
+    <CModel id="DuskWing">
+        <Model value="Assets\Units\Terran\NightWolf\Banshee_Mengsk_RoyalGuard.m3"/>
+        <ScaleMax value="0.920000,0.920000,0.920000"/>
+        <ScaleMin value="0.920000,0.920000,0.920000"/>
+    </CModel>
+    <CModel id="DukesRevenge">
+        <Model value="Assets\COOP\Mengsk\Units\Battlecruiser_Mengsk_COOP\Battlecruiser_Mengsk_COOP.m3"/>
+        <ScaleMax value="1.000000,1.000000,1.000000"/>
+        <ScaleMin value="1.000000,1.000000,1.000000"/>
+    </CModel>
+
+    <!-- 泰伦远征指挥官 T 技能 (RaynorSnipe) 独立激光束模型，跨 WoL/HotS/LotV 战役通用 -->
+    <CModel id="EE_RaynorSnipeBeam" parent="PersistentSpellFX">
+        <Model value="Assets\Effects\Terran\GhostSnipeBeam\GhostSnipeBeam.m3"/>
+        <EditorCategories value="Race:Terran"/>
+        <Lighting value=""/>
+    </CModel>
+</Catalog>

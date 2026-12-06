@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精锐纪元 · EliteEpoch 肉鸽战术控制台</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">EE</div>
+        <div>
+          <div class="brand-title">精锐纪元 <span class="ver" id="verTag">v0.3.0</span></div>
+          <div class="brand-sub">ELITE EPOCH · 全战役泰伦肉鸽远征控制台</div>
+        </div>
+      </div>
+
+      <div class="topbar-metrics">
+        <div class="pill pill-gold" title="当前可用军费">
+          <span class="dot gold"></span>
+          <span>军费</span>
+          <strong id="creditsVal">0</strong>
+          <span id="discountPill" class="mini-tag hidden">8折</span>
+        </div>
+        <div class="pill pill-cyan" title="本局生效人口上限">
+          <span class="dot cyan"></span>
+          <span>人口上限</span>
+          <strong id="supplyVal">100</strong>
+        </div>
+        <div class="pill pill-purple" title="本轮远征已持遗物">
+          <span class="dot purple"></span>
+          <span>遗物</span>
+          <strong id="relicCountVal">0</strong>
+        </div>
+        <div class="pill" title="路线每推进一步获得 +1 次全池免费刷新">
+          <span class="dot ok"></span>
+          <span>免费刷新</span>
+          <strong id="freeRerollVal">1</strong>
+        </div>
+        <div class="pill" id="sc2Pill">
+          <span class="dot" id="sc2Dot"></span>
+          <span id="sc2Label">检测 SC2 中...</span>
+        </div>
+        <div class="pill" id="launchPill">
+          <span class="dot" id="launchDot"></span>
+          <span id="launchLabel">待命</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="spire">爬塔星图</button>
+      <button class="tab" data-tab="armory">随机补给与军械库</button>
+      <button class="tab" data-tab="missions">自由战区 (18)</button>
+      <button class="tab" data-tab="history">战报统计</button>
+      <button class="tab" data-tab="system">系统与日志</button>
+    </nav>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 遗物 3 选 1 弹窗 -->
+    <div id="relicModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="card-row">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:20px;color:var(--gold)">★ 发现战区遗物 · 三选一</h2>
+            <p class="hint">选择 1 件强力遗物加入本轮远征（立刻在所有后续关卡生效）。</p>
+          </div>
+          <button class="btn btn-ghost" id="btnSkipRelic">放弃挑选（换取 +100 军费）</button>
+        </div>
+        <div id="relicDraftGrid" class="relic-draft-grid"></div>
+      </div>
+    </div>
+
+    <main class="content">
+      <!-- 1. 8 层 3 泳道杀戮尖塔爬塔星图 -->
+      <section id="tab-spire" class="panel active">
+        <div class="spire-toolbar">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:18px">8 层星区远征路线图 <span class="ver" id="runSeedTag"></span></h2>
+            <p class="hint">每推进一步获得全池免费刷新，且每张战斗图均随机携带战场 BUFF 与战区机制！</p>
+          </div>
+          <div class="btn-row">
+            <span id="runBuffBadge" class="badge-bonus hidden"></span>
+            <button class="btn btn-secondary" id="btnNewRunKeep">新开远征（保留解锁）</button>
+            <button class="btn btn-ghost" id="btnNewRunFresh">新开远征（纯净开局）</button>
+          </div>
+        </div>
+
+        <div id="spireRelicBar" class="relic-bar card hidden"></div>
+
+        <div class="spire-layout">
+          <div class="card spire-canvas-wrap">
+            <div class="spire-legend">
+              <span><i class="lg-dot avail"></i>可选前进</span>
+              <span><i class="lg-dot done"></i>已征服</span>
+              <span><i class="lg-dot risk"></i>高危精英 / 决战</span>
+              <span><i class="lg-dot shop"></i>黑市商店 / 整备营 / 遗物宝箱</span>
+              <span><i class="lg-dot lock"></i>未解锁</span>
+            </div>
+            <div id="spireStage" class="spire-stage">
+              <svg id="spireSvg" class="spire-svg"></svg>
+              <div id="spireNodes" class="spire-nodes"></div>
+            </div>
+          </div>
+
+          <aside class="deploy-sidebar">
+            <div class="card" id="nodeDetailCard">
+              <h3>节点战术简报</h3>
+              <p class="muted">点击左侧星图上的节点查看突变词条、开启遗物宝箱、黑市购物或启动出击。</p>
+            </div>
+
+            <div class="card">
+              <h3>作战参数</h3>
+              <div class="field">
+                <label>基础人口上限</label>
+                <div class="seg-group" id="supplyChoices"></div>
+              </div>
+              <div class="field">
+                <label>战役难度（已接管原版难度）</label>
+                <div class="seg-group" id="diffChoices"></div>
+              </div>
+              <div class="field">
+                <label>游戏速度</label>
+                <div class="seg-group" id="speedChoices"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-row">
+                <h3>自选高风险战区契约</h3>
+                <span class="badge-bonus" id="bonusBadge">+0% 军费</span>
+              </div>
+              <div id="contractList" class="contract-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. 肉鸽随机补给池 + 已编成部队与科技总览 -->
+      <section id="tab-armory" class="panel">
+        <div class="armory-bar">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:18px">战区随机补给池（统一一键全池刷新）</h2>
+            <p class="hint">每次刷新同时重置招募池、精锐天赋池与常规科技池，并随机附带 0~2 项半价特惠！每在星图推进一步即赠 +1 次免费刷新。</p>
+          </div>
+          <div class="armory-actions">
+            <span class="free-pill" id="allFreeTag">免费刷新 1</span>
+            <button class="btn btn-toggle-on" id="btnRerollAll">免费刷新全部补给池</button>
+            <button class="btn btn-ghost" id="btnGrantTest">+500 测试军费</button>
+          </div>
+        </div>
+
+        <div id="armoryRelicBar" class="relic-bar card hidden"></div>
+
+        <!-- 三大随机池展示（统一由上方按钮同时刷新） -->
+        <div class="draft-pools-grid">
+          <div class="card pool-card">
+            <div class="pool-head">
+              <div>
+                <h3>🛡 皇家精锐招募池 (3槽)</h3>
+                <span class="muted">随机抽取未解锁泰伦精锐</span>
+              </div>
+            </div>
+            <div id="unitDraftList" class="draft-list"></div>
+          </div>
+
+          <div class="card pool-card">
+            <div class="pool-head">
+              <div>
+                <h3>⚡ 精锐天赋改造池 (4槽)</h3>
+                <span class="muted">抽取已解锁兵种天赋与通用战法</span>
+              </div>
+            </div>
+            <div id="perkDraftList" class="draft-list"></div>
+          </div>
+
+          <div class="card pool-card">
+            <div class="pool-head">
+              <div>
+                <h3>🔧 常规军团科技池 (4槽)</h3>
+                <span class="muted">原版军械库 / 实验室 / 兵种改造 / 联军协同 / 特别机制</span>
+              </div>
+            </div>
+            <div id="regDraftList" class="draft-list"></div>
+          </div>
+        </div>
+
+        <!-- 已解锁部队与科技总览 -->
+        <div class="section-head" style="margin-top:26px">
+          <h2>已编成皇家精锐与已装配天赋 (<span id="unlockedCountTag">1/9</span>)</h2>
+          <p class="hint">仅「皇家精锐征召站」出产以下精锐，享蒙斯克式老兵晋升；已解锁的天赋与战法可随时开关。</p>
+        </div>
+        <div id="ownedUnitGrid" class="unit-grid"></div>
+
+        <div class="section-head" style="margin-top:24px">
+          <h2>已生效通用精锐战法 & 常规军团科技</h2>
+          <p class="hint">常规军团科技通过星际2原生升级或机制触发作用于普通兵营/重工/星港单位与基地。</p>
+        </div>
+        <div id="ownedTechGrid" class="regular-grid"></div>
+      </section>
+
+      <!-- 3. 自由战区（18 张跨战役地图） -->
+      <section id="tab-missions" class="panel">
+        <div class="armory-bar">
+          <div class="section-head">
+            <h2>自由战区演习（18 张跨战役纯净地图）</h2>
+            <p class="hint">自由之翼(10) · 虫群之心·泰伦换装(4) · 虚空之遗·泰伦换装(4)，随时单测手感。</p>
+          </div>
+          <div class="race-tabs" id="campaignFilters">
+            <button class="race-btn active" data-camp="all">全部 (18)</button>
+            <button class="race-btn" data-camp="WoL">自由之翼 (10)</button>
+            <button class="race-btn" data-camp="HotS">虫群之心·泰伦化 (4)</button>
+            <button class="race-btn" data-camp="LotV">虚空之遗·泰伦化 (4)</button>
+          </div>
+        </div>
+        <div id="missionGrid" class="mission-grid"></div>
+      </section>
+
+      <!-- 4. 战报统计 -->
+      <section id="tab-history" class="panel">
+        <div class="stat-cards" id="statCards"></div>
+        <div class="card">
+          <h3>最近出击战报</h3>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. 系统与日志 -->
+      <section id="tab-system" class="panel">
+        <div class="sys-grid">
+          <div class="card">
+            <h3>星际争霸 II 环境与 MOD 部署</h3>
+            <div class="kv"><span>探测状态</span><strong id="sysSc2Status">-</strong></div>
+            <div class="kv"><span>内容就绪</span><strong id="sysContentStatus">-</strong></div>
+            <div class="kv"><span>存档目录</span><code id="sysDataRoot">-</code></div>
+            <div class="field" style="margin-top:12px">
+              <label>星际争霸 II 安装目录</label>
+              <div class="input-row">
+                <input id="sc2PathInput" type="text" placeholder="例如 E:\wfzw\StarCraft II" />
+                <button class="btn btn-secondary" id="btnSavePath">保存路径</button>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:14px">
+              <button class="btn btn-primary" id="btnSyncContent">一键同步 MOD & 18张地图到游戏目录</button>
+              <button class="btn btn-danger" id="btnResetProfile">重置全部档案</button>
+            </div>
+            <div id="missingBox" class="missing-box hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-row">
+              <h3>运行日志</h3>
+              <button class="btn btn-ghost" id="btnRefresh">立即刷新</button>
+            </div>
+            <div id="logBox" class="log-box"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

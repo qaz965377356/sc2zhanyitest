@@ -1,0 +1,48 @@
+{
+  "content": {
+    "root": "."
+  },
+  "launcher": {
+    "dir": "launcher",
+    "ui": "launcher/ui/dist"
+  },
+  "panel": {
+    "command": [
+      "Runtime/Python/python.exe",
+      "-B",
+      "launcher/server/bridge.py",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "{port}",
+      "--no-open"
+    ],
+    "cwd": ".",
+    "url": "http://127.0.0.1:{port}/",
+    "health": {
+      "path": "/api/health",
+      "expect": {
+        "ok": true,
+        "service": {
+          "ready": true
+        }
+      }
+    },
+    "ready_timeout_ms": 30000
+  },
+  "runtime": {
+    "kind": "portable-python",
+    "root": "Runtime",
+    "required": true
+  },
+  "requirements": {
+    "os": [
+      "windows"
+    ],
+    "arch": [
+      "x64"
+    ],
+    "sc2_min_version": "5.0.0",
+    "network": false
+  }
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CButton id="EE_Btn_WarPig">
+        <Icon value="Assets\Textures\btn-unit-terran-SoKmarine.dds"/>
+        <Name value="Button/Name/EE_Btn_WarPig"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_WarPig"/>
+        <HotkeyAlias value="Marine"/>
+    </CButton>
+    <CButton id="EE_Btn_Hammer">
+        <Icon value="Assets\Textures\btn-unit-terran-maraudermengsk.dds"/>
+        <Name value="Button/Name/EE_Btn_Hammer"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Hammer"/>
+        <HotkeyAlias value="Marauder"/>
+    </CButton>
+    <CButton id="EE_Btn_RoyalMedic">
+        <Icon value="Assets\Textures\btn-unit-terran-medic-mengsk-coop.dds"/>
+        <Name value="Button/Name/EE_Btn_RoyalMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_RoyalMedic"/>
+        <HotkeyAlias value="Medic"/>
+    </CButton>
+    <CButton id="EE_Btn_DevilDog">
+        <Icon value="Assets\Textures\BTN_Incinerator.dds"/>
+        <Name value="Button/Name/EE_Btn_DevilDog"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_DevilDog"/>
+        <HotkeyAlias value="Firebat"/>
+    </CButton>
+    <CButton id="EE_Btn_SiegeBreaker">
+        <Icon value="Assets\Textures\btn-unit-terran-siegetankmengsk.dds"/>
+        <Name value="Button/Name/EE_Btn_SiegeBreaker"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_SiegeBreaker"/>
+        <HotkeyAlias value="SiegeTank"/>
+    </CButton>
+    <CButton id="EE_Btn_Spartan">
+        <Icon value="Assets\Textures\btn-unit-terran-goliath-mengsk-coop.dds"/>
+        <Name value="Button/Name/EE_Btn_Spartan"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Spartan"/>
+        <HotkeyAlias value="Goliath"/>
+    </CButton>
+    <CButton id="EE_Btn_HelsAngel">
+        <Icon value="Assets\Textures\btn-unit-terran-vikingmengskfighter.dds"/>
+        <Name value="Button/Name/EE_Btn_HelsAngel"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_HelsAngel"/>
+        <HotkeyAlias value="VikingFighter"/>
+    </CButton>
+    <CButton id="EE_Btn_DuskWing">
+        <Icon value="Assets\Textures\btn-unit-terran-banshee-mengsk.dds"/>
+        <Name value="Button/Name/EE_Btn_DuskWing"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_DuskWing"/>
+        <HotkeyAlias value="Banshee"/>
+    </CButton>
+    <CButton id="EE_Btn_DukesRevenge">
+        <Icon value="Assets\Textures\btn-unit-terran-battlecruisermengsk.dds"/>
+        <Name value="Button/Name/EE_Btn_DukesRevenge"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_DukesRevenge"/>
+        <HotkeyAlias value="Battlecruiser"/>
+    </CButton>
+</Catalog>

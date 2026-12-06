@@ -1,0 +1,20 @@
+{
+  "name": "精锐纪元",
+  "description": "《精锐纪元》(EliteEpoch) v0.3.1 泰伦远征肉鸽战役 MOD。18张跨战役纯净地图、8层22节点爬塔星图、全泰伦换装与克哈皇家卫队模型、统一全池刷新、原版军械库/实验室科技、16件遗物与随机战场BUFF/战区机制。存档位于 <解压目录>/.miyin-data。",
+  "author": "EliteEpoch Dev",
+  "campaign": "custom",
+  "version": "0.3.1",
+  "id": "elite-epoch",
+  "miyin": {
+    "format": 3,
+    "companion": {
+      "version": 1,
+      "manifest": "package.json"
+    },
+    "tags": [
+      "战役",
+      "控制面板",
+      "精锐改造"
+    ]
+  }
+}

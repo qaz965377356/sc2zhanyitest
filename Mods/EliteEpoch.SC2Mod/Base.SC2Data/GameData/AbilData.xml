@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <!-- 专属「皇家精锐征召站」9 槽纯泰伦皇家精锐训练技能，由 EliteEpoch.galaxy 动态控制解锁 -->
+    <CAbilTrain id="EE_EliteTrain">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
+        <Range value="5"/>
+        <InfoArray index="Train1" Time="22">
+            <Button DefaultButtonFace="EE_Btn_WarPig"/>
+            <Unit value="WarPig"/>
+        </InfoArray>
+        <InfoArray index="Train2" Time="28">
+            <Button DefaultButtonFace="EE_Btn_Hammer"/>
+            <Unit value="HammerSecurity"/>
+        </InfoArray>
+        <InfoArray index="Train3" Time="24">
+            <Button DefaultButtonFace="EE_Btn_RoyalMedic"/>
+            <Unit value="EE_RoyalMedic"/>
+        </InfoArray>
+        <InfoArray index="Train4" Time="25">
+            <Button DefaultButtonFace="EE_Btn_DevilDog"/>
+            <Unit value="DevilDog"/>
+        </InfoArray>
+        <InfoArray index="Train5" Time="38">
+            <Button DefaultButtonFace="EE_Btn_SiegeBreaker"/>
+            <Unit value="SiegeBreaker"/>
+        </InfoArray>
+        <InfoArray index="Train6" Time="32">
+            <Button DefaultButtonFace="EE_Btn_Spartan"/>
+            <Unit value="SpartanCompany"/>
+        </InfoArray>
+        <InfoArray index="Train7" Time="32">
+            <Button DefaultButtonFace="EE_Btn_HelsAngel"/>
+            <Unit value="HelsAngelFighter"/>
+        </InfoArray>
+        <InfoArray index="Train8" Time="36">
+            <Button DefaultButtonFace="EE_Btn_DuskWing"/>
+            <Unit value="DuskWing"/>
+        </InfoArray>
+        <InfoArray index="Train9" Time="55">
+            <Button DefaultButtonFace="EE_Btn_DukesRevenge"/>
+            <Unit value="DukesRevenge"/>
+        </InfoArray>
+    </CAbilTrain>
+</Catalog>

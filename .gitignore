@@ -1,0 +1,34 @@
+# Extracted vanilla SC2 maps (~231 MB; regenerate via tools/extract_casc_maps.py)
+raw_maps/
+
+# Built .SC2Map MPQ outputs (~28.7 MB; regenerate via tools/attach_maps.py)
+Maps/
+
+# Windows-only embeddable Python runtime (macOS uses native python3)
+Runtime/
+
+# Local runtime saves (profile.json) and logs (elite-epoch.log)
+.miyin-data/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# macOS / Windows OS metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Temporary / backup / archive / log files
+*.tmp
+*.bak
+*.log
+*.zip
+
+# IDE settings
+.vscode/
+.idea/
