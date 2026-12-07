@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bgArch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1529"/><stop offset="100%" stop-color="#050912"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="560" rx="16" fill="url(#bgArch)" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="560" y="34" text-anchor="middle" fill="#e2ecf9" font-size="20" font-weight="700">《精锐纪元》EliteEpoch v0.3.1 系统构筑与远征对抗全景图</text>
+  <text x="560" y="56" text-anchor="middle" fill="#8ea4c8" font-size="12">开局学派定基调 → 三大随机补给池 + 遗物构筑双轨战力 → 触发流派羁绊/融合技对抗战场威胁</text>
+
+  <!-- 左侧：开局起点 -->
+  <rect x="26" y="82" width="230" height="240" rx="12" fill="#0f1c33" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="141" y="108" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700">1. 开局指挥官学派 (4选1)</text>
+  <rect x="42" y="122" width="198" height="38" rx="7" fill="#132644" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="54" y="140" fill="#e2ecf9" font-size="12" font-weight="700">铁卫空降师</text>
+  <text x="54" y="154" fill="#94a3b8" font-size="10">380军费 · 空降舱 · 空投+1</text>
+
+  <rect x="42" y="168" width="198" height="38" rx="7" fill="#132644" stroke="#f87171" stroke-opacity="0.45"/>
+  <text x="54" y="186" fill="#e2ecf9" font-size="12" font-weight="700">克哈重装师</text>
+  <text x="54" y="200" fill="#94a3b8" font-size="10">解锁壁垒+冲击 · 重炮+1 · -10人口</text>
+
+  <rect x="42" y="214" width="198" height="38" rx="7" fill="#132644" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="54" y="232" fill="#e2ecf9" font-size="12" font-weight="700">星区联军统帅</text>
+  <text x="54" y="246" fill="#94a3b8" font-size="10">战旗+联合指挥 · 联军+1</text>
+
+  <rect x="42" y="260" width="198" height="46" rx="7" fill="#23162b" stroke="#fb923c" stroke-opacity="0.6"/>
+  <text x="54" y="278" fill="#fed7aa" font-size="12" font-weight="700">死水黑市总管</text>
+  <text x="54" y="294" fill="#fca5a5" font-size="10">560军费 · 刷新半价 · +2槽 · 带1诅咒</text>
+
+  <!-- 左下：局外殿堂 -->
+  <rect x="26" y="344" width="230" height="186" rx="12" fill="#17162c" stroke="#facc15" stroke-width="1.6"/>
+  <text x="141" y="370" text-anchor="middle" fill="#facc15" font-size="15" font-weight="700">远征殿堂 · 局外传承 (8项)</text>
+  <text x="42" y="396" fill="#e2ecf9" font-size="11.5">• 初始军费储备 (至多 +250)</text>
+  <text x="42" y="416" fill="#e2ecf9" font-size="11.5">• 开局矿气空投 (至多 +160/+80)</text>
+  <text x="42" y="436" fill="#e2ecf9" font-size="11.5">• 精锐共享经验 (+4%/级)</text>
+  <text x="42" y="456" fill="#e2ecf9" font-size="11.5">• 全军生命/伤害 (+2%/级)</text>
+  <text x="42" y="476" fill="#e2ecf9" font-size="11.5">• 刷新降价 &amp; 旗舰扩容 (+3槽)</text>
+  <text x="42" y="496" fill="#e2ecf9" font-size="11.5">• 远古锻炉共鸣 (+精炼掉落率)</text>
+  <text x="42" y="516" fill="#fde047" font-size="10.5">通关8层获「远征勋章」永久升级</text>
+
+  <!-- 中央：双轨构筑与约束核心 -->
+  <rect x="296" y="82" width="430" height="448" rx="12" fill="#0d172b" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="511" y="108" text-anchor="middle" fill="#bae6fd" font-size="16" font-weight="700">2. 统一全池构筑核心（70军费刷新 · 步进+1免费）</text>
+
+  <!-- 轨A：皇家精锐 -->
+  <rect x="314" y="124" width="192" height="162" rx="9" fill="#12213d" stroke="#facc15" stroke-width="1.3"/>
+  <text x="410" y="146" text-anchor="middle" fill="#facc15" font-size="13" font-weight="700">轨 A · 克哈皇家精锐</text>
+  <text x="326" y="168" fill="#e2ecf9" font-size="11.5">• 9大皇家精锐 (3槽招募)</text>
+  <text x="326" y="188" fill="#e2ecf9" font-size="11.5">• 27项专属天赋 (每兵种3选2)</text>
+  <text x="326" y="208" fill="#e2ecf9" font-size="11.5">• 1000 / 2600 / 5200 XP 升星</text>
+  <text x="326" y="228" fill="#94a3b8" font-size="10.5">★1 老兵 → ★★2 精英 → ★★★3 王牌</text>
+  <text x="326" y="250" fill="#fde047" font-size="10.5">征召站(EE_EliteHub)独立训练</text>
+  <text x="326" y="268" fill="#fde047" font-size="10.5">14码战场共享经验</text>
+
+  <!-- 轨B：常规军备与战法 -->
+  <rect x="518" y="124" width="192" height="162" rx="9" fill="#12213d" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="614" y="146" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">轨 B · 常规军备 &amp; 战法</text>
+  <text x="530" y="168" fill="#e2ecf9" font-size="11.5">• 8项通用精锐战法</text>
+  <text x="530" y="188" fill="#e2ecf9" font-size="11.5">• 26项常规军团科技/改造：</text>
+  <text x="538" y="206" fill="#94a3b8" font-size="10.5">原版军械库(6) / 实验室(6)</text>
+  <text x="538" y="223" fill="#94a3b8" font-size="10.5">特别机制(6) / 兵种改造(6)</text>
+  <text x="538" y="240" fill="#94a3b8" font-size="10.5">联军协同科技(2)</text>
+  <text x="530" y="264" fill="#7dd3fc" font-size="10.5">受「战术核心槽位」上限约束</text>
+
+  <!-- 遗物与锻造约束条 -->
+  <rect x="314" y="300" width="396" height="110" rx="9" fill="#161b33" stroke="#c084fc" stroke-width="1.3"/>
+  <text x="512" y="322" text-anchor="middle" fill="#d8b4fe" font-size="13" font-weight="700">肉鸽遗物 (18件) · 槽位扩容 · 精工锻造 (+)</text>
+  <text x="328" y="344" fill="#e2ecf9" font-size="11.5">• 遗物库：普通 6 件 + 稀有 8 件 + 史诗 4 件（全局永久生效）</text>
+  <text x="328" y="364" fill="#e2ecf9" font-size="11.5">• 战术槽位 = 基础8 + ⌊遗物数/2⌋ + 黑市学派2 + 殿堂3（封顶 17 槽）</text>
+  <text x="328" y="384" fill="#fde047" font-size="11.5">• 精炼「+」卡：主羁绊计数 ×2，并赋予全轨攻速/伤害叠加光环</text>
+  <text x="328" y="401" fill="#94a3b8" font-size="10.5">战后/遗物3选1需「一正一负」成对抉择 · 商店130/营地免费锻造</text>
+
+  <!-- 星图节点与经济循环 -->
+  <rect x="314" y="424" width="396" height="90" rx="9" fill="#0f232c" stroke="#34d399" stroke-width="1.3"/>
+  <text x="512" y="446" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">8 层 × 3 泳道星图节点 (22节点 · 0重复关卡)</text>
+  <text x="328" y="468" fill="#e2ecf9" font-size="11.5">常规战区 · 高危精英(必掉遗物) · 遗物密匣 · 黑市商店 · 整备营地 · 11种战术事件 · Boss</text>
+  <text x="328" y="488" fill="#a7f3d0" font-size="11">黑市服务：打折购卡 / 锻造(+) / 40军费重构换3选1 / 100军费净化诅咒</text>
+  <text x="328" y="504" fill="#94a3b8" font-size="10.5">跨战役引擎：18张底图（自由10 + 虫心4 + 虚空4）全自动泰伦换装</text>
+
+  <!-- 右上：流派共鸣输出 -->
+  <rect x="766" y="82" width="328" height="222" rx="12" fill="#0f1c33" stroke="#facc15" stroke-width="1.6"/>
+  <text x="930" y="108" text-anchor="middle" fill="#facc15" font-size="15" font-weight="700">3. 流派羁绊共鸣 &amp; 融合技</text>
+  <text x="782" y="132" fill="#38bdf8" font-size="12" font-weight="700">🚀 空投突击 (16源)</text>
+  <text x="944" y="132" fill="#fb923c" font-size="12" font-weight="700">🔥 嗜血狂暴 (19源)</text>
+  <text x="782" y="156" fill="#60a5fa" font-size="12" font-weight="700">🛡 铁壁护盾 (26源)</text>
+  <text x="944" y="156" fill="#f87171" font-size="12" font-weight="700">💥 重炮爆破 (20源)</text>
+  <text x="782" y="180" fill="#facc15" font-size="12" font-weight="700">👑 王牌单核 (15源)</text>
+  <text x="944" y="180" fill="#34d399" font-size="12" font-weight="700">🤝 联军协同 (11源)</text>
+  <line x1="782" y1="196" x2="1078" y2="196" stroke="#334155" stroke-width="1"/>
+  <text x="782" y="218" fill="#e2ecf9" font-size="11.5">• 2件起步 / 4件核心质变 / 6件宗师领域</text>
+  <text x="782" y="240" fill="#a7f3d0" font-size="11.5" font-weight="700">• 4种跨流派融合技（双流派≥2自动激活）：</text>
+  <text x="790" y="260" fill="#cbd5e1" font-size="10.5">轨道地毯轰炸(空投+爆破) · 嗜血圣盾战神(狂暴+护盾)</text>
+  <text x="790" y="278" fill="#cbd5e1" font-size="10.5">帝国双星共鸣(王牌+联军) · 联军空降奇兵(空投+联军)</text>
+
+  <!-- 右下：压力与风险体系 -->
+  <rect x="766" y="324" width="328" height="206" rx="12" fill="#21121d" stroke="#f87171" stroke-width="1.6"/>
+  <text x="930" y="350" text-anchor="middle" fill="#fca5a5" font-size="15" font-weight="700">4. 风险、诅咒与战场威胁系统</text>
+  <text x="782" y="376" fill="#fecaca" font-size="12" font-weight="700">• 6 诅咒 + 8 种可叠加负面负担</text>
+  <text x="792" y="394" fill="#cbd5e1" font-size="10.5">一正一负成对抉择叠加敌军生命/伤害/护甲/苛税/减血</text>
+  <text x="782" y="418" fill="#fed7aa" font-size="12" font-weight="700">• 7 项自选高风险契约 (+25%~+40% 军费)</text>
+  <text x="782" y="442" fill="#fde047" font-size="12" font-weight="700">• 14 种战场突变因子 (2正/3混/9高危)</text>
+  <text x="782" y="466" fill="#bae6fd" font-size="12" font-weight="700">• 15 通用 + 16 地图专属战区机制</text>
+  <text x="782" y="490" fill="#f87171" font-size="12" font-weight="700">• 8 层威胁递进 (最高生命+120%/伤害+42%)</text>
+  <text x="782" y="512" fill="#94a3b8" font-size="10.5">全数据经 g_ee* 状态码由启动器下发至 Galaxy 引擎实时执行</text>
+
+  <!-- 连接箭头 -->
+  <path d="M 256 200 L 292 200" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M 256 435 L 292 435" stroke="#facc15" stroke-width="2.2" fill="none" marker-end="url(#arrowGold)"/>
+  <path d="M 726 200 L 762 200" stroke="#facc15" stroke-width="2.2" fill="none" marker-end="url(#arrowGold)"/>
+  <path d="M 726 420 L 762 420" stroke="#f87171" stroke-width="2.2" fill="none" marker-end="url(#arrowRed)"/>
+  <path d="M 930 304 L 930 320" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowGreen)"/>
+</svg>

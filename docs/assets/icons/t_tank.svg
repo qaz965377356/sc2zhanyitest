@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76" width="76" height="76">
+  <defs>
+    <linearGradient id="bgT" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#221f3a"/><stop offset="100%" stop-color="#090e1c"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="72" height="72" rx="12" fill="url(#bgT)" stroke="#facc15" stroke-width="2.2"/>
+  <rect x="6" y="6" width="64" height="64" rx="9" fill="none" stroke="#f87171" stroke-opacity="0.35" stroke-width="1"/>
+  <!-- 履带与车体 -->
+  <rect x="14" y="42" width="48" height="14" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+  <circle cx="22" cy="49" r="3.2" fill="#facc15"/><circle cx="33" cy="49" r="3.2" fill="#facc15"/>
+  <circle cx="43" cy="49" r="3.2" fill="#facc15"/><circle cx="54" cy="49" r="3.2" fill="#facc15"/>
+  <!-- 炮塔与重炮管 -->
+  <path d="M23 42 L27 29 L46 29 L51 42 Z" fill="#334155" stroke="#facc15" stroke-width="1.8"/>
+  <rect x="38" y="18" width="24" height="6" rx="2" fill="#e2e8f0" stroke="#f87171" stroke-width="1.4" transform="rotate(-14 38 21)"/>
+  <circle cx="36" cy="35" r="4" fill="#f87171"/>
+  <path d="M11 58 L20 50 M65 58 L56 50" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
