@@ -78,11 +78,15 @@ class BridgeApp:
             veterans=report.get("veterans", 0),
             aces=report.get("aces", 0),
             elapsed_sec=report.get("elapsedSec", 0),
+            bonus_objectives=report.get("bonusObjectives", 0),
         )
         clear_summary = res["profile"].get("run", {}).get("lastClearSummary")
         if clear_summary and res["entry"].get("outcome") == "victory":
             self.logs.add("info", f"★ 远征彻底凯旋！获颁 +{clear_summary['medals']} 枚远征勋章（可用于远征殿堂永久传承）")
-        self.logs.add("info", f"军费结算完成：+{res['entry']['reward']} 军费")
+        bonus_obj = int(res["entry"].get("bonusObjectives") or 0)
+        bonus_cr = int(res["entry"].get("bonusObjCredits") or 0)
+        extra = f"（含支线任务 x{bonus_obj} 奖励 +{bonus_cr} 军费）" if bonus_obj > 0 else ""
+        self.logs.add("info", f"军费结算完成：+{res['entry']['reward']} 军费{extra}")
 
     def refresh_sc2(self) -> None:
         self.sc2_info = sc2_site.detect_sc2(self.package_root)
@@ -321,6 +325,12 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     self._send_json(200, {"ok": True, **res})
                     return
 
+                if path == "/api/hero/archetype":
+                    res = app.profile.select_hero_archetype(str(body.get("archetypeId") or ""))
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
                 if path == "/api/meta/grant":
                     amt = int(body.get("amount") or 3)
                     prof = app.profile.grant_test_medals(amt)
@@ -402,6 +412,12 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     app.refresh_sc2()
                     if not app.sc2_info["found"]:
                         raise ValueError("未探测到星际争霸 II 安装目录")
+                    mod_sync = sc2_site.sync_mod_if_needed(app.package_root, app.sc2_info.get("path", ""))
+                    if mod_sync.get("synced"):
+                        app.logs.add("info", "检测到新版 Mod，已自动同步 Mods/EliteEpoch.SC2Mod 至游戏目录")
+                        app.content_info = sc2_site.check_content(app.sc2_info.get("path", ""))
+                    elif mod_sync.get("locked"):
+                        app.logs.add("warn", "Mods/EliteEpoch.SC2Mod 正被游戏占用，未能热更新，请重启 SC2 后同步")
                     if not app.content_info["installed"]:
                         raise ValueError("游戏目录缺少本 MOD 文件，请先点击「同步内容到游戏目录」")
 

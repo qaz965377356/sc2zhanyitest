@@ -166,9 +166,9 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "125矿 / 25气 / 2人口", "role": "主力核心 / 高频输出",
         "baseStats": "115血 · 2甲 · 2.6移速",
         "rankSkills": [
-            {"star": "★1", "name": "高速穿甲步枪", "desc": "射程 +1.0、移动速度 +10%"},
-            {"star": "★★2", "name": "爆裂穿甲弹", "desc": "每次击杀触发 1.8 码 18 点穿甲溅射并回复 10 点生命"},
-            {"star": "★★★3", "name": "护盾与超载突击", "desc": "获 50 点可充能护盾、攻速 +20%，且击杀自动叠加狂暴"},
+            {"star": "★1", "name": "激光瞄准系统", "desc": "射程 +1.0、视野 +2、移动速度 +10%"},
+            {"star": "★★2", "name": "穿甲爆裂弹幕", "desc": "每次击杀触发 1.8 码 20 点穿甲溅射并回复 12 点生命"},
+            {"star": "★★★3", "name": "帝王之荣耀", "desc": "常驻获 60 护盾与 +20% 攻速，击杀叠狂暴；血≤30% 激活 +80 应急盾并回 60 血"},
         ],
         "perks": [
             {"id": "t_marine_stim", "bit": 0, "maskGroup": "A", "name": "过载强化剂", "cost": 150, "tags": ["frenzy", "drop"], "desc": "常驻 +20% 攻速、+15% 移速，每次击杀回复 12 点生命。"},
@@ -182,9 +182,9 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "225矿 / 75气 / 3人口", "role": "重甲克星 / 阵地前排",
         "baseStats": "280血 · 2甲 · 重装破甲",
         "rankSkills": [
-            {"star": "★1", "name": "脉冲震荡弹", "desc": "射程 +1.0，击杀在目标点引发 2.2 码 24 点震荡冲击波"},
-            {"star": "★★2", "name": "壁垒能量屏障", "desc": "生命 ≤ 60% 时自动激活 120 点重型防御屏障（16秒冷却）"},
-            {"star": "★★★3", "name": "双联装重炮过载", "desc": "攻击速度 +30%、武器与溅射伤害 +25%"},
+            {"star": "★1", "name": "失能震荡弹", "desc": "射程 +1.0，击杀在目标点引发 2.2 码 24 点震荡冲击波"},
+            {"star": "★★2", "name": "壁垒能量屏障", "desc": "生命 ≤ 60% 时自动激活 140 点重型防御屏障（16秒冷却）"},
+            {"star": "★★★3", "name": "烧蚀重甲过载", "desc": "攻击速度 +30%、武器与溅射伤害 +25%，并每秒自修 +4 生命"},
         ],
         "perks": [
             {"id": "t_marauder_concuss", "bit": 3, "maskGroup": "A", "name": "聚能震荡弹", "cost": 190, "tags": ["blast"], "desc": "攻速 +15%、伤害 +12%，击杀触发 18 点范围震荡爆破。"},
@@ -198,9 +198,9 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "140矿 / 90气 / 2人口", "role": "光环续航 / 急救护盾",
         "baseStats": "165血 · 40盾 · 2甲",
         "rankSkills": [
-            {"star": "★1", "name": "卡度休斯反应炉", "desc": "移动速度 +15%、能量回复 +3/秒"},
-            {"star": "★★2", "name": "曙光护甲光环", "desc": "持续赋予 6.5 码内我方与友军 +1 护甲与 +4 生命回复/秒"},
-            {"star": "★★★3", "name": "战场复苏脉冲", "desc": "每 6 秒为 8 码内我方与友军群体回复 30 点生命与 30 点护盾"},
+            {"star": "★1", "name": "卡度休斯反应堆", "desc": "移动速度 +15%、能量回复 +3/秒"},
+            {"star": "★★2", "name": "XM-77 曙光矩阵光环", "desc": "持续赋予 6.5 码内我方与友军 +1 护甲与 +4 生命回复/秒"},
+            {"star": "★★★3", "name": "战场纳米复苏脉冲", "desc": "每 6 秒为 8 码内我方与友军群体回复 35 点生命与 35 点护盾"},
         ],
         "perks": [
             {"id": "t_medic_aura", "bit": 6, "maskGroup": "A", "name": "纳米强化光环", "cost": 200, "tags": ["shield", "ally"], "desc": "持续为 6.5 码内友军微幅回血并赋予 +12% 攻速与每秒 3 点生命回复光环。"},
@@ -214,9 +214,9 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "160矿 / 60气 / 2人口", "role": "近战清场 / 抗线铁壁",
         "baseStats": "260血 · 3甲 · 2.5移速",
         "rankSkills": [
-            {"star": "★1", "name": "加压火焰喷射器", "desc": "喷火射程 +0.8、最大生命额外 +60"},
-            {"star": "★★2", "name": "焦土烈焰爆发", "desc": "每次击杀触发 2.4 码 28 点烈焰爆炸并回复 25 点生命"},
-            {"star": "★★★3", "name": "紧急护甲过载", "desc": "生命 ≤ 30% 时瞬间回复 160 生命并获 120 点过载护盾（25秒冷却）"},
+            {"star": "★1", "name": "焚烧臂铠", "desc": "喷火射程 +0.8、最大生命 +60，且每 2 秒灼烧 2.8 码敌军 12 伤"},
+            {"star": "★★2", "name": "闪焰爆裂", "desc": "每次击杀触发 2.4 码 30 点烈焰爆炸并回复 25 点生命"},
+            {"star": "★★★3", "name": "铁人装甲紧急过载", "desc": "生命 ≤ 30% 回 180 血 + 140 盾并引爆 3.2 码 45 点烈焰冲击（25秒冷却）"},
         ],
         "perks": [
             {"id": "t_firebat_napalm", "bit": 9, "maskGroup": "A", "name": "白磷烈焰燃料", "cost": 180, "tags": ["blast"], "desc": "喷火射程 +0.8、远程与溅射伤害 +22%，大幅扩大清场覆盖。"},
@@ -230,9 +230,9 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "350矿 / 200气 / 5人口", "role": "远程重炮 / 阵地主宰",
         "baseStats": "360血 · 2甲 · 攻城重炮",
         "rankSkills": [
-            {"star": "★1", "name": "快速液压部署", "desc": "射程 +1.5，攻城部署与攻速加快 35%"},
-            {"star": "★★2", "name": "燃烧汽油弹溅射", "desc": "击杀在目标点引爆 2.8 码 35 点大范围燃烧溅射"},
-            {"star": "★★★3", "name": "自动轨道重炮覆盖", "desc": "每 12 秒自动锁定 15 码内敌群召唤 3.5 码 75 点高爆打击"},
+            {"star": "★1", "name": "液压火炮稳定器", "desc": "射程 +1.5，攻城部署与攻速加快 35%"},
+            {"star": "★★2", "name": "凝固汽油弹幕", "desc": "击杀在目标点引爆 2.8 码 38 点大范围燃烧溅射"},
+            {"star": "★★★3", "name": "轨道轰炸校准", "desc": "每 11 秒自动锁定 15 码内敌群召唤 3.5 码 85 点高爆打击"},
         ],
         "perks": [
             {"id": "t_tank_mobility", "bit": 12, "maskGroup": "A", "name": "推进器履带", "cost": 220, "tags": ["blast", "frenzy"], "desc": "移速 +25%、攻速 +15%，并加快架起/收起部署速度。"},
@@ -246,9 +246,9 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "275矿 / 125气 / 4人口", "role": "空地压制 / 狂暴弹幕",
         "baseStats": "320血 · 2甲 · 2.95移速",
         "rankSkills": [
-            {"star": "★1", "name": "双线火控雷达", "desc": "全武器射程 +1.5、攻击速度 +15%"},
-            {"star": "★★2", "name": "智能自修装甲", "desc": "生命低于 60% 时每秒自修 4% 最大生命并额外获 +1 护甲"},
-            {"star": "★★★3", "name": "导弹齐射爆破", "desc": "每次击杀触发 2.4 码 30 点飞弹爆破并自动叠加狂暴"},
+            {"star": "★1", "name": "阿瑞斯瞄准系统", "desc": "全武器射程 +2.0、攻击速度 +15%"},
+            {"star": "★★2", "name": "智能火力自修装甲", "desc": "生命低于 60% 时每秒自修 4% 最大生命并额外获 +1 护甲"},
+            {"star": "★★★3", "name": "锁定飞弹齐射", "desc": "每次击杀触发 2.5 码 35 点飞弹爆破并自动叠加狂暴"},
         ],
         "perks": [
             {"id": "t_goliath_fire", "bit": 15, "maskGroup": "A", "name": "双联装火控", "cost": 210, "tags": ["blast"], "desc": "攻速 +20%、射程 +1.5，空地火力双重压制。"},
@@ -262,9 +262,9 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "275矿 / 150气 / 4人口", "role": "制空王牌 / 游击突袭",
         "baseStats": "310血 · 2甲 · 变形制空",
         "rankSkills": [
-            {"star": "★1", "name": "战术矢量雷达", "desc": "射程 +1.5、移动速度 +18%"},
-            {"star": "★★2", "name": "巴利俄斯飞弹舱", "desc": "击杀引发 2.6 码 32 点导弹爆破并回复 25 点机体生命"},
-            {"star": "★★★3", "name": "不死鸟紧急协议", "desc": "生命 ≤ 30% 时瞬间修复 180 生命并获 120 护盾（28秒冷却）"},
+            {"star": "★1", "name": "亚萨涡轮与矢量雷达", "desc": "射程 +1.5、移动速度 +22%"},
+            {"star": "★★2", "name": "激波巴利俄斯飞弹", "desc": "击杀引发 2.6 码 35 点导弹爆破并回复 25 点机体生命"},
+            {"star": "★★★3", "name": "不死鸟重生协议", "desc": "生命 ≤ 30% 时瞬间修复 180 生命并获 140 护盾（26秒冷却）"},
         ],
         "perks": [
             {"id": "t_viking_radar", "bit": 18, "maskGroup": "A", "name": "王牌空优雷达", "cost": 210, "tags": ["blast"], "desc": "射程 +2、移速 +20%、伤害 +18%。"},
@@ -278,9 +278,9 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "300矿 / 175气 / 4人口", "role": "隐形刺杀 / 对地扫荡",
         "baseStats": "300血 · 2甲 · 隐形突袭",
         "rankSkills": [
-            {"star": "★1", "name": "幽灵隐形电容", "desc": "移动速度 +18%、能量回复 +4/秒"},
-            {"star": "★★2", "name": "冲击波火箭巢", "desc": "射程 +1.5，击杀引发 2.6 码 36 点范围震荡爆破"},
-            {"star": "★★★3", "name": "超级隐形防御力场", "desc": "生命 ≤ 45% 开启 100 护盾与 +30% 移速（20秒冷却），击杀回 35 血"},
+            {"star": "★1", "name": "幽灵隐形电容", "desc": "移动速度 +20%、能量回复 +4/秒"},
+            {"star": "★★2", "name": "冲击波导弹模式", "desc": "射程 +1.5，击杀引发 2.6 码 38 点范围震荡爆破"},
+            {"star": "★★★3", "name": "迷宫式超级隐形与重载弹仓", "desc": "生命 ≤ 45% 开启 120 护盾与 +30% 移速（20秒冷却），击杀回 35 血"},
         ],
         "perks": [
             {"id": "t_banshee_cloak", "bit": 21, "maskGroup": "A", "name": "幽灵隐形电容", "cost": 210, "tags": ["ace"], "desc": "最大生命 +35，能量回复 +4/秒，大幅延长隐身作战时间。"},
@@ -294,14 +294,78 @@ UNITS: list[dict[str, Any]] = [
         "inGameCost": "650矿 / 450气 / 8人口", "role": "终极旗舰 / 空天压制",
         "baseStats": "1100血 · 4甲 · 旗舰统帅",
         "rankSkills": [
-            {"star": "★1", "name": "旗舰统帅光环", "desc": "8.5 码内所有我方与友军获得 +15% 攻速与 +15% 伤害"},
-            {"star": "★★2", "name": "飓风自动导弹舱", "desc": "每 8 秒自动对 12 码内敌群齐射 3.2 码 65 点范围导弹"},
-            {"star": "★★★3", "name": "300点防御矩阵", "desc": "射程 +2、伤害 +25%，生命 ≤ 55% 自动开启 300 点重型护盾矩阵"},
+            {"star": "★1", "name": "战场辅助瞄准光环", "desc": "8.5 码内所有我方与友军获得 +15% 攻速、+15% 伤害与 +1 射程"},
+            {"star": "★★2", "name": "飓风战术导弹舱", "desc": "每 8 秒自动对 12 码内敌群齐射 3.2 码 70 点范围导弹"},
+            {"star": "★★★3", "name": "皇家防御矩阵", "desc": "射程 +2、伤害 +25%，生命 ≤ 55% 自动开启 320 点重型护盾矩阵"},
         ],
         "perks": [
             {"id": "t_bc_yamato", "bit": 24, "maskGroup": "A", "name": "超载大和反应堆", "cost": 260, "tags": ["blast", "ace"], "desc": "能量回复 +5/秒、射程 +1.5、伤害 +20%。"},
             {"id": "t_bc_aegis", "bit": 25, "maskGroup": "A", "name": "帝国宙斯盾矩阵", "cost": 280, "tags": ["shield"], "desc": "获得 180 点战舰护盾、+1 生命/护盾护甲与每秒 8 点护盾充能。"},
             {"id": "t_bc_flagship", "bit": 26, "maskGroup": "A", "name": "旗舰全频齐射", "cost": 270, "tags": ["frenzy", "ace"], "desc": "攻速 +22%、移速 +20%，每次击杀修复 45 生命与 45 护盾。"},
+        ],
+    },
+    {
+        "id": "t_blackops_medic", "race": "terran", "unlockBit": 9, "unlockCost": 220, "defaultUnlocked": False,
+        "name": "黑衣行动战斗医疗兵", "subtitle": "诺娃特种全能战斗医疗兵 · 定制模型",
+        "inGameCost": "165矿 / 100气 / 2人口", "role": "战地医疗 / 武装自卫",
+        "baseStats": "195血 · 60盾 · 2甲 · 配备自卫步枪",
+        "rankSkills": [
+            {"star": "★1", "name": "潜行医疗核心", "desc": "射程 +1.0、移速 +15%、能量回复 +3/秒"},
+            {"star": "★★2", "name": "战术协同光环", "desc": "周围 7 码内我方与友军获得 +12% 攻速与 +10% 伤害光环"},
+            {"star": "★★★3", "name": "战地纳米复苏", "desc": "每 5 秒为 8 码内全体友军回复 35 点生命与 35 点护盾"},
+        ],
+        "perks": [
+            {"id": "t_blackops_stim", "bit": 11, "maskGroup": "B", "name": "黑衣战术兴奋剂", "cost": 180, "tags": ["frenzy"], "desc": "攻速 +22%、移速 +15%、步枪伤害 +25%，每次击杀回复 15 生命。"},
+            {"id": "t_blackops_aegis", "bit": 12, "maskGroup": "B", "name": "特战护盾矩阵", "cost": 190, "tags": ["shield"], "desc": "额外获得 70 点可充能护盾、+1 盾甲与每秒 +3.5 护盾充能。"},
+            {"id": "t_blackops_aura", "bit": 13, "maskGroup": "B", "name": "战地急救共鸣", "cost": 200, "tags": ["ally", "shield"], "desc": "同步开启皇家纳米急救光环，每 2 秒自动治疗周边受伤友军。"},
+        ],
+    },
+    {
+        "id": "t_umojan_gorka", "race": "terran", "unlockBit": 10, "unlockCost": 260, "defaultUnlocked": False,
+        "name": "尤摩扬突袭机甲", "subtitle": "尤摩扬护国军高机动护盾战甲 · 定制模型",
+        "inGameCost": "240矿 / 110气 / 3人口", "role": "机动突击 / 护盾反甲",
+        "baseStats": "290血 · 110盾 · 2甲 · 3.1移速",
+        "rankSkills": [
+            {"star": "★1", "name": "尤摩扬推进器", "desc": "射程 +1.0、移动速度 +12%"},
+            {"star": "★★2", "name": "磁轨破甲溅射", "desc": "每次击杀触发 2.4 码 30 点高爆溅射"},
+            {"star": "★★★3", "name": "相位过载屏障", "desc": "生命 ≤ 50% 自动开启 140 点护盾，且每 12 秒自动发射 55 点能量炮"},
+        ],
+        "perks": [
+            {"id": "t_gorka_overdrive", "bit": 14, "maskGroup": "B", "name": "尤摩扬超频核心", "cost": 190, "tags": ["frenzy", "drop"], "desc": "攻击速度 +20%、移动速度 +15%，持续游击拉扯防线。"},
+            {"id": "t_gorka_shield", "bit": 15, "maskGroup": "B", "name": "重型偏导护盾", "cost": 210, "tags": ["shield"], "desc": "额外获得 90 点能量护盾、+2 盾甲与每秒 +5 护盾充能。"},
+            {"id": "t_gorka_railgun", "bit": 16, "maskGroup": "B", "name": "高频磁轨校准", "cost": 220, "tags": ["blast"], "desc": "射程 +1.5、伤害 +22%，击杀额外引发 2.2 码 24 点爆破溅射。"},
+        ],
+    },
+    {
+        "id": "t_gehenna_bc", "race": "terran", "unlockBit": 11, "unlockCost": 460, "defaultUnlocked": False,
+        "name": "盖赫纳巨型战列巡航舰", "subtitle": "超重型泰伦帝国轨道移动堡垒 · 定制模型",
+        "inGameCost": "800矿 / 550气 / 10人口", "role": "巨型旗舰 / 全域毁灭",
+        "baseStats": "1450血 · 300盾 · 4甲 · 10人口",
+        "rankSkills": [
+            {"star": "★1", "name": "盖赫纳超级统御", "desc": "9 码内所有我方与友军获得 +18% 攻速、+18% 伤害与 +1 护甲"},
+            {"star": "★★2", "name": "盖赫纳齐射阵列", "desc": "每 7 秒自动对 13 码内敌群倾泻 3.5 码 85 点高爆轨道齐射"},
+            {"star": "★★★3", "name": "350点量子堡垒护盾", "desc": "射程 +2、伤害 +25%，生命 ≤ 55% 自动开启 350 点量子重甲护盾"},
+        ],
+        "perks": [
+            {"id": "t_gehenna_hull", "bit": 17, "maskGroup": "B", "name": "泰坦级强化船壳", "cost": 270, "tags": ["shield"], "desc": "最大生命 +400、生命护甲 +2、每秒自动修复 +8 点生命。"},
+            {"id": "t_gehenna_plasma", "bit": 18, "maskGroup": "B", "name": "过载等离子炮组", "cost": 280, "tags": ["blast", "frenzy"], "desc": "攻速 +20%、伤害 +20%，击杀引爆 2.8 码 35 点离子溅射并回 40 盾。"},
+            {"id": "t_gehenna_aegis", "bit": 19, "maskGroup": "B", "name": "量子偏导力场", "cost": 280, "tags": ["shield", "ace"], "desc": "额外获得 250 点护盾、+2 护盾护甲与每秒 +8 护盾充能。"},
+        ],
+    },
+    {
+        "id": "t_royal_warhound", "race": "terran", "unlockBit": 12, "unlockCost": 310, "defaultUnlocked": False,
+        "name": "克哈皇家战犬机甲", "subtitle": "克哈皇家重型反装甲突击机甲 · 定制模型",
+        "inGameCost": "300矿 / 150气 / 4人口", "role": "重装反甲 / 防空破阵",
+        "baseStats": "380血 · 60盾 · 3甲 · 索尔重炮+标枪导弹",
+        "rankSkills": [
+            {"star": "★1", "name": "喷气突击与双联火控", "desc": "射程 +1.2、攻击速度 +15%、移动速度 +12%"},
+            {"star": "★★2", "name": "恐惧震慑电磁弹", "desc": "每次击杀触发 2.6 码 35 点电磁爆破并回复 25 点生命"},
+            {"star": "★★★3", "name": "核爆过载协议", "desc": "残血开 160 盾、每 10 秒 70 磁轨齐射；阵亡引爆 4.0 码 140 战术核爆！"},
+        ],
+        "perks": [
+            {"id": "t_warhound_cannon", "bit": 20, "maskGroup": "B", "name": "重型双联磁轨炮", "cost": 230, "tags": ["blast", "ace"], "desc": "射程 +1.2、攻速 +18%、伤害 +20%。"},
+            {"id": "t_warhound_plating", "bit": 21, "maskGroup": "B", "name": "克哈复合重装甲", "cost": 220, "tags": ["shield"], "desc": "最大生命 +110、护甲 +2、每秒自动修复 +4 点生命。"},
+            {"id": "t_warhound_haywire", "bit": 22, "maskGroup": "B", "name": "干戈高频干扰弹", "cost": 220, "tags": ["frenzy", "blast"], "desc": "移动速度 +15%、技能伤 +20%，每次击杀触发 2.4 码 24 点电磁溅射。"},
         ],
     },
 ]
@@ -382,15 +446,43 @@ RELICS: list[dict[str, Any]] = [
     {"id": "relic_hero_reactor", "bit": 19, "rarity": "rare", "icon": "⚡", "name": "英雄高能聚变核", "tags": ["frenzy", "blast"], "desc": "远征英雄移速 +18%、射程 +1.5、周期自动技冷却缩短 25%，每次击杀引爆 2.4 码 26 点能量溅射。"},
 ]
 
-# 全 18 关通用远征英雄「克哈远征指挥官」（类凯瑞甘局外军费成长 + 5 阶 × 3 选 1 免费切换技能树）
+# 全 18 关通用双远征英雄（可随时切换终极雷诺 / 实验型混元体巨兽，共用等级与 5 阶 × 3 选 1 技能树）
 HERO_CONFIG: dict[str, Any] = {
     "id": "ee_commander",
-    "name": "克哈远征指挥官",
-    "subtitle": "全 18 关出场 · 0 人口 · 阵亡 60 秒基地复活",
-    "baseStats": "450血 · 100盾 · 2甲 · 3.15移速 · T技能穿透狙击",
+    "name": "克哈远征英雄",
+    "subtitle": "全 18 关出场 · 0 人口 · 双英雄自由切换 · 阵亡基地复活",
+    "baseStats": "双英雄共享 Lv.1~10 与 5 阶技能树",
     "maxLevel": 10,
     "levelCosts": [80, 100, 120, 150, 180, 210, 250, 290, 340],
     "perLevelDesc": "每级：+50 生命、+20 护盾、+0.8/秒回盾、+6% 伤害、+3% 攻速（Lv.5 / Lv.9 各额外 +1 护甲）",
+    "archetypes": [
+        {
+            "id": "raynor_ultimate",
+            "code": 0,
+            "icon": "🎖",
+            "name": "终极雷诺 · 游骑兵指挥官",
+            "unitType": "EE_TerranCommander",
+            "role": "远程游击 / 穿透狙击",
+            "baseLife": 450,
+            "baseShield": 100,
+            "baseArmor": 2,
+            "subtitle": "终极雷诺重甲模型 · 步枪连射 + T技能穿透激光狙击",
+            "desc": "身着终极游骑兵动力甲：远程持续压制、具备高爆发穿透狙击（T）与全面阵线统御能力。",
+        },
+        {
+            "id": "hybrid_behemoth",
+            "code": 1,
+            "icon": "👾",
+            "name": "实验型强化混元体巨兽",
+            "unitType": "EE_HeroHybrid",
+            "role": "重装近战 / 灵能震荡",
+            "baseLife": 720,
+            "baseShield": 280,
+            "baseArmor": 3,
+            "subtitle": "实验型混元体巨兽模型 · 灵能重拳 + 每12秒重力震荡波 + 击杀双回",
+            "desc": "超高血盾前排巨兽：自带 +1 护甲/盾甲与高自回，每 12 秒释放 4.5 码灵能重力震荡波并回 60 盾，击杀回复 35 血/35 盾。",
+        },
+    ],
     "tiers": [
         {
             "tier": 1, "unlockLevel": 3, "title": "第一阶 · 作战风格",
@@ -1032,12 +1124,12 @@ def generate_spire_route(seed: int) -> list[dict[str, Any]]:
 
     nodes: list[dict[str, Any]] = []
 
-    # Floor 1: 3 个不重复 Tier 1 常规战区
+    # Floor 1: 3 个不重复 Tier 1 常规战区（100%战斗）
     for lane in range(3):
         mid = pop_mission(t1_pool, t2_pool)
         nodes.append(make_combat(f"n_1_{lane}", 1, lane, mid, bonus_pct=0))
 
-    # Floor 2: 1 战区 + 1 随机事件 + 1 战地商店
+    # Floor 2: 1 战区 + 1 随机事件 + 1 战地商店（偶数层允许非战斗节点）
     f2_kinds = ["combat", "event", "shop"]
     rng.shuffle(f2_kinds)
     for lane, kind in enumerate(f2_kinds):
@@ -1050,32 +1142,30 @@ def generate_spire_route(seed: int) -> list[dict[str, Any]]:
         else:
             nodes.append({"id": nid, "floor": 2, "lane": lane, "type": "shop", "missionId": "", "title": "前线黑市军械站", "next": [], "status": "locked"})
 
-    # Floor 3: 1 高危精英(掉遗物) + 1 常规战区 + 1 整备营地
-    f3_kinds = ["elite", "combat", "camp"]
+    # Floor 3: 1 高危精英(掉遗物) + 2 常规战区（奇数层 100%战斗，杜绝连续非战斗节点）
+    f3_kinds = ["elite", "combat", "combat"]
     rng.shuffle(f3_kinds)
     for lane, kind in enumerate(f3_kinds):
         nid = f"n_3_{lane}"
         if kind == "elite":
             nodes.append(make_combat(nid, 3, lane, pop_mission(t2_pool, t1_pool), elite=True, bonus_pct=40, grants_relic=True, title_prefix="精英 · "))
-        elif kind == "combat":
-            nodes.append(make_combat(nid, 3, lane, pop_mission(t1_pool + t2_pool, t3_pool), bonus_pct=15))
         else:
-            nodes.append({"id": nid, "floor": 3, "lane": lane, "type": "camp", "missionId": "", "title": "战地整备营地", "next": [], "status": "locked"})
+            nodes.append(make_combat(nid, 3, lane, pop_mission(t1_pool + t2_pool, t3_pool), bonus_pct=15))
 
-    # Floor 4: 1 遗物密匣 + 1 战地商店 + 1 随机事件
-    f4_kinds = ["chest", "shop", "event"]
+    # Floor 4: 中盘补给整备层 — 1 遗物密匣 + 1 战地整备营地 + 1 随机事件（前后均为必战层）
+    f4_kinds = ["chest", "camp", "event"]
     rng.shuffle(f4_kinds)
     for lane, kind in enumerate(f4_kinds):
         nid = f"n_4_{lane}"
         if kind == "chest":
             nodes.append({"id": nid, "floor": 4, "lane": lane, "type": "chest", "missionId": "", "title": "帝国遗物密匣", "rewardCredits": 160, "grantsRelic": True, "next": [], "status": "locked"})
-        elif kind == "shop":
-            nodes.append({"id": nid, "floor": 4, "lane": lane, "type": "shop", "missionId": "", "title": "走私军火商船", "next": [], "status": "locked"})
+        elif kind == "camp":
+            nodes.append({"id": nid, "floor": 4, "lane": lane, "type": "camp", "missionId": "", "title": "战地整备营地", "next": [], "status": "locked"})
         else:
             ev_id = ev_keys[1]
             nodes.append({"id": nid, "floor": 4, "lane": lane, "type": "event", "missionId": "", "eventId": ev_id, "title": TACTICAL_EVENTS[ev_id]["title"], "next": [], "status": "locked"})
 
-    # Floor 5: 2 战区(Tier 2) + 1 精英战区(Tier 2, 掉遗物)
+    # Floor 5: 2 战区(Tier 2) + 1 精英战区(Tier 2, 掉遗物)（奇数层 100%战斗）
     f5_kinds = ["combat", "elite", "combat"]
     rng.shuffle(f5_kinds)
     for lane, kind in enumerate(f5_kinds):
@@ -1085,8 +1175,8 @@ def generate_spire_route(seed: int) -> list[dict[str, Any]]:
         else:
             nodes.append(make_combat(nid, 5, lane, pop_mission(t2_pool, t1_pool), bonus_pct=20))
 
-    # Floor 6: 1 高危精英(Tier 2/3, 掉遗物) + 1 整备营地 + 1 战地商店
-    f6_kinds = ["elite", "camp", "shop"]
+    # Floor 6: 1 高危精英(Tier 2/3, 掉遗物) + 1 战地商店 + 1 总攻前哨营地（偶数层允许非战斗节点）
+    f6_kinds = ["elite", "shop", "camp"]
     rng.shuffle(f6_kinds)
     for lane, kind in enumerate(f6_kinds):
         nid = f"n_6_{lane}"
@@ -1097,16 +1187,13 @@ def generate_spire_route(seed: int) -> list[dict[str, Any]]:
         else:
             nodes.append({"id": nid, "floor": 6, "lane": lane, "type": "shop", "missionId": "", "title": "皇家黑市旗舰", "next": [], "status": "locked"})
 
-    # Floor 7: 1 整备营地 + 1 战前事件 + 1 Tier 3 先锋攻坚(掉遗物)
-    f7_kinds = ["camp", "event", "combat"]
+    # Floor 7: 2 Tier 3 先锋攻坚(掉遗物) + 1 Tier 3 高危精英（奇数层 100%战斗，总攻前保底入账军费）
+    f7_kinds = ["combat", "combat", "elite"]
     rng.shuffle(f7_kinds)
     for lane, kind in enumerate(f7_kinds):
         nid = f"n_7_{lane}"
-        if kind == "camp":
-            nodes.append({"id": nid, "floor": 7, "lane": lane, "type": "camp", "missionId": "", "title": "决战前夜整备营", "next": [], "status": "locked"})
-        elif kind == "event":
-            ev_id = ev_keys[2]
-            nodes.append({"id": nid, "floor": 7, "lane": lane, "type": "event", "missionId": "", "eventId": ev_id, "title": TACTICAL_EVENTS[ev_id]["title"], "next": [], "status": "locked"})
+        if kind == "elite":
+            nodes.append(make_combat(nid, 7, lane, pop_mission(t3_pool, t2_pool), elite=True, bonus_pct=55, grants_relic=True, title_prefix="高危 · "))
         else:
             nodes.append(make_combat(nid, 7, lane, pop_mission(t3_pool, t2_pool), bonus_pct=30, grants_relic=True, title_prefix="先锋 · "))
 
@@ -1216,3 +1303,7 @@ def hero_skill_index() -> dict[str, dict[str, Any]]:
         for sk in tier_cfg["skills"]:
             idx[sk["id"]] = {**sk, "tier": tier_cfg["tier"], "unlockLevel": tier_cfg["unlockLevel"]}
     return idx
+
+
+def hero_archetype_index() -> dict[str, dict[str, Any]]:
+    return {a["id"]: a for a in HERO_CONFIG.get("archetypes", [])}

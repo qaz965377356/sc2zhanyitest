@@ -32,3 +32,6 @@ Desktop.ini
 # IDE settings
 .vscode/
 .idea/
+
+# Imported external custom assets staging & generated showcase gallery
+custom_assets/

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CRequirement id="EE_Req_Rank1">
+        <EditorCategories value="Race:Terran,TechType:Upgrade"/>
+        <NodeArray index="Use" Link="EE_GTE_Rank1"/>
+    </CRequirement>
+    <CRequirement id="EE_Req_Rank2">
+        <EditorCategories value="Race:Terran,TechType:Upgrade"/>
+        <NodeArray index="Use" Link="EE_GTE_Rank2"/>
+    </CRequirement>
+    <CRequirement id="EE_Req_Rank3">
+        <EditorCategories value="Race:Terran,TechType:Upgrade"/>
+        <NodeArray index="Use" Link="EE_GTE_Rank3"/>
+    </CRequirement>
+</Catalog>

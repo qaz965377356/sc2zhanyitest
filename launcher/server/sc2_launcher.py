@@ -104,6 +104,7 @@ def _read_report_bank(expected_token: int) -> dict[str, int] | None:
                 "aces": vals.get("AcePromotions", 0),
                 "elapsedSec": vals.get("ElapsedSec", 0),
                 "missionOutcome": vals.get("MissionOutcome", 0),
+                "bonusObjectives": vals.get("BonusObjectives", 0),
             }
         except (OSError, ET.ParseError, ValueError):
             continue

@@ -150,6 +150,7 @@ def _new_draft_state(unlocked: set[str], owned_perks: set[str], owned_reg: set[s
 
 def _default_hero() -> dict[str, Any]:
     return {
+        "archetype": "raynor_ultimate",
         "level": 1,
         "tiers": {"1": "", "2": "", "3": "", "4": "", "5": ""},
     }
@@ -159,6 +160,10 @@ def _normalize_hero(raw: Any) -> dict[str, Any]:
     base = _default_hero()
     if not isinstance(raw, dict):
         return base
+    arch = str(raw.get("archetype") or "raynor_ultimate")
+    if arch not in catalog.hero_archetype_index():
+        arch = "raynor_ultimate"
+    base["archetype"] = arch
     lv = max(1, min(int(catalog.HERO_CONFIG["maxLevel"]), int(raw.get("level", 1))))
     base["level"] = lv
     raw_tiers = raw.get("tiers", {})
@@ -1283,8 +1288,8 @@ class ProfileStore:
             price = self.effective_cost(SHOP_REFORGE_COST)
             if int(self.data["credits"]) < price:
                 raise ValueError(f"军费不足（战术重构需要 {price}，当前 {self.data['credits']}）")
-            self.data["credits"] = int(self.data["credits"]) - price
             name, opened, pref_name = self._reforge_card_unlocked(card_id)
+            self.data["credits"] = int(self.data["credits"]) - price
             node["shopReforgedUsed"] = True
             self._save_unlocked(self.data)
             tail = f"并开启「{pref_name}」定向 3 选 1！" if opened else "卡池已全满，额外返还 +80 军费！"
@@ -1365,10 +1370,25 @@ class ProfileStore:
                 "profile": self.snapshot(),
             }
 
+    def select_hero_archetype(self, archetype_id: str) -> dict[str, Any]:
+        arch = catalog.hero_archetype_index().get(archetype_id)
+        if not arch:
+            raise ValueError(f"未知远征英雄形态: {archetype_id}")
+        with self._lock:
+            hero = self._hero_state_unlocked()
+            hero["archetype"] = archetype_id
+            self._save_unlocked(self.data)
+            return {
+                "message": f"出战英雄已切换为：{arch['icon']} {arch['name']}！",
+                "profile": self.snapshot(),
+            }
+
     def _hero_pack(self) -> int:
         hero = _normalize_hero(self.data.get("run", {}).get("hero"))
+        arch = catalog.hero_archetype_index().get(hero["archetype"])
+        arch_code = int(arch["code"]) if arch else 0
         lv = int(hero["level"])
-        pack = lv * 100000
+        pack = arch_code * 10000000 + lv * 100000
         for t_cfg in catalog.HERO_CONFIG["tiers"]:
             t_num = int(t_cfg["tier"])
             if lv < int(t_cfg["unlockLevel"]):
@@ -1856,9 +1876,11 @@ class ProfileStore:
         aces: int,
         elapsed_sec: int,
         node_id: str = "",
+        bonus_objectives: int = 0,
     ) -> dict[str, Any]:
         mission = catalog.find_mission(mission_id)
         base_reward = int(mission["baseReward"]) if mission else 280
+        bonus_obj_cnt = max(0, min(10, int(bonus_objectives)))
         with self._lock:
             node = self._find_node_unlocked(node_id) if node_id else None
             node_bonus = int(node.get("bonusPct", 0)) if node else 0
@@ -1869,7 +1891,8 @@ class ProfileStore:
             if outcome == "victory":
                 kill_bonus = min(90, int(kills) // 3)
                 ace_bonus = min(80, int(aces) * 20)
-                reward = int(round(base_reward * (1.0 + bonus_pct / 100.0))) + kill_bonus + ace_bonus
+                bonus_obj_credits = bonus_obj_cnt * 60
+                reward = int(round(base_reward * (1.0 + bonus_pct / 100.0))) + kill_bonus + ace_bonus + bonus_obj_credits
                 if mission_id not in self.data["completedMissions"]:
                     self.data["completedMissions"].append(mission_id)
                 if node and node["status"] == "available":
@@ -1881,7 +1904,8 @@ class ProfileStore:
                     self._advance_route_unlocked(node_id)
                     self._award_clear_medals_unlocked()
             else:
-                reward = min(base_reward // 3, kills + veterans * 12 + aces * 25)
+                bonus_obj_credits = bonus_obj_cnt * 40
+                reward = min(base_reward // 3, kills + veterans * 12 + aces * 25) + bonus_obj_credits
 
             self.data["run"]["nextStartVetXP"] = 0
             self.data["run"]["nextForcedContract"] = ""
@@ -1897,6 +1921,8 @@ class ProfileStore:
                 "missionName": mission["name"] if mission else mission_id,
                 "outcome": outcome,
                 "reward": reward,
+                "bonusObjectives": bonus_obj_cnt,
+                "bonusObjCredits": bonus_obj_credits,
                 "kills": kills,
                 "losses": losses,
                 "veterans": veterans,

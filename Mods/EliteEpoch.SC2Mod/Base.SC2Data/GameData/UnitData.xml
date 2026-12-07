@@ -59,6 +59,10 @@
             <LayoutButtons Face="EE_Btn_HelsAngel" Type="AbilCmd" AbilCmd="EE_EliteTrain,Train7" Row="2" Column="0"/>
             <LayoutButtons Face="EE_Btn_DuskWing" Type="AbilCmd" AbilCmd="EE_EliteTrain,Train8" Row="2" Column="1"/>
             <LayoutButtons Face="EE_Btn_DukesRevenge" Type="AbilCmd" AbilCmd="EE_EliteTrain,Train9" Row="2" Column="2"/>
+            <LayoutButtons Face="EE_Btn_BlackOpsMedic" Type="AbilCmd" AbilCmd="EE_EliteTrain,Train10" Row="0" Column="3"/>
+            <LayoutButtons Face="EE_Btn_UmojanGorka" Type="AbilCmd" AbilCmd="EE_EliteTrain,Train11" Row="1" Column="3"/>
+            <LayoutButtons Face="EE_Btn_GehennaCruiser" Type="AbilCmd" AbilCmd="EE_EliteTrain,Train12" Row="2" Column="3"/>
+            <LayoutButtons Face="EE_Btn_RoyalWarhound" Type="AbilCmd" AbilCmd="EE_EliteTrain,Train13" Row="0" Column="4"/>
             <LayoutButtons Face="Rally" Type="AbilCmd" AbilCmd="Rally,Rally1" Row="1" Column="4"/>
             <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="que5,CancelLast" Row="2" Column="4"/>
         </CardLayouts>
@@ -194,6 +198,10 @@
             <LayoutButtons Face="AcquireMove" Type="AbilCmd" AbilCmd="move,AcquireMove" Row="0" Column="4"/>
             <LayoutButtons Face="MedicHeal" Type="AbilCmd" AbilCmd="heal,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="Flare" Type="AbilCmd" AbilCmd="Flare,0" Row="2" Column="1"/>
+            <LayoutButtons Face="EE_Btn_Vet_RoyalMedic" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_RoyalMedic" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_RoyalMedic" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_RoyalMedic" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
         </CardLayouts>
         <Fidget>
             <ChanceArray index="Anim" value="33"/>
@@ -216,6 +224,12 @@
         <Food value="-2"/>
         <CostResource index="Minerals" value="125"/>
         <CostResource index="Vespene" value="25"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_WarPig" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_WarPig" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_WarPig" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_WarPig" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="HammerSecurity">
         <LifeStart value="280"/>
@@ -225,6 +239,12 @@
         <Food value="-3"/>
         <CostResource index="Minerals" value="225"/>
         <CostResource index="Vespene" value="75"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_Hammer" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_Hammer" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_Hammer" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_Hammer" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="DevilDog">
         <LifeStart value="260"/>
@@ -235,6 +255,12 @@
         <Food value="-2"/>
         <CostResource index="Minerals" value="160"/>
         <CostResource index="Vespene" value="60"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_DevilDog" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_DevilDog" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_DevilDog" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_DevilDog" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="SiegeBreaker">
         <LifeStart value="360"/>
@@ -244,6 +270,12 @@
         <Food value="-5"/>
         <CostResource index="Minerals" value="350"/>
         <CostResource index="Vespene" value="200"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_SiegeBreaker" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_SiegeBreaker" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_SiegeBreaker" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_SiegeBreaker" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="SiegeBreakerSieged">
         <LifeStart value="360"/>
@@ -251,6 +283,12 @@
         <LifeArmor value="2"/>
         <LifeRegenRate value="1.5"/>
         <Food value="-5"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_SiegeBreaker" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_SiegeBreaker" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_SiegeBreaker" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_SiegeBreaker" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="SpartanCompany">
         <LifeStart value="320"/>
@@ -261,6 +299,12 @@
         <Food value="-4"/>
         <CostResource index="Minerals" value="275"/>
         <CostResource index="Vespene" value="125"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_Spartan" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_Spartan" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_Spartan" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_Spartan" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="HelsAngelFighter">
         <LifeStart value="310"/>
@@ -270,6 +314,12 @@
         <Food value="-4"/>
         <CostResource index="Minerals" value="275"/>
         <CostResource index="Vespene" value="150"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_HelsAngel" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_HelsAngel" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_HelsAngel" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_HelsAngel" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="HelsAngelAssault">
         <LifeStart value="310"/>
@@ -277,6 +327,12 @@
         <LifeArmor value="2"/>
         <LifeRegenRate value="1.5"/>
         <Food value="-4"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_HelsAngel" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_HelsAngel" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_HelsAngel" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_HelsAngel" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="DuskWing">
         <LifeStart value="300"/>
@@ -288,6 +344,12 @@
         <Food value="-4"/>
         <CostResource index="Minerals" value="300"/>
         <CostResource index="Vespene" value="175"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_DuskWing" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_DuskWing" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_DuskWing" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_DuskWing" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
     </CUnit>
     <CUnit id="DukesRevenge">
         <LifeStart value="1100"/>
@@ -300,5 +362,345 @@
         <Food value="-8"/>
         <CostResource index="Minerals" value="650"/>
         <CostResource index="Vespene" value="450"/>
+        <CardLayouts index="0">
+            <LayoutButtons Face="EE_Btn_Vet_Pride" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_Pride" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_Pride" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_Pride" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
+    </CUnit>
+
+    <!-- 第二可选英雄：实验型强化混元体巨兽（独立定义，Race=Terr，无 HeroDeathPrevention） -->
+    <CUnit id="EE_HeroHybrid">
+        <Name value="Unit/Name/EE_HeroHybrid"/>
+        <Description value="Unit/Desc/EE_HeroHybrid"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Campaign"/>
+        <FlagArray index="Hero" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Biological" value="1"/>
+        <Attributes index="Psionic" value="1"/>
+        <Attributes index="Massive" value="1"/>
+        <LifeStart value="720"/>
+        <LifeMax value="720"/>
+        <LifeArmor value="3"/>
+        <LifeRegenRate value="4"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
+        <ShieldsStart value="280"/>
+        <ShieldsMax value="280"/>
+        <ShieldsRegenRate value="5"/>
+        <Speed value="3.25"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="719.2968"/>
+        <TurningRate value="719.2968"/>
+        <Sight value="11"/>
+        <Food value="0"/>
+        <RepairTime value="25"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="15"/>
+        <Radius value="0.75"/>
+        <SeparationRadius value="0.75"/>
+        <InnerRadius value="0.625"/>
+        <MinimapRadius value="0.75"/>
+        <CargoSize value="4"/>
+        <ScoreMake value="50"/>
+        <ScoreKill value="100"/>
+        <SubgroupPriority value="50"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <WeaponArray Link="PsionicShockwave"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+        </CardLayouts>
+        <EditorCategories value="ObjectType:Hero,ObjectFamily:Campaign"/>
+        <GlossaryCategory value="Unit/Category/TerranUnits"/>
+        <HotkeyCategory value="Unit/Category/TerranStory"/>
+        <CostCategory value="Army"/>
+    </CUnit>
+
+    <!-- 4 个新增独立皇家精锐单位（10~13号） -->
+    <CUnit id="EE_BlackOpsMedic">
+        <Name value="Unit/Name/EE_BlackOpsMedic"/>
+        <Description value="Unit/Desc/EE_BlackOpsMedic"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Campaign"/>
+        <LifeStart value="195"/>
+        <LifeMax value="195"/>
+        <LifeArmor value="2"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
+        <ShieldsStart value="60"/>
+        <ShieldsMax value="60"/>
+        <ShieldsRegenRate value="2.5"/>
+        <EnergyStart value="140"/>
+        <EnergyMax value="300"/>
+        <EnergyRegenRate value="2"/>
+        <Speed value="2.85"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <Food value="-2"/>
+        <CostResource index="Minerals" value="165"/>
+        <CostResource index="Vespene" value="100"/>
+        <RepairTime value="25"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="15"/>
+        <Radius value="0.375"/>
+        <SeparationRadius value="0.375"/>
+        <InnerRadius value="0.375"/>
+        <CargoSize value="1"/>
+        <ScoreMake value="150"/>
+        <ScoreKill value="300"/>
+        <SubgroupPriority value="5"/>
+        <MinimapRadius value="0.375"/>
+        <Sight value="10"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="AlwaysThreatens" value="1"/>
+        <FlagArray index="AISupport" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Light" value="1"/>
+        <Attributes index="Biological" value="1"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <AbilArray Link="heal"/>
+        <AbilArray Link="Flare"/>
+        <WeaponArray Link="GuassRifle"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="MedicHeal" Type="AbilCmd" AbilCmd="heal,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="Flare" Type="AbilCmd" AbilCmd="Flare,0" Row="2" Column="1"/>
+            <LayoutButtons Face="EE_Btn_Vet_BlackOpsMedic" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_BlackOpsMedic" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_BlackOpsMedic" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_BlackOpsMedic" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Campaign"/>
+        <GlossaryCategory value="Unit/Category/TerranUnits"/>
+        <HotkeyCategory value="Unit/Category/TerranStory"/>
+        <CostCategory value="Army"/>
+    </CUnit>
+
+    <CUnit id="EE_UmojanGorka">
+        <Name value="Unit/Name/EE_UmojanGorka"/>
+        <Description value="Unit/Desc/EE_UmojanGorka"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Campaign"/>
+        <LifeStart value="290"/>
+        <LifeMax value="290"/>
+        <LifeArmor value="2"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranVehiclePlating"/>
+        <ShieldsStart value="110"/>
+        <ShieldsMax value="110"/>
+        <ShieldsRegenRate value="3.5"/>
+        <Speed value="3.1"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="719.2968"/>
+        <TurningRate value="719.2968"/>
+        <Food value="-3"/>
+        <CostResource index="Minerals" value="240"/>
+        <CostResource index="Vespene" value="110"/>
+        <RepairTime value="30"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="20"/>
+        <Radius value="0.65"/>
+        <SeparationRadius value="0.65"/>
+        <InnerRadius value="0.5"/>
+        <CargoSize value="2"/>
+        <ScoreMake value="220"/>
+        <ScoreKill value="440"/>
+        <SubgroupPriority value="6"/>
+        <MinimapRadius value="0.6"/>
+        <Sight value="10"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Mechanical" value="1"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <WeaponArray Link="PunisherGrenades"/>
+        <WeaponArray Link="GoliathA"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="EE_Btn_Vet_UmojanGorka" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_UmojanGorka" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_UmojanGorka" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_UmojanGorka" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Campaign"/>
+        <GlossaryCategory value="Unit/Category/TerranUnits"/>
+        <HotkeyCategory value="Unit/Category/TerranStory"/>
+        <CostCategory value="Army"/>
+    </CUnit>
+
+    <CUnit id="EE_GehennaCruiser">
+        <Name value="Unit/Name/EE_GehennaCruiser"/>
+        <Description value="Unit/Desc/EE_GehennaCruiser"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Campaign"/>
+        <LifeStart value="1450"/>
+        <LifeMax value="1450"/>
+        <LifeArmor value="4"/>
+        <LifeRegenRate value="4"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranShipPlating"/>
+        <ShieldsStart value="300"/>
+        <ShieldsMax value="300"/>
+        <ShieldsRegenRate value="5"/>
+        <EnergyStart value="125"/>
+        <EnergyMax value="250"/>
+        <EnergyRegenRate value="2"/>
+        <Speed value="1.95"/>
+        <Acceleration value="1"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="359.8242"/>
+        <TurningRate value="359.8242"/>
+        <Height value="3.75"/>
+        <Mover value="Fly"/>
+        <Food value="-10"/>
+        <CostResource index="Minerals" value="800"/>
+        <CostResource index="Vespene" value="550"/>
+        <RepairTime value="90"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="40"/>
+        <Radius value="1.35"/>
+        <SeparationRadius value="1.35"/>
+        <InnerRadius value="1.0"/>
+        <CargoSize value="8"/>
+        <ScoreMake value="600"/>
+        <ScoreKill value="1200"/>
+        <SubgroupPriority value="8"/>
+        <MinimapRadius value="1.35"/>
+        <Sight value="12"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Air" value="1"/>
+        <Collide index="Flying" value="1"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Mechanical" value="1"/>
+        <Attributes index="Massive" value="1"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <AbilArray Link="Yamato"/>
+        <WeaponArray Link="ATSLaserBattery"/>
+        <WeaponArray Link="ATALaserBattery"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="Yamato" Type="AbilCmd" AbilCmd="Yamato,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="EE_Btn_Vet_GehennaCruiser" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_GehennaCruiser" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_GehennaCruiser" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_GehennaCruiser" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Campaign"/>
+        <GlossaryCategory value="Unit/Category/TerranUnits"/>
+        <HotkeyCategory value="Unit/Category/TerranStory"/>
+        <CostCategory value="Army"/>
+    </CUnit>
+
+    <CUnit id="EE_RoyalWarhound">
+        <Name value="Unit/Name/EE_RoyalWarhound"/>
+        <Description value="Unit/Desc/EE_RoyalWarhound"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Campaign"/>
+        <LifeStart value="380"/>
+        <LifeMax value="380"/>
+        <LifeArmor value="3"/>
+        <LifeRegenRate value="1.5"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranVehiclePlating"/>
+        <ShieldsStart value="60"/>
+        <ShieldsMax value="60"/>
+        <ShieldsRegenRate value="2"/>
+        <Speed value="2.85"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="719.2968"/>
+        <TurningRate value="719.2968"/>
+        <Food value="-4"/>
+        <CostResource index="Minerals" value="300"/>
+        <CostResource index="Vespene" value="150"/>
+        <RepairTime value="34"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="24"/>
+        <Radius value="0.75"/>
+        <SeparationRadius value="0.75"/>
+        <InnerRadius value="0.6"/>
+        <CargoSize value="4"/>
+        <ScoreMake value="280"/>
+        <ScoreKill value="560"/>
+        <SubgroupPriority value="7"/>
+        <MinimapRadius value="0.75"/>
+        <Sight value="10"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Mechanical" value="1"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <WeaponArray Link="ThorsHammer"/>
+        <WeaponArray Link="JavelinMissileLaunchers"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="EE_Btn_Vet_RoyalWarhound" Type="Passive" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_R1_RoyalWarhound" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_R2_RoyalWarhound" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_R3_RoyalWarhound" Type="Passive" Requirements="EE_Req_Rank3" Row="1" Column="3"/>
+        </CardLayouts>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Campaign"/>
+        <GlossaryCategory value="Unit/Category/TerranUnits"/>
+        <HotkeyCategory value="Unit/Category/TerranStory"/>
+        <CostCategory value="Army"/>
     </CUnit>
 </Catalog>

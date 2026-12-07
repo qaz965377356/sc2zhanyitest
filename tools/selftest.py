@@ -197,8 +197,15 @@ def check_mod_and_manifests() -> None:
         mod / "Base.SC2Data" / "GameData" / "ModelData.xml",
         mod / "Base.SC2Data" / "GameData" / "ButtonData.xml",
         mod / "Base.SC2Data" / "GameData" / "BehaviorData.xml",
+        mod / "Base.SC2Data" / "GameData" / "RequirementData.xml",
+        mod / "Base.SC2Data" / "GameData" / "RequirementNodeData.xml",
+        mod / "Base.SC2Data" / "UI" / "Layout" / "DescIndex.SC2Layout",
+        mod / "Base.SC2Data" / "UI" / "Layout" / "EE_UnitStatus_Rank.SC2Layout",
     ):
         ET.parse(xml_file)
+
+    comp_txt = (mod / "ComponentList.SC2Components").read_text(encoding="utf-8")
+    assert "UI/Layout/DescIndex.SC2Layout" in comp_txt, "ComponentList.SC2Components 缺少 DescIndex.SC2Layout 注册"
 
     unit_root = ET.parse(mod / "Base.SC2Data" / "GameData" / "UnitData.xml").getroot()
     actor_root = ET.parse(mod / "Base.SC2Data" / "GameData" / "ActorData.xml").getroot()
@@ -253,6 +260,9 @@ def check_mod_and_manifests() -> None:
         ic = btn.find("Icon")
         if ic is not None and ic.attrib.get("value"):
             all_dds_refs.add(ic.attrib["value"])
+    layout_txt = (mod / "Base.SC2Data" / "UI" / "Layout" / "EE_UnitStatus_Rank.SC2Layout").read_text(encoding="utf-8")
+    for tex_m in re.findall(r"Assets[/\\][^\"']+\.dds", layout_txt, flags=re.I):
+        all_dds_refs.add(tex_m)
 
     model_m3s: dict[str, str] = {}
     for mdl in model_root.findall("CModel"):
@@ -278,7 +288,16 @@ def check_mod_and_manifests() -> None:
             assert actor_models[uid] in model_m3s, f"自定义单位 {uid} 引用的模型 {actor_models[uid]} 未在 ModelData.xml 定义"
         if uid == "EE_TerranCommander":
             cmd_unit = cu
-    assert custom_units_checked == {"EE_EliteHub", "EE_TerranCommander", "EE_RoyalMedic"}
+    assert custom_units_checked == {
+        "EE_EliteHub",
+        "EE_TerranCommander",
+        "EE_HeroHybrid",
+        "EE_RoyalMedic",
+        "EE_BlackOpsMedic",
+        "EE_UmojanGorka",
+        "EE_GehennaCruiser",
+        "EE_RoyalWarhound",
+    }
     assert cmd_unit is not None, "UnitData.xml 缺少 EE_TerranCommander"
     hero_flag = next((f for f in cmd_unit.findall("FlagArray") if f.attrib.get("index") == "Hero"), None)
     assert hero_flag is not None and hero_flag.attrib.get("value") == "1", "EE_TerranCommander 缺少 Hero=1 标记"
@@ -307,6 +326,25 @@ def check_mod_and_manifests() -> None:
         assert norm_m3 in mod_rel_files or norm_m3 in casc_paths, f"ModelData.xml 中 {mid} 的 .m3 路径既不在 Mod 内也不在本地 CASC: {m3_path}"
 
     assert "EE_RaynorSnipeBeam" in model_m3s, "ModelData.xml 缺少 EE_RaynorSnipeBeam 光束模型"
+    assert "EE_RankUpFX" in model_m3s, "ModelData.xml 缺少 EE_RankUpFX 升星特效模型"
+    expected_elite_actors = {
+        "KelmorianMiner", "HammerSecurity", "EE_RoyalMedic", "DevilDog",
+        "SiegeBreaker", "SpartanCompany", "WreckingCrewFighter", "DuskWingBanshee",
+        "DukesRevenge", "EE_BlackOpsMedic", "EE_UmojanGorka", "EE_GehennaCruiser", "EE_RoyalWarhound",
+    }
+    for e_aid in expected_elite_actors:
+        a_el = next((a for a in actor_root.findall("CActorUnit") if a.attrib.get("id") == e_aid), None)
+        assert a_el is not None and a_el.find("CustomUnitStatusFrame") is not None, f"ActorData.xml 中 {e_aid} 缺少 CustomUnitStatusFrame"
+
+    for e_uid in (
+        "WarPig", "HammerSecurity", "EE_RoyalMedic", "DevilDog", "SiegeBreaker", "SiegeBreakerSieged",
+        "SpartanCompany", "HelsAngelFighter", "HelsAngelAssault", "DuskWing", "DukesRevenge",
+        "EE_BlackOpsMedic", "EE_UmojanGorka", "EE_GehennaCruiser", "EE_RoyalWarhound",
+    ):
+        u_el = next((c for c in unit_root.findall("CUnit") if c.attrib.get("id") == e_uid), None)
+        assert u_el is not None, f"UnitData.xml 缺少 {e_uid}"
+        reqs = {lb.attrib.get("Requirements", "") for cl in u_el.findall("CardLayouts") for lb in cl.findall("LayoutButtons")}
+        assert {"EE_Req_Rank1", "EE_Req_Rank2", "EE_Req_Rank3"}.issubset(reqs), f"UnitData.xml 中 {e_uid} 操作栏缺少 1/2/3★ 被动按钮"
     cmd_actor = next((a for a in actor_root.findall("CActorUnit") if a.attrib.get("id") == "EE_TerranCommander"), None)
     assert cmd_actor is not None, "ActorData.xml 缺少 EE_TerranCommander"
     assert any(
@@ -333,6 +371,10 @@ def check_mod_and_manifests() -> None:
     unit_hp_map = {cu.attrib.get("id", ""): cu.find("LifeMax").attrib.get("value") for cu in unit_root.findall("CUnit") if cu.find("LifeMax") is not None}
     expected_elite_hps = {
         "EE_RoyalMedic": "165",
+        "EE_BlackOpsMedic": "195",
+        "EE_UmojanGorka": "290",
+        "EE_GehennaCruiser": "1450",
+        "EE_RoyalWarhound": "380",
         "WarPig": "115",
         "HammerSecurity": "280",
         "DevilDog": "260",
@@ -416,19 +458,21 @@ def check_mod_and_manifests() -> None:
         "EE_Hyb_TwinStarsAlly",
         "EE_Meta_Vitality",
         "EE_Meta_Firepower",
-        "g_eeDrawbackPackA",
-        "g_eeDrawbackPackB",
-        "StringWord(msg, 22)",
-        "StringWord(msg, 23)",
         "EE_Drawback_EnemyDmg",
         "EE_Drawback_PlayerFragile",
-        "g_eeHeroPack",
-        "StringWord(msg, 24)",
-        "EE_EnsureHeroCommander",
-        "EE_ApplyHeroUpgrades",
-        "EE_RunHeroSkills",
         "EE_Hero_LevelStat",
         "EE_Hero_T5_Executioner",
+        "EE_Hero_T5_HubHaste",
+        "EE_Hero_HybridPassive",
+        "EE_T_BlackOps_Stim",
+        "EE_Aura_BlackOpsTactical",
+        "EE_T_Gorka_PhaseShield",
+        "EE_Rank_GorkaShield",
+        "EE_Aura_GehennaFlagship",
+        "EE_Rank_GehennaBarrier",
+        "EE_T_Warhound_Cannon",
+        "EE_Rank_WarhoundShield",
+        "EE_Rank_WarPigHonor",
     ):
         assert expected_ally_buff in beh_ids, f"BehaviorData.xml 缺少联军 Buff: {expected_ally_buff}"
 
@@ -508,8 +552,21 @@ def check_mod_and_manifests() -> None:
         "EE_RunHeroSkills",
         "EE_Hero_LevelStat",
         "EE_Hero_T5_Executioner",
+        "EE_HeroArchetype",
+        "EE_HeroUnitType",
+        "EE_HeroHybrid",
+        "EE_BlackOpsMedic",
+        "EE_UmojanGorka",
+        "EE_GehennaCruiser",
+        "EE_RoyalWarhound",
+        "DialogControlSetAnimationState",
+        "EE_RankUpFX",
+        "BonusObjectives",
+        "ObjectiveGetPrimary",
     ):
         assert token in galaxy, f"EliteEpoch.galaxy 缺少关键符号: {token}"
+    obj_fn_m = re.search(r"void EE_ObjectiveSetState\(int obj, int state\)\s*\{(.*?)\n\}", galaxy, re.S)
+    assert obj_fn_m is not None and "ObjectiveSetState(obj, state);" in obj_fn_m.group(1) and "return;\n    }\n    ObjectiveSetState" not in obj_fn_m.group(1), "EE_ObjectiveSetState 不得在完成分支提前 return"
 
     sc2_launcher_py = (ROOT / "launcher" / "server" / "sc2_launcher.py").read_text(encoding="utf-8")
     assert '"-displayMode", "0"' not in sc2_launcher_py, "sc2_launcher.py 禁止硬编码 -displayMode 0"
@@ -709,9 +766,50 @@ def check_bridge_http() -> None:
         assert (enemy_masks["mutator"] & 256) == 256
         assert (enemy_masks["mech"] & 4096) == 4096
 
-        # 校验 9 精锐升星技能文案结构与 100~200 人口上限扩容
+        # 校验 20 组随机种子的星图路线：绝无连续两个非战斗节点，且任意路径至少 5 场战斗
+        non_combat_types = {"event", "camp", "shop", "chest"}
+        for test_seed in range(1001, 1021):
+            r_nodes = catalog.generate_spire_route(test_seed)
+            by_id = {rn["id"]: rn for rn in r_nodes}
+            for rn in r_nodes:
+                if rn["type"] in non_combat_types:
+                    for nxt_id in rn["next"]:
+                        assert by_id[nxt_id]["type"] not in non_combat_types, (
+                            f"seed={test_seed} 出现连续非战斗节点: {rn['id']}({rn['type']}) -> {nxt_id}({by_id[nxt_id]['type']})"
+                        )
+            min_combats: dict[str, int] = {}
+            for rn in sorted(r_nodes, key=lambda x: x["floor"]):
+                is_c = 1 if rn["type"] in ("combat", "elite", "boss") else 0
+                cur_best = min_combats.get(rn["id"], is_c if rn["floor"] == 1 else 99)
+                if rn["floor"] == 1:
+                    cur_best = is_c
+                    min_combats[rn["id"]] = cur_best
+                for nxt_id in rn["next"]:
+                    nxt_c = 1 if by_id[nxt_id]["type"] in ("combat", "elite", "boss") else 0
+                    cand = cur_best + nxt_c
+                    if cand < min_combats.get(nxt_id, 99):
+                        min_combats[nxt_id] = cand
+            assert min_combats["n_8_1"] >= 5, f"seed={test_seed} 存在少于 5 战的路线: {min_combats['n_8_1']}"
+
+        # 校验支线任务军费加成（胜利 +60/项，失败 +40/项）
+        cr_before_bo = int(store_tmp.data["credits"])
+        bo_win = store_tmp.record_mission_result(
+            "wol_liberation_day", "victory", 12, 0, 0, 0, 120, bonus_objectives=2
+        )
+        assert bo_win["entry"]["bonusObjectives"] == 2 and bo_win["entry"]["bonusObjCredits"] == 120
+        bo_no = store_tmp.record_mission_result(
+            "wol_liberation_day", "victory", 12, 0, 0, 0, 120, bonus_objectives=0
+        )
+        assert bo_win["entry"]["reward"] == bo_no["entry"]["reward"] + 120
+        bo_loss = store_tmp.record_mission_result(
+            "wol_liberation_day", "defeat", 0, 0, 0, 0, 60, bonus_objectives=2
+        )
+        assert bo_loss["entry"]["bonusObjCredits"] == 80 and bo_loss["entry"]["reward"] == 80
+        assert int(store_tmp.data["credits"]) == cr_before_bo + bo_win["entry"]["reward"] + bo_no["entry"]["reward"] + 80
+
+        # 校验 13 精锐升星技能文案结构与 100~200 人口上限扩容
         assert prof["supplyCap"] == 100
-        assert len(catalog.UNITS) == 9
+        assert len(catalog.UNITS) == 13
         for u_item in catalog.UNITS:
             assert u_item.get("baseStats"), f"{u_item['id']} 缺少 baseStats"
             assert len(u_item.get("rankSkills", [])) == 3, f"{u_item['id']} 缺少 3 阶升星技能"
@@ -880,6 +978,12 @@ def check_bridge_http() -> None:
         # 自由切换 T1 技能至第 2 项
         code, hsw = _http_json(f"{base}/api/hero/skill", "POST", {"tier": 1, "skillId": "h_t1_frenzy"})
         assert code == 200 and hsw["profile"]["masks"]["heroPack"] == 300002
+        # 切换双英雄形态至实验型混元体巨兽，再切回终极雷诺
+        code, har = _http_json(f"{base}/api/hero/archetype", "POST", {"archetypeId": "hybrid_behemoth"})
+        assert code == 200 and har["profile"]["run"]["hero"]["archetype"] == "hybrid_behemoth"
+        assert har["profile"]["masks"]["heroPack"] >= 10300002
+        code, har2 = _http_json(f"{base}/api/hero/archetype", "POST", {"archetypeId": "raynor_ultimate"})
+        assert code == 200 and har2["profile"]["run"]["hero"]["archetype"] == "raynor_ultimate"
         # 验证权杖 7 折与营地英雄特训
         store_rg.new_run(seed=667788, keep_unlocks=False)
         store_rg.data["run"]["relics"].append("relic_hero_crown")

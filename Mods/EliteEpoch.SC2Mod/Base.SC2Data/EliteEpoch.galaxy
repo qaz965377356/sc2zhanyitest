@@ -61,7 +61,7 @@ const int EE_DOCTRINE_ARMORED = 2;
 const int EE_DOCTRINE_COALITION = 4;
 const int EE_DOCTRINE_SMUGGLER = 8;
 
-// 9 种泰伦皇家精锐解锁掩码 (bits 0..8 -> EE_EliteTrain Train1..Train9)
+// 13 种泰伦皇家精锐解锁掩码 (bits 0..12 -> EE_EliteTrain Train1..Train13)
 const int EE_U_WARPIG = 1;
 const int EE_U_HAMMER = 2;
 const int EE_U_MEDIC = 4;
@@ -71,6 +71,10 @@ const int EE_U_SPARTAN = 32;
 const int EE_U_HELSANGEL = 64;
 const int EE_U_DUSKWING = 128;
 const int EE_U_DUKESREVENGE = 256;
+const int EE_U_BLACKOPS_MEDIC = 512;
+const int EE_U_UMOJAN_GORKA = 1024;
+const int EE_U_GEHENNA_CRUISER = 2048;
+const int EE_U_ROYAL_WARHOUND = 4096;
 
 // 精锐兵种专属天赋掩码 A (bits 0..26)
 const int EE_TM_MARINE_STIM = 1;
@@ -113,6 +117,19 @@ const int EE_DOC_ALLIED_AEGIS = 128;
 const int EE_DOC_HERO_LONEWOLF = 256;
 const int EE_DOC_HERO_BANNER = 512;
 const int EE_DOC_HERO_DROP = 1024;
+// 4 个新增精锐兵种专属天赋掩码 B (bits 11..22)
+const int EE_TM_BLACKOPS_STIM = 2048;
+const int EE_TM_BLACKOPS_AEGIS = 4096;
+const int EE_TM_BLACKOPS_AURA = 8192;
+const int EE_TM_GORKA_OVERDRIVE = 16384;
+const int EE_TM_GORKA_SHIELD = 32768;
+const int EE_TM_GORKA_RAILGUN = 65536;
+const int EE_TM_GEHENNA_HULL = 131072;
+const int EE_TM_GEHENNA_PLASMA = 262144;
+const int EE_TM_GEHENNA_AEGIS = 524288;
+const int EE_TM_WARHOUND_CANNON = 1048576;
+const int EE_TM_WARHOUND_PLATING = 2097152;
+const int EE_TM_WARHOUND_HAYWIRE = 4194304;
 
 // 常规军团强化掩码 (bits 0..17: 0..5军械库, 6..11实验室, 12..17特别机制)
 const int EE_REG_ARM_STIM_SHIELD = 1;
@@ -277,6 +294,7 @@ int g_eeLastHeroBeaconTick = 0;
 int g_eeLastHeroBannerHealTick = 0;
 int g_eeLastHeroMarshalHealTick = 0;
 int g_eeLastHeroPhoenixTick = 0;
+int g_eeLastHeroHybridWaveTick = 0;
 int g_eeLastSynDrop2Tick = 0;
 int g_eeLastSynDrop4Tick = 0;
 int g_eeLastSynDrop6Tick = 0;
@@ -310,6 +328,7 @@ int g_eeVeteranPromotions = 0;
 int g_eeAcePromotions = 0;
 int g_eeTickCount = 0;
 int g_eeMissionOutcome = 0;
+int g_eeBonusObjectivesCompleted = 0;
 int g_eeAnchorObjective = c_invalidObjectiveId;
 
 bank g_eeReportBank = null;
@@ -345,7 +364,12 @@ static bool EE_IsEliteUnitType(string t) {
         || EE_IsKind(t, "HelsAngelAssault")
         || EE_IsKind(t, "DuskWing")
         || EE_IsKind(t, "DukesRevenge")
-        || EE_IsKind(t, "EE_TerranCommander");
+        || EE_IsKind(t, "EE_BlackOpsMedic")
+        || EE_IsKind(t, "EE_UmojanGorka")
+        || EE_IsKind(t, "EE_GehennaCruiser")
+        || EE_IsKind(t, "EE_RoyalWarhound")
+        || EE_IsKind(t, "EE_TerranCommander")
+        || EE_IsKind(t, "EE_HeroHybrid");
 }
 
 static bool EE_IsEliteUnit(unit u) {
@@ -542,7 +566,7 @@ static void EE_DisableEnginePrematureVictory() {
 }
 
 static string EE_PickRandomUnlockedElite() {
-    string[9] pool;
+    string[13] pool;
     int cnt;
     int pick;
     cnt = 0;
@@ -555,6 +579,10 @@ static string EE_PickRandomUnlockedElite() {
     if (EE_HasBit(g_eeUnitUnlockMask, EE_U_HELSANGEL)) { pool[cnt] = "HelsAngelFighter"; cnt += 1; }
     if (EE_HasBit(g_eeUnitUnlockMask, EE_U_DUSKWING)) { pool[cnt] = "DuskWing"; cnt += 1; }
     if (EE_HasBit(g_eeUnitUnlockMask, EE_U_DUKESREVENGE)) { pool[cnt] = "DukesRevenge"; cnt += 1; }
+    if (EE_HasBit(g_eeUnitUnlockMask, EE_U_BLACKOPS_MEDIC)) { pool[cnt] = "EE_BlackOpsMedic"; cnt += 1; }
+    if (EE_HasBit(g_eeUnitUnlockMask, EE_U_UMOJAN_GORKA)) { pool[cnt] = "EE_UmojanGorka"; cnt += 1; }
+    if (EE_HasBit(g_eeUnitUnlockMask, EE_U_GEHENNA_CRUISER)) { pool[cnt] = "EE_GehennaCruiser"; cnt += 1; }
+    if (EE_HasBit(g_eeUnitUnlockMask, EE_U_ROYAL_WARHOUND)) { pool[cnt] = "EE_RoyalWarhound"; cnt += 1; }
     if (cnt <= 0) {
         return "WarPig";
     }
@@ -770,9 +798,31 @@ static void EE_IssueSCVAutoMine(unit scv) {
 // -------------------------------------------------------------------------------------------------
 // 远征英雄「克哈远征指挥官」等级/分支解析与属性同步
 // -------------------------------------------------------------------------------------------------
+static int EE_HeroArchetype() {
+    return g_eeHeroPack / 10000000;
+}
+
+static string EE_HeroUnitType() {
+    if (EE_HeroArchetype() == 1) {
+        return "EE_HeroHybrid";
+    }
+    return "EE_TerranCommander";
+}
+
+static string EE_HeroDisplayName() {
+    if (EE_HeroArchetype() == 1) {
+        return "实验型混元体巨兽";
+    }
+    return "终极雷诺指挥官";
+}
+
+static bool EE_IsHeroUnitType(string t) {
+    return EE_IsKind(t, "EE_TerranCommander") || EE_IsKind(t, "EE_HeroHybrid");
+}
+
 static int EE_HeroLevel() {
     int lv;
-    lv = g_eeHeroPack / 100000;
+    lv = (g_eeHeroPack / 100000) % 100;
     if (lv < 1) { lv = 1; }
     if (lv > 10) { lv = 10; }
     return lv;
@@ -824,6 +874,10 @@ static void EE_ApplyHeroUpgrades(unit h) {
         EE_SyncBuffStacks(h, "EE_Hero_ArmorBonus", armorStacks);
     }
 
+    if (EE_IsKind(UnitGetType(h), "EE_HeroHybrid")) {
+        EE_EnsureBuff(h, "EE_Hero_HybridPassive");
+    }
+
     t1 = EE_HeroTierPick(1);
     if (t1 == 1) { EE_EnsureBuff(h, "EE_Hero_T1_Snipe"); }
     else if (t1 == 2) { EE_EnsureBuff(h, "EE_Hero_T1_Frenzy"); }
@@ -842,8 +896,8 @@ static void EE_ApplyHeroUpgrades(unit h) {
         EE_EnsureBuff(h, "EE_Hero_RelicReactor");
     }
 
-    if (UnitGetCustomValue(h, EE_CV_ALLY_HP_INIT) < 0.5) {
-        UnitSetCustomValue(h, EE_CV_ALLY_HP_INIT, 1.0);
+    if (UnitGetCustomValue(h, EE_CV_ALLY_HP_INIT) < IntToFixed(g_eeConfigVersion + 1)) {
+        UnitSetCustomValue(h, EE_CV_ALLY_HP_INIT, IntToFixed(g_eeConfigVersion + 1));
         shieldHeal = IntToFixed(statStacks) * 20.0;
         if (t1 == 3) { shieldHeal = shieldHeal + 120.0; }
         EE_HealUnit(h, IntToFixed(statStacks) * 50.0 + 150.0, shieldHeal);
@@ -856,6 +910,7 @@ unit EE_ReplaceHeroWithTerran(unit oldHero) {
     fixed facing;
     unitgroup created;
     unit newHero;
+    string hType;
 
     if (oldHero == null || !UnitIsAlive(oldHero)) {
         return oldHero;
@@ -865,7 +920,8 @@ unit EE_ReplaceHeroWithTerran(unit oldHero) {
     }
     pos = UnitGetPosition(oldHero);
     facing = UnitGetFacing(oldHero);
-    created = UnitCreate(1, "EE_TerranCommander", c_unitCreateIgnorePlacement, g_eePlayer, pos, facing);
+    hType = EE_HeroUnitType();
+    created = UnitCreate(1, hType, c_unitCreateIgnorePlacement, g_eePlayer, pos, facing);
     newHero = UnitGroupUnit(created, 1);
     UnitRemove(oldHero);
     if (newHero != null) {
@@ -876,7 +932,7 @@ unit EE_ReplaceHeroWithTerran(unit oldHero) {
             UnitXPAddXP(newHero, "EE_Veterancy", IntToFixed(g_eeStartVetXP));
         }
         EE_ApplyHeroUpgrades(newHero);
-        EE_FloatTag(newHero, "<c val=\"38BDF8\">★ 克哈远征指挥官 Lv." + IntToString(EE_HeroLevel()) + " 已空降接管!</c>");
+        EE_FloatTag(newHero, "<c val=\"38BDF8\">★ " + EE_HeroDisplayName() + " Lv." + IntToString(EE_HeroLevel()) + " 已空降接管!</c>");
     }
     return newHero;
 }
@@ -1103,6 +1159,10 @@ static void EE_SyncEliteTrainButtons() {
     TechTreeAbilityAllow(g_eePlayer, AbilityCommand("EE_EliteTrain", 6), EE_HasBit(g_eeUnitUnlockMask, EE_U_HELSANGEL));
     TechTreeAbilityAllow(g_eePlayer, AbilityCommand("EE_EliteTrain", 7), EE_HasBit(g_eeUnitUnlockMask, EE_U_DUSKWING));
     TechTreeAbilityAllow(g_eePlayer, AbilityCommand("EE_EliteTrain", 8), EE_HasBit(g_eeUnitUnlockMask, EE_U_DUKESREVENGE));
+    TechTreeAbilityAllow(g_eePlayer, AbilityCommand("EE_EliteTrain", 9), EE_HasBit(g_eeUnitUnlockMask, EE_U_BLACKOPS_MEDIC));
+    TechTreeAbilityAllow(g_eePlayer, AbilityCommand("EE_EliteTrain", 10), EE_HasBit(g_eeUnitUnlockMask, EE_U_UMOJAN_GORKA));
+    TechTreeAbilityAllow(g_eePlayer, AbilityCommand("EE_EliteTrain", 11), EE_HasBit(g_eeUnitUnlockMask, EE_U_GEHENNA_CRUISER));
+    TechTreeAbilityAllow(g_eePlayer, AbilityCommand("EE_EliteTrain", 12), EE_HasBit(g_eeUnitUnlockMask, EE_U_ROYAL_WARHOUND));
 }
 
 static void EE_SyncHubHasteBuff() {
@@ -1306,49 +1366,69 @@ static void EE_HealAllPlayerCombatUnits(fixed lifeDelta, fixed shieldDelta, bool
 
 static string EE_RankSkillNotice(string rawType, int rank) {
     if (EE_IsKind(rawType, "WarPig")) {
-        if (rank == 1) { return "★ 老兵 · 习得【高速穿甲步枪】!"; }
-        if (rank == 2) { return "★★ 精英 · 习得【爆裂穿甲弹】!"; }
-        return "★★★ 王牌 · 习得【护盾与超载突击】!";
+        if (rank == 1) { return "★ 老兵 · 习得【激光瞄准系统】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【穿甲爆裂弹幕】!"; }
+        return "★★★ 王牌 · 习得【帝王之荣耀】!";
     }
     if (EE_IsKind(rawType, "HammerSecurity")) {
-        if (rank == 1) { return "★ 老兵 · 习得【脉冲震荡弹】!"; }
+        if (rank == 1) { return "★ 老兵 · 习得【失能震荡弹】!"; }
         if (rank == 2) { return "★★ 精英 · 习得【壁垒能量屏障】!"; }
-        return "★★★ 王牌 · 习得【双联装重炮过载】!";
+        return "★★★ 王牌 · 习得【烧蚀重甲过载】!";
     }
     if (EE_IsKind(rawType, "EE_RoyalMedic")) {
-        if (rank == 1) { return "★ 老兵 · 习得【卡度休斯反应炉】!"; }
-        if (rank == 2) { return "★★ 精英 · 习得【曙光护甲光环】!"; }
-        return "★★★ 王牌 · 习得【战场复苏脉冲】!";
+        if (rank == 1) { return "★ 老兵 · 习得【卡度休斯反应堆】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【XM-77 曙光矩阵】!"; }
+        return "★★★ 王牌 · 习得【纳米复苏脉冲】!";
     }
     if (EE_IsKind(rawType, "DevilDog")) {
-        if (rank == 1) { return "★ 老兵 · 习得【加压火焰喷射器】!"; }
-        if (rank == 2) { return "★★ 精英 · 习得【焦土烈焰爆发】!"; }
-        return "★★★ 王牌 · 习得【紧急护甲过载】!";
+        if (rank == 1) { return "★ 老兵 · 习得【焚烧臂铠】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【闪焰爆裂】!"; }
+        return "★★★ 王牌 · 习得【铁人紧急过载】!";
     }
     if (EE_IsKind(rawType, "SiegeBreaker") || EE_IsKind(rawType, "SiegeBreakerSieged")) {
-        if (rank == 1) { return "★ 老兵 · 习得【快速液压部署】!"; }
-        if (rank == 2) { return "★★ 精英 · 习得【燃烧汽油弹溅射】!"; }
-        return "★★★ 王牌 · 习得【自动轨道重炮覆盖】!";
+        if (rank == 1) { return "★ 老兵 · 习得【液压火炮稳定器】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【凝固汽油弹幕】!"; }
+        return "★★★ 王牌 · 习得【轨道轰炸校准】!";
     }
     if (EE_IsKind(rawType, "SpartanCompany")) {
-        if (rank == 1) { return "★ 老兵 · 习得【双线雷达锁定】!"; }
+        if (rank == 1) { return "★ 老兵 · 习得【阿瑞斯瞄准系统】!"; }
         if (rank == 2) { return "★★ 精英 · 习得【智能自修装甲】!"; }
-        return "★★★ 王牌 · 习得【导弹齐射爆破】!";
+        return "★★★ 王牌 · 习得【锁定飞弹齐射】!";
     }
     if (EE_IsKind(rawType, "HelsAngelFighter") || EE_IsKind(rawType, "HelsAngelAssault")) {
-        if (rank == 1) { return "★ 老兵 · 习得【战术矢量雷达】!"; }
-        if (rank == 2) { return "★★ 精英 · 习得【巴利俄斯飞弹舱】!"; }
-        return "★★★ 王牌 · 习得【不死鸟紧急护盾】!";
+        if (rank == 1) { return "★ 老兵 · 习得【亚萨涡轮引擎】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【激波巴利俄斯飞弹】!"; }
+        return "★★★ 王牌 · 习得【不死鸟重生协议】!";
     }
     if (EE_IsKind(rawType, "DuskWing")) {
         if (rank == 1) { return "★ 老兵 · 习得【幽灵隐形电容】!"; }
-        if (rank == 2) { return "★★ 精英 · 习得【冲击波火箭巢】!"; }
-        return "★★★ 王牌 · 习得【超级隐形防御力场】!";
+        if (rank == 2) { return "★★ 精英 · 习得【冲击波导弹】!"; }
+        return "★★★ 王牌 · 习得【超级隐形与重载弹仓】!";
     }
     if (EE_IsKind(rawType, "DukesRevenge")) {
-        if (rank == 1) { return "★ 老兵 · 习得【旗舰统帅光环】!"; }
-        if (rank == 2) { return "★★ 精英 · 习得【飓风自动导弹舱】!"; }
-        return "★★★ 王牌 · 习得【300点防御矩阵】!";
+        if (rank == 1) { return "★ 老兵 · 习得【辅助瞄准光环】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【飓风导弹舱】!"; }
+        return "★★★ 王牌 · 习得【皇家防御矩阵】!";
+    }
+    if (EE_IsKind(rawType, "EE_BlackOpsMedic")) {
+        if (rank == 1) { return "★ 老兵 · 习得【潜行医疗核心】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【战术协同光环】!"; }
+        return "★★★ 王牌 · 习得【战地纳米复苏】!";
+    }
+    if (EE_IsKind(rawType, "EE_UmojanGorka")) {
+        if (rank == 1) { return "★ 老兵 · 习得【尤摩扬推进器】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【磁轨破甲溅射】!"; }
+        return "★★★ 王牌 · 习得【相位过载屏障】!";
+    }
+    if (EE_IsKind(rawType, "EE_GehennaCruiser")) {
+        if (rank == 1) { return "★ 老兵 · 习得【盖赫纳超级统御光环】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【盖赫纳齐射阵列】!"; }
+        return "★★★ 王牌 · 习得【量子堡垒护盾】!";
+    }
+    if (EE_IsKind(rawType, "EE_RoyalWarhound")) {
+        if (rank == 1) { return "★ 老兵 · 习得【喷气突击与火控】!"; }
+        if (rank == 2) { return "★★ 精英 · 习得【恐惧震慑电磁弹】!"; }
+        return "★★★ 王牌 · 习得【核爆过载协议】!";
     }
     return "★ 军衔晋升!";
 }
@@ -1363,7 +1443,7 @@ static void EE_ApplyRankSkills(unit u, int rank) {
         if (rank >= 1) { EE_EnsureBuff(u, "EE_Rank_WarPig1"); }
         if (rank >= 3 && UnitBehaviorCount(u, "EE_Rank_WarPig3") <= 0) {
             UnitBehaviorAdd(u, "EE_Rank_WarPig3", u, 1);
-            EE_HealUnit(u, 0.0, 50.0);
+            EE_HealUnit(u, 0.0, 60.0);
         }
     } else if (EE_IsKind(rawType, "HammerSecurity")) {
         if (rank >= 1) { EE_EnsureBuff(u, "EE_Rank_Hammer1"); }
@@ -1386,6 +1466,14 @@ static void EE_ApplyRankSkills(unit u, int rank) {
         if (rank >= 2) { EE_EnsureBuff(u, "EE_Rank_Banshee2"); }
     } else if (EE_IsKind(rawType, "DukesRevenge")) {
         if (rank >= 3) { EE_EnsureBuff(u, "EE_Rank_Pride3"); }
+    } else if (EE_IsKind(rawType, "EE_BlackOpsMedic")) {
+        if (rank >= 1) { EE_EnsureBuff(u, "EE_Rank_BlackOps1"); }
+    } else if (EE_IsKind(rawType, "EE_UmojanGorka")) {
+        if (rank >= 1) { EE_EnsureBuff(u, "EE_Rank_Gorka1"); }
+    } else if (EE_IsKind(rawType, "EE_GehennaCruiser")) {
+        if (rank >= 3) { EE_EnsureBuff(u, "EE_Rank_Gehenna3"); }
+    } else if (EE_IsKind(rawType, "EE_RoyalWarhound")) {
+        if (rank >= 1) { EE_EnsureBuff(u, "EE_Rank_Warhound1"); }
     }
 }
 
@@ -1412,6 +1500,20 @@ static bool EE_FireEliteAutoStrike(unit caster, fixed searchRange, fixed splashR
 
 static bool EE_IsAIAllyPlayer(int owner);
 
+static void EE_SyncUnitRankStatus(unit u, int level) {
+    int statusCtrl;
+    if (u == null || !UnitIsAlive(u)) {
+        return;
+    }
+    if (level < 1) { level = 1; }
+    if (level > 4) { level = 4; }
+    DialogControlHookupUnitStatus(c_triggerControlTypeUnitStatusBar, "HealthBar", u);
+    statusCtrl = DialogControlLastCreated();
+    if (statusCtrl != c_invalidDialogControlId) {
+        DialogControlSetAnimationState(statusCtrl, PlayerGroupAll(), "Rank", IntToString(level));
+    }
+}
+
 static void EE_ProcessEliteRankSkills(unit u) {
     string ut;
     int rank;
@@ -1431,12 +1533,23 @@ static void EE_ProcessEliteRankSkills(unit u) {
         return;
     }
 
+    EE_SyncUnitRankStatus(u, rank + 1);
     ut = UnitGetType(u);
     now = GameGetMissionTime();
     lastCd = UnitGetCustomValue(u, EE_CV_RANK_CD);
     lastPulse = UnitGetCustomValue(u, EE_CV_RANK_PULSE);
 
-    if (EE_IsKind(ut, "EE_RoyalMedic")) {
+    if (EE_IsKind(ut, "WarPig")) {
+        if (rank >= 3) {
+            hpPct = UnitGetPropertyFixed(u, c_unitPropLifePercent, c_unitPropCurrent);
+            if (hpPct > 0.0 && hpPct <= 30.0 && (lastCd <= 0.0 || now - lastCd >= 25.0)) {
+                UnitSetCustomValue(u, EE_CV_RANK_CD, now);
+                UnitBehaviorAdd(u, "EE_Rank_WarPigHonor", u, 1);
+                EE_HealUnit(u, 60.0, 80.0);
+                EE_FloatTag(u, "<c val=\"FFD700\">★ 帝王之荣耀护盾!</c>");
+            }
+        }
+    } else if (EE_IsKind(ut, "EE_RoyalMedic")) {
         if (rank >= 2) {
             allies = UnitGroup(null, c_playerAny, RegionCircle(UnitGetPosition(u), 6.5), UnitFilter(0, 0, (1 << c_targetFilterStructure) | (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
             n = UnitGroupCount(allies, c_unitCountAll);
@@ -1462,12 +1575,12 @@ static void EE_ProcessEliteRankSkills(unit u) {
                 if (ally != null && UnitIsAlive(ally)) {
                     owner = UnitGetOwner(ally);
                     if (owner == g_eePlayer || EE_IsAIAllyPlayer(owner)) {
-                        EE_HealUnit(ally, 30.0, 30.0);
+                        EE_HealUnit(ally, 35.0, 35.0);
                     }
                 }
                 i += 1;
             }
-            EE_FloatTag(u, "<c val=\"34D399\">★ 复苏脉冲!</c>");
+            EE_FloatTag(u, "<c val=\"34D399\">★ 纳米复苏脉冲!</c>");
         }
     } else if (EE_IsKind(ut, "HammerSecurity")) {
         if (rank >= 2) {
@@ -1475,24 +1588,28 @@ static void EE_ProcessEliteRankSkills(unit u) {
             if (hpPct > 0.0 && hpPct <= 60.0 && (lastCd <= 0.0 || now - lastCd >= 16.0)) {
                 UnitSetCustomValue(u, EE_CV_RANK_CD, now);
                 UnitBehaviorAdd(u, "EE_Rank_HammerBarrier", u, 1);
-                EE_HealUnit(u, 0.0, 120.0);
-                EE_FloatTag(u, "<c val=\"38BDF8\">★ 壁垒屏障!</c>");
+                EE_HealUnit(u, 0.0, 140.0);
+                EE_FloatTag(u, "<c val=\"38BDF8\">★ 壁垒能量屏障!</c>");
             }
         }
     } else if (EE_IsKind(ut, "DevilDog")) {
+        if (rank >= 1 && (lastPulse <= 0.0 || now - lastPulse >= 2.0)) {
+            UnitSetCustomValue(u, EE_CV_RANK_PULSE, now);
+            EE_DealSplashDamage(u, UnitGetPosition(u), 2.8, 12.0);
+        }
         if (rank >= 3) {
             hpPct = UnitGetPropertyFixed(u, c_unitPropLifePercent, c_unitPropCurrent);
             if (hpPct > 0.0 && hpPct <= 30.0 && (lastCd <= 0.0 || now - lastCd >= 25.0)) {
                 UnitSetCustomValue(u, EE_CV_RANK_CD, now);
-                EE_HealUnit(u, 160.0, 0.0);
                 UnitBehaviorAdd(u, "EE_Rank_FirebatOverload", u, 1);
-                EE_HealUnit(u, 0.0, 120.0);
-                EE_FloatTag(u, "<c val=\"FB923C\">★ 紧急过载!</c>");
+                EE_HealUnit(u, 180.0, 140.0);
+                EE_DealSplashDamage(u, UnitGetPosition(u), 3.2, 45.0);
+                EE_FloatTag(u, "<c val=\"FB923C\">★ 铁人紧急过载!</c>");
             }
         }
     } else if (EE_IsKind(ut, "SiegeBreaker") || EE_IsKind(ut, "SiegeBreakerSieged")) {
-        if (rank >= 3 && (lastPulse <= 0.0 || now - lastPulse >= 12.0)) {
-            if (EE_FireEliteAutoStrike(u, 15.0, 3.5, 75.0, "<c val=\"FACC15\">★ 轨道重炮覆盖!</c>")) {
+        if (rank >= 3 && (lastPulse <= 0.0 || now - lastPulse >= 11.0)) {
+            if (EE_FireEliteAutoStrike(u, 15.0, 3.5, 85.0, "<c val=\"FACC15\">★ 轨道轰炸校准!</c>")) {
                 UnitSetCustomValue(u, EE_CV_RANK_PULSE, now);
             }
         }
@@ -1508,12 +1625,11 @@ static void EE_ProcessEliteRankSkills(unit u) {
     } else if (EE_IsKind(ut, "HelsAngelFighter") || EE_IsKind(ut, "HelsAngelAssault")) {
         if (rank >= 3) {
             hpPct = UnitGetPropertyFixed(u, c_unitPropLifePercent, c_unitPropCurrent);
-            if (hpPct > 0.0 && hpPct <= 30.0 && (lastCd <= 0.0 || now - lastCd >= 28.0)) {
+            if (hpPct > 0.0 && hpPct <= 30.0 && (lastCd <= 0.0 || now - lastCd >= 26.0)) {
                 UnitSetCustomValue(u, EE_CV_RANK_CD, now);
-                EE_HealUnit(u, 180.0, 0.0);
                 UnitBehaviorAdd(u, "EE_Rank_PhoenixShield", u, 1);
-                EE_HealUnit(u, 0.0, 120.0);
-                EE_FloatTag(u, "<c val=\"38BDF8\">★ 不死鸟协议!</c>");
+                EE_HealUnit(u, 180.0, 140.0);
+                EE_FloatTag(u, "<c val=\"38BDF8\">★ 不死鸟重生协议!</c>");
             }
         }
     } else if (EE_IsKind(ut, "DuskWing")) {
@@ -1522,7 +1638,7 @@ static void EE_ProcessEliteRankSkills(unit u) {
             if (hpPct > 0.0 && hpPct <= 45.0 && (lastCd <= 0.0 || now - lastCd >= 20.0)) {
                 UnitSetCustomValue(u, EE_CV_RANK_CD, now);
                 UnitBehaviorAdd(u, "EE_Rank_BansheeCloak", u, 1);
-                EE_HealUnit(u, 0.0, 100.0);
+                EE_HealUnit(u, 0.0, 120.0);
                 EE_FloatTag(u, "<c val=\"C084FC\">★ 超级隐形力场!</c>");
             }
         }
@@ -1543,7 +1659,7 @@ static void EE_ProcessEliteRankSkills(unit u) {
             }
         }
         if (rank >= 2 && (lastPulse <= 0.0 || now - lastPulse >= 8.0)) {
-            if (EE_FireEliteAutoStrike(u, 12.0, 3.2, 65.0, "<c val=\"FACC15\">★ 飓风导弹齐射!</c>")) {
+            if (EE_FireEliteAutoStrike(u, 12.0, 3.2, 70.0, "<c val=\"FACC15\">★ 飓风导弹齐射!</c>")) {
                 UnitSetCustomValue(u, EE_CV_RANK_PULSE, now);
             }
         }
@@ -1552,8 +1668,101 @@ static void EE_ProcessEliteRankSkills(unit u) {
             if (hpPct > 0.0 && hpPct <= 55.0 && (lastCd <= 0.0 || now - lastCd >= 24.0)) {
                 UnitSetCustomValue(u, EE_CV_RANK_CD, now);
                 UnitBehaviorAdd(u, "EE_Rank_PrideMatrix", u, 1);
-                EE_HealUnit(u, 0.0, 300.0);
-                EE_FloatTag(u, "<c val=\"38BDF8\">★ 防御矩阵 (300盾)!</c>");
+                EE_HealUnit(u, 0.0, 320.0);
+                EE_FloatTag(u, "<c val=\"38BDF8\">★ 皇家防御矩阵 (320盾)!</c>");
+            }
+        }
+    } else if (EE_IsKind(ut, "EE_BlackOpsMedic")) {
+        if (rank >= 2) {
+            allies = UnitGroup(null, c_playerAny, RegionCircle(UnitGetPosition(u), 7.0), UnitFilter(0, 0, (1 << c_targetFilterStructure) | (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+            n = UnitGroupCount(allies, c_unitCountAll);
+            i = 1;
+            while (i <= n) {
+                ally = UnitGroupUnit(allies, i);
+                if (ally != null && UnitIsAlive(ally)) {
+                    owner = UnitGetOwner(ally);
+                    if (owner == g_eePlayer || EE_IsAIAllyPlayer(owner)) {
+                        UnitBehaviorAdd(ally, "EE_Aura_BlackOpsTactical", u, 1);
+                    }
+                }
+                i += 1;
+            }
+        }
+        if (rank >= 3 && (lastPulse <= 0.0 || now - lastPulse >= 5.0)) {
+            UnitSetCustomValue(u, EE_CV_RANK_PULSE, now);
+            allies = UnitGroup(null, c_playerAny, RegionCircle(UnitGetPosition(u), 8.0), UnitFilter(0, 0, (1 << c_targetFilterStructure) | (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+            n = UnitGroupCount(allies, c_unitCountAll);
+            i = 1;
+            while (i <= n) {
+                ally = UnitGroupUnit(allies, i);
+                if (ally != null && UnitIsAlive(ally)) {
+                    owner = UnitGetOwner(ally);
+                    if (owner == g_eePlayer || EE_IsAIAllyPlayer(owner)) {
+                        EE_HealUnit(ally, 35.0, 35.0);
+                    }
+                }
+                i += 1;
+            }
+            EE_FloatTag(u, "<c val=\"34D399\">★ 战地纳米复苏!</c>");
+        }
+    } else if (EE_IsKind(ut, "EE_UmojanGorka")) {
+        if (rank >= 3) {
+            hpPct = UnitGetPropertyFixed(u, c_unitPropLifePercent, c_unitPropCurrent);
+            if (hpPct > 0.0 && hpPct <= 50.0 && (lastCd <= 0.0 || now - lastCd >= 18.0)) {
+                UnitSetCustomValue(u, EE_CV_RANK_CD, now);
+                UnitBehaviorAdd(u, "EE_Rank_GorkaShield", u, 1);
+                EE_HealUnit(u, 0.0, 140.0);
+                EE_FloatTag(u, "<c val=\"38BDF8\">★ 相位过载屏障!</c>");
+            }
+            if (lastPulse <= 0.0 || now - lastPulse >= 12.0) {
+                if (EE_FireEliteAutoStrike(u, 10.5, 2.5, 55.0, "<c val=\"38BDF8\">★ 尤摩扬能量炮!</c>")) {
+                    UnitSetCustomValue(u, EE_CV_RANK_PULSE, now);
+                }
+            }
+        }
+    } else if (EE_IsKind(ut, "EE_GehennaCruiser")) {
+        if (rank >= 1) {
+            allies = UnitGroup(null, c_playerAny, RegionCircle(UnitGetPosition(u), 9.0), UnitFilter(0, 0, (1 << c_targetFilterStructure) | (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+            n = UnitGroupCount(allies, c_unitCountAll);
+            i = 1;
+            while (i <= n) {
+                ally = UnitGroupUnit(allies, i);
+                if (ally != null && UnitIsAlive(ally)) {
+                    owner = UnitGetOwner(ally);
+                    if (owner == g_eePlayer || EE_IsAIAllyPlayer(owner)) {
+                        UnitBehaviorAdd(ally, "EE_Aura_GehennaFlagship", u, 1);
+                    }
+                }
+                i += 1;
+            }
+        }
+        if (rank >= 2 && (lastPulse <= 0.0 || now - lastPulse >= 7.0)) {
+            if (EE_FireEliteAutoStrike(u, 13.0, 3.5, 85.0, "<c val=\"FACC15\">★ 盖赫纳齐射!</c>")) {
+                UnitSetCustomValue(u, EE_CV_RANK_PULSE, now);
+            }
+        }
+        if (rank >= 3) {
+            hpPct = UnitGetPropertyFixed(u, c_unitPropLifePercent, c_unitPropCurrent);
+            if (hpPct > 0.0 && hpPct <= 55.0 && (lastCd <= 0.0 || now - lastCd >= 22.0)) {
+                UnitSetCustomValue(u, EE_CV_RANK_CD, now);
+                UnitBehaviorAdd(u, "EE_Rank_GehennaBarrier", u, 1);
+                EE_HealUnit(u, 0.0, 350.0);
+                EE_FloatTag(u, "<c val=\"38BDF8\">★ 量子堡垒 (350盾)!</c>");
+            }
+        }
+    } else if (EE_IsKind(ut, "EE_RoyalWarhound")) {
+        if (rank >= 3) {
+            hpPct = UnitGetPropertyFixed(u, c_unitPropLifePercent, c_unitPropCurrent);
+            if (hpPct > 0.0 && hpPct <= 50.0 && (lastCd <= 0.0 || now - lastCd >= 18.0)) {
+                UnitSetCustomValue(u, EE_CV_RANK_CD, now);
+                UnitBehaviorAdd(u, "EE_Rank_WarhoundShield", u, 1);
+                EE_HealUnit(u, 0.0, 160.0);
+                EE_FloatTag(u, "<c val=\"38BDF8\">★ 核爆过载护盾!</c>");
+            }
+            if (lastPulse <= 0.0 || now - lastPulse >= 10.0) {
+                if (EE_FireEliteAutoStrike(u, 11.0, 2.8, 70.0, "<c val=\"FACC15\">★ 干戈磁轨齐射!</c>")) {
+                    UnitSetCustomValue(u, EE_CV_RANK_PULSE, now);
+                }
             }
         }
     }
@@ -1582,6 +1791,9 @@ static void EE_CheckVeteranPromotion(unit u) {
 
     UnitSetCustomValue(u, EE_CV_VET_TIER, IntToFixed(rank));
     EE_ApplyRankSkills(u, rank);
+    EE_SyncUnitRankStatus(u, level);
+    libNtve_gf_AttachModelToUnit(u, "EE_RankUpFX", "Ref_Origin");
+    SoundPlayOnUnit(SoundLink("Terran_UpgradeComplete", -1), PlayerGroupSingle(g_eePlayer), u, 0.0, 85.0, 0.0);
     notice = EE_RankSkillNotice(UnitGetType(u), rank);
 
     if (rank == 1) {
@@ -1652,6 +1864,8 @@ static void EE_ProcessEliteUnit(unit u) {
         if (initXP > 0) {
             UnitXPAddXP(u, "EE_Veterancy", IntToFixed(initXP));
             EE_CheckVeteranPromotion(u);
+        } else {
+            EE_SyncUnitRankStatus(u, 1);
         }
     } else if (initXP > 0) {
         curXP = UnitXPGetCurrentXP(u, "EE_Veterancy");
@@ -1702,7 +1916,22 @@ static void EE_ProcessEliteUnit(unit u) {
         if (EE_HasBit(g_eePerkMaskA, EE_TM_BC_YAMATO)) { EE_EnsureBuff(u, "EE_T_BC_Yamato"); }
         if (EE_HasBit(g_eePerkMaskA, EE_TM_BC_AEGIS)) { EE_EnsureBuff(u, "EE_T_BC_Aegis"); grantedShield = true; }
         if (EE_HasBit(g_eePerkMaskA, EE_TM_BC_FLAGSHIP)) { EE_EnsureBuff(u, "EE_T_BC_Flagship"); }
-    } else if (EE_IsKind(rawType, "EE_TerranCommander")) {
+    } else if (EE_IsKind(rawType, "EE_BlackOpsMedic")) {
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_BLACKOPS_STIM)) { EE_EnsureBuff(u, "EE_T_BlackOps_Stim"); }
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_BLACKOPS_AEGIS)) { EE_EnsureBuff(u, "EE_T_BlackOps_Aegis"); grantedShield = true; }
+    } else if (EE_IsKind(rawType, "EE_UmojanGorka")) {
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_GORKA_OVERDRIVE)) { EE_EnsureBuff(u, "EE_T_Gorka_Overdrive"); }
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_GORKA_SHIELD)) { EE_EnsureBuff(u, "EE_T_Gorka_PhaseShield"); grantedShield = true; }
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_GORKA_RAILGUN)) { EE_EnsureBuff(u, "EE_T_Gorka_Railgun"); }
+    } else if (EE_IsKind(rawType, "EE_GehennaCruiser")) {
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_GEHENNA_HULL)) { EE_EnsureBuff(u, "EE_T_Gehenna_Hull"); }
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_GEHENNA_PLASMA)) { EE_EnsureBuff(u, "EE_T_Gehenna_Plasma"); }
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_GEHENNA_AEGIS)) { EE_EnsureBuff(u, "EE_T_Gehenna_Aegis"); grantedShield = true; }
+    } else if (EE_IsKind(rawType, "EE_RoyalWarhound")) {
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_WARHOUND_CANNON)) { EE_EnsureBuff(u, "EE_T_Warhound_Cannon"); }
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_WARHOUND_PLATING)) { EE_EnsureBuff(u, "EE_T_Warhound_Plating"); }
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_WARHOUND_HAYWIRE)) { EE_EnsureBuff(u, "EE_T_Warhound_Haywire"); }
+    } else if (EE_IsHeroUnitType(rawType)) {
         EE_ApplyHeroUpgrades(u);
     }
 
@@ -3642,6 +3871,7 @@ static void EE_SaveReportBank() {
     BankValueSetFromInt(g_eeReportBank, "Mission", "SupplyCap", EE_EffectiveSupplyCap());
     BankValueSetFromInt(g_eeReportBank, "Mission", "ElapsedSec", FixedToInt(GameGetMissionTime()));
     BankValueSetFromInt(g_eeReportBank, "Mission", "MissionOutcome", g_eeMissionOutcome);
+    BankValueSetFromInt(g_eeReportBank, "Mission", "BonusObjectives", g_eeBonusObjectivesCompleted);
     BankSave(g_eeReportBank);
 }
 
@@ -3663,6 +3893,7 @@ void EE_RecordMissionOutcome(int outcomeCode) {
 void EE_ObjectiveSetState(int obj, int state) {
     string key;
     string doneKey;
+    bool wasPrimary;
     if (obj == c_invalidObjectiveId) {
         return;
     }
@@ -3672,10 +3903,15 @@ void EE_ObjectiveSetState(int obj, int state) {
         doneKey = "EE_ObjDone_" + IntToString(obj);
         if (!DataTableValueExists(true, doneKey)) {
             DataTableSetInt(true, doneKey, 1);
+            wasPrimary = ObjectiveGetPrimary(obj);
             ObjectiveSetName(obj, ObjectiveGetName(obj) + StringToText(" [已完成]"));
+            if (!wasPrimary) {
+                g_eeBonusObjectivesCompleted += 1;
+                UIDisplayMessage(PlayerGroupSingle(g_eePlayer), c_messageAreaSubtitle,
+                    StringToText("<c val=\"FACC15\">[支线任务完成]</c> 战后结算额外奖励 +60 远征军费！（已累计完成 " + IntToString(g_eeBonusObjectivesCompleted) + " 项支线）"));
+                EE_SaveReportBank();
+            }
         }
-        ObjectiveSetPrimary(obj, false);
-        return;
     }
     ObjectiveSetState(obj, state);
 }
@@ -3688,7 +3924,10 @@ static void EE_EnsureHeroCommander() {
     unit candidate;
     point spawnAnchor;
     point spawnPt;
+    point oldPos;
+    fixed oldFacing;
     unitgroup created;
+    string desiredType;
     int i;
     int n;
 
@@ -3696,12 +3935,30 @@ static void EE_EnsureHeroCommander() {
         return;
     }
 
+    desiredType = EE_HeroUnitType();
     if (g_eeHero != null && UnitIsAlive(g_eeHero)) {
-        EE_ApplyHeroUpgrades(g_eeHero);
+        if (!EE_IsKind(UnitGetType(g_eeHero), desiredType)) {
+            oldPos = UnitGetPosition(g_eeHero);
+            oldFacing = UnitGetFacing(g_eeHero);
+            UnitRemove(g_eeHero);
+            created = UnitCreate(1, desiredType, c_unitCreateIgnorePlacement, g_eePlayer, oldPos, oldFacing);
+            g_eeHero = UnitGroupUnit(created, 1);
+            if (g_eeHero != null) {
+                EE_EnsureBuff(g_eeHero, "EE_Veterancy");
+                UnitSetCustomValue(g_eeHero, EE_CV_UNIT_INIT, 1.0);
+                if (g_eeStartVetXP > 0) {
+                    UnitXPAddXP(g_eeHero, "EE_Veterancy", IntToFixed(g_eeStartVetXP));
+                }
+                EE_ApplyHeroUpgrades(g_eeHero);
+                EE_FloatTag(g_eeHero, "<c val=\"38BDF8\">★ 切换为 " + EE_HeroDisplayName() + " Lv." + IntToString(EE_HeroLevel()) + "!</c>");
+            }
+        } else {
+            EE_ApplyHeroUpgrades(g_eeHero);
+        }
         return;
     }
 
-    existing = UnitGroup("EE_TerranCommander", g_eePlayer, RegionEntireMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    existing = UnitGroup(desiredType, g_eePlayer, RegionEntireMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
     n = UnitGroupCount(existing, c_unitCountAll);
     i = 1;
     while (i <= n) {
@@ -3733,7 +3990,7 @@ static void EE_EnsureHeroCommander() {
     }
 
     spawnPt = EE_FindPassableSpot(spawnAnchor, 3.5);
-    created = UnitCreate(1, "EE_TerranCommander", 0, g_eePlayer, spawnPt, 270.0);
+    created = UnitCreate(1, desiredType, 0, g_eePlayer, spawnPt, 270.0);
     g_eeHero = UnitGroupUnit(created, 1);
     if (g_eeHero != null) {
         EE_EnsureBuff(g_eeHero, "EE_Veterancy");
@@ -3743,9 +4000,9 @@ static void EE_EnsureHeroCommander() {
         }
         EE_ApplyHeroUpgrades(g_eeHero);
         MinimapPing(PlayerGroupSingle(g_eePlayer), UnitGetPosition(g_eeHero), 4.5, Color(20.0, 80.0, 100.0));
-        EE_FloatTag(g_eeHero, "<c val=\"38BDF8\">★ 克哈远征指挥官 Lv." + IntToString(EE_HeroLevel()) + " 空降部署!</c>");
+        EE_FloatTag(g_eeHero, "<c val=\"38BDF8\">★ " + EE_HeroDisplayName() + " Lv." + IntToString(EE_HeroLevel()) + " 空降部署!</c>");
         UIDisplayMessage(PlayerGroupSingle(g_eePlayer), c_messageAreaSubtitle,
-            StringToText("<c val=\"38BDF8\">[远征英雄]</c> 克哈远征指挥官（Lv." + IntToString(EE_HeroLevel()) + "）已抵达战区！"));
+            StringToText("<c val=\"38BDF8\">[远征英雄]</c> " + EE_HeroDisplayName() + "（Lv." + IntToString(EE_HeroLevel()) + "）已抵达战区！"));
     }
 }
 
@@ -3949,6 +4206,16 @@ static void EE_RunHeroSkills() {
             if (dropPt == null) { dropPt = hPos; }
             UnitCreate(1, "MULE", 0, g_eePlayer, EE_FindPassableSpot(dropPt, 3.0), 270.0);
             EE_FloatTag(g_eeHero, "<c val=\"FACC15\">🤖 战争机器：+120矿/+60气 + 矿螺!</c>");
+        }
+    }
+
+    if (EE_IsKind(UnitGetType(g_eeHero), "EE_HeroHybrid")) {
+        cd = EE_HeroCooldownScale(12);
+        if (g_eeTickCount >= cd && (g_eeLastHeroHybridWaveTick == 0 || g_eeTickCount - g_eeLastHeroHybridWaveTick >= cd)) {
+            if (EE_FireEliteAutoStrike(g_eeHero, 6.5, 4.5, 75.0 + IntToFixed(EE_HeroEffectiveLevel()) * 10.0, "<c val=\"C084FC\">⚡ 混元体灵能重力震荡!</c>")) {
+                g_eeLastHeroHybridWaveTick = g_eeTickCount;
+                EE_HealUnit(g_eeHero, 0.0, 60.0);
+            }
         }
     }
 
@@ -4189,7 +4456,7 @@ bool EE_OnUnitDied_Func(bool testConds, bool runActions) {
 
     // 玩家单位阵亡逻辑
     if (UnitGetOwner(deadUnit) == g_eePlayer) {
-        if (EE_IsKind(deadType, "EE_TerranCommander")) {
+        if (EE_IsHeroUnitType(deadType)) {
             g_eePlayerLosses += 1;
             g_eeHero = null;
             if (EE_HeroTierPick(3) == 3) {
@@ -4198,10 +4465,14 @@ bool EE_OnUnitDied_Func(bool testConds, bool runActions) {
                 g_eeHeroReviveTimer = 60;
             }
             UIDisplayMessage(PlayerGroupSingle(g_eePlayer), c_messageAreaSubtitle,
-                StringToText("<c val=\"F87171\">[远征英雄重创撤离]</c> 克哈远征指挥官将在 " + IntToString(g_eeHeroReviveTimer) + " 秒后在基地旁重新空降复活！"));
+                StringToText("<c val=\"F87171\">[远征英雄重创撤离]</c> " + EE_HeroDisplayName() + " 将在 " + IntToString(g_eeHeroReviveTimer) + " 秒后在基地旁重新空降复活！"));
         } else if (EE_IsEliteUnitType(deadType)) {
             g_eePlayerLosses += 1;
             tier = FixedToInt(UnitGetCustomValue(deadUnit, EE_CV_VET_TIER));
+            if (EE_IsKind(deadType, "EE_RoyalWarhound") && tier >= 3) {
+                EE_DealSplashDamage(deadUnit, pos, 4.0, 140.0);
+                EE_FloatTag(deadUnit, "<c val=\"F97316\">★ 核爆过载引爆!</c>");
+            }
             if (EE_HasBit(g_eeRelicMask, EE_REL_ACE_REVIVE) && !g_eeAceReviveUsed && tier >= 2) {
                 g_eeAceReviveUsed = true;
                 revPt = EE_FindPassableSpot(EE_FindBaseAnchor(), 4.5);
@@ -4478,8 +4749,8 @@ bool EE_OnUnitDied_Func(bool testConds, bool runActions) {
         if (EE_HasBit(g_eePerkMaskA, EE_TM_MARINE_STIM)) { EE_HealUnit(killer, 12.0, 0.0); }
         if (EE_HasBit(g_eePerkMaskA, EE_TM_MARINE_GAUSS)) { EE_DealSplashDamage(killer, pos, 2.0, 12.0); }
         if (rk >= 2) {
-            EE_DealSplashDamage(killer, pos, 1.8, 18.0);
-            EE_HealUnit(killer, 10.0, 0.0);
+            EE_DealSplashDamage(killer, pos, 1.8, 20.0);
+            EE_HealUnit(killer, 12.0, 0.0);
         }
         if (rk >= 3) {
             UnitBehaviorAdd(killer, "EE_KillFrenzy", killer, 1);
@@ -4495,36 +4766,55 @@ bool EE_OnUnitDied_Func(bool testConds, bool runActions) {
             UnitBehaviorAdd(killer, "EE_KillFrenzy", killer, 1);
         }
         if (rk >= 2) {
-            EE_DealSplashDamage(killer, pos, 2.4, 28.0);
+            EE_DealSplashDamage(killer, pos, 2.4, 30.0);
             EE_HealUnit(killer, 25.0, 0.0);
         }
     } else if (EE_IsKind(killerType, "SiegeBreaker") || EE_IsKind(killerType, "SiegeBreakerSieged")) {
         if (rk >= 2) {
-            EE_DealSplashDamage(killer, pos, 2.8, 35.0);
+            EE_DealSplashDamage(killer, pos, 2.8, 38.0);
         }
     } else if (EE_IsKind(killerType, "SpartanCompany")) {
         if (EE_HasBit(g_eePerkMaskA, EE_TM_GOLIATH_FRENZY)) { UnitBehaviorAdd(killer, "EE_KillFrenzy", killer, 1); }
         if (rk >= 3) {
-            EE_DealSplashDamage(killer, pos, 2.4, 30.0);
+            EE_DealSplashDamage(killer, pos, 2.5, 35.0);
             UnitBehaviorAdd(killer, "EE_KillFrenzy", killer, 1);
         }
     } else if (EE_IsKind(killerType, "HelsAngelFighter") || EE_IsKind(killerType, "HelsAngelAssault")) {
         if (EE_HasBit(g_eePerkMaskA, EE_TM_VIKING_SALVO)) { EE_HealUnit(killer, 22.0, 0.0); }
         if (rk >= 2) {
-            EE_DealSplashDamage(killer, pos, 2.6, 32.0);
+            EE_DealSplashDamage(killer, pos, 2.6, 35.0);
             EE_HealUnit(killer, 25.0, 0.0);
         }
     } else if (EE_IsKind(killerType, "DuskWing")) {
         if (EE_HasBit(g_eePerkMaskA, EE_TM_BANSHEE_SHOCK)) { EE_DealSplashDamage(killer, pos, 2.2, 22.0); }
         if (rk >= 2) {
-            EE_DealSplashDamage(killer, pos, 2.6, 36.0);
+            EE_DealSplashDamage(killer, pos, 2.6, 38.0);
         }
         if (rk >= 3) {
             EE_HealUnit(killer, 35.0, 0.0);
         }
     } else if (EE_IsKind(killerType, "DukesRevenge")) {
         if (EE_HasBit(g_eePerkMaskA, EE_TM_BC_FLAGSHIP)) { EE_HealUnit(killer, 45.0, 45.0); }
-    } else if (EE_IsKind(killerType, "EE_TerranCommander")) {
+    } else if (EE_IsKind(killerType, "EE_BlackOpsMedic")) {
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_BLACKOPS_STIM)) { EE_HealUnit(killer, 15.0, 0.0); }
+    } else if (EE_IsKind(killerType, "EE_UmojanGorka")) {
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_GORKA_RAILGUN)) { EE_DealSplashDamage(killer, pos, 2.2, 24.0); }
+        if (rk >= 2) { EE_DealSplashDamage(killer, pos, 2.4, 30.0); }
+    } else if (EE_IsKind(killerType, "EE_GehennaCruiser")) {
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_GEHENNA_PLASMA)) {
+            EE_DealSplashDamage(killer, pos, 2.8, 35.0);
+            EE_HealUnit(killer, 0.0, 40.0);
+        }
+    } else if (EE_IsKind(killerType, "EE_RoyalWarhound")) {
+        if (EE_HasBit(g_eePerkMaskB, EE_TM_WARHOUND_HAYWIRE)) { EE_DealSplashDamage(killer, pos, 2.4, 24.0); }
+        if (rk >= 2) {
+            EE_DealSplashDamage(killer, pos, 2.6, 35.0);
+            EE_HealUnit(killer, 25.0, 0.0);
+        }
+    } else if (EE_IsHeroUnitType(killerType)) {
+        if (EE_IsKind(killerType, "EE_HeroHybrid")) {
+            EE_HealUnit(killer, 35.0, 35.0);
+        }
         if (EE_HeroTierPick(1) == 1) {
             EE_DealSplashDamage(killer, pos, 2.2, 30.0);
         } else if (EE_HeroTierPick(1) == 2) {
@@ -4633,6 +4923,9 @@ bool EE_OnTick_Func(bool testConds, bool runActions) {
                     }
                 }
                 if (EE_IsKind(ut, "EE_RoyalMedic")) {
+                    EE_ProcessRoyalMedicAuras(u);
+                }
+                if (EE_IsKind(ut, "EE_BlackOpsMedic") && EE_HasBit(g_eePerkMaskB, EE_TM_BLACKOPS_AURA)) {
                     EE_ProcessRoyalMedicAuras(u);
                 }
                 if (EE_HasBit(g_eePerkMaskB, EE_DOC_ACE_AURA) && FixedToInt(UnitGetCustomValue(u, EE_CV_VET_TIER)) >= 3) {

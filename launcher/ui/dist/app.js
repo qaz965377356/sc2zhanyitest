@@ -1550,7 +1550,13 @@ function renderHero() {
   const heroCfg = catalog.hero;
   if (!heroCfg) return;
   const run = profile.run || {};
-  const hero = run.hero || { level: 1, tiers: {} };
+  const hero = run.hero || { archetype: "raynor_ultimate", level: 1, tiers: {} };
+  const archetypes = heroCfg.archetypes || [];
+  const activeArchId = hero.archetype || archetypes[0]?.id || "raynor_ultimate";
+  const activeArch = archetypes.find(a => a.id === activeArchId) || archetypes[0] || {
+    id: "raynor_ultimate", icon: "🎖", name: heroCfg.name, subtitle: heroCfg.subtitle,
+    baseLife: 450, baseShield: 100, baseArmor: 2,
+  };
   const lv = Number(hero.level || 1);
   const maxLv = Number(heroCfg.maxLevel || 10);
   const hasCrown = (run.relics || []).includes("relic_hero_crown");
@@ -1560,9 +1566,9 @@ function renderHero() {
   const armorBonus = lv >= 9 ? 2 : (lv >= 5 ? 1 : 0);
   const t1Pick = hero.tiers?.["1"] || "";
   const extraHp = (profile.equippedPerks || []).includes("doc_hero_banner") ? 150 : 0;
-  const estLife = 450 + statStacks * 50 + extraHp;
-  const estShield = 100 + statStacks * 20 + (lv >= 3 && t1Pick === "h_t1_aegis" ? 120 : 0);
-  const estArmor = 2 + armorBonus + (lv >= 3 && t1Pick === "h_t1_aegis" ? 1 : 0);
+  const estLife = Number(activeArch.baseLife || 450) + statStacks * 50 + extraHp;
+  const estShield = Number(activeArch.baseShield || 100) + statStacks * 20 + (lv >= 3 && t1Pick === "h_t1_aegis" ? 120 : 0);
+  const estArmor = Number(activeArch.baseArmor || 2) + armorBonus + (lv >= 3 && t1Pick === "h_t1_aegis" ? 1 : 0) + (activeArch.id === "hybrid_behemoth" ? 1 : 0);
   const estDmgPct = statStacks * 6;
   const estAsPct = statStacks * 3;
   const upgCost = Number(profile.heroUpgradeCost || 0);
@@ -1576,16 +1582,33 @@ function renderHero() {
   if ((profile.equippedPerks || []).includes("doc_hero_banner")) synergyBadges.push(`<span class="mini-pill green">🚩 战法·旗帜共鸣</span>`);
   if ((profile.equippedPerks || []).includes("doc_hero_drop")) synergyBadges.push(`<span class="mini-pill cyan">🪂 战法·前线空降信标</span>`);
 
+  const archCardsHtml = archetypes.length ? `
+    <div class="hero-archetype-grid" style="width:100%">
+      ${archetypes.map(a => {
+        const isCur = a.id === activeArch.id;
+        return `
+          <button class="hero-arch-card ${isCur ? "selected" : ""}" data-arch-id="${a.id}" type="button">
+            <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+              <span style="font-size:18px">${a.icon} <strong>${a.name}</strong></span>
+              <span class="mini-pill ${isCur ? "gold" : "cyan"}">${isCur ? "✓ 当前出战" : "点击切换"}</span>
+            </div>
+            <div class="muted" style="font-size:12px">${a.subtitle}</div>
+            <div style="font-size:12px;color:#cbd5e1">${a.desc}</div>
+          </button>`;
+      }).join("")}
+    </div>` : "";
+
   $("heroOverviewCard").innerHTML = `
+    ${archCardsHtml}
     <div class="hero-info-col">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span style="font-size:28px">🎖</span>
+        <span style="font-size:28px">${activeArch.icon || "🎖"}</span>
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <h2 style="margin:0;font-size:20px;color:var(--cyan)">${heroCfg.name}</h2>
+            <h2 style="margin:0;font-size:20px;color:var(--cyan)">${activeArch.name}</h2>
             <span class="hero-lv-badge">Lv.${lv} / ${maxLv}${hasCrown ? ` (等效 Lv.${effLv})` : ""}</span>
           </div>
-          <div class="muted">${heroCfg.subtitle}</div>
+          <div class="muted">${activeArch.subtitle || heroCfg.subtitle}</div>
         </div>
       </div>
       <div class="hero-stats-grid">
@@ -1609,6 +1632,17 @@ function renderHero() {
       </button>
     </div>
   `;
+  $("heroOverviewCard").querySelectorAll("button[data-arch-id]").forEach(btn => {
+    btn.onclick = async () => {
+      const aid = btn.getAttribute("data-arch-id");
+      if (!aid || aid === activeArch.id) return;
+      try {
+        const res = await apiPost("/api/hero/archetype", { archetypeId: aid });
+        showToast(res.message);
+        await refresh();
+      } catch (e) { showToast(e.message, true); }
+    };
+  });
   const upgBtn = $("btnUpgradeHero");
   if (upgBtn && !maxed) {
     upgBtn.onclick = async () => {

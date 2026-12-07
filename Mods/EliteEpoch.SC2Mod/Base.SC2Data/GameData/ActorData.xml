@@ -33,6 +33,7 @@
         <BuildModel value="EE_RoyalMedic"/>
         <PlacementModel value="EE_RoyalMedic"/>
         <PortraitModel value="MedicPortrait"/>
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Medic"/>
         <On Terms="Abil.heal.SourceChannelStart" Send="$Spell PlayForever"/>
         <On Terms="Abil.heal.SourceChannelStop" Send="AnimClear Spell"/>
         <Macros value="UnloadDropAnim"/>
@@ -119,36 +120,202 @@
 
     <!-- 同步 8 个皇家精锐兵种头像与图标（纯差量覆盖现有暴雪 CActorUnit，无 parent 属性） -->
     <CActorUnit id="KelmorianMiner">
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Marine"/>
         <PortraitModel value="EE_KorhalMarinePortrait"/>
         <UnitIcon value="Assets\Textures\btn-unit-terran-SoKmarine.dds"/>
         <HeroIcon value="Assets\Textures\btn-unit-terran-SoKmarine.dds"/>
     </CActorUnit>
     <CActorUnit id="HammerSecurity">
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Marauder"/>
         <UnitIcon value="Assets\Textures\btn-unit-terran-maraudermengsk.dds"/>
         <HeroIcon value="Assets\Textures\btn-unit-terran-maraudermengsk.dds"/>
     </CActorUnit>
     <CActorUnit id="DevilDog">
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Marauder"/>
         <UnitIcon value="Assets\Textures\BTN_Incinerator.dds"/>
         <HeroIcon value="Assets\Textures\BTN_Incinerator.dds"/>
     </CActorUnit>
     <CActorUnit id="SiegeBreaker">
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_SiegeTank"/>
         <UnitIcon value="Assets\Textures\btn-unit-terran-siegetankmengsk.dds"/>
         <HeroIcon value="Assets\Textures\btn-unit-terran-siegetankmengsk.dds"/>
     </CActorUnit>
     <CActorUnit id="SpartanCompany">
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Goliath"/>
         <UnitIcon value="Assets\Textures\btn-unit-terran-goliath-mengsk-coop.dds"/>
         <HeroIcon value="Assets\Textures\btn-unit-terran-goliath-mengsk-coop.dds"/>
     </CActorUnit>
     <CActorUnit id="WreckingCrewFighter">
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Viking"/>
         <UnitIcon value="Assets\Textures\btn-unit-terran-vikingmengskfighter.dds"/>
         <HeroIcon value="Assets\Textures\btn-unit-terran-vikingmengskfighter.dds"/>
     </CActorUnit>
     <CActorUnit id="DuskWingBanshee">
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Banshee"/>
         <UnitIcon value="Assets\Textures\btn-unit-terran-banshee-mengsk.dds"/>
         <HeroIcon value="Assets\Textures\btn-unit-terran-banshee-mengsk.dds"/>
     </CActorUnit>
     <CActorUnit id="DukesRevenge">
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Battlecruiser"/>
         <UnitIcon value="Assets\Textures\btn-unit-terran-battlecruisermengsk.dds"/>
         <HeroIcon value="Assets\Textures\btn-unit-terran-battlecruisermengsk.dds"/>
+    </CActorUnit>
+
+    <!-- 第二可选英雄 + 4 个新增精锐 CActorUnit（仅继承 GenericUnitStandard） -->
+    <CActorUnit id="EE_HeroHybrid" parent="GenericUnitStandard" unitName="EE_HeroHybrid">
+        <Model value="EE_HeroHybrid"/>
+        <BuildModel value="EE_HeroHybrid"/>
+        <PlacementModel value="EE_HeroHybrid"/>
+        <PortraitModel value="ArchonPortrait"/>
+        <DeathArray index="Normal" ModelLink="ArchonDeath" SoundLink="Archon_Explode"/>
+        <WalkAnimMoveSpeed value="2.6"/>
+        <BarWidth value="90"/>
+        <BarOffset value="110"/>
+        <NameOffset value="110"/>
+        <UnitIcon value="Assets\Textures\btn-unit-protoss-archon-dark.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-protoss-archon-dark.dds"/>
+        <GroupIcon>
+            <Image value="Assets\Textures\wireframe-zerg-hybridbehemoth.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image value="Assets\Textures\wireframe-zerg-hybridbehemoth.dds"/>
+        </Wireframe>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel0.dds"/>
+        <SoundArray index="Birth" value="Archon_Birth"/>
+        <SoundArray index="Ready" value="Archon_Ready"/>
+        <SoundArray index="Help" value="Archon_Help"/>
+        <SoundArray index="What" value="Archon_What"/>
+        <SoundArray index="Yes" value="Archon_Yes"/>
+        <SoundArray index="Attack" value="Archon_Attack"/>
+        <SoundArray index="Pissed" value="Archon_Pissed"/>
+        <Aliases value="_UnitLarge"/>
+    </CActorUnit>
+
+    <CActorUnit id="EE_BlackOpsMedic" parent="GenericUnitStandard" unitName="EE_BlackOpsMedic">
+        <Model value="EE_BlackOpsMedic"/>
+        <BuildModel value="EE_BlackOpsMedic"/>
+        <PlacementModel value="EE_BlackOpsMedic"/>
+        <PortraitModel value="MedicPortrait"/>
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Medic"/>
+        <On Terms="Abil.heal.SourceChannelStart" Send="$Spell PlayForever"/>
+        <On Terms="Abil.heal.SourceChannelStop" Send="AnimClear Spell"/>
+        <Macros value="UnloadDropAnim"/>
+        <DeathArray index="Normal" ModelLink="MedicDeath" SoundLink="Medic_Explode"/>
+        <DeathArray index="Blast" ModelLink="MedicDeath"/>
+        <WalkAnimMoveSpeed value="2.5"/>
+        <BarWidth value="42"/>
+        <BarOffset value="28"/>
+        <UnitIcon value="Assets\Textures\btn-unit-terran-medickillsquad.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-medickillsquad.dds"/>
+        <GroupIcon>
+            <Image value="Assets\Textures\wireframe-terran-medic-mercenary.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image value="Assets\Textures\wireframe-terran-medic-mercenary.dds"/>
+        </Wireframe>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel0.dds"/>
+        <SoundArray index="Birth" value="Medic_Birth"/>
+        <SoundArray index="Ready" value="Medic_Ready"/>
+        <SoundArray index="Help" value="Medic_Help"/>
+        <SoundArray index="What" value="Medic_What"/>
+        <SoundArray index="Yes" value="Medic_Yes"/>
+        <SoundArray index="Attack" value="Medic_Attack"/>
+        <SoundArray index="Pissed" value="Medic_Pissed"/>
+        <SoundArray index="Movement" value="Medic_Movement"/>
+        <SoundArray index="Turning" value="Medic_Turning"/>
+        <Aliases value="_UnitSmall"/>
+    </CActorUnit>
+
+    <CActorUnit id="EE_UmojanGorka" parent="GenericUnitStandard" unitName="EE_UmojanGorka">
+        <Model value="EE_UmojanGorka"/>
+        <BuildModel value="EE_UmojanGorka"/>
+        <PlacementModel value="EE_UmojanGorka"/>
+        <PortraitModel value="GoliathPortrait"/>
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Goliath"/>
+        <DeathArray index="Normal" ModelLink="GoliathDeath" SoundLink="Goliath_Explode"/>
+        <WalkAnimMoveSpeed value="2.6"/>
+        <BarWidth value="68"/>
+        <BarOffset value="60"/>
+        <UnitIcon value="Assets\Buttons\btn-unit-terran-goliath-umojan.dds"/>
+        <HeroIcon value="Assets\Buttons\btn-unit-terran-goliath-umojan.dds"/>
+        <GroupIcon>
+            <Image value="Assets\Buttons\wireframe-terran-goliath-umojan.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image value="Assets\Buttons\wireframe-terran-goliath-umojan.dds"/>
+        </Wireframe>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-vehicleplatinglevel0.dds"/>
+        <SoundArray index="Birth" value="Goliath_Birth"/>
+        <SoundArray index="Ready" value="Goliath_Ready"/>
+        <SoundArray index="Help" value="Goliath_Help"/>
+        <SoundArray index="What" value="Goliath_What"/>
+        <SoundArray index="Yes" value="Goliath_Yes"/>
+        <SoundArray index="Attack" value="Goliath_Attack"/>
+        <SoundArray index="Pissed" value="Goliath_Pissed"/>
+        <SoundArray index="Movement" value="Goliath_Movement"/>
+        <SoundArray index="Turning" value="Goliath_Turning"/>
+        <Aliases value="_UnitMedium"/>
+    </CActorUnit>
+
+    <CActorUnit id="EE_GehennaCruiser" parent="GenericUnitStandard" unitName="EE_GehennaCruiser">
+        <Model value="EE_GehennaCruiser"/>
+        <BuildModel value="EE_GehennaCruiser"/>
+        <PlacementModel value="EE_GehennaCruiser"/>
+        <PortraitModel value="BattlecruiserPortrait"/>
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Battlecruiser"/>
+        <DeathArray index="Normal" ModelLink="BattlecruiserDeath" SoundLink="Battlecruiser_Explode"/>
+        <WalkAnimMoveSpeed value="1.95"/>
+        <BarWidth value="135"/>
+        <BarOffset value="95"/>
+        <UnitIcon value="Assets\Textures\btn-unit-terran-battlecruiserloki.dds"/>
+        <HeroIcon value="Assets\Textures\btn-unit-terran-battlecruiserloki.dds"/>
+        <GroupIcon>
+            <Image value="Assets\Textures\wireframe-terran-battlecruiserhyperion.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image value="Assets\Textures\wireframe-terran-battlecruiserhyperion.dds"/>
+        </Wireframe>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-shipplatinglevel0.dds"/>
+        <SoundArray index="Birth" value="Battlecruiser_Birth"/>
+        <SoundArray index="Ready" value="Battlecruiser_Ready"/>
+        <SoundArray index="Help" value="Battlecruiser_Help"/>
+        <SoundArray index="What" value="Battlecruiser_What"/>
+        <SoundArray index="Yes" value="Battlecruiser_Yes"/>
+        <SoundArray index="Attack" value="Battlecruiser_Attack"/>
+        <SoundArray index="Pissed" value="Battlecruiser_Pissed"/>
+        <SoundArray index="Movement" value="Battlecruiser_Movement"/>
+        <SoundArray index="Turning" value="Battlecruiser_Turning"/>
+        <Aliases value="_UnitHuge"/>
+    </CActorUnit>
+
+    <CActorUnit id="EE_RoyalWarhound" parent="GenericUnitStandard" unitName="EE_RoyalWarhound">
+        <Model value="EE_RoyalWarhound"/>
+        <BuildModel value="EE_RoyalWarhound"/>
+        <PlacementModel value="EE_RoyalWarhound"/>
+        <PortraitModel value="ThorPortrait"/>
+        <CustomUnitStatusFrame value="EE_UnitStatus_Rank/EE_Status_Warhound"/>
+        <DeathArray index="Normal" ModelLink="ThorDeath" SoundLink="Thor_Explode"/>
+        <WalkAnimMoveSpeed value="2.6"/>
+        <BarWidth value="75"/>
+        <BarOffset value="65"/>
+        <UnitIcon value="Assets\Buttons\btn-ability-mengsk-royalwarhound.dds"/>
+        <HeroIcon value="Assets\Buttons\btn-ability-mengsk-royalwarhound.dds"/>
+        <GroupIcon>
+            <Image value="Assets\Textures\wireframe-terran-warhound.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image value="Assets\Textures\wireframe-terran-warhound.dds"/>
+        </Wireframe>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-vehicleplatinglevel0.dds"/>
+        <SoundArray index="Birth" value="Thor_Birth"/>
+        <SoundArray index="Ready" value="Thor_Ready"/>
+        <SoundArray index="Help" value="Thor_Help"/>
+        <SoundArray index="What" value="Thor_What"/>
+        <SoundArray index="Yes" value="Thor_Yes"/>
+        <SoundArray index="Attack" value="Thor_Attack"/>
+        <SoundArray index="Pissed" value="Thor_Pissed"/>
+        <SoundArray index="Movement" value="Thor_Movement"/>
+        <SoundArray index="Turning" value="Thor_Turning"/>
+        <Aliases value="_UnitLarge"/>
     </CActorUnit>
 </Catalog>

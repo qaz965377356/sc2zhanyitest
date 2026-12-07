@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CRequirementCountBehavior id="EE_CountVet">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="EE_Veterancy" State="CompleteOnlyAtUnit"/>
+    </CRequirementCountBehavior>
+    <CRequirementGTE id="EE_GTE_Rank1">
+        <Tooltip value="RequirementNode/Tooltip/EE_GTE_Rank1"/>
+        <OperandArray index="0" value="EE_CountVet"/>
+        <OperandArray index="1" value="2"/>
+    </CRequirementGTE>
+    <CRequirementGTE id="EE_GTE_Rank2">
+        <Tooltip value="RequirementNode/Tooltip/EE_GTE_Rank2"/>
+        <OperandArray index="0" value="EE_CountVet"/>
+        <OperandArray index="1" value="3"/>
+    </CRequirementGTE>
+    <CRequirementGTE id="EE_GTE_Rank3">
+        <Tooltip value="RequirementNode/Tooltip/EE_GTE_Rank3"/>
+        <OperandArray index="0" value="EE_CountVet"/>
+        <OperandArray index="1" value="4"/>
+    </CRequirementGTE>
+</Catalog>

@@ -18,17 +18,74 @@
         <ScaleMin value="1.150000,1.150000,1.150000"/>
     </CModel>
     <CModel id="EE_TerranCommander" parent="Unit" Race="Terran">
-        <Model value="Assets\Units\Terran\Marine\SonsOfKorhalMarine\SonsofKorhalMarine.m3"/>
+        <Model value="Assets\Units\Storm_Hero_Raynor_Ultimate.m3"/>
+        <RequiredAnims value="Assets\Units\Terran\Frontiers_Marine_RequiredAnims\Frontiers_Marine_RequiredAnims.m3a"/>
         <SquibTypeDefault value="Flesh"/>
         <Occlusion value="Show"/>
-        <Radius value="0.450000"/>
-        <SelectionRadius value="0.450000"/>
-        <ShadowRadius value="0.450000"/>
-        <ScaleMax value="1.250000,1.250000,1.250000"/>
-        <ScaleMin value="1.250000,1.250000,1.250000"/>
+        <Radius value="0.480000"/>
+        <SelectionRadius value="0.520000"/>
+        <ShadowRadius value="0.520000"/>
+        <ScaleMax value="0.720000,0.720000,0.720000"/>
+        <ScaleMin value="0.720000,0.720000,0.720000"/>
         <TechPurchaseCamera value="Star2CameraMid04"/>
         <UnitGlossaryCamera value="Star2CameraMid04"/>
         <PlanetPanelCamera value="Star2CameraMid04"/>
+    </CModel>
+    <CModel id="EE_HeroHybrid" parent="Unit" Race="Terran">
+        <Model value="Assets\Units\EE_HeroHybrid.m3"/>
+        <SquibTypeDefault value="Flesh"/>
+        <Occlusion value="Show"/>
+        <Radius value="0.750000"/>
+        <SelectionRadius value="0.950000"/>
+        <ShadowRadius value="0.950000"/>
+        <ScaleMax value="0.880000,0.880000,0.880000"/>
+        <ScaleMin value="0.880000,0.880000,0.880000"/>
+        <TechPurchaseCamera value="Star2CameraMid04"/>
+        <UnitGlossaryCamera value="Star2CameraMid04"/>
+        <PlanetPanelCamera value="Star2CameraMid04"/>
+    </CModel>
+    <CModel id="EE_BlackOpsMedic" parent="Unit" Race="Terran">
+        <Model value="Assets\Units\Medic_BlackOps.m3"/>
+        <SquibTypeDefault value="Flesh"/>
+        <Occlusion value="Show"/>
+        <Radius value="0.375000"/>
+        <SelectionRadius value="0.450000"/>
+        <ShadowRadius value="0.450000"/>
+        <ScaleMax value="1.080000,1.080000,1.080000"/>
+        <ScaleMin value="1.080000,1.080000,1.080000"/>
+        <TechPurchaseCamera value="TechPurchaseInfantry"/>
+        <UnitGlossaryCamera value="Star2CameraMid03"/>
+        <PlanetPanelCamera value="Star2CameraMid03"/>
+    </CModel>
+    <CModel id="EE_UmojanGorka" parent="Unit" Race="Terran">
+        <Model value="Assets\Units\Umojan_Gorka.m3"/>
+        <SquibTypeDefault value="Metal"/>
+        <Occlusion value="Show"/>
+        <Radius value="0.650000"/>
+        <SelectionRadius value="0.750000"/>
+        <ShadowRadius value="0.750000"/>
+        <ScaleMax value="0.720000,0.720000,0.720000"/>
+        <ScaleMin value="0.720000,0.720000,0.720000"/>
+    </CModel>
+    <CModel id="EE_GehennaCruiser" parent="Unit" Race="Terran">
+        <Model value="Assets\Units\Unit_BattlecruiserGiant.m3"/>
+        <SquibTypeDefault value="Metal"/>
+        <Occlusion value="Show"/>
+        <Radius value="1.350000"/>
+        <SelectionRadius value="1.800000"/>
+        <ShadowRadius value="1.500000"/>
+        <ScaleMax value="0.920000,0.920000,0.920000"/>
+        <ScaleMin value="0.920000,0.920000,0.920000"/>
+    </CModel>
+    <CModel id="EE_RoyalWarhound" parent="Unit" Race="Terran">
+        <Model value="Assets\Units\Unit_Royal_Warhound.m3"/>
+        <SquibTypeDefault value="Metal"/>
+        <Occlusion value="Show"/>
+        <Radius value="0.750000"/>
+        <SelectionRadius value="0.850000"/>
+        <ShadowRadius value="0.850000"/>
+        <ScaleMax value="0.950000,0.950000,0.950000"/>
+        <ScaleMin value="0.950000,0.950000,0.950000"/>
     </CModel>
     <CModel id="EE_RoyalMedic" parent="Unit" Race="Terran">
         <Model value="Assets\Units\Terran\Medic\Medic_Mengsk_Coop.m3"/>
@@ -104,5 +161,12 @@
         <Model value="Assets\Effects\Terran\GhostSnipeBeam\GhostSnipeBeam.m3"/>
         <EditorCategories value="Race:Terran"/>
         <Lighting value=""/>
+    </CModel>
+
+    <!-- 皇家卫队升星光柱特效 -->
+    <CModel id="EE_RankUpFX" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\HyperionLevelUp\HyperionLevelUp.m3"/>
+        <ScaleMax value="1.15,1.15,1.15"/>
+        <ScaleMin value="1.15,1.15,1.15"/>
     </CModel>
 </Catalog>

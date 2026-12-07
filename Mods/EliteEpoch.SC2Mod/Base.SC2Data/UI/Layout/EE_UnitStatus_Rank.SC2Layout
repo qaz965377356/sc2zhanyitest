@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <!-- Self-contained UnitStatus bars (no LotV/HotS dependency required for WoL campaign maps) -->
+    <Frame type="UnitStatusFrame" name="EE_RankStatus_Single">
+        <Height val="70"/>
+        <Width val="130"/>
+        <OwnerRenderPriority val="812"/>
+        <AllyRenderPriority val="712"/>
+        <EnemyRenderPriority val="612"/>
+        <RenderType val="HDR"/>
+
+        <Frame type="Frame" name="AttachPointFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="72"/>
+            <Height val="0"/>
+            <Width val="0"/>
+        </Frame>
+
+        <Frame type="Image" name="Background">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Height val="41"/>
+            <Width val="116"/>
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_Background_SingleBar.dds"/>
+            <RenderPriority val="500"/>
+        </Frame>
+
+        <Frame type="Image" name="Banner">
+            <Anchor side="Top" relative="$parent/Background" pos="Mid" offset="-1"/>
+            <Anchor side="Bottom" relative="$parent/Background" pos="Mid" offset="-1"/>
+            <Anchor side="Left" relative="$parent/Background" pos="Mid" offset="-40"/>
+            <Anchor side="Right" relative="$parent/Background" pos="Mid" offset="-40"/>
+            <Width val="32"/>
+            <Height val="54"/>
+            <RenderPriority val="510"/>
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_Banner.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="UnitIconHighlight">
+            <Anchor side="Top" relative="$parent/UnitIcon" pos="Mid" offset="2"/>
+            <Anchor side="Bottom" relative="$parent/UnitIcon" pos="Mid" offset="2"/>
+            <Anchor side="Left" relative="$parent/UnitIcon" pos="Mid" offset="1"/>
+            <Anchor side="Right" relative="$parent/UnitIcon" pos="Mid" offset="1"/>
+            <Width val="32"/>
+            <Height val="54"/>
+            <Color val="0,0,0"/>
+            <Alpha val="255"/>
+            <LayerCount val="2"/>
+            <AlphaLayer val="true"/>
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_BannerMask.dds"/>
+            <Texture val="{$parent/UnitIcon/@Texture[1]}" Layer="1"/>
+            <RenderPriority val="511"/>
+            <RenderType val="{$parent/Background/@RenderType}"/>
+        </Frame>
+
+        <Frame type="Image" name="UnitIcon">
+            <Anchor side="Top" relative="$parent/Banner" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/Banner" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent/Banner" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/Banner" pos="Mid" offset="0"/>
+            <Width val="32"/>
+            <Height val="54"/>
+            <Color val="255,200,0"/>
+            <Alpha val="255"/>
+            <LayerCount val="2"/>
+            <AlphaLayer val="true"/>
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_BannerMask.dds"/>
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_marine.dds" Layer="1"/>
+        </Frame>
+
+        <Frame type="Image" name="Star1">
+            <Anchor side="Bottom" relative="$parent/Background" pos="Min" offset="9"/>
+            <Anchor side="Left" relative="$parent/HealthBar" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/HealthBar" pos="Mid" offset="0"/>
+            <Width val="22"/>
+            <Height val="21"/>
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="Star2">
+            <Anchor side="Bottom" relative="$parent/Background" pos="Min" offset="9"/>
+            <Anchor side="Left" relative="$parent/HealthBar" pos="Mid" offset="-24"/>
+            <Anchor side="Right" relative="$parent/HealthBar" pos="Mid" offset="-24"/>
+            <Width val="22"/>
+            <Height val="21"/>
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="Star3">
+            <Anchor side="Bottom" relative="$parent/Background" pos="Min" offset="9"/>
+            <Anchor side="Left" relative="$parent/HealthBar" pos="Mid" offset="24"/>
+            <Anchor side="Right" relative="$parent/HealthBar" pos="Mid" offset="24"/>
+            <Width val="22"/>
+            <Height val="21"/>
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="UnitStatusHealthBar" name="HealthBar">
+            <Anchor side="Top" relative="$parent/Background" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent/Background" pos="Min" offset="34"/>
+            <Height val="12"/>
+            <Width val="76"/>
+            <Texture val="Assets/Textures/white32.dds"/>
+            <BackgroundShown val="true"/>
+            <BackgroundColor val="0,0,0"/>
+            <BarInsetRect top="2" left="2" bottom="2" right="2"/>
+            <BackgroundInsetRect top="1" left="1" bottom="1" right="1"/>
+            <OwnerColor val="0,255,0"/>
+            <AllyColor val="0b6901"/>
+            <EnemyColor val="150,15,50"/>
+            <ReductionColor val="255,0,0"/>
+            <ReductionShown val="true"/>
+            <IncreaseDuration val="0"/>
+            <DecreaseDuration val="1000"/>
+            <Segmented val="true"/>
+            <SegmentValue val="100"/>
+            <RenderType val="HDR"/>
+        </Frame>
+
+        <StateGroup name="RankState">
+            <DefaultState val="Zero"/>
+            <State name="Rank3">
+                <When type="AnimationState" frame="HealthBar" Rank="4"/>
+                <Action type="SetProperty" frame="Star1" Visible="true"/>
+                <Action type="SetProperty" frame="Star2" Visible="true"/>
+                <Action type="SetProperty" frame="Star3" Visible="true"/>
+                <Action type="SetAnchor" frame="Star1" side="Left" relative="$parent/HealthBar" pos="Mid" offset="-22"/>
+                <Action type="SetAnchor" frame="Star1" side="Right" relative="$parent/HealthBar" pos="Mid" offset="-22"/>
+                <Action type="SetAnchor" frame="Star2" side="Left" relative="$parent/HealthBar" pos="Mid" offset="0"/>
+                <Action type="SetAnchor" frame="Star2" side="Right" relative="$parent/HealthBar" pos="Mid" offset="0"/>
+                <Action type="SetAnchor" frame="Star3" side="Left" relative="$parent/HealthBar" pos="Mid" offset="22"/>
+                <Action type="SetAnchor" frame="Star3" side="Right" relative="$parent/HealthBar" pos="Mid" offset="22"/>
+            </State>
+            <State name="Rank2">
+                <When type="AnimationState" frame="HealthBar" Rank="3"/>
+                <Action type="SetProperty" frame="Star1" Visible="true"/>
+                <Action type="SetProperty" frame="Star2" Visible="true"/>
+                <Action type="SetProperty" frame="Star3" Visible="false"/>
+                <Action type="SetAnchor" frame="Star1" side="Left" relative="$parent/HealthBar" pos="Mid" offset="-13"/>
+                <Action type="SetAnchor" frame="Star1" side="Right" relative="$parent/HealthBar" pos="Mid" offset="-13"/>
+                <Action type="SetAnchor" frame="Star2" side="Left" relative="$parent/HealthBar" pos="Mid" offset="13"/>
+                <Action type="SetAnchor" frame="Star2" side="Right" relative="$parent/HealthBar" pos="Mid" offset="13"/>
+            </State>
+            <State name="Rank1">
+                <When type="AnimationState" frame="HealthBar" Rank="2"/>
+                <Action type="SetProperty" frame="Star1" Visible="true"/>
+                <Action type="SetProperty" frame="Star2" Visible="false"/>
+                <Action type="SetProperty" frame="Star3" Visible="false"/>
+                <Action type="SetAnchor" frame="Star1" side="Left" relative="$parent/HealthBar" pos="Mid" offset="0"/>
+                <Action type="SetAnchor" frame="Star1" side="Right" relative="$parent/HealthBar" pos="Mid" offset="0"/>
+            </State>
+            <State name="Zero">
+                <Action type="SetProperty" frame="Star1" Visible="false"/>
+                <Action type="SetProperty" frame="Star2" Visible="false"/>
+                <Action type="SetProperty" frame="Star3" Visible="false"/>
+            </State>
+        </StateGroup>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_RankStatus_Shield" template="EE_UnitStatus_Rank/EE_RankStatus_Single">
+        <Frame type="Image" name="Background">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_Background_DoubleBar.dds"/>
+        </Frame>
+
+        <Frame type="UnitStatusShieldsBar" name="ShieldBar">
+            <Anchor side="Top" relative="$parent/Background" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent/Background" pos="Min" offset="35"/>
+            <Width val="76"/>
+            <Height val="8"/>
+            <Texture val="Assets/Textures/white32.dds"/>
+            <BackgroundShown val="true"/>
+            <BackgroundColor val="0,0,0"/>
+            <BarInsetRect top="2" left="2" bottom="2" right="2"/>
+            <BackgroundInsetRect top="1" left="1" bottom="1" right="1"/>
+            <OwnerColor val="35,91,253"/>
+            <AllyColor val="35,91,253"/>
+            <EnemyColor val="35,91,253"/>
+            <ReductionColor val="255,0,0"/>
+            <ReductionShown val="true"/>
+            <IncreaseDuration val="0"/>
+            <DecreaseDuration val="1000"/>
+            <Segmented val="true"/>
+            <SegmentValue val="100"/>
+            <RenderType val="HDR"/>
+        </Frame>
+
+        <Frame type="UnitStatusHealthBar" name="HealthBar">
+            <Anchor side="Top" relative="$parent/ShieldBar" pos="Max" offset="-2"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_RankStatus_Energy" template="EE_UnitStatus_Rank/EE_RankStatus_Single">
+        <Frame type="Image" name="Background">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_Background_DoubleBar.dds"/>
+        </Frame>
+
+        <Frame type="UnitStatusEnergyBar" name="EnergyBar">
+            <Anchor side="Top" relative="$parent/HealthBar" pos="Max" offset="-2"/>
+            <Anchor side="Left" relative="$parent/Background" pos="Min" offset="35"/>
+            <Width val="76"/>
+            <Height val="7"/>
+            <Texture val="Assets/Textures/white32.dds"/>
+            <BackgroundShown val="true"/>
+            <BackgroundColor val="0,0,0"/>
+            <BarInsetRect top="1" left="2" bottom="1" right="2"/>
+            <BackgroundInsetRect top="1" left="1" bottom="1" right="1"/>
+            <OwnerColor val="180,60,255"/>
+            <AllyColor val="180,60,255"/>
+            <EnemyColor val="180,60,255"/>
+            <ReductionShown val="false"/>
+            <Segmented val="false"/>
+            <RenderType val="HDR"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_RankStatus_Triple" template="EE_UnitStatus_Rank/EE_RankStatus_Single">
+        <Frame type="Image" name="Background">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_background_triplebar.dds"/>
+        </Frame>
+
+        <Frame type="UnitStatusShieldsBar" name="ShieldBar">
+            <Anchor side="Top" relative="$parent/Background" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent/Background" pos="Min" offset="35"/>
+            <Width val="76"/>
+            <Height val="8"/>
+            <Texture val="Assets/Textures/white32.dds"/>
+            <BackgroundShown val="true"/>
+            <BackgroundColor val="0,0,0"/>
+            <BarInsetRect top="2" left="2" bottom="2" right="2"/>
+            <BackgroundInsetRect top="1" left="1" bottom="1" right="1"/>
+            <OwnerColor val="35,91,253"/>
+            <AllyColor val="35,91,253"/>
+            <EnemyColor val="35,91,253"/>
+            <ReductionColor val="255,0,0"/>
+            <ReductionShown val="true"/>
+            <IncreaseDuration val="0"/>
+            <DecreaseDuration val="1000"/>
+            <Segmented val="true"/>
+            <SegmentValue val="100"/>
+            <RenderType val="HDR"/>
+        </Frame>
+
+        <Frame type="UnitStatusHealthBar" name="HealthBar">
+            <Anchor side="Top" relative="$parent/ShieldBar" pos="Max" offset="-2"/>
+        </Frame>
+
+        <Frame type="UnitStatusEnergyBar" name="EnergyBar">
+            <Anchor side="Top" relative="$parent/HealthBar" pos="Max" offset="-2"/>
+            <Anchor side="Left" relative="$parent/Background" pos="Min" offset="35"/>
+            <Width val="76"/>
+            <Height val="7"/>
+            <Texture val="Assets/Textures/white32.dds"/>
+            <BackgroundShown val="true"/>
+            <BackgroundColor val="0,0,0"/>
+            <BarInsetRect top="1" left="2" bottom="1" right="2"/>
+            <BackgroundInsetRect top="1" left="1" bottom="1" right="1"/>
+            <OwnerColor val="180,60,255"/>
+            <AllyColor val="180,60,255"/>
+            <EnemyColor val="180,60,255"/>
+            <ReductionShown val="false"/>
+            <Segmented val="false"/>
+            <RenderType val="HDR"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_Marine" template="EE_UnitStatus_Rank/EE_RankStatus_Single">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_marine.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_Marauder" template="EE_UnitStatus_Rank/EE_RankStatus_Single">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_marauder.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_Medic" template="EE_UnitStatus_Rank/EE_RankStatus_Triple">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_medic.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_SiegeTank" template="EE_UnitStatus_Rank/EE_RankStatus_Shield">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_siegeTank.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_Goliath" template="EE_UnitStatus_Rank/EE_RankStatus_Shield">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_goliath.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_Viking" template="EE_UnitStatus_Rank/EE_RankStatus_Single">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_viking.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_Banshee" template="EE_UnitStatus_Rank/EE_RankStatus_Energy">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_viking.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_Battlecruiser" template="EE_UnitStatus_Rank/EE_RankStatus_Triple">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_battlecruiser.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="UnitStatusFrame" name="EE_Status_Warhound" template="EE_UnitStatus_Rank/EE_RankStatus_Shield">
+        <Frame type="Image" name="UnitIcon">
+            <Texture val="Assets/Textures/ui_ingame_alliedcommander_herohealthframe_mengsk_icon_thor.dds" Layer="1"/>
+        </Frame>
+    </Frame>
+</Desc>

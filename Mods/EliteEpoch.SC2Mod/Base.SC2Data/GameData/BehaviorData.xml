@@ -652,17 +652,25 @@
         </Modification>
     </CBehaviorBuff>
 
-    <!-- ===== 9 种皇家精锐 3 阶升星专属技能 Buff ===== -->
+    <!-- ===== 13 种皇家精锐 3 阶升星专属技能 Buff ===== -->
     <CBehaviorBuff id="EE_Rank_WarPig1">
         <Alignment value="Positive"/>
         <InfoFlags index="Hidden" value="1"/>
-        <Modification WeaponRange="1" MoveSpeedMultiplier="1.1"/>
+        <Modification SightBonus="2" WeaponRange="1" MoveSpeedMultiplier="1.1"/>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_Rank_WarPig3">
         <Alignment value="Positive"/>
         <Modification AttackSpeedMultiplier="1.2">
-            <VitalMaxArray index="Shields" value="50"/>
+            <VitalMaxArray index="Shields" value="60"/>
             <VitalRegenArray index="Shields" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_WarPigHonor">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="80"/>
+            <VitalRegenArray index="Shields" value="8"/>
         </Modification>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_Rank_Hammer1">
@@ -674,7 +682,7 @@
         <Alignment value="Positive"/>
         <Duration value="6.0"/>
         <Modification ShieldArmorBonus="2">
-            <VitalMaxArray index="Shields" value="120"/>
+            <VitalMaxArray index="Shields" value="140"/>
             <VitalRegenArray index="Shields" value="8"/>
         </Modification>
     </CBehaviorBuff>
@@ -682,6 +690,7 @@
         <Alignment value="Positive"/>
         <InfoFlags index="Hidden" value="1"/>
         <Modification AttackSpeedMultiplier="1.3">
+            <VitalRegenArray index="Life" value="4"/>
             <DamageDealtFraction index="Ranged" value="0.25"/>
             <DamageDealtFraction index="Splash" value="0.25"/>
         </Modification>
@@ -711,7 +720,7 @@
         <Alignment value="Positive"/>
         <Duration value="6.0"/>
         <Modification ShieldArmorBonus="2">
-            <VitalMaxArray index="Shields" value="120"/>
+            <VitalMaxArray index="Shields" value="140"/>
             <VitalRegenArray index="Shields" value="10"/>
         </Modification>
     </CBehaviorBuff>
@@ -723,7 +732,7 @@
     <CBehaviorBuff id="EE_Rank_Goliath1">
         <Alignment value="Positive"/>
         <InfoFlags index="Hidden" value="1"/>
-        <Modification WeaponRange="1.5" AttackSpeedMultiplier="1.15"/>
+        <Modification WeaponRange="2" AttackSpeedMultiplier="1.15"/>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_Rank_GoliathRepair">
         <Alignment value="Positive"/>
@@ -733,20 +742,20 @@
     <CBehaviorBuff id="EE_Rank_Viking1">
         <Alignment value="Positive"/>
         <InfoFlags index="Hidden" value="1"/>
-        <Modification WeaponRange="1.5" MoveSpeedMultiplier="1.18"/>
+        <Modification WeaponRange="1.5" MoveSpeedMultiplier="1.22"/>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_Rank_PhoenixShield">
         <Alignment value="Positive"/>
         <Duration value="6.0"/>
         <Modification ShieldArmorBonus="2">
-            <VitalMaxArray index="Shields" value="120"/>
+            <VitalMaxArray index="Shields" value="140"/>
             <VitalRegenArray index="Shields" value="10"/>
         </Modification>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_Rank_Banshee1">
         <Alignment value="Positive"/>
         <InfoFlags index="Hidden" value="1"/>
-        <Modification MoveSpeedMultiplier="1.18">
+        <Modification MoveSpeedMultiplier="1.2">
             <VitalRegenArray index="Energy" value="4"/>
         </Modification>
     </CBehaviorBuff>
@@ -759,14 +768,14 @@
         <Alignment value="Positive"/>
         <Duration value="6.0"/>
         <Modification MoveSpeedMultiplier="1.3">
-            <VitalMaxArray index="Shields" value="100"/>
+            <VitalMaxArray index="Shields" value="120"/>
             <VitalRegenArray index="Shields" value="8"/>
         </Modification>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_Aura_PrideCommand">
         <Alignment value="Positive"/>
         <Duration value="2.5"/>
-        <Modification AttackSpeedMultiplier="1.15">
+        <Modification WeaponRange="1" AttackSpeedMultiplier="1.15">
             <DamageDealtFraction index="Melee" value="0.15"/>
             <DamageDealtFraction index="Ranged" value="0.15"/>
             <DamageDealtFraction index="Splash" value="0.15"/>
@@ -786,7 +795,7 @@
         <Alignment value="Positive"/>
         <Duration value="7.0"/>
         <Modification ShieldArmorBonus="2">
-            <VitalMaxArray index="Shields" value="300"/>
+            <VitalMaxArray index="Shields" value="320"/>
             <VitalRegenArray index="Shields" value="12"/>
         </Modification>
     </CBehaviorBuff>
@@ -1164,7 +1173,7 @@
     <CBehaviorBuff id="EE_Hero_T5_HubHaste">
         <Alignment value="Positive"/>
         <InfoFlags index="Hidden" value="1"/>
-        <Modification TimeScaleMultiplier="1.35"/>
+        <Modification TimeScale="1.35"/>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_Hero_DocLonewolf">
         <Alignment value="Positive"/>
@@ -1198,5 +1207,167 @@
         <Alignment value="Positive"/>
         <InfoFlags index="Hidden" value="1"/>
         <Modification WeaponRange="1.5" MoveSpeedMultiplier="1.18"/>
+    </CBehaviorBuff>
+
+    <!-- ===== 第二可选英雄 & 4 个新增皇家精锐专属 Buff ===== -->
+    <CBehaviorBuff id="EE_Hero_HybridPassive">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1" ShieldArmorBonus="1" MoveSpeedMultiplier="1.08">
+            <VitalRegenArray index="Life" value="4"/>
+            <VitalRegenArray index="Shields" value="6"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_BlackOps_Stim">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.22" MoveSpeedMultiplier="1.15">
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_BlackOps_Aegis">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="70"/>
+            <VitalRegenArray index="Shields" value="3.5"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Aura_BlackOpsTactical">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification AttackSpeedMultiplier="1.12">
+            <DamageDealtFraction index="Melee" value="0.1"/>
+            <DamageDealtFraction index="Ranged" value="0.1"/>
+            <DamageDealtFraction index="Splash" value="0.1"/>
+            <DamageDealtFraction index="Spell" value="0.1"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_BlackOps1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1" MoveSpeedMultiplier="1.15">
+            <VitalRegenArray index="Energy" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Gorka_Overdrive">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.2" MoveSpeedMultiplier="1.15"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Gorka_PhaseShield">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="90"/>
+            <VitalRegenArray index="Shields" value="5"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Gorka_Railgun">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5">
+            <DamageDealtFraction index="Ranged" value="0.22"/>
+            <DamageDealtFraction index="Splash" value="0.22"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Gorka1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1" MoveSpeedMultiplier="1.12"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_GorkaShield">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="140"/>
+            <VitalRegenArray index="Shields" value="10"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Gehenna_Hull">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="2">
+            <VitalMaxArray index="Life" value="400"/>
+            <VitalRegenArray index="Life" value="8"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Gehenna_Plasma">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.2">
+            <DamageDealtFraction index="Ranged" value="0.2"/>
+            <DamageDealtFraction index="Splash" value="0.2"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Gehenna_Aegis">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="250"/>
+            <VitalRegenArray index="Shields" value="8"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Aura_GehennaFlagship">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification LifeArmorBonus="1" AttackSpeedMultiplier="1.18">
+            <DamageDealtFraction index="Melee" value="0.18"/>
+            <DamageDealtFraction index="Ranged" value="0.18"/>
+            <DamageDealtFraction index="Splash" value="0.18"/>
+            <DamageDealtFraction index="Spell" value="0.18"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Gehenna3">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="2">
+            <DamageDealtFraction index="Ranged" value="0.25"/>
+            <DamageDealtFraction index="Splash" value="0.25"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_GehennaBarrier">
+        <Alignment value="Positive"/>
+        <Duration value="7.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="350"/>
+            <VitalRegenArray index="Shields" value="14"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Warhound_Cannon">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.2" AttackSpeedMultiplier="1.18">
+            <DamageDealtFraction index="Ranged" value="0.2"/>
+            <DamageDealtFraction index="Splash" value="0.2"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Warhound_Plating">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="2">
+            <VitalMaxArray index="Life" value="110"/>
+            <VitalRegenArray index="Life" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_T_Warhound_Haywire">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification MoveSpeedMultiplier="1.15">
+            <DamageDealtFraction index="Spell" value="0.2"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_Warhound1">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.2" AttackSpeedMultiplier="1.15" MoveSpeedMultiplier="1.12"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rank_WarhoundShield">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="160"/>
+            <VitalRegenArray index="Shields" value="10"/>
+        </Modification>
     </CBehaviorBuff>
 </Catalog>

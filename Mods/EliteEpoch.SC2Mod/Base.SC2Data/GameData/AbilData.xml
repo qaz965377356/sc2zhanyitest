@@ -40,5 +40,21 @@
             <Button DefaultButtonFace="EE_Btn_DukesRevenge"/>
             <Unit value="DukesRevenge"/>
         </InfoArray>
+        <InfoArray index="Train10" Time="26">
+            <Button DefaultButtonFace="EE_Btn_BlackOpsMedic"/>
+            <Unit value="EE_BlackOpsMedic"/>
+        </InfoArray>
+        <InfoArray index="Train11" Time="30">
+            <Button DefaultButtonFace="EE_Btn_UmojanGorka"/>
+            <Unit value="EE_UmojanGorka"/>
+        </InfoArray>
+        <InfoArray index="Train12" Time="62">
+            <Button DefaultButtonFace="EE_Btn_GehennaCruiser"/>
+            <Unit value="EE_GehennaCruiser"/>
+        </InfoArray>
+        <InfoArray index="Train13" Time="34">
+            <Button DefaultButtonFace="EE_Btn_RoyalWarhound"/>
+            <Unit value="EE_RoyalWarhound"/>
+        </InfoArray>
     </CAbilTrain>
 </Catalog>

@@ -54,4 +54,315 @@
         <Tooltip value="Button/Tooltip/EE_Btn_DukesRevenge"/>
         <HotkeyAlias value="Battlecruiser"/>
     </CButton>
+    <CButton id="EE_Btn_BlackOpsMedic">
+        <Icon value="Assets\Textures\btn-unit-terran-medickillsquad.dds"/>
+        <Name value="Button/Name/EE_Btn_BlackOpsMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_BlackOpsMedic"/>
+        <HotkeyAlias value="Medic"/>
+    </CButton>
+    <CButton id="EE_Btn_UmojanGorka">
+        <Icon value="Assets\Buttons\btn-unit-terran-goliath-umojan.dds"/>
+        <Name value="Button/Name/EE_Btn_UmojanGorka"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_UmojanGorka"/>
+        <HotkeyAlias value="Goliath"/>
+    </CButton>
+    <CButton id="EE_Btn_GehennaCruiser">
+        <Icon value="Assets\Textures\btn-unit-terran-battlecruiserloki.dds"/>
+        <Name value="Button/Name/EE_Btn_GehennaCruiser"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_GehennaCruiser"/>
+        <HotkeyAlias value="Battlecruiser"/>
+    </CButton>
+    <CButton id="EE_Btn_RoyalWarhound">
+        <Icon value="Assets\Buttons\btn-ability-mengsk-royalwarhound.dds"/>
+        <Name value="Button/Name/EE_Btn_RoyalWarhound"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_RoyalWarhound"/>
+        <HotkeyAlias value="Thor"/>
+    </CButton>
+
+    <!-- ===== 13 个皇家精锐：操作栏星级成长与 1/2/3★ 解锁技能被动按钮 ===== -->
+    <!-- WarPig 克哈之子 -->
+    <CButton id="EE_Btn_Vet_WarPig">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_WarPig"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_WarPig"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_WarPig">
+        <Icon value="Assets\Textures\btn-upgrade-terran-hisecautotracking.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_WarPig"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_WarPig"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_WarPig">
+        <Icon value="Assets\Textures\btn-upgrade-terran-infantryweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_WarPig"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_WarPig"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_WarPig">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_WarPig"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_WarPig"/>
+    </CButton>
+
+    <!-- HammerSecurity 壁垒卫士 -->
+    <CButton id="EE_Btn_Vet_Hammer">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_Hammer"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_Hammer"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_Hammer">
+        <Icon value="Assets\Textures\btn-ability-terran-snipe-color.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_Hammer"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_Hammer"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_Hammer">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_Hammer"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_Hammer"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_Hammer">
+        <Icon value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_Hammer"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_Hammer"/>
+    </CButton>
+
+    <!-- EE_RoyalMedic 塞塔皇家急救队 -->
+    <CButton id="EE_Btn_Vet_RoyalMedic">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_RoyalMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_RoyalMedic"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_RoyalMedic">
+        <Icon value="Assets\Textures\btn-upgrade-terran-caduceusreactor.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_RoyalMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_RoyalMedic"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_RoyalMedic">
+        <Icon value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_RoyalMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_RoyalMedic"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_RoyalMedic">
+        <Icon value="Assets\Textures\btn-ability-terran-heal-color.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_RoyalMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_RoyalMedic"/>
+    </CButton>
+
+    <!-- DevilDog 普罗米修斯连队 -->
+    <CButton id="EE_Btn_Vet_DevilDog">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_DevilDog"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_DevilDog"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_DevilDog">
+        <Icon value="Assets\Textures\btn-upgrade-terran-infantryweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_DevilDog"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_DevilDog"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_DevilDog">
+        <Icon value="Assets\Textures\btn-ability-terran-stimpack-color.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_DevilDog"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_DevilDog"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_DevilDog">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_DevilDog"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_DevilDog"/>
+    </CButton>
+
+    <!-- SiegeBreaker 冲击分队 -->
+    <CButton id="EE_Btn_Vet_SiegeBreaker">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_SiegeBreaker"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_SiegeBreaker"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_SiegeBreaker">
+        <Icon value="Assets\Textures\btn-upgrade-terran-hisecautotracking.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_SiegeBreaker"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_SiegeBreaker"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_SiegeBreaker">
+        <Icon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_SiegeBreaker"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_SiegeBreaker"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_SiegeBreaker">
+        <Icon value="Assets\Textures\btn-ability-terran-yamatogun-color.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_SiegeBreaker"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_SiegeBreaker"/>
+    </CButton>
+
+    <!-- SpartanCompany 布瓦克连队 -->
+    <CButton id="EE_Btn_Vet_Spartan">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_Spartan"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_Spartan"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_Spartan">
+        <Icon value="Assets\Textures\btn-upgrade-terran-hisecautotracking.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_Spartan"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_Spartan"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_Spartan">
+        <Icon value="Assets\Textures\btn-upgrade-terran-vehicleplatinglevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_Spartan"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_Spartan"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_Spartan">
+        <Icon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_Spartan"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_Spartan"/>
+    </CButton>
+
+    <!-- HelsAngel 天空之怒 -->
+    <CButton id="EE_Btn_Vet_HelsAngel">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_HelsAngel"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_HelsAngel"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_HelsAngel">
+        <Icon value="Assets\Textures\btn-upgrade-terran-hisecautotracking.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_HelsAngel"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_HelsAngel"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_HelsAngel">
+        <Icon value="Assets\Textures\btn-upgrade-terran-shipweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_HelsAngel"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_HelsAngel"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_HelsAngel">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_HelsAngel"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_HelsAngel"/>
+    </CButton>
+
+    <!-- DuskWing 夜狼中队 -->
+    <CButton id="EE_Btn_Vet_DuskWing">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_DuskWing"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_DuskWing"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_DuskWing">
+        <Icon value="Assets\Textures\btn-ability-terran-cloak-color.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_DuskWing"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_DuskWing"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_DuskWing">
+        <Icon value="Assets\Textures\btn-upgrade-terran-shipweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_DuskWing"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_DuskWing"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_DuskWing">
+        <Icon value="Assets\Textures\btn-upgrade-terran-shipplatinglevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_DuskWing"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_DuskWing"/>
+    </CButton>
+
+    <!-- DukesRevenge 奥古斯特格勒的骄傲 -->
+    <CButton id="EE_Btn_Vet_Pride">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_Pride"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_Pride"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_Pride">
+        <Icon value="Assets\Textures\btn-upgrade-terran-hisecautotracking.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_Pride"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_Pride"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_Pride">
+        <Icon value="Assets\Textures\btn-upgrade-terran-shipweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_Pride"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_Pride"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_Pride">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_Pride"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_Pride"/>
+    </CButton>
+
+    <!-- EE_BlackOpsMedic 黑衣行动战斗医疗兵 -->
+    <CButton id="EE_Btn_Vet_BlackOpsMedic">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_BlackOpsMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_BlackOpsMedic"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_BlackOpsMedic">
+        <Icon value="Assets\Textures\btn-upgrade-terran-caduceusreactor.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_BlackOpsMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_BlackOpsMedic"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_BlackOpsMedic">
+        <Icon value="Assets\Textures\btn-ability-terran-stimpack-color.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_BlackOpsMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_BlackOpsMedic"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_BlackOpsMedic">
+        <Icon value="Assets\Textures\btn-ability-terran-heal-color.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_BlackOpsMedic"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_BlackOpsMedic"/>
+    </CButton>
+
+    <!-- EE_UmojanGorka 尤摩扬突袭机甲 -->
+    <CButton id="EE_Btn_Vet_UmojanGorka">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_UmojanGorka"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_UmojanGorka"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_UmojanGorka">
+        <Icon value="Assets\Textures\btn-upgrade-terran-neosteelframe.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_UmojanGorka"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_UmojanGorka"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_UmojanGorka">
+        <Icon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_UmojanGorka"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_UmojanGorka"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_UmojanGorka">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_UmojanGorka"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_UmojanGorka"/>
+    </CButton>
+
+    <!-- EE_GehennaCruiser 盖赫纳巨型战列巡航舰 -->
+    <CButton id="EE_Btn_Vet_GehennaCruiser">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_GehennaCruiser"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_GehennaCruiser"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_GehennaCruiser">
+        <Icon value="Assets\Textures\btn-upgrade-terran-behemothreactor.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_GehennaCruiser"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_GehennaCruiser"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_GehennaCruiser">
+        <Icon value="Assets\Textures\btn-upgrade-terran-shipweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_GehennaCruiser"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_GehennaCruiser"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_GehennaCruiser">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_GehennaCruiser"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_GehennaCruiser"/>
+    </CButton>
+
+    <!-- EE_RoyalWarhound 克哈皇家战犬机甲 -->
+    <CButton id="EE_Btn_Vet_RoyalWarhound">
+        <Icon value="Assets\Textures\ui_ingame_alliedcommander_herohealthframe_mengsk_veterancystar.dds"/>
+        <Name value="Button/Name/EE_Btn_Vet_RoyalWarhound"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Vet_RoyalWarhound"/>
+    </CButton>
+    <CButton id="EE_Btn_R1_RoyalWarhound">
+        <Icon value="Assets\Textures\btn-upgrade-terran-hisecautotracking.dds"/>
+        <Name value="Button/Name/EE_Btn_R1_RoyalWarhound"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R1_RoyalWarhound"/>
+    </CButton>
+    <CButton id="EE_Btn_R2_RoyalWarhound">
+        <Icon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel3.dds"/>
+        <Name value="Button/Name/EE_Btn_R2_RoyalWarhound"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R2_RoyalWarhound"/>
+    </CButton>
+    <CButton id="EE_Btn_R3_RoyalWarhound">
+        <Icon value="Assets\Textures\btn-ability-terran-yamatogun-color.dds"/>
+        <Name value="Button/Name/EE_Btn_R3_RoyalWarhound"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_R3_RoyalWarhound"/>
+    </CButton>
 </Catalog>

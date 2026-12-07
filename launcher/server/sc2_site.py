@@ -172,3 +172,53 @@ def sync_content_to_sc2(package_root: Path, sc2_root_str: str) -> dict[str, Any]
 
     status = check_content(str(sc2_root))
     return {"ok": True, "copiedMaps": copied_maps, "content": status}
+
+
+def _dir_fingerprint(root: Path) -> tuple[int, int, float]:
+    """统计目录的文件数量、总字节数与最新 mtime，用于判断 Mods 是否需要自动同步。"""
+    if not root.is_dir():
+        return (0, 0, 0.0)
+    count = 0
+    total_size = 0
+    max_mtime = 0.0
+    for p in root.rglob("*"):
+        if p.is_file():
+            try:
+                st = p.stat()
+            except OSError:
+                continue
+            count += 1
+            total_size += int(st.st_size)
+            if st.st_mtime > max_mtime:
+                max_mtime = float(st.st_mtime)
+    return (count, total_size, max_mtime)
+
+
+def sync_mod_if_needed(package_root: Path, sc2_root_str: str) -> dict[str, Any]:
+    """启动关卡前检测游戏目录内 Mods/EliteEpoch.SC2Mod 是否陈旧，必要时自动增量同步。"""
+    if not sc2_root_str:
+        return {"synced": False, "reason": "no_sc2_root"}
+    sc2_root = Path(sc2_root_str)
+    src_mod = package_root / "Mods" / "EliteEpoch.SC2Mod"
+    if not src_mod.is_dir():
+        return {"synced": False, "reason": "no_src_mod"}
+    dst_mod = sc2_root / "Mods" / "EliteEpoch.SC2Mod"
+
+    src_fp = _dir_fingerprint(src_mod)
+    dst_fp = _dir_fingerprint(dst_mod)
+    if (
+        dst_fp[0] == src_fp[0]
+        and dst_fp[1] == src_fp[1]
+        and dst_fp[2] >= src_fp[2] - 0.5
+    ):
+        return {"synced": False, "reason": "up_to_date"}
+
+    try:
+        if dst_mod.exists():
+            shutil.rmtree(dst_mod)
+        shutil.copytree(src_mod, dst_mod)
+        return {"synced": True, "reason": "updated", "files": src_fp[0]}
+    except PermissionError as exc:
+        return {"synced": False, "locked": True, "reason": f"locked: {exc}"}
+    except OSError as exc:
+        return {"synced": False, "reason": f"error: {exc}"}
