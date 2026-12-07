@@ -394,6 +394,41 @@ def check_mod_and_manifests() -> None:
         "EE_Aura_PrideCommand",
         "EE_Rank_Pride3",
         "EE_Rank_PrideMatrix",
+        "EE_Syn_Frenzy2",
+        "EE_Syn_Shield2",
+        "EE_Syn_ShieldPulse",
+        "EE_Syn_Blast2",
+        "EE_Syn_Ace4",
+        "EE_Syn_Ally2",
+        "EE_Syn_Ally4",
+        "EE_Doc_Armored",
+        "EE_Doc_CoalitionAlly",
+        "EE_Curse_EnemyFrenzy",
+        "EE_Curse_EnemyArmor",
+        "EE_Forge_ElitePower",
+        "EE_Forge_RegPower",
+        "EE_Syn_Frenzy6",
+        "EE_Syn_Shield6",
+        "EE_Syn_Blast6",
+        "EE_Syn_Ace6",
+        "EE_Syn_Ally6",
+        "EE_Hyb_BloodAegis",
+        "EE_Hyb_TwinStarsAlly",
+        "EE_Meta_Vitality",
+        "EE_Meta_Firepower",
+        "g_eeDrawbackPackA",
+        "g_eeDrawbackPackB",
+        "StringWord(msg, 22)",
+        "StringWord(msg, 23)",
+        "EE_Drawback_EnemyDmg",
+        "EE_Drawback_PlayerFragile",
+        "g_eeHeroPack",
+        "StringWord(msg, 24)",
+        "EE_EnsureHeroCommander",
+        "EE_ApplyHeroUpgrades",
+        "EE_RunHeroSkills",
+        "EE_Hero_LevelStat",
+        "EE_Hero_T5_Executioner",
     ):
         assert expected_ally_buff in beh_ids, f"BehaviorData.xml 缺少联军 Buff: {expected_ally_buff}"
 
@@ -446,6 +481,33 @@ def check_mod_and_manifests() -> None:
         "EE_ApplyRankSkills(",
         "EE_ProcessEliteRankSkills(",
         "EE_FireEliteAutoStrike(",
+        "StringWord(msg, 17)",
+        "StringWord(msg, 20)",
+        "EE_SyncBuffStacks(",
+        "EE_RunSynergyAndDoctrineEffects(",
+        "g_eeSynergyMask",
+        "g_eeCurseMask",
+        "g_eeDoctrineMask",
+        "g_eeForgedPack",
+        "StringWord(msg, 21)",
+        "g_eeMetaPack",
+        "EE_HYB_CARPET_BOMB",
+        "EE_SYN_DROP_6",
+        "EE_Meta_Vitality",
+        "EE_Meta_Firepower",
+        "g_eeDrawbackPackA",
+        "g_eeDrawbackPackB",
+        "StringWord(msg, 22)",
+        "StringWord(msg, 23)",
+        "EE_Drawback_EnemyDmg",
+        "EE_Drawback_PlayerFragile",
+        "g_eeHeroPack",
+        "StringWord(msg, 24)",
+        "EE_EnsureHeroCommander",
+        "EE_ApplyHeroUpgrades",
+        "EE_RunHeroSkills",
+        "EE_Hero_LevelStat",
+        "EE_Hero_T5_Executioner",
     ):
         assert token in galaxy, f"EliteEpoch.galaxy 缺少关键符号: {token}"
 
@@ -553,8 +615,16 @@ def check_bridge_http() -> None:
         res_f1 = store_tmp.record_mission_result(f1_node["missionId"], "victory", 30, 1, 2, 1, 200, node_id=f1_node["id"])
         assert res_f1["profile"]["run"]["draft"]["freeRerolls"] == 2
         assert store_tmp._open_relic_draft_unlocked() is True
-        picked = store_tmp.pick_relic(store_tmp.data["run"]["pendingRelicDraft"][0])
+        relic_dbs = store_tmp.data["run"]["pendingRelicDrawbacks"]
+        assert len(relic_dbs) == 3, f"遗物成对抉择应生成 3 项负面代价: {relic_dbs}"
+        try:
+            store_tmp.pick_relic(store_tmp.data["run"]["pendingRelicDraft"][0])
+            raise AssertionError("遗物成对抉择未选负面代价应被拒绝")
+        except ValueError:
+            pass
+        picked = store_tmp.pick_relic(store_tmp.data["run"]["pendingRelicDraft"][0], drawback_id=relic_dbs[0])
         assert picked["profile"]["masks"]["relic"] != 0
+        assert picked["profile"]["drawbackTotalStacks"] == 1
 
         # 校验全 18 张友军关卡标记、1层温和开局、半价池与常规改造掩码
         ally_missions = [m for m in catalog.MISSIONS if m.get("hasAlly")]
@@ -649,10 +719,183 @@ def check_bridge_http() -> None:
             updated_cap = store_tmp.update_settings({"supplyCap": cap_val})
             assert updated_cap["supplyCap"] == cap_val
 
+        # 校验肉鸽深化体系：开局学派、战后三选一、持续诅咒与净化、流派羁绊、卡牌+锻造与槽位限制
+        assert len(catalog.SYNERGIES) == 6
+        assert len(catalog.COMMANDER_DOCTRINES) == 4
+        assert len(catalog.CURSES) == 6
+        assert len(catalog.DRAWBACKS) == 8
+        assert all(d.get("startDrawbacks") for d in catalog.COMMANDER_DOCTRINES)
+
+        code, doc_run = _http_json(f"{base}/api/run/new", "POST", {"seed": 777888, "keepUnlocks": False})
+        assert code == 200 and doc_run["profile"]["run"]["pendingDoctrinePick"] is True
+        code, doc_pick = _http_json(f"{base}/api/run/doctrine", "POST", {"doctrineId": "doc_smuggler"})
+        assert code == 200
+        smug_prof = doc_pick["profile"]
+        assert smug_prof["run"]["doctrineId"] == "doc_smuggler"
+        assert smug_prof["run"]["pendingDoctrinePick"] is False
+        assert "curse_enemy_frenzy" in smug_prof["run"]["curses"]
+        assert smug_prof["run"]["drawbacks"].get("db_enemy_dmg") == 1
+        assert smug_prof["masks"]["drawbackPackA"] == 10
+        assert smug_prof["effectiveRerollCost"] == 35
+        assert smug_prof["maxTechSlots"] == 10
+
+        # 战后三选一成对抉择生成与挑选/拒绝未选负面/跳过
+        store_rg = ProfileStore(Path(tmp_data) / "pkg_rg")
+        store_rg._path = Path(tmp_data) / "Save" / "profile_rg.json"
+        store_rg.data = store_rg._load()
+        store_rg.select_doctrine("doc_airborne")
+        assert store_rg.data["run"]["drawbacks"].get("db_player_fragile") == 1
+        f1_rg = next(n for n in store_rg.data["run"]["nodes"] if n["floor"] == 1 and n["status"] == "available")
+        res_rg = store_rg.record_mission_result(f1_rg["missionId"], "victory", 20, 0, 1, 0, 150, node_id=f1_rg["id"])
+        pending_cards = res_rg["profile"]["run"]["pendingCardDraft"]
+        pending_card_dbs = res_rg["profile"]["run"]["pendingCardDrawbacks"]
+        assert 1 <= len(pending_cards) <= 3, f"战后三选一未生成: {pending_cards}"
+        assert len(pending_card_dbs) == 3, f"战后成对抉择未生成负面代价: {pending_card_dbs}"
+        try:
+            store_rg.pick_card_reward(pending_cards[0]["targetId"])
+            raise AssertionError("战后成对抉择未传 drawbackId 应被拒绝")
+        except ValueError:
+            pass
+        picked_card = store_rg.pick_card_reward(pending_cards[0]["targetId"], drawback_id=pending_card_dbs[0])
+        assert picked_card["profile"]["run"]["pendingCardDraft"] == []
+        assert picked_card["profile"]["run"]["pendingCardDrawbacks"] == []
+        assert picked_card["profile"]["drawbackTotalStacks"] == 2
+        # 测试战时苛税正确拉高物价，且放弃领取不叠加负面
+        store_rg._add_drawback_unlocked("db_player_tax", 1)
+        assert store_rg.effective_cost(100) == 108
+        store_rg.data["run"]["drawbacks"].pop("db_player_tax", None)
+        assert store_rg._open_relic_draft_unlocked() is True
+        before_db_stacks = sum(store_rg.data["run"]["drawbacks"].values())
+        skip_rel = store_rg.pick_relic("__skip__")
+        assert skip_rel["profile"]["drawbackTotalStacks"] == before_db_stacks
+
+        # 诅咒（通胀与补给堵塞）与营地净化/锻造、商店净化/锻造
+        store_rg.data["run"]["curses"] = ["curse_market_inflation", "curse_supply_jam"]
+        snap_cursed = store_rg.snapshot()
+        assert snap_cursed["effectiveSupplyCap"] == 90
+        assert store_rg.effective_cost(100) == 120
+        store_rg.grant_test_credits(1000)
+
+        # 卡牌锻造后主羁绊权重翻倍，且反映在 forgedPack
+        store_rg.data["ownedPerks"].extend(["t_marine_stim", "t_marine_gauss", "t_marine_shield"])
+        store_rg.data["equippedPerks"].extend(["t_marine_stim", "t_marine_gauss"])
+        try:
+            store_rg.toggle_perk("t_marine_shield", True)
+            raise AssertionError("超出单兵种 2 天赋上限应拒绝")
+        except ValueError:
+            pass
+        camp_rg = next(n for n in store_rg.data["run"]["nodes"] if n["type"] == "camp")
+        camp_rg["status"] = "available"
+        res_forge = store_rg.resolve_non_combat_node(camp_rg["id"], "forge_card", target_id="t_marine_stim")
+        assert "t_marine_stim" in res_forge["profile"]["forgedCards"]
+        assert res_forge["profile"]["masks"]["forgedPack"] >= 100
+
+        camp_rg2 = next(n for n in store_rg.data["run"]["nodes"] if n["type"] == "camp" and n["id"] != camp_rg["id"])
+        camp_rg2["status"] = "available"
+        res_purge = store_rg.resolve_non_combat_node(camp_rg2["id"], "purge_curse", target_id="curse_market_inflation")
+        assert "curse_market_inflation" not in res_purge["profile"]["run"]["curses"]
+
+        shop_rg = next(n for n in store_rg.data["run"]["nodes"] if n["type"] == "shop")
+        shop_rg["status"] = "available"
+        res_spurge = store_rg.purge_curse("curse_supply_jam", source="shop", node_id=shop_rg["id"])
+        assert "curse_supply_jam" not in res_spurge["profile"]["run"]["curses"]
+        res_sforge = store_rg.forge_card("t_marine_gauss", source="shop", node_id=shop_rg["id"])
+        assert "t_marine_gauss" in res_sforge["profile"]["forgedCards"]
+
+        # 校验宗师6件羁绊与双流派融合技、补给锁定、卡牌重构、通关勋章与局外传承
+        assert len(catalog.HYBRID_SYNERGIES) == 4
+        assert len(catalog.META_UPGRADES) == 8
+
+        # 1) 补给池锁定保留测试（最多2个，刷新不丢失）
+        d_lock = store_rg.data["run"]["draft"]
+        lock_u = d_lock["unitOffers"][0]
+        lock_r = d_lock["regularOffers"][0]
+        store_rg.toggle_lock_offer(lock_u, True)
+        store_rg.toggle_lock_offer(lock_r, True)
+        try:
+            store_rg.toggle_lock_offer(d_lock["perkOffers"][0], True)
+            raise AssertionError("超过最大锁定数 2 应拒绝")
+        except ValueError:
+            pass
+        rr_locked = store_rg.reroll_pool("all", use_paid=True)
+        assert lock_u in rr_locked["profile"]["run"]["draft"]["unitOffers"]
+        assert lock_r in rr_locked["profile"]["run"]["draft"]["regularOffers"]
+
+        # 2) 宗师6件 + 融合技掩码
+        store_rg.data["unlockedUnits"].extend(["t_firebat", "t_tank", "t_goliath"])
+        store_rg.data["ownedPerks"].extend(["t_firebat_napalm", "t_tank_barrel", "t_goliath_fire", "doc_executioner"])
+        store_rg.data["equippedPerks"].extend(["t_firebat_napalm", "t_tank_barrel", "t_goliath_fire", "doc_executioner"])
+        store_rg.data["ownedRegular"].extend(["arm_tank_siege", "mod_firebat_nova", "lab_orbital_drop", "lab_depot_drop"])
+        store_rg.data["equippedRegular"].extend(["arm_tank_siege", "mod_firebat_nova", "lab_orbital_drop", "lab_depot_drop"])
+        syn_snap = store_rg.snapshot()
+        assert (syn_snap["masks"]["synergy"] & (1 << 15)) != 0, "重炮爆破 6件宗师应激活"
+        assert (syn_snap["masks"]["synergy"] & (1 << 18)) != 0, "空投2+爆破2 融合技应激活"
+
+        # 3) 商店战术重构（拆旧卡返+100军费并开定向3选1）
+        store_rg.data["run"]["pendingCardDraft"] = []
+        before_rf = int(store_rg.data["credits"])
+        res_reforge = store_rg.reforge_card("lab_depot_drop", source="shop", node_id=shop_rg["id"])
+        assert "lab_depot_drop" not in res_reforge["profile"]["ownedRegular"]
+        assert len(res_reforge["profile"]["run"]["pendingCardDraft"]) >= 1
+        assert int(store_rg.data["credits"]) == before_rf - store_rg.effective_cost(40) + 100
+        store_rg.pick_card_reward("__skip__")
+
+        # 4) 通关第8层Boss发放远征勋章 + 局外升级在纯净开局下持久保留
+        boss_rg = next(n for n in store_rg.data["run"]["nodes"] if n["type"] == "boss")
+        boss_rg["status"] = "available"
+        res_boss = store_rg.record_mission_result(boss_rg["missionId"], "victory", 50, 2, 3, 2, 420, node_id=boss_rg["id"])
+        meta_after = res_boss["profile"]["meta"]
+        assert res_boss["profile"]["run"]["cleared"] is True
+        assert meta_after["totalClears"] == 1
+        assert meta_after["medals"] >= 5
+        assert "doc_airborne" in meta_after["clearedDoctrines"]
+
+        store_rg.buy_meta_upgrade("meta_start_credits")
+        store_rg.buy_meta_upgrade("meta_unit_hp")
+        store_rg.buy_meta_upgrade("meta_tech_slot")
+        fresh_after = store_rg.new_run(seed=999111, keep_unlocks=False)
+        assert fresh_after["meta"]["totalClears"] == 1
+        assert fresh_after["credits"] == 445
+        assert fresh_after["maxTechSlots"] == 9
+        assert fresh_after["masks"]["metaPack"] == 256
+
+        # 5) 远征英雄局外军费养成 + 凯瑞甘式 5 阶技能树 + 权杖 7 折 + 营地极限特训
+        assert catalog.HERO_CONFIG["maxLevel"] == 10
+        assert len(catalog.HERO_CONFIG["tiers"]) == 5
+        assert all(len(t["skills"]) == 3 for t in catalog.HERO_CONFIG["tiers"])
+        code, hr0 = _http_json(f"{base}/api/run/new", "POST", {"seed": 445566, "keepUnlocks": False})
+        assert code == 200 and hr0["profile"]["run"]["hero"]["level"] == 1
+        assert hr0["profile"]["masks"]["heroPack"] == 100000
+        # 尚未达到 Lv.3 应拒绝切换 T1 技能
+        code, bad_sk = _http_json(f"{base}/api/hero/skill", "POST", {"tier": 1, "skillId": "h_t1_frenzy"})
+        assert code == 400 and bad_sk["ok"] is False
+        # 连升 2 级至 Lv.3（花费 80 + 100 = 180），自动解锁并选中 T1 默认技能
+        _http_json(f"{base}/api/profile/grant", "POST", {"amount": 500})
+        code, hu1 = _http_json(f"{base}/api/hero/upgrade", "POST", {})
+        assert code == 200 and hu1["profile"]["run"]["hero"]["level"] == 2
+        code, hu2 = _http_json(f"{base}/api/hero/upgrade", "POST", {})
+        assert code == 200 and hu2["profile"]["run"]["hero"]["level"] == 3
+        assert hu2["profile"]["run"]["hero"]["tiers"]["1"] == "h_t1_snipe"
+        assert hu2["profile"]["masks"]["heroPack"] == 300001
+        # 自由切换 T1 技能至第 2 项
+        code, hsw = _http_json(f"{base}/api/hero/skill", "POST", {"tier": 1, "skillId": "h_t1_frenzy"})
+        assert code == 200 and hsw["profile"]["masks"]["heroPack"] == 300002
+        # 验证权杖 7 折与营地英雄特训
+        store_rg.new_run(seed=667788, keep_unlocks=False)
+        store_rg.data["run"]["relics"].append("relic_hero_crown")
+        assert store_rg.hero_upgrade_cost() == 56  # 80 * 0.7 = 56
+        camp_h = next(n for n in store_rg.data["run"]["nodes"] if n["type"] == "camp")
+        camp_h["status"] = "available"
+        res_ht = store_rg.resolve_non_combat_node(camp_h["id"], "hero_training")
+        assert res_ht["profile"]["run"]["hero"]["level"] == 2
+
         with urllib.request.urlopen(f"{base}/", timeout=5) as resp:
             html = resp.read().decode("utf-8")
             assert "统一一键全池刷新" in html and "免费刷新全部补给池" in html
-        print("[PASS] 3/3 本地桥 v0.3.1 全接口（统一全池刷新 / 每图随机BUFF+机制 / 遗物 / UI）校验通过")
+            assert "doctrineModal" in html and "cardRewardModal" in html and "spireSynergyBar" in html
+            assert "tab-meta" in html and "metaUpgradeGrid" in html and "metaMedalPill" in html
+            assert "tab-hero" in html and "heroTierList" in html and "heroPill" in html
+        print("[PASS] 3/3 本地桥 v0.3.1 全接口（统一全池刷新 / 每图随机BUFF+机制 / 遗物 / 肉鸽深化 / 局外殿堂）校验通过")
     finally:
         proc.terminate()
         try:
