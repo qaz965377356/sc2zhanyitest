@@ -3,7 +3,21 @@ const state = {
   activeTab: "spire",
   campaignFilter: "all",
   selectedNodeId: "",
+  shopForgeId: "",
+  shopReforgeId: "",
+  campTargetMode: "",
+  eventTargetChoiceId: "",
+  selectedRelicPos: "",
+  selectedRelicNeg: "",
+  selectedCardPos: "",
+  selectedCardNeg: "",
 };
+
+function switchTab(tabName) {
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
+  document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+  state.activeTab = tabName;
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -58,9 +72,85 @@ function findThreatTier(level) {
   return (state.data?.catalog?.threatTiers || []).find((t) => t.level === level) || null;
 }
 
+function findDoctrine(id) {
+  return (state.data?.catalog?.doctrines || []).find((d) => d.id === id) || null;
+}
+
+function findCurse(id) {
+  return (state.data?.catalog?.curses || []).find((c) => c.id === id) || null;
+}
+
+function findDrawback(id) {
+  return (state.data?.catalog?.drawbacks || []).find((d) => d.id === id) || null;
+}
+
+function findSynergy(id) {
+  return (state.data?.catalog?.synergies || []).find((s) => s.id === id) || null;
+}
+
+function findCardMeta(kind, id) {
+  const cat = state.data?.catalog || {};
+  if (kind === "unit") {
+    return (cat.units || []).find((u) => u.id === id) || null;
+  }
+  if (kind === "perk") {
+    for (const u of cat.units || []) {
+      const p = (u.perks || []).find((x) => x.id === id);
+      if (p) return { ...p, unitId: u.id, unitName: u.name };
+    }
+    return (cat.doctrinePerks || []).find((x) => x.id === id) || null;
+  }
+  if (kind === "regular") {
+    return (cat.regularUpgrades || []).find((r) => r.id === id) || null;
+  }
+  return null;
+}
+
+function renderTagChips(tags) {
+  if (!tags || !tags.length) return "";
+  return `<span class="tag-row">` + tags.map((tid) => {
+    const s = findSynergy(tid);
+    return s ? `<span class="syn-tag">${s.icon} ${s.name}</span>` : "";
+  }).join("") + `</span>`;
+}
+
+function getForgeEligibleCards() {
+  const prof = state.data?.profile || {};
+  const forged = new Set(prof.forgedCards || []);
+  const res = [];
+  for (const pid of prof.ownedPerks || []) {
+    if (forged.has(pid)) continue;
+    const p = findCardMeta("perk", pid);
+    if (p) res.push({ id: pid, label: `[天赋·${p.unitName}] ${p.name}` });
+  }
+  for (const rid of prof.ownedRegular || []) {
+    if (forged.has(rid)) continue;
+    const r = findCardMeta("regular", rid);
+    if (r) res.push({ id: rid, label: `[科技·${r.categoryLabel}] ${r.name}` });
+  }
+  return res;
+}
+
+function getReforgeEligibleCards() {
+  const prof = state.data?.profile || {};
+  const forged = new Set(prof.forgedCards || []);
+  const res = [];
+  for (const pid of prof.ownedPerks || []) {
+    const p = findCardMeta("perk", pid);
+    if (p) res.push({ id: pid, label: `[天赋·${p.unitName}] ${p.name}${forged.has(pid) ? "+" : ""}` });
+  }
+  for (const rid of prof.ownedRegular || []) {
+    const r = findCardMeta("regular", rid);
+    if (r) res.push({ id: rid, label: `[科技·${r.categoryLabel}] ${r.name}${forged.has(rid) ? "+" : ""}` });
+  }
+  return res;
+}
+
 function effectiveCost(base, isHalf = false) {
   if (!base || base <= 0) return 0;
-  const mult = (isHalf ? 0.5 : 1) * (state.data?.profile?.discountActive ? 0.8 : 1);
+  const fallbackMult = (state.data?.profile?.discountActive ? 0.8 : 1) * (state.data?.profile?.inflationActive ? 1.2 : 1);
+  const priceMult = state.data?.profile?.priceMult ?? fallbackMult;
+  const mult = (isHalf ? 0.5 : 1) * priceMult;
   return Math.max(10, Math.round(base * mult));
 }
 
@@ -69,6 +159,8 @@ function renderTopbar() {
   const run = profile.run || {};
   const draft = run.draft || {};
   const freeCnt = draft.freeRerolls || 0;
+  const doc = run.doctrineId ? findDoctrine(run.doctrineId) : null;
+  const curses = run.curses || [];
 
   $("verTag").textContent = `v${version}`;
   $("creditsVal").textContent = profile.credits;
@@ -76,6 +168,35 @@ function renderTopbar() {
   $("relicCountVal").textContent = (run.relics || []).length;
   $("freeRerollVal").textContent = freeCnt;
   $("discountPill").classList.toggle("hidden", !profile.discountActive);
+
+  const docPill = $("doctrinePill");
+  if (doc) {
+    docPill.classList.remove("hidden");
+    $("doctrineVal").textContent = `${doc.icon} ${doc.name}`;
+  } else {
+    docPill.classList.add("hidden");
+  }
+  $("slotVal").textContent = `${profile.usedTechSlots ?? 0}/${profile.maxTechSlots ?? 8}`;
+  const cursePill = $("cursePill");
+  if (curses.length) {
+    cursePill.classList.remove("hidden");
+    $("curseVal").textContent = curses.length;
+  } else {
+    cursePill.classList.add("hidden");
+  }
+  const dbStacks = profile.drawbackTotalStacks ?? 0;
+  const dbPill = $("drawbackPill");
+  if (dbPill) {
+    if (dbStacks > 0) {
+      dbPill.classList.remove("hidden");
+      $("drawbackVal").textContent = `${dbStacks}层`;
+    } else {
+      dbPill.classList.add("hidden");
+    }
+  }
+  $("metaMedalVal").textContent = profile.meta?.medals ?? 0;
+  const heroLv = run.hero?.level || 1;
+  if ($("heroLvVal")) $("heroLvVal").textContent = `Lv.${heroLv}`;
 
   const sc2Dot = $("sc2Dot");
   const sc2Label = $("sc2Label");
@@ -103,56 +224,260 @@ function renderTopbar() {
   lLabel.textContent = mapStatus[1];
 }
 
+function renderDrawbackPickGrid(gridEl, dbIds, curSelected, onSelect) {
+  const curStacksMap = state.data?.profile?.run?.drawbacks || {};
+  gridEl.innerHTML = "";
+  for (const dbid of dbIds) {
+    const db = findDrawback(dbid);
+    if (!db) continue;
+    const curLv = Number(curStacksMap[dbid] || 0);
+    const btn = document.createElement("button");
+    btn.className = "drawback-pick-card" + (curSelected === dbid ? " pick-selected-neg" : "");
+    btn.innerHTML = `
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
+        <span style="font-size:24px">${db.icon}</span>
+        <span class="mini-pill red">当前 Lv.${curLv}/${db.maxStacks} → +1</span>
+      </div>
+      <div class="relic-pick-name" style="color:#fecaca">${db.name}</div>
+      <div style="font-size:11px;color:#fed7aa;font-weight:700">${db.perStack}</div>
+      <p class="relic-pick-desc" style="text-align:left;margin:2px 0 0">${db.desc}</p>
+      <span class="btn btn-danger" style="margin-top:auto;font-size:11px;padding:4px 10px">${curSelected === dbid ? "✓ 已选此代价" : "承担此负面"}</span>
+    `;
+    btn.onclick = () => onSelect(dbid);
+    gridEl.appendChild(btn);
+  }
+}
+
 function renderRelicModal() {
   const run = state.data?.profile?.run || {};
-  const pending = run.pendingRelicDraft || [];
-  const modal = $("relicModal");
-  if (!pending.length) {
-    modal.classList.add("hidden");
+  const docModal = $("doctrineModal");
+  const relicModal = $("relicModal");
+  const cardModal = $("cardRewardModal");
+
+  if (run.pendingDoctrinePick) {
+    docModal.classList.remove("hidden");
+    relicModal.classList.add("hidden");
+    cardModal.classList.add("hidden");
+    const grid = $("doctrineDraftGrid");
+    grid.innerHTML = "";
+    for (const d of state.data?.catalog?.doctrines || []) {
+      const card = document.createElement("button");
+      card.className = "doctrine-card";
+      card.innerHTML = `
+        <div class="doctrine-icon">${d.icon}</div>
+        <div class="relic-pick-name">${d.name}</div>
+        <div class="doctrine-sub">${d.subtitle}</div>
+        <div class="doctrine-loadout">${d.loadoutSummary}</div>
+        ${d.drawbackSummary ? `<div class="doctrine-con">${d.drawbackSummary}</div>` : ""}
+        <p class="relic-pick-desc" style="text-align:left">${d.passiveDesc}</p>
+        <span class="btn btn-secondary" style="margin-top:auto;width:100%;text-align:center">选择该学派</span>
+      `;
+      card.onclick = async () => {
+        try {
+          const res = await apiPost("/api/run/doctrine", { doctrineId: d.id });
+          showToast(res.message);
+          await refresh();
+        } catch (e) { showToast(e.message, true); }
+      };
+      grid.appendChild(card);
+    }
     return;
   }
-  modal.classList.remove("hidden");
-  const grid = $("relicDraftGrid");
-  grid.innerHTML = "";
-  for (const rid of pending) {
-    const r = findRelic(rid);
-    if (!r) continue;
-    const rarityLabel = { common: "普通遗物", rare: "稀有遗物", epic: "史诗遗物" }[r.rarity] || r.rarity;
-    const card = document.createElement("button");
-    card.className = `relic-pick-card ${r.rarity}`;
-    card.innerHTML = `
-      <div class="relic-pick-icon">${r.icon}</div>
-      <div class="relic-rarity ${r.rarity}">${rarityLabel}</div>
-      <div class="relic-pick-name">${r.name}</div>
-      <p class="relic-pick-desc">${r.desc}</p>
-      <span class="btn btn-gold" style="margin-top:auto">收入行囊</span>
-    `;
-    card.onclick = async () => {
+  docModal.classList.add("hidden");
+
+  const pendingRelics = run.pendingRelicDraft || [];
+  const pendingRelicDbs = run.pendingRelicDrawbacks || [];
+  if (pendingRelics.length) {
+    if (state.selectedRelicPos && !pendingRelics.includes(state.selectedRelicPos)) state.selectedRelicPos = "";
+    if (state.selectedRelicNeg && !pendingRelicDbs.includes(state.selectedRelicNeg)) state.selectedRelicNeg = "";
+
+    relicModal.classList.remove("hidden");
+    cardModal.classList.add("hidden");
+    const grid = $("relicDraftGrid");
+    grid.innerHTML = "";
+    for (const rid of pendingRelics) {
+      const r = findRelic(rid);
+      if (!r) continue;
+      const rarityLabel = { common: "普通遗物", rare: "稀有遗物", epic: "史诗遗物" }[r.rarity] || r.rarity;
+      const isSel = state.selectedRelicPos === r.id;
+      const card = document.createElement("button");
+      card.className = `relic-pick-card ${r.rarity}` + (isSel ? " pick-selected-pos" : "");
+      card.innerHTML = `
+        <div class="relic-pick-icon">${r.icon}</div>
+        <div class="relic-rarity ${r.rarity}">${rarityLabel}</div>
+        <div class="relic-pick-name">${r.name} ${renderTagChips(r.tags)}</div>
+        <p class="relic-pick-desc">${r.desc}</p>
+        <span class="btn btn-gold" style="margin-top:auto">${isSel ? "✓ 已选此遗物" : "选择此遗物"}</span>
+      `;
+      card.onclick = () => {
+        state.selectedRelicPos = r.id;
+        renderRelicModal();
+      };
+      grid.appendChild(card);
+    }
+
+    const dbWrap = $("relicDrawbackWrap");
+    dbWrap.classList.toggle("hidden", !pendingRelicDbs.length);
+    if (pendingRelicDbs.length) {
+      renderDrawbackPickGrid($("relicDrawbackGrid"), pendingRelicDbs, state.selectedRelicNeg, (dbid) => {
+        state.selectedRelicNeg = dbid;
+        renderRelicModal();
+      });
+    }
+
+    const needNeg = pendingRelicDbs.length > 0;
+    const ready = Boolean(state.selectedRelicPos) && (!needNeg || Boolean(state.selectedRelicNeg));
+    const btnConfirm = $("btnConfirmRelicPick");
+    btnConfirm.disabled = !ready;
+    const posObj = state.selectedRelicPos ? findRelic(state.selectedRelicPos) : null;
+    const negObj = state.selectedRelicNeg ? findDrawback(state.selectedRelicNeg) : null;
+    $("relicPairStatus").innerHTML = ready
+      ? `已成对选定：<strong style="color:var(--gold)">${posObj?.name}</strong> + <strong style="color:#fca5a5">${negObj?.name || ""}</strong>`
+      : `请挑选：${posObj ? `<span style="color:var(--gold)">✓ ${posObj.name}</span>` : "① 正面遗物"} ｜ ${negObj ? `<span style="color:#fca5a5">✓ ${negObj.name}</span>` : "② 负面代价"}`;
+    btnConfirm.onclick = async () => {
+      if (!ready) return;
       try {
-        const res = await apiPost("/api/relic/pick", { relicId: r.id });
+        const res = await apiPost("/api/relic/pick", {
+          relicId: state.selectedRelicPos,
+          drawbackId: state.selectedRelicNeg,
+        });
+        state.selectedRelicPos = "";
+        state.selectedRelicNeg = "";
         showToast(res.message);
         await refresh();
       } catch (e) { showToast(e.message, true); }
     };
-    grid.appendChild(card);
+    return;
   }
+  state.selectedRelicPos = "";
+  state.selectedRelicNeg = "";
+  relicModal.classList.add("hidden");
+
+  const pendingCards = run.pendingCardDraft || [];
+  const pendingCardDbs = run.pendingCardDrawbacks || [];
+  if (pendingCards.length) {
+    if (state.selectedCardPos && !pendingCards.some((x) => x.targetId === state.selectedCardPos)) state.selectedCardPos = "";
+    if (state.selectedCardNeg && !pendingCardDbs.includes(state.selectedCardNeg)) state.selectedCardNeg = "";
+
+    cardModal.classList.remove("hidden");
+    const grid = $("cardRewardGrid");
+    grid.innerHTML = "";
+    for (const item of pendingCards) {
+      const meta = findCardMeta(item.kind, item.targetId);
+      if (!meta) continue;
+      const kindLabel = item.kind === "unit" ? "精锐解锁" : (item.kind === "perk" ? `天赋 · ${meta.unitName}` : `科技 · ${meta.categoryLabel}`);
+      const icon = item.kind === "unit" ? "🛡" : (item.kind === "perk" ? "⚡" : "🔧");
+      const isSel = state.selectedCardPos === item.targetId;
+      const card = document.createElement("button");
+      card.className = `relic-pick-card ${item.rarity || "common"}` + (isSel ? " pick-selected-pos" : "");
+      card.innerHTML = `
+        <div class="relic-pick-icon">${icon}</div>
+        <div class="relic-rarity ${item.rarity || "common"}">${kindLabel}${item.forged ? " · 精炼+" : ""}</div>
+        <div class="relic-pick-name">${meta.name}${item.forged ? '<span class="forge-badge">+ 精炼</span>' : ""}</div>
+        <div>${renderTagChips(meta.tags)}</div>
+        <p class="relic-pick-desc">${meta.desc || meta.subtitle || ""}</p>
+        <span class="btn btn-toggle-on" style="margin-top:auto">${isSel ? "✓ 已选此卡牌" : "选择此卡牌"}</span>
+      `;
+      card.onclick = () => {
+        state.selectedCardPos = item.targetId;
+        renderRelicModal();
+      };
+      grid.appendChild(card);
+    }
+
+    const dbWrap = $("cardDrawbackWrap");
+    const needNeg = pendingCardDbs.length > 0;
+    dbWrap.classList.toggle("hidden", !needNeg);
+    if (needNeg) {
+      renderDrawbackPickGrid($("cardDrawbackGrid"), pendingCardDbs, state.selectedCardNeg, (dbid) => {
+        state.selectedCardNeg = dbid;
+        renderRelicModal();
+      });
+    }
+
+    const ready = Boolean(state.selectedCardPos) && (!needNeg || Boolean(state.selectedCardNeg));
+    const btnConfirm = $("btnConfirmCardPick");
+    btnConfirm.disabled = !ready;
+    const posItem = pendingCards.find((x) => x.targetId === state.selectedCardPos);
+    const posMeta = posItem ? findCardMeta(posItem.kind, posItem.targetId) : null;
+    const negObj = state.selectedCardNeg ? findDrawback(state.selectedCardNeg) : null;
+    $("cardPairStatus").innerHTML = needNeg
+      ? (ready
+        ? `已成对选定：<strong style="color:var(--green)">${posMeta?.name}</strong> + <strong style="color:#fca5a5">${negObj?.name}</strong>`
+        : `请挑选：${posMeta ? `<span style="color:var(--green)">✓ ${posMeta.name}</span>` : "① 正面卡牌"} ｜ ${negObj ? `<span style="color:#fca5a5">✓ ${negObj.name}</span>` : "② 负面代价"}`)
+      : (posMeta ? `战术重构定向选择：<strong style="color:var(--green)">${posMeta.name}</strong>` : "请选择 1 张置换卡牌（本次重构免选负面代价）");
+    btnConfirm.onclick = async () => {
+      if (!ready) return;
+      try {
+        const res = await apiPost("/api/reward/pick", {
+          targetId: state.selectedCardPos,
+          drawbackId: state.selectedCardNeg,
+        });
+        state.selectedCardPos = "";
+        state.selectedCardNeg = "";
+        showToast(res.message);
+        await refresh();
+      } catch (e) { showToast(e.message, true); }
+    };
+    return;
+  }
+  state.selectedCardPos = "";
+  state.selectedCardNeg = "";
+  cardModal.classList.add("hidden");
 }
 
 function renderRelicBars() {
-  const ownedIds = state.data?.profile?.run?.relics || [];
+  const run = state.data?.profile?.run || {};
+  const ownedIds = run.relics || [];
+  const curseIds = run.curses || [];
+  const drawbacksMap = run.drawbacks || {};
+  const dbEntries = Object.entries(drawbacksMap).filter(([, lv]) => Number(lv) > 0);
   for (const barId of ["spireRelicBar", "armoryRelicBar"]) {
     const bar = $(barId);
-    if (!ownedIds.length) {
+    if (!ownedIds.length && !curseIds.length && !dbEntries.length) {
       bar.classList.add("hidden");
       bar.innerHTML = "";
       continue;
     }
     bar.classList.remove("hidden");
-    bar.innerHTML = `<span class="relic-bar-title">本轮已持遗物 (${ownedIds.length})：</span>` + ownedIds.map((rid) => {
-      const r = findRelic(rid);
-      if (!r) return "";
-      return `<span class="relic-chip ${r.rarity}" title="${r.desc}">${r.icon} ${r.name}</span>`;
+    const relHtml = ownedIds.length
+      ? `<span class="relic-bar-title">已持遗物 (${ownedIds.length})：</span>` + ownedIds.map((rid) => {
+          const r = findRelic(rid);
+          return r ? `<span class="relic-chip ${r.rarity}" title="${r.desc}">${r.icon} ${r.name}</span>` : "";
+        }).join("")
+      : "";
+    const curseHtml = curseIds.length
+      ? `<span class="relic-bar-title" style="color:#fca5a5;margin-left:${ownedIds.length ? "8px" : "0"}">携带诅咒 (${curseIds.length})：</span>` + curseIds.map((cid) => {
+          const c = findCurse(cid);
+          return c ? `<span class="curse-chip" title="${c.desc}">${c.icon} ${c.name}</span>` : "";
+        }).join("")
+      : "";
+    const dbHtml = dbEntries.length
+      ? `<span class="relic-bar-title" style="color:#fed7aa;margin-left:${(ownedIds.length || curseIds.length) ? "8px" : "0"}">负面负担：</span>` + dbEntries.map(([dbid, lv]) => {
+          const d = findDrawback(dbid);
+          return d ? `<span class="drawback-chip" title="${d.desc}">${d.icon} ${d.name} ×${lv}</span>` : "";
+        }).join("")
+      : "";
+    bar.innerHTML = relHtml + curseHtml + dbHtml;
+  }
+
+  const syns = state.data?.profile?.synergies || [];
+  const hybrids = state.data?.profile?.hybridSynergies || [];
+  for (const sbarId of ["spireSynergyBar", "armorySynergyBar"]) {
+    const sbar = $(sbarId);
+    if (!sbar) continue;
+    const synHtml = `<span class="synergy-bar-title">流派羁绊共鸣：</span>` + syns.map((s) => {
+      const tCls = s.activeTier === 3 ? "tier3" : (s.activeTier === 2 ? "tier2" : (s.activeTier === 1 ? "tier1" : ""));
+      const nextTarget = s.activeTier === 0 ? 2 : (s.activeTier === 1 ? 4 : 6);
+      const tip = (s.tiers || []).map((t) => `${t.title}：${t.desc}`).join("\n");
+      return `<span class="syn-chip ${tCls}" title="${tip}">${s.icon} ${s.name} <span class="syn-cnt">${s.count}/${nextTarget}</span></span>`;
     }).join("");
+    const hybHtml = hybrids.length
+      ? `<div class="hybrid-row"><span class="synergy-bar-title" style="color:#a7f3d0">跨流派融合技：</span>` + hybrids.map((h) => {
+          return `<span class="hybrid-chip ${h.active ? "active" : ""}" title="需求：${h.reqLabel}\n${h.desc}">${h.icon} ${h.name}${h.active ? " ✓" : ` (${h.reqLabel})`}</span>`;
+        }).join("") + `</div>`
+      : "";
+    sbar.innerHTML = synHtml + hybHtml;
   }
 }
 
@@ -168,6 +493,27 @@ function renderSpire() {
   const { profile, catalog, launch, content } = state.data;
   const run = profile.run;
   $("runSeedTag").textContent = `Seed #${run.seed}${run.cleared ? " · ★ 远征凯旋!" : ` · 第 ${run.currentFloor}/8 层`}`;
+
+  const clearBanner = $("clearBanner");
+  if (run.cleared) {
+    const cs = run.lastClearSummary || {};
+    const docObj = cs.doctrineId ? findDoctrine(cs.doctrineId) : null;
+    clearBanner.classList.remove("hidden");
+    clearBanner.innerHTML = `
+      <div class="card-row" style="flex-wrap:wrap;gap:12px">
+        <div>
+          <strong style="font-size:16px;color:var(--gold)">🏆 本轮远征已完全通关第 8 层终极决战！</strong>
+          <div class="muted" style="margin-top:4px;color:#fef08a">
+            获颁 <strong>+${cs.medals ?? 2} 枚远征勋章</strong>（基础 ${cs.base ?? 2} + 难度 ${cs.diffBonus ?? 0} + 契约 ${cs.contractBonus ?? 0}${cs.firstDocBonus ? ` + ${docObj ? docObj.name : "学派"}首通 ${cs.firstDocBonus}` : ""}）
+          </div>
+        </div>
+        <button class="btn btn-gold" id="btnGoMetaFromClear">前往「远征殿堂」永久升级</button>
+      </div>
+    `;
+    $("btnGoMetaFromClear").onclick = () => switchTab("meta");
+  } else {
+    clearBanner.classList.add("hidden");
+  }
 
   const buffBadge = $("runBuffBadge");
   const buffs = [];
@@ -307,10 +653,15 @@ function renderSpire() {
     }
   } else if (sel.type === "shop") {
     const stock = sel.shopStock || [];
+    const forgeCands = getForgeEligibleCards();
+    const curses = profile.run?.curses || [];
+    const forgeCost = profile.shopForgeCost ?? effectiveCost(130);
+    const purgeCost = profile.shopPurgeCost ?? effectiveCost(100);
     detail.innerHTML = `
       <h3>🛒 ${sel.title}</h3>
-      <p class="muted">第 ${sel.floor} 层黑市军火商。抵达后可任意购买打折货物，采购完毕点击「离开商店」推进路线。</p>
+      <p class="muted">第 ${sel.floor} 层黑市军火商。抵达后可购买货物、精工锻造或净化诅咒，完毕点击「离开商店」。</p>
       <div id="shopStockWrap" class="shop-stock-wrap"></div>
+      <div id="shopServiceWrap"></div>
       <div style="margin-top:12px">
         <button class="btn btn-primary" style="width:100%" id="btnLeaveShop" ${sel.status !== "available" ? "disabled" : ""}>
           ${sel.status === "completed" ? "已离开该商店" : sel.status === "available" ? "完成采购 · 继续推进路线" : "抵达该节点后解锁货物"}
@@ -343,7 +694,96 @@ function renderSpire() {
         wrap.appendChild(row);
       }
     }
+    const svcWrap = $("shopServiceWrap");
     if (sel.status === "available") {
+      const fBox = document.createElement("div");
+      fBox.className = "shop-service-box";
+      if (!forgeCands.some((x) => x.id === state.shopForgeId)) {
+        state.shopForgeId = forgeCands[0]?.id || "";
+      }
+      fBox.innerHTML = `
+        <div class="card-row">
+          <div>
+            <div class="perk-name">⚒ 精工锻造台（升级为 + 版）</div>
+            <div class="perk-desc">局内战力强化 + 主羁绊计数翻倍（每店限 1 次）</div>
+          </div>
+          <button class="btn btn-gold btn-sm" id="btnShopForge" ${sel.shopForgedUsed || !forgeCands.length || profile.credits < forgeCost ? "disabled" : ""}>
+            ${sel.shopForgedUsed ? "已锻造" : !forgeCands.length ? "无可锻造" : `锻造 · ${forgeCost}`}
+          </button>
+        </div>
+        ${forgeCands.length && !sel.shopForgedUsed ? `<select id="shopForgeSelect">${forgeCands.map((c) => `<option value="${c.id}" ${c.id === state.shopForgeId ? "selected" : ""}>${c.label}</option>`).join("")}</select>` : ""}
+      `;
+      svcWrap.appendChild(fBox);
+      if (forgeCands.length && !sel.shopForgedUsed) {
+        $("shopForgeSelect").onchange = (ev) => { state.shopForgeId = ev.target.value; };
+        $("btnShopForge").onclick = async () => {
+          try {
+            const cardId = $("shopForgeSelect").value;
+            const res = await apiPost("/api/shop/forge", { nodeId: sel.id, cardId });
+            showToast(res.message);
+            await refresh();
+          } catch (e) { showToast(e.message, true); }
+        };
+      }
+
+      if (curses.length) {
+        const pBox = document.createElement("div");
+        pBox.className = "shop-service-box";
+        pBox.innerHTML = `
+          <div class="perk-name" style="color:#fecaca">✨ 黑市净化渠道（移除 1 张诅咒 · ${sel.shopPurgedUsed ? "本轮已用" : `${purgeCost} 军费`}）</div>
+          <div class="btn-row" id="shopPurgeBtns"></div>
+        `;
+        const pBtns = pBox.querySelector("#shopPurgeBtns");
+        for (const cid of curses) {
+          const cObj = findCurse(cid);
+          const pb = document.createElement("button");
+          pb.className = "btn btn-danger btn-sm";
+          pb.textContent = `净化 ${cObj ? cObj.icon + cObj.name : cid}`;
+          pb.disabled = Boolean(sel.shopPurgedUsed) || profile.credits < purgeCost;
+          pb.onclick = async () => {
+            try {
+              const res = await apiPost("/api/shop/purge", { nodeId: sel.id, curseId: cid });
+              showToast(res.message);
+              await refresh();
+            } catch (e) { showToast(e.message, true); }
+          };
+          pBtns.appendChild(pb);
+        }
+        svcWrap.appendChild(pBox);
+      }
+
+      const reforgeCands = getReforgeEligibleCards();
+      const reforgeCost = profile.shopReforgeCost ?? effectiveCost(40);
+      const rfBox = document.createElement("div");
+      rfBox.className = "shop-service-box";
+      if (!reforgeCands.some((x) => x.id === state.shopReforgeId)) {
+        state.shopReforgeId = reforgeCands[0]?.id || "";
+      }
+      rfBox.innerHTML = `
+        <div class="card-row">
+          <div>
+            <div class="perk-name">♻ 战术重构熔炉（拆解换定向 3 选 1）</div>
+            <div class="perk-desc">拆解 1 张已拥有卡牌，回收 +100 军费并触发主流行派定向 3 选 1（每店限 1 次）</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnShopReforge" ${sel.shopReforgedUsed || !reforgeCands.length || profile.credits < reforgeCost ? "disabled" : ""}>
+            ${sel.shopReforgedUsed ? "已重构" : !reforgeCands.length ? "无可拆解" : `重构 · ${reforgeCost}`}
+          </button>
+        </div>
+        ${reforgeCands.length && !sel.shopReforgedUsed ? `<select id="shopReforgeSelect">${reforgeCands.map((c) => `<option value="${c.id}" ${c.id === state.shopReforgeId ? "selected" : ""}>${c.label}</option>`).join("")}</select>` : ""}
+      `;
+      svcWrap.appendChild(rfBox);
+      if (reforgeCands.length && !sel.shopReforgedUsed) {
+        $("shopReforgeSelect").onchange = (ev) => { state.shopReforgeId = ev.target.value; };
+        $("btnShopReforge").onclick = async () => {
+          try {
+            const cardId = $("shopReforgeSelect").value;
+            const res = await apiPost("/api/shop/reforge", { nodeId: sel.id, cardId });
+            showToast(res.message);
+            await refresh();
+          } catch (e) { showToast(e.message, true); }
+        };
+      }
+
       $("btnLeaveShop").onclick = async () => {
         try {
           const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id });
@@ -353,6 +793,9 @@ function renderSpire() {
       };
     }
   } else if (sel.type === "camp") {
+    const forgeCands = getForgeEligibleCards();
+    const reforgeCands = getReforgeEligibleCards();
+    const curses = profile.run?.curses || [];
     detail.innerHTML = `
       <h3>⛺ ${sel.title}</h3>
       <p class="muted">第 ${sel.floor} 层战地整备营。选择一项战前整备方案后推进至下一层。</p>
@@ -366,22 +809,88 @@ function renderSpire() {
     } else {
       for (const act of catalog.campActions || []) {
         const realCost = effectiveCost(act.cost);
+        const noForge = act.requiresTarget === "forge" && !forgeCands.length;
+        const noReforge = act.requiresTarget === "reforge" && !reforgeCands.length;
+        const noCurse = act.requiresTarget === "curse" && !curses.length;
         const b = document.createElement("button");
         b.className = "choice-btn";
-        b.innerHTML = `<strong>${act.title}${realCost > 0 ? ` (${realCost} 军费)` : " (免费)"}</strong><div class="perk-desc">${act.desc}</div>`;
-        b.disabled = realCost > 0 && profile.credits < realCost;
+        b.innerHTML = `<strong>${act.title}${realCost > 0 ? ` (${realCost} 军费)` : " (免费)"}</strong><div class="perk-desc">${noForge ? "当前暂无可锻造的已拥有卡牌。" : noReforge ? "当前暂无可拆解重构的已拥有卡牌。" : noCurse ? "当前未携带任何持续诅咒。" : act.desc}</div>`;
+        b.disabled = (realCost > 0 && profile.credits < realCost) || noForge || noReforge || noCurse;
         b.onclick = async () => {
+          if (act.requiresTarget) {
+            state.campTargetMode = state.campTargetMode === act.id ? "" : act.id;
+            renderSpire();
+            return;
+          }
           try {
             const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id, choiceId: act.id });
+            state.campTargetMode = "";
             showToast(res.message);
             await refresh();
           } catch (e) { showToast(e.message, true); }
         };
         wrap.appendChild(b);
+
+        if (state.campTargetMode === act.id) {
+          const panel = document.createElement("div");
+          panel.className = "target-picker-panel";
+          if (act.requiresTarget === "forge") {
+            panel.innerHTML = `<div class="perk-name" style="margin-bottom:6px">选择要锻造为「+」的卡牌：</div>`;
+            for (const c of forgeCands) {
+              const tb = document.createElement("button");
+              tb.className = "choice-btn";
+              tb.textContent = `⚒ ${c.label}`;
+              tb.onclick = async () => {
+                try {
+                  const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id, choiceId: act.id, targetId: c.id });
+                  state.campTargetMode = "";
+                  showToast(res.message);
+                  await refresh();
+                } catch (e) { showToast(e.message, true); }
+              };
+              panel.appendChild(tb);
+            }
+          } else if (act.requiresTarget === "reforge") {
+            panel.innerHTML = `<div class="perk-name" style="margin-bottom:6px;color:var(--cyan)">选择要拆解重构的卡牌（返还 +100 军费并触发定向 3 选 1）：</div>`;
+            for (const c of reforgeCands) {
+              const tb = document.createElement("button");
+              tb.className = "choice-btn";
+              tb.textContent = `♻ ${c.label}`;
+              tb.onclick = async () => {
+                try {
+                  const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id, choiceId: act.id, targetId: c.id });
+                  state.campTargetMode = "";
+                  showToast(res.message);
+                  await refresh();
+                } catch (e) { showToast(e.message, true); }
+              };
+              panel.appendChild(tb);
+            }
+          } else if (act.requiresTarget === "curse") {
+            panel.innerHTML = `<div class="perk-name" style="margin-bottom:6px;color:#fecaca">选择要净化的诅咒：</div>`;
+            for (const cid of curses) {
+              const cObj = findCurse(cid);
+              const tb = document.createElement("button");
+              tb.className = "choice-btn";
+              tb.textContent = `✨ 净化 ${cObj ? `${cObj.icon} ${cObj.name} — ${cObj.desc}` : cid}`;
+              tb.onclick = async () => {
+                try {
+                  const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id, choiceId: act.id, targetId: cid });
+                  state.campTargetMode = "";
+                  showToast(res.message);
+                  await refresh();
+                } catch (e) { showToast(e.message, true); }
+              };
+              panel.appendChild(tb);
+            }
+          }
+          wrap.appendChild(panel);
+        }
       }
     }
   } else if (sel.type === "event") {
     const ev = catalog.events[sel.eventId];
+    const forgeCands = getForgeEligibleCards();
     detail.innerHTML = `
       <h3>⚡ ${ev ? ev.title : sel.title}</h3>
       <p class="muted">${ev ? ev.desc : ""}</p>
@@ -397,16 +906,44 @@ function renderSpire() {
         const realCost = effectiveCost(ch.cost);
         const b = document.createElement("button");
         b.className = "choice-btn";
+        if (ch.addsCurse) b.style.borderColor = "rgba(248, 113, 113, 0.65)";
         b.textContent = realCost > 0 && realCost !== ch.cost ? `${ch.label} [折后 ${realCost}]` : ch.label;
         b.disabled = realCost > 0 && profile.credits < realCost;
         b.onclick = async () => {
+          if (ch.requiresTarget === "forge" && forgeCands.length) {
+            state.eventTargetChoiceId = state.eventTargetChoiceId === ch.id ? "" : ch.id;
+            renderSpire();
+            return;
+          }
           try {
             const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id, choiceId: ch.id });
+            state.eventTargetChoiceId = "";
             showToast(res.message);
             await refresh();
           } catch (e) { showToast(e.message, true); }
         };
         wrap.appendChild(b);
+
+        if (state.eventTargetChoiceId === ch.id && ch.requiresTarget === "forge" && forgeCands.length) {
+          const panel = document.createElement("div");
+          panel.className = "target-picker-panel";
+          panel.innerHTML = `<div class="perk-name" style="margin-bottom:6px">选择免费锻造为「+」的卡牌：</div>`;
+          for (const c of forgeCands) {
+            const tb = document.createElement("button");
+            tb.className = "choice-btn";
+            tb.textContent = `⚒ ${c.label}`;
+            tb.onclick = async () => {
+              try {
+                const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id, choiceId: ch.id, targetId: c.id });
+                state.eventTargetChoiceId = "";
+                showToast(res.message);
+                await refresh();
+              } catch (e) { showToast(e.message, true); }
+            };
+            panel.appendChild(tb);
+          }
+          wrap.appendChild(panel);
+        }
       }
     }
   } else {
@@ -537,6 +1074,11 @@ function renderArmory() {
   const equippedPerks = new Set(profile.equippedPerks || []);
   const regOwned = new Set(profile.ownedRegular || []);
   const regEq = new Set(profile.equippedRegular || []);
+  const forgedSet = new Set(profile.forgedCards || []);
+  const unitPerkLimit = profile.unitPerkLimit || 2;
+  const maxSlots = profile.maxTechSlots || 8;
+  const usedSlots = profile.usedTechSlots || 0;
+  $("techSlotHeaderBadge").textContent = `槽位 ${usedSlots}/${maxSlots}`;
 
   const unitMap = Object.fromEntries(catalog.units.map((u) => [u.id, u]));
   const perkMap = {};
@@ -576,6 +1118,10 @@ function renderArmory() {
   }
 
   // 1. 皇家精锐招募池
+  const lockedSet = new Set(draft.lockedOffers || []);
+  const maxLocks = profile.maxLockedOffers ?? 2;
+  $("lockCountTag").textContent = `锁定 ${lockedSet.size}/${maxLocks}`;
+
   const uDraftEl = $("unitDraftList");
   uDraftEl.innerHTML = "";
   const uOffers = draft.unitOffers || [];
@@ -588,22 +1134,32 @@ function renderArmory() {
       if (!u) continue;
       const done = unlockedUnits.has(uid);
       const isHalf = halfSet.has(uid);
+      const isLocked = lockedSet.has(uid) && !done;
       const baseCost = effectiveCost(u.unlockCost, false);
       const cost = effectiveCost(u.unlockCost, isHalf);
       const row = document.createElement("div");
-      row.className = "draft-item" + (done ? " bought" : "");
+      row.className = "draft-item" + (done ? " bought" : "") + (isLocked ? " locked" : "");
       const skillPreview = (u.rankSkills || []).map((sk) => `${sk.star}${sk.name}`).join(" / ");
       row.innerHTML = `
         <div>
           <div class="perk-name">${u.name} <span class="unit-cost-tag">${u.inGameCost}</span>${isHalf && !done ? '<span class="half-badge">🔥 半价</span>' : ""}</div>
           <div class="perk-desc">${u.baseStats ? `【${u.baseStats}】` : ""}${u.role}${skillPreview ? ` · 升星：${skillPreview}` : ""}</div>
         </div>
-        <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm" ${done || profile.credits < cost ? "disabled" : ""}>
-          ${done ? "已招募" : isHalf ? `招募 · <s class="old-price">${baseCost}</s> ${cost}` : `招募 · ${cost}`}
-        </button>
+        <div class="draft-actions">
+          ${!done ? `<button class="btn-lock ${isLocked ? "locked" : ""}" title="锁定保留至下次刷新">${isLocked ? "🔒已锁" : "锁定"}</button>` : ""}
+          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || profile.credits < cost ? "disabled" : ""}>
+            ${done ? "已招募" : isHalf ? `招募 · <s class="old-price">${baseCost}</s> ${cost}` : `招募 · ${cost}`}
+          </button>
+        </div>
       `;
       if (!done) {
-        row.querySelector("button").onclick = async () => {
+        row.querySelector(".btn-lock").onclick = async () => {
+          try {
+            await apiPost("/api/draft/lock", { itemId: uid, locked: !isLocked });
+            await refresh();
+          } catch (e) { showToast(e.message, true); }
+        };
+        row.querySelector(".btn-buy").onclick = async () => {
           try {
             await apiPost("/api/unit/unlock", { unitId: uid });
             showToast(`已招募皇家精锐：${u.name}！（其天赋已加入天赋池）`);
@@ -627,21 +1183,31 @@ function renderArmory() {
       if (!p) continue;
       const done = ownedPerks.has(pid);
       const isHalf = halfSet.has(pid);
+      const isLocked = lockedSet.has(pid) && !done;
       const baseCost = effectiveCost(p.cost, false);
       const cost = effectiveCost(p.cost, isHalf);
       const row = document.createElement("div");
-      row.className = "draft-item" + (done ? " bought" : "");
+      row.className = "draft-item" + (done ? " bought" : "") + (isLocked ? " locked" : "");
       row.innerHTML = `
         <div>
-          <div class="perk-name"><span class="cat-badge ${p.unitId === "__all__" ? "doctrine" : "elite"}">${p.unitName}</span> ${p.name}${isHalf && !done ? '<span class="half-badge">🔥 半价</span>' : ""}</div>
+          <div class="perk-name"><span class="cat-badge ${p.unitId === "__all__" ? "doctrine" : "elite"}">${p.unitName}</span> ${p.name}${isHalf && !done ? '<span class="half-badge">🔥 半价</span>' : ""}${renderTagChips(p.tags)}</div>
           <div class="perk-desc">${p.desc}</div>
         </div>
-        <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm" ${done || profile.credits < cost ? "disabled" : ""}>
-          ${done ? "已获取" : isHalf ? `装配 · <s class="old-price">${baseCost}</s> ${cost}` : `装配 · ${cost}`}
-        </button>
+        <div class="draft-actions">
+          ${!done ? `<button class="btn-lock ${isLocked ? "locked" : ""}" title="锁定保留至下次刷新">${isLocked ? "🔒已锁" : "锁定"}</button>` : ""}
+          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || profile.credits < cost ? "disabled" : ""}>
+            ${done ? "已获取" : isHalf ? `装配 · <s class="old-price">${baseCost}</s> ${cost}` : `装配 · ${cost}`}
+          </button>
+        </div>
       `;
       if (!done) {
-        row.querySelector("button").onclick = async () => {
+        row.querySelector(".btn-lock").onclick = async () => {
+          try {
+            await apiPost("/api/draft/lock", { itemId: pid, locked: !isLocked });
+            await refresh();
+          } catch (e) { showToast(e.message, true); }
+        };
+        row.querySelector(".btn-buy").onclick = async () => {
           try {
             await apiPost("/api/perk/buy", { perkId: pid });
             showToast(`已获得并装配天赋：${p.name}`);
@@ -665,21 +1231,31 @@ function renderArmory() {
       if (!rg) continue;
       const done = regOwned.has(rid);
       const isHalf = halfSet.has(rid);
+      const isLocked = lockedSet.has(rid) && !done;
       const baseCost = effectiveCost(rg.cost, false);
       const cost = effectiveCost(rg.cost, isHalf);
       const row = document.createElement("div");
-      row.className = "draft-item" + (done ? " bought" : "");
+      row.className = "draft-item" + (done ? " bought" : "") + (isLocked ? " locked" : "");
       row.innerHTML = `
         <div>
-          <div class="perk-name"><span class="cat-badge ${rg.category}">${rg.categoryLabel}</span> ${rg.name}${isHalf && !done ? '<span class="half-badge">🔥 半价</span>' : ""}</div>
+          <div class="perk-name"><span class="cat-badge ${rg.category}">${rg.categoryLabel}</span> ${rg.name}${isHalf && !done ? '<span class="half-badge">🔥 半价</span>' : ""}${renderTagChips(rg.tags)}</div>
           <div class="perk-desc">${rg.desc}</div>
         </div>
-        <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm" ${done || profile.credits < cost ? "disabled" : ""}>
-          ${done ? "已研发" : isHalf ? `研发 · <s class="old-price">${baseCost}</s> ${cost}` : `研发 · ${cost}`}
-        </button>
+        <div class="draft-actions">
+          ${!done ? `<button class="btn-lock ${isLocked ? "locked" : ""}" title="锁定保留至下次刷新">${isLocked ? "🔒已锁" : "锁定"}</button>` : ""}
+          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || profile.credits < cost ? "disabled" : ""}>
+            ${done ? "已研发" : isHalf ? `研发 · <s class="old-price">${baseCost}</s> ${cost}` : `研发 · ${cost}`}
+          </button>
+        </div>
       `;
       if (!done) {
-        row.querySelector("button").onclick = async () => {
+        row.querySelector(".btn-lock").onclick = async () => {
+          try {
+            await apiPost("/api/draft/lock", { itemId: rid, locked: !isLocked });
+            await refresh();
+          } catch (e) { showToast(e.message, true); }
+        };
+        row.querySelector(".btn-buy").onclick = async () => {
           try {
             await apiPost("/api/regular/buy", { regId: rid });
             showToast(`已激活常规科技：${rg.name}`);
@@ -702,13 +1278,17 @@ function renderArmory() {
     const rankHtml = (u.rankSkills || []).map(
       (sk) => `<div class="rank-skill-row"><span class="rank-star">${sk.star}</span><strong>${sk.name}</strong>：${sk.desc}</div>`
     ).join("");
+    const unitEqCnt = u.perks.filter((p) => equippedPerks.has(p.id)).length;
     card.innerHTML = `
       <div class="unit-head">
         <div>
           <span class="unit-name">${u.name}</span>
           <span class="unit-sub">${u.subtitle}</span>
         </div>
-        <span class="unit-cost-tag">${u.inGameCost}</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="slot-counter-badge" style="margin:0;font-size:11px">天赋 ${unitEqCnt}/${unitPerkLimit}</span>
+          <span class="unit-cost-tag">${u.inGameCost}</span>
+        </div>
       </div>
       ${(u.baseStats || rankHtml) ? `<div class="rank-skills-box"><div class="rank-skills-head">${u.baseStats || ""} · 3★累计成长：+80%生命 / +63%伤害 / +44%攻速</div>${rankHtml}</div>` : ""}
       <div class="perk-list"></div>
@@ -717,11 +1297,12 @@ function renderArmory() {
     for (const p of u.perks) {
       const isOwned = ownedPerks.has(p.id);
       const isEq = equippedPerks.has(p.id);
+      const isForged = forgedSet.has(p.id);
       const row = document.createElement("div");
       row.className = "perk-row" + (isEq ? " equipped" : "");
       row.innerHTML = `
         <div>
-          <div class="perk-name">${isOwned ? p.name : `🔒 ${p.name}（在天赋池刷新获取）`}</div>
+          <div class="perk-name">${isOwned ? p.name : `🔒 ${p.name}（在天赋池刷新获取）`}${isForged ? '<span class="forge-badge">+ 精炼</span>' : ""}${renderTagChips(p.tags)}</div>
           <div class="perk-desc">${p.desc}</div>
         </div>
         <div></div>
@@ -758,12 +1339,13 @@ function renderArmory() {
   } else {
     for (const dp of ownedDocs) {
       const isEq = equippedPerks.has(dp.id);
+      const isForged = forgedSet.has(dp.id);
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
         <div class="card-row">
           <div>
-            <div class="perk-name"><span class="cat-badge doctrine">精锐战法</span> ${dp.name}</div>
+            <div class="perk-name"><span class="cat-badge doctrine">精锐战法</span> ${dp.name}${isForged ? '<span class="forge-badge">+ 精炼</span>' : ""}${renderTagChips(dp.tags)}</div>
             <div class="perk-desc">${dp.desc}</div>
           </div>
           <button class="btn btn-sm ${isEq ? "btn-toggle-on" : "btn-toggle-off"}">${isEq ? "生效中" : "已关闭"}</button>
@@ -779,12 +1361,13 @@ function renderArmory() {
     }
     for (const rg of ownedRegs) {
       const isEq = regEq.has(rg.id);
+      const isForged = forgedSet.has(rg.id);
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
         <div class="card-row">
           <div>
-            <div class="perk-name"><span class="cat-badge ${rg.category}">${rg.categoryLabel}</span> ${rg.name}</div>
+            <div class="perk-name"><span class="cat-badge ${rg.category}">${rg.categoryLabel}</span> ${rg.name}${isForged ? '<span class="forge-badge">+ 精炼</span>' : ""}${renderTagChips(rg.tags)}</div>
             <div class="perk-desc">${rg.desc}</div>
           </div>
           <button class="btn btn-sm ${isEq ? "btn-toggle-on" : "btn-toggle-off"}">${isEq ? "生效中" : "已关闭"}</button>
@@ -897,13 +1480,199 @@ function renderSystem() {
     .join("");
 }
 
+function calcMetaCost(u, curLv) {
+  const base = u.baseCost || 1;
+  if (u.costMode === "linear2") return base + curLv * 2;
+  if (u.costMode === "linear1") return base + curLv;
+  return base + Math.floor(curLv / 2);
+}
+
+function renderMeta() {
+  const { profile, catalog } = state.data;
+  const meta = profile.meta || {};
+  const upgrades = meta.upgrades || {};
+  const clearedDocs = new Set(meta.clearedDoctrines || []);
+  const diffLabel = (catalog.difficulties || []).find((d) => d.id === meta.highestDifficultyCleared)?.label || "暂无";
+
+  $("metaStatCards").innerHTML = `
+    <div class="card stat-card"><div class="stat-num" style="color:var(--gold)">${meta.medals ?? 0}</div><div class="stat-label">可用远征勋章</div></div>
+    <div class="card stat-card"><div class="stat-num">${meta.totalClears ?? 0}</div><div class="stat-label">完全通关次数</div></div>
+    <div class="card stat-card"><div class="stat-num" style="color:var(--green)">${diffLabel}</div><div class="stat-label">最高通关难度</div></div>
+    <div class="card stat-card"><div class="stat-num" style="color:var(--purple)">${meta.totalMedalsEarned ?? 0}</div><div class="stat-label">累计获得勋章</div></div>
+  `;
+
+  $("metaDoctrineBadges").innerHTML = (catalog.doctrines || []).map((d) => {
+    const done = clearedDocs.has(d.id);
+    return `<span class="doc-clear-chip ${done ? "done" : ""}">${d.icon} ${d.name} ${done ? "★ 已首通" : "（未首通 +2勋章）"}</span>`;
+  }).join("");
+
+  const grid = $("metaUpgradeGrid");
+  grid.innerHTML = "";
+  for (const u of catalog.metaUpgrades || []) {
+    const lv = Math.min(u.maxLevel, upgrades[u.id] || 0);
+    const maxed = lv >= u.maxLevel;
+    const cost = calcMetaCost(u, lv);
+    const pct = Math.round((lv / u.maxLevel) * 100);
+    const card = document.createElement("div");
+    card.className = "card meta-card" + (maxed ? " maxed" : "");
+    card.innerHTML = `
+      <div class="card-row">
+        <div>
+          <div class="perk-name">${u.icon} ${u.name}</div>
+          <div class="perk-desc">${u.perLevelDesc}</div>
+        </div>
+        <span class="slot-counter-badge" style="margin:0">Lv.${lv}/${u.maxLevel}</span>
+      </div>
+      <div class="meta-progress"><div style="width:${pct}%"></div></div>
+      <p class="perk-desc">${u.desc}</p>
+      <div class="card-row" style="margin-top:auto">
+        <span class="muted">${maxed ? "✓ 已达最高等级" : `下一级消耗 ${cost} 勋章`}</span>
+        <button class="btn ${maxed ? "btn-toggle-on" : "btn-gold"} btn-sm" ${maxed || (meta.medals || 0) < cost ? "disabled" : ""}>
+          ${maxed ? "已满级" : `升级 · ${cost} 勋章`}
+        </button>
+      </div>
+    `;
+    if (!maxed) {
+      card.querySelector("button").onclick = async () => {
+        try {
+          const res = await apiPost("/api/meta/buy", { upgradeId: u.id });
+          showToast(res.message);
+          await refresh();
+        } catch (e) { showToast(e.message, true); }
+      };
+    }
+    grid.appendChild(card);
+  }
+}
+
+function renderHero() {
+  const { profile, catalog } = state.data;
+  const heroCfg = catalog.hero;
+  if (!heroCfg) return;
+  const run = profile.run || {};
+  const hero = run.hero || { level: 1, tiers: {} };
+  const lv = Number(hero.level || 1);
+  const maxLv = Number(heroCfg.maxLevel || 10);
+  const hasCrown = (run.relics || []).includes("relic_hero_crown");
+  const hasReactor = (run.relics || []).includes("relic_hero_reactor");
+  const effLv = lv + (hasCrown ? 2 : 0);
+  const statStacks = Math.min(11, Math.max(0, effLv - 1));
+  const armorBonus = lv >= 9 ? 2 : (lv >= 5 ? 1 : 0);
+  const t1Pick = hero.tiers?.["1"] || "";
+  const extraHp = (profile.equippedPerks || []).includes("doc_hero_banner") ? 150 : 0;
+  const estLife = 450 + statStacks * 50 + extraHp;
+  const estShield = 100 + statStacks * 20 + (lv >= 3 && t1Pick === "h_t1_aegis" ? 120 : 0);
+  const estArmor = 2 + armorBonus + (lv >= 3 && t1Pick === "h_t1_aegis" ? 1 : 0);
+  const estDmgPct = statStacks * 6;
+  const estAsPct = statStacks * 3;
+  const upgCost = Number(profile.heroUpgradeCost || 0);
+  const maxed = lv >= maxLv;
+  const canAfford = !maxed && Number(profile.credits || 0) >= upgCost;
+
+  const synergyBadges = [];
+  if (hasCrown) synergyBadges.push(`<span class="mini-pill gold">👑 元帅权杖：升级7折 · 等效+2级</span>`);
+  if (hasReactor) synergyBadges.push(`<span class="mini-pill cyan">⚡ 聚变核：技能冷却-25% · 击杀溅射</span>`);
+  if ((profile.equippedPerks || []).includes("doc_hero_lonewolf")) synergyBadges.push(`<span class="mini-pill purple">⚔ 战法·孤胆突击</span>`);
+  if ((profile.equippedPerks || []).includes("doc_hero_banner")) synergyBadges.push(`<span class="mini-pill green">🚩 战法·旗帜共鸣</span>`);
+  if ((profile.equippedPerks || []).includes("doc_hero_drop")) synergyBadges.push(`<span class="mini-pill cyan">🪂 战法·前线空降信标</span>`);
+
+  $("heroOverviewCard").innerHTML = `
+    <div class="hero-info-col">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:28px">🎖</span>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <h2 style="margin:0;font-size:20px;color:var(--cyan)">${heroCfg.name}</h2>
+            <span class="hero-lv-badge">Lv.${lv} / ${maxLv}${hasCrown ? ` (等效 Lv.${effLv})` : ""}</span>
+          </div>
+          <div class="muted">${heroCfg.subtitle}</div>
+        </div>
+      </div>
+      <div class="hero-stats-grid">
+        <span class="hero-stat-pill">❤ 生命 <strong>${estLife}</strong></span>
+        <span class="hero-stat-pill">💠 护盾 <strong>${estShield}</strong></span>
+        <span class="hero-stat-pill">🛡 护甲 <strong>${estArmor}</strong></span>
+        <span class="hero-stat-pill">🎯 成长伤害 <strong>+${estDmgPct}%</strong></span>
+        <span class="hero-stat-pill">⚡ 成长攻速 <strong>+${estAsPct}%</strong></span>
+      </div>
+      <div class="muted" style="font-size:12px">${heroCfg.perLevelDesc}</div>
+      ${synergyBadges.length ? `<div class="pill-row">${synergyBadges.join("")}</div>` : `<div class="muted" style="font-size:12px">提示：在天赋池或遗物中抽到「英雄向」组件时，可重点投资培养指挥官！</div>`}
+    </div>
+    <div class="hero-upgrade-col">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="muted">下一级强化</span>
+        <strong style="color:var(--gold)">${maxed ? "已满级" : `Lv.${lv} → Lv.${lv + 1}`}</strong>
+      </div>
+      <div class="meta-progress"><div style="width:${Math.round((lv / maxLv) * 100)}%"></div></div>
+      <button class="btn ${maxed ? "btn-ghost" : "btn-gold"}" id="btnUpgradeHero" ${maxed || !canAfford ? "disabled" : ""}>
+        ${maxed ? "★ 指挥官已达巅峰 Lv.10" : canAfford ? `花费 ${upgCost} 军费升级至 Lv.${lv + 1}` : `军费不足（需 ${upgCost}）`}
+      </button>
+    </div>
+  `;
+  const upgBtn = $("btnUpgradeHero");
+  if (upgBtn && !maxed) {
+    upgBtn.onclick = async () => {
+      try {
+        const res = await apiPost("/api/hero/upgrade");
+        showToast(res.message);
+        await refresh();
+      } catch (e) { showToast(e.message, true); }
+    };
+  }
+
+  const listEl = $("heroTierList");
+  listEl.innerHTML = "";
+  for (const tCfg of heroCfg.tiers || []) {
+    const unlocked = lv >= Number(tCfg.unlockLevel);
+    const curPick = hero.tiers?.[String(tCfg.tier)] || (unlocked ? tCfg.skills[0]?.id : "");
+    const row = document.createElement("div");
+    row.className = "hero-tier-row" + (unlocked ? "" : " locked");
+    row.innerHTML = `
+      <div class="hero-tier-head">
+        <strong>${tCfg.title}</strong>
+        <span class="mini-pill ${unlocked ? "green" : "red"}">${unlocked ? `✓ Lv.${tCfg.unlockLevel} 已解锁（点击可免费切换）` : `🔒 需英雄 Lv.${tCfg.unlockLevel} 解锁`}</span>
+      </div>
+      <div class="hero-skills-grid"></div>
+    `;
+    const skGrid = row.querySelector(".hero-skills-grid");
+    for (const sk of tCfg.skills || []) {
+      const isSel = unlocked && curPick === sk.id;
+      const btn = document.createElement("button");
+      btn.className = "hero-skill-card" + (isSel ? " selected" : "");
+      btn.disabled = !unlocked;
+      btn.innerHTML = `
+        <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
+          <span style="font-size:20px">${sk.icon} <strong>${sk.name}</strong></span>
+          ${isSel ? `<span class="mini-pill gold">✓ 已启用</span>` : ""}
+        </div>
+        <div>${renderTagChips(sk.tags)}</div>
+        <div class="muted" style="font-size:12px">${sk.desc}</div>
+      `;
+      if (unlocked) {
+        btn.onclick = async () => {
+          if (isSel) return;
+          try {
+            const res = await apiPost("/api/hero/skill", { tier: tCfg.tier, skillId: sk.id });
+            showToast(res.message);
+            await refresh();
+          } catch (e) { showToast(e.message, true); }
+        };
+      }
+      skGrid.appendChild(btn);
+    }
+    listEl.appendChild(row);
+  }
+}
+
 function renderAll() {
   if (!state.data) return;
   renderTopbar();
   renderRelicModal();
   renderRelicBars();
   renderSpire();
+  renderHero();
   renderArmory();
+  renderMeta();
   renderFreeMissions();
   renderHistory();
   renderSystem();
@@ -920,14 +1689,19 @@ async function refresh() {
 }
 
 document.querySelectorAll(".tab").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-    btn.classList.add("active");
-    state.activeTab = btn.dataset.tab;
-    $(`tab-${state.activeTab}`).classList.add("active");
-  });
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
+
+$("metaMedalPill").onclick = () => switchTab("meta");
+if ($("heroPill")) $("heroPill").onclick = () => switchTab("hero");
+
+$("btnGrantMedals").onclick = async () => {
+  try {
+    await apiPost("/api/meta/grant", { amount: 3 });
+    showToast("已发放 +3 测试远征勋章！");
+    await refresh();
+  } catch (e) { showToast(e.message, true); }
+};
 
 document.querySelectorAll("#campaignFilters .race-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -941,6 +1715,22 @@ document.querySelectorAll("#campaignFilters .race-btn").forEach((btn) => {
 $("btnSkipRelic").onclick = async () => {
   try {
     const res = await apiPost("/api/relic/pick", { relicId: "__skip__" });
+    showToast(res.message);
+    await refresh();
+  } catch (e) { showToast(e.message, true); }
+};
+
+$("btnSkipDoctrine").onclick = async () => {
+  try {
+    const res = await apiPost("/api/run/doctrine", { doctrineId: "__standard__" });
+    showToast(res.message);
+    await refresh();
+  } catch (e) { showToast(e.message, true); }
+};
+
+$("btnSkipCardReward").onclick = async () => {
+  try {
+    const res = await apiPost("/api/reward/pick", { targetId: "__skip__" });
     showToast(res.message);
     await refresh();
   } catch (e) { showToast(e.message, true); }
@@ -1002,4 +1792,7 @@ $("btnResetProfile").onclick = async () => {
 $("btnRefresh").onclick = refresh;
 
 refresh();
-setInterval(refresh, 2500);
+setInterval(() => {
+  if (document.activeElement && document.activeElement.tagName === "SELECT") return;
+  refresh();
+}, 2500);

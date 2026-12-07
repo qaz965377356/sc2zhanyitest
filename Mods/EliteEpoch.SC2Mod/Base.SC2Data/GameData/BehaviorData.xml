@@ -507,17 +507,17 @@
         <Alignment value="Negative"/>
         <InfoFlags index="Hidden" value="1"/>
         <MaxStackCount value="7"/>
-        <Modification AttackSpeedMultiplier="1.02">
-            <DamageDealtFraction index="Melee" value="0.04"/>
-            <DamageDealtFraction index="Ranged" value="0.04"/>
-            <DamageDealtFraction index="Splash" value="0.04"/>
-            <DamageDealtFraction index="Spell" value="0.04"/>
+        <Modification AttackSpeedMultiplier="1.03">
+            <DamageDealtFraction index="Melee" value="0.06"/>
+            <DamageDealtFraction index="Ranged" value="0.06"/>
+            <DamageDealtFraction index="Splash" value="0.06"/>
+            <DamageDealtFraction index="Spell" value="0.06"/>
         </Modification>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_EnemyThreatArmor">
         <Alignment value="Negative"/>
         <InfoFlags index="Hidden" value="1"/>
-        <MaxStackCount value="1"/>
+        <MaxStackCount value="2"/>
         <Modification LifeArmorBonus="1"/>
     </CBehaviorBuff>
     <CBehaviorBuff id="EE_EnemyShield_Light">
@@ -789,5 +789,414 @@
             <VitalMaxArray index="Shields" value="300"/>
             <VitalRegenArray index="Shields" value="12"/>
         </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 肉鸽流派羁绊 / 学派 / 诅咒 / 卡牌锻造 Buff ===== -->
+    <CBehaviorBuff id="EE_Syn_Frenzy2">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.1" MoveSpeedMultiplier="1.08"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Shield2">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <VitalMaxArray index="Shields" value="20"/>
+            <VitalRegenArray index="Shields" value="2.5"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_ShieldPulse">
+        <Alignment value="Positive"/>
+        <Duration value="6.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="80"/>
+            <VitalRegenArray index="Shields" value="10"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Blast2">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="0.8">
+            <DamageDealtFraction index="Melee" value="0.1"/>
+            <DamageDealtFraction index="Ranged" value="0.1"/>
+            <DamageDealtFraction index="Splash" value="0.1"/>
+            <DamageDealtFraction index="Spell" value="0.1"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Ace4">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.14">
+            <VitalMaxAdditiveMultiplierArray index="Life" value="0.12"/>
+            <DamageDealtFraction index="Melee" value="0.14"/>
+            <DamageDealtFraction index="Ranged" value="0.14"/>
+            <DamageDealtFraction index="Splash" value="0.14"/>
+            <DamageDealtFraction index="Spell" value="0.14"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Ally2">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <VitalMaxAdditiveMultiplierArray index="Life" value="0.2"/>
+            <DamageDealtFraction index="Melee" value="0.15"/>
+            <DamageDealtFraction index="Ranged" value="0.15"/>
+            <DamageDealtFraction index="Splash" value="0.15"/>
+            <DamageDealtFraction index="Spell" value="0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Ally4">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1" AttackSpeedMultiplier="1.2"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Doc_Armored">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1">
+            <VitalMaxAdditiveMultiplierArray index="Life" value="0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Doc_CoalitionAlly">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.15"/>
+            <DamageDealtFraction index="Ranged" value="0.15"/>
+            <DamageDealtFraction index="Splash" value="0.15"/>
+            <DamageDealtFraction index="Spell" value="0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Curse_EnemyFrenzy">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.12" MoveSpeedMultiplier="1.12"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Curse_EnemyArmor">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1">
+            <VitalMaxAdditiveMultiplierArray index="Life" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Forge_ElitePower">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="8"/>
+        <Modification AttackSpeedMultiplier="1.03">
+            <DamageDealtFraction index="Melee" value="0.04"/>
+            <DamageDealtFraction index="Ranged" value="0.04"/>
+            <DamageDealtFraction index="Splash" value="0.04"/>
+            <DamageDealtFraction index="Spell" value="0.04"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Forge_RegPower">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="8"/>
+        <Modification AttackSpeedMultiplier="1.03" MoveSpeedMultiplier="1.02">
+            <DamageDealtFraction index="Melee" value="0.035"/>
+            <DamageDealtFraction index="Ranged" value="0.035"/>
+            <DamageDealtFraction index="Splash" value="0.035"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 6 件宗师羁绊 / 跨流派融合技 / 局外远征殿堂 Buff ===== -->
+    <CBehaviorBuff id="EE_Syn_Frenzy6">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.12">
+            <DamageDealtFraction index="Melee" value="0.12"/>
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+            <DamageDealtFraction index="Splash" value="0.12"/>
+            <DamageDealtFraction index="Spell" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Shield6">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="35"/>
+            <VitalRegenArray index="Shields" value="4.5"/>
+            <DamageDealtFraction index="Melee" value="0.1"/>
+            <DamageDealtFraction index="Ranged" value="0.1"/>
+            <DamageDealtFraction index="Splash" value="0.1"/>
+            <DamageDealtFraction index="Spell" value="0.1"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Blast6">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.0">
+            <DamageDealtFraction index="Melee" value="0.14"/>
+            <DamageDealtFraction index="Ranged" value="0.14"/>
+            <DamageDealtFraction index="Splash" value="0.14"/>
+            <DamageDealtFraction index="Spell" value="0.14"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Ace6">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.16">
+            <VitalRegenArray index="Life" value="6"/>
+            <VitalRegenArray index="Shields" value="6"/>
+            <DamageDealtFraction index="Melee" value="0.18"/>
+            <DamageDealtFraction index="Ranged" value="0.18"/>
+            <DamageDealtFraction index="Splash" value="0.18"/>
+            <DamageDealtFraction index="Spell" value="0.18"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Syn_Ally6">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <VitalMaxAdditiveMultiplierArray index="Life" value="0.25"/>
+            <DamageDealtFraction index="Melee" value="0.22"/>
+            <DamageDealtFraction index="Ranged" value="0.22"/>
+            <DamageDealtFraction index="Splash" value="0.22"/>
+            <DamageDealtFraction index="Spell" value="0.22"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hyb_BloodAegis">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.08">
+            <DamageDealtFraction index="Melee" value="0.08"/>
+            <DamageDealtFraction index="Ranged" value="0.08"/>
+            <DamageDealtFraction index="Splash" value="0.08"/>
+            <DamageDealtFraction index="Spell" value="0.08"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hyb_TwinStarsAlly">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.18">
+            <DamageDealtFraction index="Melee" value="0.18"/>
+            <DamageDealtFraction index="Ranged" value="0.18"/>
+            <DamageDealtFraction index="Splash" value="0.18"/>
+            <DamageDealtFraction index="Spell" value="0.18"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Meta_Vitality">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="8"/>
+        <Modification>
+            <VitalMaxAdditiveMultiplierArray index="Life" value="0.02"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Meta_Firepower">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="8"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.02"/>
+            <DamageDealtFraction index="Ranged" value="0.02"/>
+            <DamageDealtFraction index="Splash" value="0.02"/>
+            <DamageDealtFraction index="Spell" value="0.02"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 8 种可叠加远征负面负担 Buff ===== -->
+    <CBehaviorBuff id="EE_Drawback_EnemyDmg">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="6"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.1"/>
+            <DamageDealtFraction index="Ranged" value="0.1"/>
+            <DamageDealtFraction index="Splash" value="0.1"/>
+            <DamageDealtFraction index="Spell" value="0.1"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Drawback_EnemyHaste">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="6"/>
+        <Modification AttackSpeedMultiplier="1.07" MoveSpeedMultiplier="1.06"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Drawback_EnemyArmor">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="4"/>
+        <Modification LifeArmorBonus="1"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Drawback_EnemyShield_Light">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="4"/>
+        <Modification>
+            <VitalMaxArray index="Shields" value="20"/>
+            <VitalRegenArray index="Shields" value="1.5"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Drawback_EnemyShield_Heavy">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="4"/>
+        <Modification ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="40"/>
+            <VitalRegenArray index="Shields" value="3"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Drawback_EnemyRegen">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="4"/>
+        <Modification>
+            <VitalRegenArray index="Life" value="2.5"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Drawback_PlayerFragile">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="4"/>
+        <Modification>
+            <VitalMaxAdditiveMultiplierArray index="Life" value="-0.07"/>
+        </Modification>
+    </CBehaviorBuff>
+
+    <!-- ===== 远征英雄「克哈远征指挥官」局外成长与 5 阶凯瑞甘式技能树 Buff ===== -->
+    <CBehaviorBuff id="EE_Hero_LevelStat">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="12"/>
+        <Modification AttackSpeedMultiplier="1.03">
+            <VitalMaxArray index="Life" value="50"/>
+            <VitalMaxArray index="Shields" value="20"/>
+            <VitalRegenArray index="Shields" value="0.8"/>
+            <DamageDealtFraction index="Melee" value="0.06"/>
+            <DamageDealtFraction index="Ranged" value="0.06"/>
+            <DamageDealtFraction index="Splash" value="0.06"/>
+            <DamageDealtFraction index="Spell" value="0.06"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_ArmorBonus">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="2"/>
+        <Modification LifeArmorBonus="1"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T1_Snipe">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="2">
+            <DamageDealtFraction index="Melee" value="0.18"/>
+            <DamageDealtFraction index="Ranged" value="0.18"/>
+            <DamageDealtFraction index="Splash" value="0.18"/>
+            <DamageDealtFraction index="Spell" value="0.18"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T1_Frenzy">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.22" MoveSpeedMultiplier="1.18"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T1_Aegis">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="1" ShieldArmorBonus="1">
+            <VitalMaxArray index="Shields" value="120"/>
+            <VitalRegenArray index="Life" value="6"/>
+            <VitalRegenArray index="Shields" value="6"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T2_XpAura">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification AttackSpeedMultiplier="1.12">
+            <DamageDealtFraction index="Melee" value="0.12"/>
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+            <DamageDealtFraction index="Splash" value="0.12"/>
+            <DamageDealtFraction index="Spell" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T2_RallyAura">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification AttackSpeedMultiplier="1.18" MoveSpeedMultiplier="1.15">
+            <DamageDealtFraction index="Melee" value="0.15"/>
+            <DamageDealtFraction index="Ranged" value="0.15"/>
+            <DamageDealtFraction index="Splash" value="0.15"/>
+            <DamageDealtFraction index="Spell" value="0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T3_Phoenix">
+        <Alignment value="Positive"/>
+        <Duration value="7.0"/>
+        <Modification ShieldArmorBonus="2">
+            <VitalMaxArray index="Shields" value="220"/>
+            <VitalRegenArray index="Shields" value="12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T4_Overlord">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification AttackSpeedMultiplier="1.12">
+            <VitalMaxArray index="Shields" value="30"/>
+            <VitalRegenArray index="Shields" value="2"/>
+            <DamageDealtFraction index="Melee" value="0.12"/>
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+            <DamageDealtFraction index="Splash" value="0.12"/>
+            <DamageDealtFraction index="Spell" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T5_Executioner">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5" AttackSpeedMultiplier="1.25">
+            <DamageDealtFraction index="Melee" value="0.35"/>
+            <DamageDealtFraction index="Ranged" value="0.35"/>
+            <DamageDealtFraction index="Splash" value="0.35"/>
+            <DamageDealtFraction index="Spell" value="0.35"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T5_MarshalAura">
+        <Alignment value="Positive"/>
+        <Duration value="2.5"/>
+        <Modification LifeArmorBonus="1" AttackSpeedMultiplier="1.2">
+            <DamageDealtFraction index="Melee" value="0.2"/>
+            <DamageDealtFraction index="Ranged" value="0.2"/>
+            <DamageDealtFraction index="Splash" value="0.2"/>
+            <DamageDealtFraction index="Spell" value="0.2"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_T5_HubHaste">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification TimeScaleMultiplier="1.35"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_DocLonewolf">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="10"/>
+        <Modification AttackSpeedMultiplier="1.03">
+            <DamageDealtFraction index="Melee" value="0.04"/>
+            <DamageDealtFraction index="Ranged" value="0.04"/>
+            <DamageDealtFraction index="Splash" value="0.04"/>
+            <DamageDealtFraction index="Spell" value="0.04"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_DocBannerSelf">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <VitalMaxArray index="Life" value="150"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_DocBannerAura">
+        <Alignment value="Positive"/>
+        <Duration value="3.5"/>
+        <Modification>
+            <DamageDealtFraction index="Melee" value="0.15"/>
+            <DamageDealtFraction index="Ranged" value="0.15"/>
+            <DamageDealtFraction index="Splash" value="0.15"/>
+            <DamageDealtFraction index="Spell" value="0.15"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hero_RelicReactor">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.5" MoveSpeedMultiplier="1.18"/>
     </CBehaviorBuff>
 </Catalog>

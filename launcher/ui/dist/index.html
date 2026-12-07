@@ -39,6 +39,35 @@
           <span>免费刷新</span>
           <strong id="freeRerollVal">1</strong>
         </div>
+        <div class="pill hidden" id="doctrinePill" title="本轮指挥官远征学派">
+          <span class="dot cyan"></span>
+          <strong id="doctrineVal">标准</strong>
+        </div>
+        <div class="pill" id="slotPill" title="通用战法与常规科技战术槽位">
+          <span class="dot"></span>
+          <span>战术槽位</span>
+          <strong id="slotVal">0/8</strong>
+        </div>
+        <div class="pill pill-red hidden" id="cursePill" title="当前携带的持续诅咒（可在商店或营地净化）">
+          <span class="dot err"></span>
+          <span>诅咒</span>
+          <strong id="curseVal">0</strong>
+        </div>
+        <div class="pill pill-red hidden" id="drawbackPill" title="累计承担的远征负面负担层数（一正一负抉择积累）">
+          <span class="dot err"></span>
+          <span>负面负担</span>
+          <strong id="drawbackVal">0层</strong>
+        </div>
+        <button class="pill pill-cyan" id="heroPill" style="cursor:pointer" title="点击进入「远征英雄」面板花费军费升级或切换技能树">
+          <span class="dot cyan"></span>
+          <span>指挥官</span>
+          <strong id="heroLvVal">Lv.1</strong>
+        </button>
+        <button class="pill pill-gold" id="metaMedalPill" style="cursor:pointer" title="点击进入「远征殿堂」消耗勋章永久升级">
+          <span class="dot gold"></span>
+          <span>远征勋章</span>
+          <strong id="metaMedalVal">0</strong>
+        </button>
         <div class="pill" id="sc2Pill">
           <span class="dot" id="sc2Dot"></span>
           <span id="sc2Label">检测 SC2 中...</span>
@@ -52,7 +81,9 @@
 
     <nav class="tabs">
       <button class="tab active" data-tab="spire">爬塔星图</button>
+      <button class="tab" data-tab="hero">远征英雄 (指挥官)</button>
       <button class="tab" data-tab="armory">随机补给与军械库</button>
+      <button class="tab" data-tab="meta">远征殿堂 (局外传承)</button>
       <button class="tab" data-tab="missions">自由战区 (18)</button>
       <button class="tab" data-tab="history">战报统计</button>
       <button class="tab" data-tab="system">系统与日志</button>
@@ -60,17 +91,63 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <!-- 遗物 3 选 1 弹窗 -->
-    <div id="relicModal" class="modal-backdrop hidden">
-      <div class="modal-card">
+    <!-- 开局远征学派 4 选 1 弹窗 -->
+    <div id="doctrineModal" class="modal-backdrop hidden">
+      <div class="modal-card modal-wide">
         <div class="card-row">
           <div>
-            <h2 style="margin:0 0 4px;font-size:20px;color:var(--gold)">★ 发现战区遗物 · 三选一</h2>
-            <p class="hint">选择 1 件强力遗物加入本轮远征（立刻在所有后续关卡生效）。</p>
+            <h2 style="margin:0 0 4px;font-size:20px;color:var(--cyan)">★ 选择本轮远征指挥官学派</h2>
+            <p class="hint">决定你的初始兵种、起步资源、流派倾向与整轮规则基调。</p>
           </div>
-          <button class="btn btn-ghost" id="btnSkipRelic">放弃挑选（换取 +100 军费）</button>
+          <button class="btn btn-ghost" id="btnSkipDoctrine">使用标准开局（跳过学派）</button>
         </div>
+        <div id="doctrineDraftGrid" class="doctrine-draft-grid"></div>
+      </div>
+    </div>
+
+    <!-- 遗物 3 选 1 弹窗（一正一负成对抉择） -->
+    <div id="relicModal" class="modal-backdrop hidden">
+      <div class="modal-card modal-wide">
+        <div class="card-row">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:20px;color:var(--gold)">★ 发现战区遗物 · 一正一负成对抉择</h2>
+            <p class="hint">必须分别挑选 <strong>1 件正面遗物</strong> 与 <strong>1 项负面代价</strong>（负面负担在本轮永久叠加）；也可选择放弃领取，仅获保底军费。</p>
+          </div>
+          <button class="btn btn-ghost" id="btnSkipRelic">放弃挑选（仅获 +65 军费，不加负面）</button>
+        </div>
+        <div class="pair-section-label pos">① 选择 1 件正面遗物</div>
         <div id="relicDraftGrid" class="relic-draft-grid"></div>
+        <div id="relicDrawbackWrap">
+          <div class="pair-section-label neg">② 必选 1 项负面代价（永久叠加至本轮远征）</div>
+          <div id="relicDrawbackGrid" class="relic-draft-grid"></div>
+        </div>
+        <div class="pair-confirm-bar">
+          <span id="relicPairStatus" class="muted">请先在上方各选择 1 项正面遗物与 1 项负面代价</span>
+          <button class="btn btn-gold" id="btnConfirmRelicPick" disabled>确认成对领取</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 战后免费卡牌战利品 3 选 1 弹窗（一正一负成对抉择） -->
+    <div id="cardRewardModal" class="modal-backdrop hidden">
+      <div class="modal-card modal-wide">
+        <div class="card-row">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:20px;color:var(--green)">⚔ 战区凯旋战利品 · 一正一负成对抉择</h2>
+            <p class="hint">必须挑选 <strong>1 张正面卡牌</strong> 并承担 <strong>1 项负面代价</strong>（精英与高层有几率掉落「+」精炼版）；重构换卡时免选负面。</p>
+          </div>
+          <button class="btn btn-ghost" id="btnSkipCardReward">放弃挑选（仅获 +55 军费，不加负面）</button>
+        </div>
+        <div class="pair-section-label pos">① 选择 1 张正面精锐 / 天赋 / 科技</div>
+        <div id="cardRewardGrid" class="relic-draft-grid"></div>
+        <div id="cardDrawbackWrap">
+          <div class="pair-section-label neg">② 必选 1 项负面代价（永久叠加至本轮远征）</div>
+          <div id="cardDrawbackGrid" class="relic-draft-grid"></div>
+        </div>
+        <div class="pair-confirm-bar">
+          <span id="cardPairStatus" class="muted">请先在上方各选择 1 张正面卡牌与 1 项负面代价</span>
+          <button class="btn btn-toggle-on" id="btnConfirmCardPick" disabled>确认成对领取</button>
+        </div>
       </div>
     </div>
 
@@ -89,7 +166,9 @@
           </div>
         </div>
 
+        <div id="clearBanner" class="clear-banner card hidden"></div>
         <div id="spireRelicBar" class="relic-bar card hidden"></div>
+        <div id="spireSynergyBar" class="synergy-bar card"></div>
 
         <div class="spire-layout">
           <div class="card spire-canvas-wrap">
@@ -139,7 +218,17 @@
         </div>
       </section>
 
-      <!-- 2. 肉鸽随机补给池 + 已编成部队与科技总览 -->
+      <!-- 2. 远征英雄（凯瑞甘式局外军费成长 + 5阶 3选1 技能树） -->
+      <section id="tab-hero" class="panel">
+        <div id="heroOverviewCard" class="card hero-banner"></div>
+        <div class="section-head" style="margin-top:20px">
+          <h2>凯瑞甘式指挥官技能树（5 阶 × 3 选 1 · 战前随时免费切换）</h2>
+          <p class="hint">每阶随英雄等级解锁；结合你的肉鸽天赋、遗物与流派羁绊自由切换分支，打造英雄核心或团队统帅流！</p>
+        </div>
+        <div id="heroTierList" class="hero-tier-list"></div>
+      </section>
+
+      <!-- 3. 肉鸽随机补给池 + 已编成部队与科技总览 -->
       <section id="tab-armory" class="panel">
         <div class="armory-bar">
           <div>
@@ -148,12 +237,14 @@
           </div>
           <div class="armory-actions">
             <span class="free-pill" id="allFreeTag">免费刷新 1</span>
+            <span class="slot-counter-badge" id="lockCountTag" style="margin:0">锁定 0/2</span>
             <button class="btn btn-toggle-on" id="btnRerollAll">免费刷新全部补给池</button>
             <button class="btn btn-ghost" id="btnGrantTest">+500 测试军费</button>
           </div>
         </div>
 
         <div id="armoryRelicBar" class="relic-bar card hidden"></div>
+        <div id="armorySynergyBar" class="synergy-bar card"></div>
 
         <!-- 三大随机池展示（统一由上方按钮同时刷新） -->
         <div class="draft-pools-grid">
@@ -191,18 +282,37 @@
         <!-- 已解锁部队与科技总览 -->
         <div class="section-head" style="margin-top:26px">
           <h2>已编成皇家精锐与已装配天赋 (<span id="unlockedCountTag">1/9</span>)</h2>
-          <p class="hint">仅「皇家精锐征召站」出产以下精锐，享蒙斯克式老兵晋升；已解锁的天赋与战法可随时开关。</p>
+          <p class="hint">仅「皇家精锐征召站」出产以下精锐，享蒙斯克式老兵晋升；每名精锐最多同时装配 2 项专属天赋（3选2取舍）。</p>
         </div>
         <div id="ownedUnitGrid" class="unit-grid"></div>
 
         <div class="section-head" style="margin-top:24px">
-          <h2>已生效通用精锐战法 & 常规军团科技</h2>
-          <p class="hint">常规军团科技通过星际2原生升级或机制触发作用于普通兵营/重工/星港单位与基地。</p>
+          <h2>已生效通用精锐战法 & 常规军团科技 <span class="slot-counter-badge" id="techSlotHeaderBadge">槽位 0/8</span></h2>
+          <p class="hint">常规军团科技通过星际2原生升级或机制触发作用于普通单位与基地；受战术核心槽位限制（每持有 2 件遗物额外 +1 槽位）。</p>
         </div>
         <div id="ownedTechGrid" class="regular-grid"></div>
       </section>
 
-      <!-- 3. 自由战区（18 张跨战役地图） -->
+      <!-- 3. 远征殿堂（局外永久传承） -->
+      <section id="tab-meta" class="panel">
+        <div class="armory-bar">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:18px">🏛 泰伦远征殿堂 · 局外永久传承</h2>
+            <p class="hint">每次完全通关第 8 层终极决战即可获得「远征勋章」（随难度、高风险契约与各学派首通叠加），积少成多永久强化后续每一轮远征！</p>
+          </div>
+          <div class="armory-actions">
+            <button class="btn btn-ghost" id="btnGrantMedals">+3 测试勋章</button>
+          </div>
+        </div>
+        <div class="stat-cards" id="metaStatCards"></div>
+        <div class="card" style="margin-bottom:16px">
+          <h3>指挥官学派通关徽章墙</h3>
+          <div id="metaDoctrineBadges" class="btn-row" style="margin-top:8px"></div>
+        </div>
+        <div id="metaUpgradeGrid" class="meta-grid"></div>
+      </section>
+
+      <!-- 4. 自由战区（18 张跨战役地图） -->
       <section id="tab-missions" class="panel">
         <div class="armory-bar">
           <div class="section-head">

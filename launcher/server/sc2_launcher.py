@@ -317,7 +317,11 @@ class SC2LaunchManager:
                 f"?EliteCfg {supply_cap} {masks['unitUnlock']} {masks['perkA']} {masks['perkB']} "
                 f"{masks['regular']} {masks['relic']} {masks['mutator']} {masks.get('mech', 0)} "
                 f"{masks.get('specialMechCode', 0)} {masks['contract']} {start_vet_xp} {diff_speed} "
-                f"{run_token} {masks.get('allyBoost', 0)} {masks.get('threatLevel', 1)}"
+                f"{run_token} {masks.get('allyBoost', 0)} {masks.get('threatLevel', 1)} "
+                f"{masks.get('synergy', 0)} {masks.get('curse', 0)} {masks.get('doctrine', 0)} "
+                f"{masks.get('forgedPack', 0)} {masks.get('metaPack', 0)} "
+                f"{masks.get('drawbackPackA', 0)} {masks.get('drawbackPackB', 0)} "
+                f"{masks.get('heroPack', 100000)}"
             )
             await send_chat(cfg_cmd)
             self._log("info", f"已下发双轨精锐配置: {cfg_cmd}")

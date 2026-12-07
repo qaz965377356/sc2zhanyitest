@@ -171,9 +171,9 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "护盾与超载突击", "desc": "获 50 点可充能护盾、攻速 +20%，且击杀自动叠加狂暴"},
         ],
         "perks": [
-            {"id": "t_marine_stim", "bit": 0, "maskGroup": "A", "name": "过载强化剂", "cost": 150, "desc": "常驻 +20% 攻速、+15% 移速，每次击杀回复 12 点生命。"},
-            {"id": "t_marine_gauss", "bit": 1, "maskGroup": "A", "name": "高斯穿甲弹", "cost": 180, "desc": "射程 +1.5、伤害 +18%，击杀触发 12 点范围穿甲溅射。"},
-            {"id": "t_marine_shield", "bit": 2, "maskGroup": "A", "name": "防暴能量盾", "cost": 170, "desc": "配备 40 点可回复护盾与 +1 护盾护甲，显著提升正面换血能力。"},
+            {"id": "t_marine_stim", "bit": 0, "maskGroup": "A", "name": "过载强化剂", "cost": 150, "tags": ["frenzy", "drop"], "desc": "常驻 +20% 攻速、+15% 移速，每次击杀回复 12 点生命。"},
+            {"id": "t_marine_gauss", "bit": 1, "maskGroup": "A", "name": "高斯穿甲弹", "cost": 180, "tags": ["blast"], "desc": "射程 +1.5、伤害 +18%，击杀触发 12 点范围穿甲溅射。"},
+            {"id": "t_marine_shield", "bit": 2, "maskGroup": "A", "name": "防暴能量盾", "cost": 170, "tags": ["shield"], "desc": "配备 40 点可回复护盾与 +1 护盾护甲，显著提升正面换血能力。"},
         ],
     },
     {
@@ -187,9 +187,9 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "双联装重炮过载", "desc": "攻击速度 +30%、武器与溅射伤害 +25%"},
         ],
         "perks": [
-            {"id": "t_marauder_concuss", "bit": 3, "maskGroup": "A", "name": "聚能震荡弹", "cost": 190, "desc": "攻速 +15%、伤害 +12%，击杀触发 18 点范围震荡爆破。"},
-            {"id": "t_marauder_nano", "bit": 4, "maskGroup": "A", "name": "纳米自修装甲", "cost": 200, "desc": "最大生命 +40、护甲 +1，每秒自动修复 4 点生命。"},
-            {"id": "t_marauder_siege", "bit": 5, "maskGroup": "A", "name": "反装甲重炮", "cost": 220, "desc": "射程 +1.2、武器伤害 +25%，专克敌方重甲与工事。"},
+            {"id": "t_marauder_concuss", "bit": 3, "maskGroup": "A", "name": "聚能震荡弹", "cost": 190, "tags": ["blast"], "desc": "攻速 +15%、伤害 +12%，击杀触发 18 点范围震荡爆破。"},
+            {"id": "t_marauder_nano", "bit": 4, "maskGroup": "A", "name": "纳米自修装甲", "cost": 200, "tags": ["shield"], "desc": "最大生命 +40、护甲 +1，每秒自动修复 4 点生命。"},
+            {"id": "t_marauder_siege", "bit": 5, "maskGroup": "A", "name": "反装甲重炮", "cost": 220, "tags": ["blast"], "desc": "射程 +1.2、武器伤害 +25%，专克敌方重甲与工事。"},
         ],
     },
     {
@@ -203,9 +203,9 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "战场复苏脉冲", "desc": "每 6 秒为 8 码内我方与友军群体回复 30 点生命与 30 点护盾"},
         ],
         "perks": [
-            {"id": "t_medic_aura", "bit": 6, "maskGroup": "A", "name": "纳米强化光环", "cost": 200, "desc": "持续为 6.5 码内友军微幅回血并赋予 +12% 攻速与每秒 3 点生命回复光环。"},
-            {"id": "t_medic_shield", "bit": 7, "maskGroup": "A", "name": "急救护盾注射", "cost": 220, "desc": "自动为血量低于 45% 的友军注入 35 点急救护盾（9秒冷却）。"},
-            {"id": "t_medic_energy", "bit": 8, "maskGroup": "A", "name": "高能核心", "cost": 170, "desc": "能量回复大幅加速，并额外提供 +35 最大生命。"},
+            {"id": "t_medic_aura", "bit": 6, "maskGroup": "A", "name": "纳米强化光环", "cost": 200, "tags": ["shield", "ally"], "desc": "持续为 6.5 码内友军微幅回血并赋予 +12% 攻速与每秒 3 点生命回复光环。"},
+            {"id": "t_medic_shield", "bit": 7, "maskGroup": "A", "name": "急救护盾注射", "cost": 220, "tags": ["shield"], "desc": "自动为血量低于 45% 的友军注入 35 点急救护盾（9秒冷却）。"},
+            {"id": "t_medic_energy", "bit": 8, "maskGroup": "A", "name": "高能核心", "cost": 170, "tags": ["ace", "shield"], "desc": "能量回复大幅加速，并额外提供 +35 最大生命。"},
         ],
     },
     {
@@ -219,9 +219,9 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "紧急护甲过载", "desc": "生命 ≤ 30% 时瞬间回复 160 生命并获 120 点过载护盾（25秒冷却）"},
         ],
         "perks": [
-            {"id": "t_firebat_napalm", "bit": 9, "maskGroup": "A", "name": "白磷烈焰燃料", "cost": 180, "desc": "喷火射程 +0.8、远程与溅射伤害 +22%，大幅扩大清场覆盖。"},
-            {"id": "t_firebat_juggernaut", "bit": 10, "maskGroup": "A", "name": "主宰重型隔热甲", "cost": 200, "desc": "最大生命 +60、护甲 +1，每秒自动回复 3 点生命。"},
-            {"id": "t_firebat_inferno", "bit": 11, "maskGroup": "A", "name": "地狱狂热助推", "cost": 190, "desc": "攻速 +25%、移速 +18%，每次击杀回复 20 生命并叠加狂暴。"},
+            {"id": "t_firebat_napalm", "bit": 9, "maskGroup": "A", "name": "白磷烈焰燃料", "cost": 180, "tags": ["blast"], "desc": "喷火射程 +0.8、远程与溅射伤害 +22%，大幅扩大清场覆盖。"},
+            {"id": "t_firebat_juggernaut", "bit": 10, "maskGroup": "A", "name": "主宰重型隔热甲", "cost": 200, "tags": ["shield"], "desc": "最大生命 +60、护甲 +1，每秒自动回复 3 点生命。"},
+            {"id": "t_firebat_inferno", "bit": 11, "maskGroup": "A", "name": "地狱狂热助推", "cost": 190, "tags": ["frenzy"], "desc": "攻速 +25%、移速 +18%，每次击杀回复 20 生命并叠加狂暴。"},
         ],
     },
     {
@@ -235,9 +235,9 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "自动轨道重炮覆盖", "desc": "每 12 秒自动锁定 15 码内敌群召唤 3.5 码 75 点高爆打击"},
         ],
         "perks": [
-            {"id": "t_tank_mobility", "bit": 12, "maskGroup": "A", "name": "推进器履带", "cost": 220, "desc": "移速 +25%、攻速 +15%，并加快架起/收起部署速度。"},
-            {"id": "t_tank_barrel", "bit": 13, "maskGroup": "A", "name": "皇家重型炮管", "cost": 250, "desc": "射程 +2、伤害 +22%，火力覆盖纵深战场。"},
-            {"id": "t_tank_reactive", "bit": 14, "maskGroup": "A", "name": "反应装甲护盾", "cost": 230, "desc": "获得 75 点重型护盾、+1 生命/护盾护甲与每秒 3 点自动维修。"},
+            {"id": "t_tank_mobility", "bit": 12, "maskGroup": "A", "name": "推进器履带", "cost": 220, "tags": ["blast", "frenzy"], "desc": "移速 +25%、攻速 +15%，并加快架起/收起部署速度。"},
+            {"id": "t_tank_barrel", "bit": 13, "maskGroup": "A", "name": "皇家重型炮管", "cost": 250, "tags": ["blast"], "desc": "射程 +2、伤害 +22%，火力覆盖纵深战场。"},
+            {"id": "t_tank_reactive", "bit": 14, "maskGroup": "A", "name": "反应装甲护盾", "cost": 230, "tags": ["shield"], "desc": "获得 75 点重型护盾、+1 生命/护盾护甲与每秒 3 点自动维修。"},
         ],
     },
     {
@@ -251,9 +251,9 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "导弹齐射爆破", "desc": "每次击杀触发 2.4 码 30 点飞弹爆破并自动叠加狂暴"},
         ],
         "perks": [
-            {"id": "t_goliath_fire", "bit": 15, "maskGroup": "A", "name": "双联装火控", "cost": 210, "desc": "攻速 +20%、射程 +1.5，空地火力双重压制。"},
-            {"id": "t_goliath_heavy", "bit": 16, "maskGroup": "A", "name": "重型步战装甲", "cost": 200, "desc": "最大生命 +50、护甲 +1、移速 +12%。"},
-            {"id": "t_goliath_frenzy", "bit": 17, "maskGroup": "A", "name": "击杀超载弹幕", "cost": 230, "desc": "每次击杀叠加 4 秒狂暴（最多 3 层：每层 +15% 攻速、+10% 伤害）。"},
+            {"id": "t_goliath_fire", "bit": 15, "maskGroup": "A", "name": "双联装火控", "cost": 210, "tags": ["blast"], "desc": "攻速 +20%、射程 +1.5，空地火力双重压制。"},
+            {"id": "t_goliath_heavy", "bit": 16, "maskGroup": "A", "name": "重型步战装甲", "cost": 200, "tags": ["shield"], "desc": "最大生命 +50、护甲 +1、移速 +12%。"},
+            {"id": "t_goliath_frenzy", "bit": 17, "maskGroup": "A", "name": "击杀超载弹幕", "cost": 230, "tags": ["frenzy"], "desc": "每次击杀叠加 4 秒狂暴（最多 3 层：每层 +15% 攻速、+10% 伤害）。"},
         ],
     },
     {
@@ -267,9 +267,9 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "不死鸟紧急协议", "desc": "生命 ≤ 30% 时瞬间修复 180 生命并获 120 护盾（28秒冷却）"},
         ],
         "perks": [
-            {"id": "t_viking_radar", "bit": 18, "maskGroup": "A", "name": "王牌空优雷达", "cost": 210, "desc": "射程 +2、移速 +20%、伤害 +18%。"},
-            {"id": "t_viking_anvil", "bit": 19, "maskGroup": "A", "name": "铁砧着陆装甲", "cost": 190, "desc": "最大生命 +45、护甲 +1，每秒自动修复 3 点生命。"},
-            {"id": "t_viking_salvo", "bit": 20, "maskGroup": "A", "name": "导弹齐射模组", "cost": 220, "desc": "攻速 +22%，每次击杀修复 22 点机体耐久。"},
+            {"id": "t_viking_radar", "bit": 18, "maskGroup": "A", "name": "王牌空优雷达", "cost": 210, "tags": ["blast"], "desc": "射程 +2、移速 +20%、伤害 +18%。"},
+            {"id": "t_viking_anvil", "bit": 19, "maskGroup": "A", "name": "铁砧着陆装甲", "cost": 190, "tags": ["shield"], "desc": "最大生命 +45、护甲 +1，每秒自动修复 3 点生命。"},
+            {"id": "t_viking_salvo", "bit": 20, "maskGroup": "A", "name": "导弹齐射模组", "cost": 220, "tags": ["drop", "frenzy"], "desc": "攻速 +22%，每次击杀修复 22 点机体耐久。"},
         ],
     },
     {
@@ -283,9 +283,9 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "超级隐形防御力场", "desc": "生命 ≤ 45% 开启 100 护盾与 +30% 移速（20秒冷却），击杀回 35 血"},
         ],
         "perks": [
-            {"id": "t_banshee_cloak", "bit": 21, "maskGroup": "A", "name": "幽灵隐形电容", "cost": 210, "desc": "最大生命 +35，能量回复 +4/秒，大幅延长隐身作战时间。"},
-            {"id": "t_banshee_shockwave", "bit": 22, "maskGroup": "A", "name": "冲击波火箭巢", "cost": 240, "desc": "射程 +1.5、对地伤害 +22%，击杀触发 22 点范围溅射。"},
-            {"id": "t_banshee_thruster", "bit": 23, "maskGroup": "A", "name": "矢量推进涡轮", "cost": 210, "desc": "移速 +25%、攻速 +20%，高速游击无伤点杀关键目标。"},
+            {"id": "t_banshee_cloak", "bit": 21, "maskGroup": "A", "name": "幽灵隐形电容", "cost": 210, "tags": ["ace"], "desc": "最大生命 +35，能量回复 +4/秒，大幅延长隐身作战时间。"},
+            {"id": "t_banshee_shockwave", "bit": 22, "maskGroup": "A", "name": "冲击波火箭巢", "cost": 240, "tags": ["blast"], "desc": "射程 +1.5、对地伤害 +22%，击杀触发 22 点范围溅射。"},
+            {"id": "t_banshee_thruster", "bit": 23, "maskGroup": "A", "name": "矢量推进涡轮", "cost": 210, "tags": ["ace", "frenzy"], "desc": "移速 +25%、攻速 +20%，高速游击无伤点杀关键目标。"},
         ],
     },
     {
@@ -299,82 +299,405 @@ UNITS: list[dict[str, Any]] = [
             {"star": "★★★3", "name": "300点防御矩阵", "desc": "射程 +2、伤害 +25%，生命 ≤ 55% 自动开启 300 点重型护盾矩阵"},
         ],
         "perks": [
-            {"id": "t_bc_yamato", "bit": 24, "maskGroup": "A", "name": "超载大和反应堆", "cost": 260, "desc": "能量回复 +5/秒、射程 +1.5、伤害 +20%。"},
-            {"id": "t_bc_aegis", "bit": 25, "maskGroup": "A", "name": "帝国宙斯盾矩阵", "cost": 280, "desc": "获得 180 点战舰护盾、+1 生命/护盾护甲与每秒 8 点护盾充能。"},
-            {"id": "t_bc_flagship", "bit": 26, "maskGroup": "A", "name": "旗舰全频齐射", "cost": 270, "desc": "攻速 +22%、移速 +20%，每次击杀修复 45 生命与 45 护盾。"},
+            {"id": "t_bc_yamato", "bit": 24, "maskGroup": "A", "name": "超载大和反应堆", "cost": 260, "tags": ["blast", "ace"], "desc": "能量回复 +5/秒、射程 +1.5、伤害 +20%。"},
+            {"id": "t_bc_aegis", "bit": 25, "maskGroup": "A", "name": "帝国宙斯盾矩阵", "cost": 280, "tags": ["shield"], "desc": "获得 180 点战舰护盾、+1 生命/护盾护甲与每秒 8 点护盾充能。"},
+            {"id": "t_bc_flagship", "bit": 26, "maskGroup": "A", "name": "旗舰全频齐射", "cost": 270, "tags": ["frenzy", "ace"], "desc": "攻速 +22%、移速 +20%，每次击杀修复 45 生命与 45 护盾。"},
         ],
     },
 ]
 
 # 6 个全精锐通用战法天赋（1 层起即可抽到，确保天赋池始终丰富）
 DOCTRINE_PERKS: list[dict[str, Any]] = [
-    {"id": "doc_overcharge", "bit": 0, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 嗜血超载", "cost": 180, "desc": "所有皇家精锐击杀敌军时自动叠加狂暴（攻速+15%、伤害+10%，可叠3层）。"},
-    {"id": "doc_battle_xp", "bit": 1, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 战场淬炼", "cost": 170, "desc": "全精锐共享经验获取效率额外 +40%，更快冲上 ★★★ 皇家王牌。"},
-    {"id": "doc_ace_aura", "bit": 2, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 王牌统帅光环", "cost": 210, "desc": "场上任意 ★★★ 皇家王牌为周围 7 码内友军提供 +15% 攻速与 +10% 伤害。"},
-    {"id": "doc_tactical_mend", "bit": 3, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 战地急救协议", "cost": 190, "desc": "精锐生命跌破 35% 时立即触发 40 点急救护盾与 30 点生命急救（20秒冷却）。"},
-    {"id": "doc_rapid_recruit", "bit": 4, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 快速征召通道", "cost": 170, "desc": "皇家精锐征召站训练速度 +25%，且全精锐移动速度 +12%。"},
-    {"id": "doc_executioner", "bit": 5, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 重装处决弹幕", "cost": 220, "desc": "全精锐射程 +1、伤害 +12%；击杀高血量目标触发 20 点范围爆破。"},
-    {"id": "doc_allied_command", "bit": 6, "maskGroup": "B", "unitId": "__all__", "unitName": "联军协同", "name": "战法 · 联军联合指挥", "cost": 190, "desc": "【有友军】全部 AI 友军攻速 +25%、伤害 +25%、护甲 +1，且急救光环/王牌光环同步惠及附近友军；【孤军】改为我方常规兵团攻速 +15%、伤害 +15%。"},
-    {"id": "doc_allied_aegis", "bit": 7, "maskGroup": "B", "unitId": "__all__", "unitName": "联军协同", "name": "战法 · 友军战术护航网", "cost": 190, "desc": "【有友军】全部 AI 友军（含护送载具/基地）最大生命 +35%、获 40 点自动充能护盾且每秒回血 +4；【孤军】改为开局与每 90 秒在主力旁空降 2 名战地护卫陆战队。"},
+    {"id": "doc_overcharge", "bit": 0, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 嗜血超载", "cost": 180, "tags": ["frenzy"], "desc": "所有皇家精锐击杀敌军时自动叠加狂暴（攻速+15%、伤害+10%，可叠3层）。"},
+    {"id": "doc_battle_xp", "bit": 1, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 战场淬炼", "cost": 170, "tags": ["ace"], "desc": "全精锐共享经验获取效率额外 +40%，更快冲上 ★★★ 皇家王牌。"},
+    {"id": "doc_ace_aura", "bit": 2, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 王牌统帅光环", "cost": 210, "tags": ["ace"], "desc": "场上任意 ★★★ 皇家王牌为周围 7 码内友军提供 +15% 攻速与 +10% 伤害。"},
+    {"id": "doc_tactical_mend", "bit": 3, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 战地急救协议", "cost": 190, "tags": ["shield"], "desc": "精锐生命跌破 35% 时立即触发 40 点急救护盾与 30 点生命急救（20秒冷却）。"},
+    {"id": "doc_rapid_recruit", "bit": 4, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 快速征召通道", "cost": 170, "tags": ["drop"], "desc": "皇家精锐征召站训练速度 +25%，且全精锐移动速度 +12%。"},
+    {"id": "doc_executioner", "bit": 5, "maskGroup": "B", "unitId": "__all__", "unitName": "全皇家精锐", "name": "战法 · 重装处决弹幕", "cost": 220, "tags": ["blast", "ace"], "desc": "全精锐射程 +1、伤害 +12%；击杀高血量目标触发 20 点范围爆破。"},
+    {"id": "doc_allied_command", "bit": 6, "maskGroup": "B", "unitId": "__all__", "unitName": "联军协同", "name": "战法 · 联军联合指挥", "cost": 190, "tags": ["ally"], "desc": "【有友军】全部 AI 友军攻速 +25%、伤害 +25%、护甲 +1，且急救光环/王牌光环同步惠及附近友军；【孤军】改为我方常规兵团攻速 +15%、伤害 +15%。"},
+    {"id": "doc_allied_aegis", "bit": 7, "maskGroup": "B", "unitId": "__all__", "unitName": "联军协同", "name": "战法 · 友军战术护航网", "cost": 190, "tags": ["ally", "shield"], "desc": "【有友军】全部 AI 友军（含护送载具/基地）最大生命 +35%、获 40 点自动充能护盾且每秒回血 +4；【孤军】改为开局与每 90 秒在主力旁空降 2 名战地护卫陆战队。"},
+    {"id": "doc_hero_lonewolf", "bit": 8, "maskGroup": "B", "unitId": "__all__", "unitName": "英雄核心", "name": "战法 · 英雄孤胆突击", "cost": 190, "tags": ["ace", "frenzy"], "desc": "远征英雄每升 1 级额外获 +4% 伤害与 +3% 攻速（满级 +40% 伤/+30% 攻速），且英雄每次击杀敌军即时奖励 +6 晶体矿。"},
+    {"id": "doc_hero_banner", "bit": 9, "maskGroup": "B", "unitId": "__all__", "unitName": "英雄协同", "name": "战法 · 指挥官旗帜共鸣", "cost": 190, "tags": ["ally", "shield"], "desc": "远征英雄最大生命 +150，周边 9 码内我方精锐与友军伤害 +15% 且每 3 秒回复 10 点护盾。"},
+    {"id": "doc_hero_drop", "bit": 10, "maskGroup": "B", "unitId": "__all__", "unitName": "英雄空降", "name": "战法 · 英雄前线空降信标", "cost": 200, "tags": ["drop", "blast"], "desc": "每 40 秒以远征英雄位置引导 3.5 码 60 点清场轰炸并空降 2 名陆战队员（英雄 ≥ Lv.5 时额外多空降 1 名皇家精锐）。"},
 ]
 
 # 18 项常规军团强化：6 原版自由之翼军械库 + 6 休伯利安实验室 + 6 特别机制（彻底淘汰 +12% 数值水词条）
 REGULAR_UPGRADES: list[dict[str, Any]] = [
     # 0..5 原版自由之翼军械库科技（游戏内直接 TechTreeUpgradeAddLevel 生效）
-    {"id": "arm_stim_shield", "bit": 0, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 战斗盾牌与兴奋剂", "cost": 160, "desc": "激活自由之翼原版科技：常规陆战队开局自带防弹盾 (+10血) 与兴奋剂技能。"},
-    {"id": "arm_medic_master", "bit": 1, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 稳定医疗包与老练医护", "cost": 180, "desc": "解锁常规医疗兵并激活原版强化：治疗能耗大幅降低且无需科技附件即可征召。"},
-    {"id": "arm_marauder_concuss", "bit": 2, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 动能震荡弹与防爆甲", "cost": 190, "desc": "激活原版科技：常规劫掠者生命 +25 并解锁范围减速震荡弹。"},
-    {"id": "arm_tank_siege", "bit": 3, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 漩涡炮弹与聚能爆破", "cost": 230, "desc": "解锁常规攻城坦克并激活原版科技：攻城重炮直击 +40 伤且显著降低误伤友军。"},
-    {"id": "arm_goliath_ares", "bit": 4, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 阿瑞斯射程与双线锁定", "cost": 210, "desc": "解锁常规歌利亚并激活原版科技：对地射程 +1、对空 +3 且支持空地同时开火。"},
-    {"id": "arm_bunker_fort", "bit": 5, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 伯劳炮台与新钢加固", "cost": 180, "desc": "激活自由之翼三项碉堡神技：碉堡自带自动机枪塔、+2 载员位与 +150 生命。"},
+    {"id": "arm_stim_shield", "bit": 0, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 战斗盾牌与兴奋剂", "cost": 160, "tags": ["frenzy", "shield"], "desc": "激活自由之翼原版科技：常规陆战队开局自带防弹盾 (+10血) 与兴奋剂技能。"},
+    {"id": "arm_medic_master", "bit": 1, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 稳定医疗包与老练医护", "cost": 180, "tags": ["shield"], "desc": "解锁常规医疗兵并激活原版强化：治疗能耗大幅降低且无需科技附件即可征召。"},
+    {"id": "arm_marauder_concuss", "bit": 2, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 动能震荡弹与防爆甲", "cost": 190, "tags": ["blast", "shield"], "desc": "激活原版科技：常规劫掠者生命 +25 并解锁范围减速震荡弹。"},
+    {"id": "arm_tank_siege", "bit": 3, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 漩涡炮弹与聚能爆破", "cost": 230, "tags": ["blast"], "desc": "解锁常规攻城坦克并激活原版科技：攻城重炮直击 +40 伤且显著降低误伤友军。"},
+    {"id": "arm_goliath_ares", "bit": 4, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 阿瑞斯射程与双线锁定", "cost": 210, "tags": ["blast"], "desc": "解锁常规歌利亚并激活原版科技：对地射程 +1、对空 +3 且支持空地同时开火。"},
+    {"id": "arm_bunker_fort", "bit": 5, "category": "armory", "categoryLabel": "原版军械库", "name": "军械库 · 伯劳炮台与新钢加固", "cost": 180, "tags": ["shield"], "desc": "激活自由之翼三项碉堡神技：碉堡自带自动机枪塔、+2 载员位与 +150 生命。"},
 
     # 6..11 原版休伯利安实验室科技
-    {"id": "lab_orbital_drop", "bit": 6, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 轨道空投仓部署", "cost": 220, "desc": "激活原版神技：常规兵营训练的步兵直接通过空投仓高速空降到集结点！"},
-    {"id": "lab_depot_drop", "bit": 7, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 轨道补给站空投", "cost": 170, "desc": "激活原版科技：补给站直接从轨道瞬间空降成型，无需 SCV 到场耗时建造。"},
-    {"id": "lab_auto_refinery", "bit": 8, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 自动精炼厂与微过滤", "cost": 200, "desc": "激活原版科技：自动采气无需农民进驻，且每趟采集瓦斯量额外增加！"},
-    {"id": "lab_tech_reactor", "bit": 9, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 科技反应堆合一", "cost": 240, "desc": "激活原版神技：科技实验室与反应堆合并为科技反应堆，可同时双线造高级兵！"},
-    {"id": "lab_biosteel", "bit": 10, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 再生生物钢与灭火系统", "cost": 190, "desc": "激活原版科技：全部机械单位自动缓慢自修，且着火建筑自动扑灭并自修。"},
-    {"id": "lab_fusion_const", "bit": 11, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 双焊枪与协同建造", "cost": 170, "desc": "激活原版科技：SCV 修理速度翻倍，并允许多名 SCV 零额外耗资协同极速建楼。"},
+    {"id": "lab_orbital_drop", "bit": 6, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 轨道空投仓部署", "cost": 220, "tags": ["drop"], "desc": "激活原版神技：常规兵营训练的步兵直接通过空投仓高速空降到集结点！"},
+    {"id": "lab_depot_drop", "bit": 7, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 轨道补给站空投", "cost": 170, "tags": ["drop"], "desc": "激活原版科技：补给站直接从轨道瞬间空降成型，无需 SCV 到场耗时建造。"},
+    {"id": "lab_auto_refinery", "bit": 8, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 自动精炼厂与微过滤", "cost": 200, "tags": ["drop"], "desc": "激活原版科技：自动采气无需农民进驻，且每趟采集瓦斯量额外增加！"},
+    {"id": "lab_tech_reactor", "bit": 9, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 科技反应堆合一", "cost": 240, "tags": ["ace"], "desc": "激活原版神技：科技实验室与反应堆合并为科技反应堆，可同时双线造高级兵！"},
+    {"id": "lab_biosteel", "bit": 10, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 再生生物钢与灭火系统", "cost": 190, "tags": ["shield"], "desc": "激活原版科技：全部机械单位自动缓慢自修，且着火建筑自动扑灭并自修。"},
+    {"id": "lab_fusion_const", "bit": 11, "category": "lab", "categoryLabel": "休伯利安实验室", "name": "实验室 · 双焊枪与协同建造", "cost": 170, "tags": ["ally"], "desc": "激活原版科技：SCV 修理速度翻倍，并允许多名 SCV 零额外耗资协同极速建楼。"},
 
     # 12..17 《精锐纪元》特别机制强化
-    {"id": "spc_field_promote", "bit": 12, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 火线提拔皇家精锐", "cost": 260, "desc": "任意常规战斗单位累计击杀 5 名敌军后，原地晋升为对应兵种的皇家精锐并获 ★老兵！"},
-    {"id": "spc_death_drop", "bit": 13, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 死战轨道救生空投", "cost": 210, "desc": "常规单位每累计阵亡 6 人，自动在阵亡点空降 2 名陆战队员并造成 35 点震荡清场。"},
-    {"id": "spc_medic_nanoshield", "bit": 14, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 战地过量护盾凝胶", "cost": 190, "desc": "常规医疗兵/医疗艇每秒为周边满血线友军额外注入 30 点临时纳米护盾。"},
-    {"id": "spc_bunker_rally", "bit": 15, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 堡垒高地快速集结", "cost": 200, "desc": "每建成一座碉堡或防空导弹塔，立刻免费空降 2 名陆战队员并治疗周边友军 30% 生命。"},
-    {"id": "spc_scv_combat", "bit": 16, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 武装工程工兵协议", "cost": 170, "desc": "所有 SCV 生命 +45、护甲 +1、焊枪攻速 +50%，并每秒自动微修周边 5 码机械友军。"},
-    {"id": "spc_salvage_protocol", "bit": 17, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 战场残骸拆解回收", "cost": 190, "desc": "常规单位每击毁 1 个敌方机械单位或建筑，立即回收 +15 晶体矿与 +8 高能瓦斯。"},
+    {"id": "spc_field_promote", "bit": 12, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 火线提拔皇家精锐", "cost": 260, "tags": ["ace"], "desc": "任意常规战斗单位累计击杀 5 名敌军后，原地晋升为对应兵种的皇家精锐并获 ★老兵！"},
+    {"id": "spc_death_drop", "bit": 13, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 死战轨道救生空投", "cost": 210, "tags": ["drop", "frenzy"], "desc": "常规单位每累计阵亡 6 人，自动在阵亡点空降 2 名陆战队员并造成 35 点震荡清场。"},
+    {"id": "spc_medic_nanoshield", "bit": 14, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 战地过量护盾凝胶", "cost": 190, "tags": ["shield"], "desc": "常规医疗兵/医疗艇每秒为周边满血线友军额外注入 30 点临时纳米护盾。"},
+    {"id": "spc_bunker_rally", "bit": 15, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 堡垒高地快速集结", "cost": 200, "tags": ["drop", "shield"], "desc": "每建成一座碉堡或防空导弹塔，立刻免费空降 2 名陆战队员并治疗周边友军 30% 生命。"},
+    {"id": "spc_scv_combat", "bit": 16, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 武装工程工兵协议", "cost": 170, "tags": ["shield", "ally"], "desc": "所有 SCV 生命 +45、护甲 +1、焊枪攻速 +50%，并每秒自动微修周边 5 码机械友军。"},
+    {"id": "spc_salvage_protocol", "bit": 17, "category": "special", "categoryLabel": "特别机制", "name": "特别 · 战场残骸拆解回收", "cost": 190, "tags": ["frenzy"], "desc": "常规单位每击毁 1 个敌方机械单位或建筑，立即回收 +15 晶体矿与 +8 高能瓦斯。"},
     # 18..19 联军协同科技
-    {"id": "spc_ally_armory", "bit": 18, "category": "coalition", "categoryLabel": "联军协同", "name": "联军 · 跨军种军械共享", "cost": 180, "desc": "【有友军】实时同步我方最高武器攻防等级给全部 AI 友军（基础 +10% 伤/+1 护甲/+15% 移速，随攻防升级至高 +40% 伤），友军阵亡每次为我方回收 +15 矿；【孤军】改为我方常规兵团移速 +12%。"},
-    {"id": "spc_ally_vanguard", "bit": 19, "category": "coalition", "categoryLabel": "联军协同", "name": "联军 · 友军精锐空投支援", "cost": 210, "desc": "每 70 秒在最前线 AI 友军（孤军关改为我方主力）身旁空投 1 名战狼卫队与 1 名劫掠者，并为周边友军施加 30 点范围急救护盾。"},
+    {"id": "spc_ally_armory", "bit": 18, "category": "coalition", "categoryLabel": "联军协同", "name": "联军 · 跨军种军械共享", "cost": 180, "tags": ["ally"], "desc": "【有友军】实时同步我方最高武器攻防等级给全部 AI 友军（基础 +10% 伤/+1 护甲/+15% 移速，随攻防升级至高 +40% 伤），友军阵亡每次为我方回收 +15 矿；【孤军】改为我方常规兵团移速 +12%。"},
+    {"id": "spc_ally_vanguard", "bit": 19, "category": "coalition", "categoryLabel": "联军协同", "name": "联军 · 友军精锐空投支援", "cost": 210, "tags": ["ally", "drop"], "desc": "每 70 秒在最前线 AI 友军（孤军关改为我方主力）身旁空投 1 名战狼卫队与 1 名劫掠者，并为周边友军施加 30 点范围急救护盾。"},
     # 20..25 非精英常规兵种特色取舍改造天赋
-    {"id": "mod_marine_pair", "bit": 20, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 陆战队员双人征兵", "cost": 190, "desc": "【取舍】常规陆战队员训练成本由 50 矿调至 75 矿，每次训练完成立即额外附赠 1 名陆战队员（一次出 2 人，折合 37.5 矿/人）。"},
-    {"id": "mod_marauder_brawler", "bit": 21, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 劫掠者近战霰弹装", "cost": 180, "desc": "【取舍】常规劫掠者攻击距离 -2.0，但获得 +45% 攻击速度、+50 最大生命与 +15% 移动速度，化身贴身破甲绞肉机。"},
-    {"id": "mod_firebat_nova", "bit": 22, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 火蝠焦土重燃罐", "cost": 180, "desc": "【取舍】常规火蝠移速 -15%，但最大生命 +80、喷火射程 +1.2、伤害 +35%，且阵亡引发 2.8 码 45 点烈焰自爆！"},
-    {"id": "mod_medic_overdose", "bit": 23, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 医疗兵战地兴奋针", "cost": 170, "desc": "【取舍】常规医疗兵生命 -15，但移速 +20%、回能 +3/秒，并持续为 5.5 码内我方与友军步兵提供 +18% 攻速光环。"},
-    {"id": "mod_tank_rapid", "bit": 24, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 攻城坦克速射炮塔", "cost": 200, "desc": "【取舍】常规攻城坦克单发伤害 -15%，但攻速 +40%、移速 +25%、部署速度 +50%，极速机动倾泻火力。"},
-    {"id": "mod_viking_heavy", "bit": 25, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 维京/歌利亚重型导弹巢", "cost": 190, "desc": "【取舍】常规维京与歌利亚移速 -12%，但射程 +2.0、伤害 +30%，并配备 40 点自动充能能量护盾。"},
+    {"id": "mod_marine_pair", "bit": 20, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 陆战队员双人征兵", "cost": 190, "tags": ["drop", "frenzy"], "desc": "【取舍】常规陆战队员训练成本由 50 矿调至 75 矿，每次训练完成立即额外附赠 1 名陆战队员（一次出 2 人，折合 37.5 矿/人）。"},
+    {"id": "mod_marauder_brawler", "bit": 21, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 劫掠者近战霰弹装", "cost": 180, "tags": ["frenzy"], "desc": "【取舍】常规劫掠者攻击距离 -2.0，但获得 +45% 攻击速度、+50 最大生命与 +15% 移动速度，化身贴身破甲绞肉机。"},
+    {"id": "mod_firebat_nova", "bit": 22, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 火蝠焦土重燃罐", "cost": 180, "tags": ["blast"], "desc": "【取舍】常规火蝠移速 -15%，但最大生命 +80、喷火射程 +1.2、伤害 +35%，且阵亡引发 2.8 码 45 点烈焰自爆！"},
+    {"id": "mod_medic_overdose", "bit": 23, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 医疗兵战地兴奋针", "cost": 170, "tags": ["frenzy", "ally"], "desc": "【取舍】常规医疗兵生命 -15，但移速 +20%、回能 +3/秒，并持续为 5.5 码内我方与友军步兵提供 +18% 攻速光环。"},
+    {"id": "mod_tank_rapid", "bit": 24, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 攻城坦克速射炮塔", "cost": 200, "tags": ["blast", "frenzy"], "desc": "【取舍】常规攻城坦克单发伤害 -15%，但攻速 +40%、移速 +25%、部署速度 +50%，极速机动倾泻火力。"},
+    {"id": "mod_viking_heavy", "bit": 25, "category": "unit_mod", "categoryLabel": "兵种改造", "name": "改造 · 维京/歌利亚重型导弹巢", "cost": 190, "tags": ["blast", "shield"], "desc": "【取舍】常规维京与歌利亚移速 -12%，但射程 +2.0、伤害 +30%，并配备 40 点自动充能能量护盾。"},
 ]
 
-# 16 件肉鸽遗物（宝箱 / 精英胜利 / 事件 / 商店获取，局内或经济系统真实生效）
+# 18 件肉鸽遗物（宝箱 / 精英胜利 / 事件 / 商店获取，局内或经济系统真实生效）
 RELICS: list[dict[str, Any]] = [
-    {"id": "relic_supply_cache", "bit": 0, "rarity": "common", "icon": "📦", "name": "战前战略空投箱", "desc": "每场战役开局立刻空投 +250 晶体矿与 +150 高能瓦斯。"},
-    {"id": "relic_vanguard", "bit": 1, "rarity": "rare", "icon": "🚀", "name": "轨道先锋空降舱", "desc": "开局第 8 秒在基地或主力旁免费空降 2 名已解锁的随机皇家精锐。"},
-    {"id": "relic_bounty", "bit": 2, "rarity": "common", "icon": "💰", "name": "战地赏金猎手徽章", "desc": "局内每累计歼敌 10 名，即时发放 +40 晶体矿与 +15 高能瓦斯。"},
-    {"id": "relic_vampiric", "bit": 3, "rarity": "rare", "icon": "🩸", "name": "生物虹吸模组", "desc": "所有精锐与机械单位击杀敌军时回复 10% 最大生命并叠加击杀狂暴。"},
-    {"id": "relic_phase_core", "bit": 4, "rarity": "rare", "icon": "💠", "name": "折跃护盾核心", "desc": "所有皇家精锐额外获得 30 点快速回复能量护盾（+3/秒）。"},
-    {"id": "relic_instructor", "bit": 5, "rarity": "common", "icon": "🎖", "name": "克哈首席教官勋章", "desc": "所有皇家精锐获取的共享经验值永久提升 +60%。"},
-    {"id": "relic_discount", "bit": 6, "rarity": "rare", "icon": "🏷", "name": "黑市贵宾通行证", "desc": "招募精锐、购买天赋/科技、军费刷新及商店消费全部享受 8 折优惠（-20%）。"},
-    {"id": "relic_intel_net", "bit": 7, "rarity": "epic", "icon": "📡", "name": "帝国全频情报网", "desc": "路线每推进 1 步，全池免费刷新额外再 +1 次（合计每次 +2）。"},
-    {"id": "relic_nano_net", "bit": 8, "rarity": "rare", "icon": "🩺", "name": "纳米维修云网", "desc": "每 2 秒为全图全部我方战斗单位回复 3 点生命与 3 点护盾。"},
-    {"id": "relic_mule_drop", "bit": 9, "rarity": "common", "icon": "🤖", "name": "轨道矿螺协议", "desc": "每 35 秒在主基地旁自动免费空投 1 台矿螺（MULE）采矿。"},
-    {"id": "relic_orbital_strike", "bit": 10, "rarity": "epic", "icon": "☄", "name": "超离子轨道支援炮", "desc": "每 55 秒自动锁定我方附近敌群实施轨道轰炸，造成 50 点范围伤害。"},
-    {"id": "relic_ace_nova", "bit": 11, "rarity": "rare", "icon": "💥", "name": "王牌脉冲爆裂器", "desc": "任意 ★★★ 皇家王牌击杀敌军时在目标点引发 2.5 码 30 点范围冲击波。"},
-    {"id": "relic_ace_revive", "bit": 12, "rarity": "epic", "icon": "🛡", "name": "皇家王牌备用核心", "desc": "所有精锐出厂至少自带 400 XP，且每关首次有 ★★/★★★ 精锐阵亡时在基地重构复活！"},
-    {"id": "relic_mobilize", "bit": 13, "rarity": "common", "icon": "⚡", "name": "紧急动员令", "desc": "有效人口上限额外 +15，且皇家精锐征召站生产速度 +30%。"},
-    {"id": "relic_forward_bunker", "bit": 14, "rarity": "common", "icon": "🏰", "name": "前线预制空降碉堡", "desc": "每关开局 10 秒自动在基地前线空投 1 座满编陆战队员的碉堡。"},
-    {"id": "relic_martyr_hymn", "bit": 15, "rarity": "rare", "icon": "🔥", "name": "英灵战歌广播站", "desc": "我方任意战斗单位阵亡时，8 码内全部存活友军立即进入 4 秒狂暴状态。"},
-    {"id": "relic_coalition_banner", "bit": 16, "rarity": "rare", "icon": "🚩", "name": "联军统帅战旗", "desc": "【有友军】所有 AI 友军伤害 +30%、攻速 +20%，且 AI 友军击杀敌军同样为我方皇家精锐提供共享老兵经验（每 5 杀额外奖 +20矿/+10气）；【孤军】改为每 75 秒空降 3 名帝国联军陆战队员。"},
-    {"id": "relic_ally_medbay", "bit": 17, "rarity": "epic", "icon": "🏥", "name": "轨道联军急救舱", "desc": "【有友军】每 3 秒为全图全部 AI 友军（含护送载具/建筑）回复 8 点生命与 8 点护盾，且每 60 秒在友军旁空投 1 名皇家精锐与 1 名医疗兵；【孤军】改为每 60 秒在我方主力旁空投 1 名医疗兵与 2 名陆战队员。"},
+    {"id": "relic_supply_cache", "bit": 0, "rarity": "common", "icon": "📦", "name": "战前战略空投箱", "tags": ["drop"], "desc": "每场战役开局立刻空投 +250 晶体矿与 +150 高能瓦斯。"},
+    {"id": "relic_vanguard", "bit": 1, "rarity": "rare", "icon": "🚀", "name": "轨道先锋空降舱", "tags": ["drop"], "desc": "开局第 8 秒在基地或主力旁免费空降 2 名已解锁的随机皇家精锐。"},
+    {"id": "relic_bounty", "bit": 2, "rarity": "common", "icon": "💰", "name": "战地赏金猎手徽章", "tags": ["frenzy"], "desc": "局内每累计歼敌 10 名，即时发放 +40 晶体矿与 +15 高能瓦斯。"},
+    {"id": "relic_vampiric", "bit": 3, "rarity": "rare", "icon": "🩸", "name": "生物虹吸模组", "tags": ["frenzy"], "desc": "所有精锐与机械单位击杀敌军时回复 10% 最大生命并叠加击杀狂暴。"},
+    {"id": "relic_phase_core", "bit": 4, "rarity": "rare", "icon": "💠", "name": "折跃护盾核心", "tags": ["shield"], "desc": "所有皇家精锐额外获得 30 点快速回复能量护盾（+3/秒）。"},
+    {"id": "relic_instructor", "bit": 5, "rarity": "common", "icon": "🎖", "name": "克哈首席教官勋章", "tags": ["ace"], "desc": "所有皇家精锐获取的共享经验值永久提升 +60%。"},
+    {"id": "relic_discount", "bit": 6, "rarity": "rare", "icon": "🏷", "name": "黑市贵宾通行证", "tags": ["ace"], "desc": "招募精锐、购买天赋/科技、军费刷新及商店消费全部享受 8 折优惠（-20%）。"},
+    {"id": "relic_intel_net", "bit": 7, "rarity": "epic", "icon": "📡", "name": "帝国全频情报网", "tags": ["ace"], "desc": "路线每推进 1 步，全池免费刷新额外再 +1 次（合计每次 +2）。"},
+    {"id": "relic_nano_net", "bit": 8, "rarity": "rare", "icon": "🩺", "name": "纳米维修云网", "tags": ["shield"], "desc": "每 2 秒为全图全部我方战斗单位回复 3 点生命与 3 点护盾。"},
+    {"id": "relic_mule_drop", "bit": 9, "rarity": "common", "icon": "🤖", "name": "轨道矿螺协议", "tags": ["drop"], "desc": "每 35 秒在主基地旁自动免费空投 1 台矿螺（MULE）采矿。"},
+    {"id": "relic_orbital_strike", "bit": 10, "rarity": "epic", "icon": "☄", "name": "超离子轨道支援炮", "tags": ["blast"], "desc": "每 55 秒自动锁定我方附近敌群实施轨道轰炸，造成 50 点范围伤害。"},
+    {"id": "relic_ace_nova", "bit": 11, "rarity": "rare", "icon": "💥", "name": "王牌脉冲爆裂器", "tags": ["blast", "ace"], "desc": "任意 ★★★ 皇家王牌击杀敌军时在目标点引发 2.5 码 30 点范围冲击波。"},
+    {"id": "relic_ace_revive", "bit": 12, "rarity": "epic", "icon": "🛡", "name": "皇家王牌备用核心", "tags": ["ace", "shield"], "desc": "所有精锐出厂至少自带 400 XP，且每关首次有 ★★/★★★ 精锐阵亡时在基地重构复活！"},
+    {"id": "relic_mobilize", "bit": 13, "rarity": "common", "icon": "⚡", "name": "紧急动员令", "tags": ["drop"], "desc": "有效人口上限额外 +15，且皇家精锐征召站生产速度 +30%。"},
+    {"id": "relic_forward_bunker", "bit": 14, "rarity": "common", "icon": "🏰", "name": "前线预制空降碉堡", "tags": ["drop", "shield"], "desc": "每关开局 10 秒自动在基地前线空投 1 座满编陆战队员的碉堡。"},
+    {"id": "relic_martyr_hymn", "bit": 15, "rarity": "rare", "icon": "🔥", "name": "英灵战歌广播站", "tags": ["frenzy"], "desc": "我方任意战斗单位阵亡时，8 码内全部存活友军立即进入 4 秒狂暴状态。"},
+    {"id": "relic_coalition_banner", "bit": 16, "rarity": "rare", "icon": "🚩", "name": "联军统帅战旗", "tags": ["ally"], "desc": "【有友军】所有 AI 友军伤害 +30%、攻速 +20%，且 AI 友军击杀敌军同样为我方皇家精锐提供共享老兵经验（每 5 杀额外奖 +20矿/+10气）；【孤军】改为每 75 秒空降 3 名帝国联军陆战队员。"},
+    {"id": "relic_ally_medbay", "bit": 17, "rarity": "epic", "icon": "🏥", "name": "轨道联军急救舱", "tags": ["ally", "shield"], "desc": "【有友军】每 3 秒为全图全部 AI 友军（含护送载具/建筑）回复 8 点生命与 8 点护盾，且每 60 秒在友军旁空投 1 名皇家精锐与 1 名医疗兵；【孤军】改为每 60 秒在我方主力旁空投 1 名医疗兵与 2 名陆战队员。"},
+    {"id": "relic_hero_crown", "bit": 18, "rarity": "epic", "icon": "👑", "name": "克哈元帅权杖", "tags": ["ace"], "desc": "局外远征英雄升级费用永久 7 折（-30%），且英雄进图等效等级额外 +2（额外 +100生命/+40护盾/+12%伤/+6%攻速）。"},
+    {"id": "relic_hero_reactor", "bit": 19, "rarity": "rare", "icon": "⚡", "name": "英雄高能聚变核", "tags": ["frenzy", "blast"], "desc": "远征英雄移速 +18%、射程 +1.5、周期自动技冷却缩短 25%，每次击杀引爆 2.4 码 26 点能量溅射。"},
+]
+
+# 全 18 关通用远征英雄「克哈远征指挥官」（类凯瑞甘局外军费成长 + 5 阶 × 3 选 1 免费切换技能树）
+HERO_CONFIG: dict[str, Any] = {
+    "id": "ee_commander",
+    "name": "克哈远征指挥官",
+    "subtitle": "全 18 关出场 · 0 人口 · 阵亡 60 秒基地复活",
+    "baseStats": "450血 · 100盾 · 2甲 · 3.15移速 · T技能穿透狙击",
+    "maxLevel": 10,
+    "levelCosts": [80, 100, 120, 150, 180, 210, 250, 290, 340],
+    "perLevelDesc": "每级：+50 生命、+20 护盾、+0.8/秒回盾、+6% 伤害、+3% 攻速（Lv.5 / Lv.9 各额外 +1 护甲）",
+    "tiers": [
+        {
+            "tier": 1, "unlockLevel": 3, "title": "第一阶 · 作战风格",
+            "skills": [
+                {"id": "h_t1_snipe", "slot": 1, "icon": "🎯", "name": "穿甲狙击模组", "tags": ["blast", "ace"], "desc": "英雄射程 +2.0、伤害 +18%，每次击杀在目标点引发 2.2 码 30 点穿甲溅射。"},
+                {"id": "h_t1_frenzy", "slot": 2, "icon": "🔥", "name": "肾上腺素突击", "tags": ["frenzy", "drop"], "desc": "英雄攻速 +22%、移速 +18%，每次击杀回复 25 点生命并叠加狂暴。"},
+                {"id": "h_t1_aegis", "slot": 3, "icon": "🛡", "name": "皇家重型护盾", "tags": ["shield"], "desc": "英雄额外获 +120 护盾、+1 生命/护盾护甲，且每秒自修 6 点生命与 6 点护盾。"},
+            ],
+        },
+        {
+            "tier": 2, "unlockLevel": 5, "title": "第二阶 · 战场光环",
+            "skills": [
+                {"id": "h_t2_xp_aura", "slot": 1, "icon": "🎖", "name": "首席教官统御", "tags": ["ace"], "desc": "英雄 9 码内我方皇家精锐共享经验额外 +50%，并获 +12% 攻速与 +12% 伤害光环。"},
+                {"id": "h_t2_medic_aura", "slot": 2, "icon": "🩺", "name": "纳米战地医疗网", "tags": ["shield", "ally"], "desc": "每 2 秒为英雄 8.5 码内我方与 AI 友军回复 12 点生命与 12 点护盾。"},
+                {"id": "h_t2_rally_aura", "slot": 3, "icon": "🚩", "name": "联军突击战吼", "tags": ["ally", "frenzy"], "desc": "持续赋予英雄 9 码内我方常规兵团与 AI 友军 +18% 攻速、+15% 移速与 +15% 伤害。"},
+            ],
+        },
+        {
+            "tier": 3, "unlockLevel": 7, "title": "第三阶 · 战术自动技",
+            "skills": [
+                {"id": "h_t3_orbital", "slot": 1, "icon": "☄", "name": "轨道精准炮击", "tags": ["blast"], "desc": "每 14 秒自动锁定英雄 12 码内敌群呼叫 3.5 码 90 点高爆轰炸（每级英雄额外 +8 伤）。"},
+                {"id": "h_t3_drop", "slot": 2, "icon": "🚀", "name": "卫队紧急空降", "tags": ["drop"], "desc": "每 35 秒在英雄旁空降 2 名陆战队员与 1 名随机已解锁皇家精锐，并使周边友军狂暴 4 秒。"},
+                {"id": "h_t3_phoenix", "slot": 3, "icon": "💠", "name": "不屈重甲核心", "tags": ["shield", "ace"], "desc": "英雄生命 ≤ 35% 时触发 220 护盾与 180 生命急救（25秒冷却），且阵亡复活时间减半（60s→30s）。"},
+            ],
+        },
+        {
+            "tier": 4, "unlockLevel": 9, "title": "第四阶 · 英雄终极技",
+            "skills": [
+                {"id": "h_t4_nova", "slot": 1, "icon": "⚡", "name": "高能离子脉冲风暴", "tags": ["blast", "frenzy"], "desc": "每 22 秒以英雄为中心引爆 8 码离子风暴，对范围内敌军造成 120 点高爆伤害并回复英雄 150 护盾。"},
+                {"id": "h_t4_hyperion", "slot": 2, "icon": "🪂", "name": "帝国精锐空降连队", "tags": ["drop", "ally"], "desc": "每 50 秒在英雄旁空降 2 名自带 ★老兵 (800 XP) 的皇家精锐，并立刻空投 +100矿/+50气。"},
+                {"id": "h_t4_overlord", "slot": 3, "icon": "👑", "name": "元帅全域指挥网络", "tags": ["ace", "shield"], "desc": "全图我方与 AI 友军战斗单位永久获得 +12% 攻速、+12% 伤害与 +30 可充能护盾。"},
+            ],
+        },
+        {
+            "tier": 5, "unlockLevel": 10, "title": "第五阶 · 巅峰专精",
+            "skills": [
+                {"id": "h_t5_executioner", "slot": 1, "icon": "⚔", "name": "孤胆传奇处决者", "tags": ["ace", "blast"], "desc": "英雄自身伤害再 +35%、攻速 +25%、射程 +1.5，击杀回 12% 生命并引爆 3.2 码 55 点处决爆破。"},
+                {"id": "h_t5_marshal", "slot": 2, "icon": "🌟", "name": "克哈大元帅光环", "tags": ["ally", "shield"], "desc": "英雄 11 码内全部我方与友军获 +20% 攻速、+20% 伤害、+1 护甲，每 10 秒群体回复 35 血盾。"},
+                {"id": "h_t5_logistics", "slot": 3, "icon": "🤖", "name": "帝国战争机器", "tags": ["drop"], "desc": "每 30 秒自动空投 +120矿/+60气 与 1 台矿螺（MULE），且皇家精锐征召站训练速度额外 +35%。"},
+            ],
+        },
+    ],
+}
+
+# 6 大肉鸽构筑流派羁绊（装配的天赋、常规科技、遗物与学派自带标签累加触发 2/4/6 阶质变共鸣）
+SYNERGIES: list[dict[str, Any]] = [
+    {
+        "id": "drop", "name": "空投突击", "icon": "🚀", "color": "#38bdf8",
+        "tiers": [
+            {"count": 2, "bit": 0, "title": "2件 · 轨道突击群", "desc": "每 50 秒在主力旁空降 2 名陆战队员，并使周边友军进入 4 秒狂暴状态。"},
+            {"count": 4, "bit": 1, "title": "4件 · 精准轨道空投炮", "desc": "每 45 秒空降 1 名随机已解锁皇家精锐，并对落点 3.5 码造成 55 点轨道震荡轰炸！"},
+            {"count": 6, "bit": 12, "title": "6件 · 宗师·天降奇兵风暴", "desc": "每 35 秒（空降师 28 秒）空降 2 名自带 ★老兵 (800 XP) 的皇家精锐，同时轰炸落点 4.5 码 90 点伤害！"},
+        ],
+    },
+    {
+        "id": "frenzy", "name": "嗜血狂暴", "icon": "🔥", "color": "#fb923c",
+        "tiers": [
+            {"count": 2, "bit": 2, "title": "2件 · 肾上腺素超频", "desc": "全军基础攻击速度 +10%、移动速度 +8%。"},
+            {"count": 4, "bit": 3, "title": "4件 · 无尽狂潮收割", "desc": "任意我方击杀立即回复 8% 最大生命并叠狂暴；每累计 8 杀触发全军 4 秒狂暴脉冲。"},
+            {"count": 6, "bit": 13, "title": "6件 · 宗师·血战狂神领域", "desc": "全军攻速再 +12%、伤害 +12%；任意击杀额外回复 6% 生命并使周边 5 码友军叠加狂暴！"},
+        ],
+    },
+    {
+        "id": "shield", "name": "铁壁护盾", "icon": "🛡", "color": "#60a5fa",
+        "tiers": [
+            {"count": 2, "bit": 4, "title": "2件 · 幽能偏导矩阵", "desc": "全部我方战斗单位获得 +20 点可充能护盾（+2.5/秒回复）。"},
+            {"count": 4, "bit": 5, "title": "4件 · 不朽铁壁脉冲", "desc": "全军每秒额外回复 4 护盾与 3 生命；精锐生命 ≤ 40% 时自动激活 80 点铁壁护盾脉冲（18秒冷却）。"},
+            {"count": 6, "bit": 14, "title": "6件 · 宗师·帝国绝对壁垒", "desc": "全军额外获得 +35 护盾、+1 护盾护甲、+4.5/秒护盾回复与 +10% 全伤害！"},
+        ],
+    },
+    {
+        "id": "blast", "name": "重炮爆破", "icon": "💥", "color": "#f87171",
+        "tiers": [
+            {"count": 2, "bit": 6, "title": "2件 · 重型火控校准", "desc": "全部皇家精锐攻击射程 +0.8、武器伤害 +10%。"},
+            {"count": 4, "bit": 7, "title": "4件 · 连锁高爆余波", "desc": "全部皇家精锐击杀敌军时在目标点引爆 2.6 码 32 点连锁高爆溅射！"},
+            {"count": 6, "bit": 15, "title": "6件 · 宗师·焦土灭世炮群", "desc": "全部皇家精锐射程再 +1.0、伤害再 +14%，且每 30 秒引导 4.5 码 110 点休伯利安超级轰炸！"},
+        ],
+    },
+    {
+        "id": "ace", "name": "王牌单核", "icon": "👑", "color": "#facc15",
+        "tiers": [
+            {"count": 2, "bit": 8, "title": "2件 · 精锐晋升特快", "desc": "全部精锐共享经验获取 +35%，且出厂至少自带 400 XP。"},
+            {"count": 4, "bit": 9, "title": "4件 · 皇家王牌统御", "desc": "场上任意 ★★精英 / ★★★王牌获得王牌超载（攻速 +14%、伤害 +14%、生命上限 +12%）。"},
+            {"count": 6, "bit": 16, "title": "6件 · 宗师·皇家传奇降临", "desc": "所有精锐出厂直接为 ★老兵 (800 XP)；场上 ★★★ 王牌获传奇超载（伤害 +18%、攻速 +16%、每秒回 6 血盾）！"},
+        ],
+    },
+    {
+        "id": "ally", "name": "联军协同", "icon": "🤝", "color": "#34d399",
+        "tiers": [
+            {"count": 2, "bit": 10, "title": "2件 · 联合战区协议", "desc": "【有友军】AI 友军伤害 +15%、生命 +20%；【孤军】每 45 秒空投补给 +60矿/+30气。"},
+            {"count": 4, "bit": 11, "title": "4件 · 跨军种联合总攻", "desc": "【有友军】AI 友军攻速 +20%、护甲 +1 且每 40 秒空投 1 名精锐协防；【孤军】每 40 秒空降 1 精锐 + 2 陆战队。"},
+            {"count": 6, "bit": 17, "title": "6件 · 宗师·银河联军总司令", "desc": "【有友军】AI 友军伤害再 +22%、生命 +25% 且每 30 秒空降 1 名 ★★精英协防；【孤军】每 30 秒空降 1 ★★精英 + 2 陆战队并赠 +80矿/+40气！"},
+        ],
+    },
+]
+
+# 4 种跨流派双羁绊融合技（同时满足两项流派 ≥2 件自动解锁）
+HYBRID_SYNERGIES: list[dict[str, Any]] = [
+    {
+        "id": "hybrid_carpet_bomb", "bit": 18, "icon": "☄",
+        "name": "融合 · 轨道地毯轰炸",
+        "requires": {"drop": 2, "blast": 2},
+        "reqLabel": "空投突击 2 + 重炮爆破 2",
+        "desc": "每 38 秒对主力附近敌群连续发动 2 次 3.8 码 65 点高爆轨道轰炸，并空降 2 名陆战队员压制。",
+    },
+    {
+        "id": "hybrid_blood_aegis", "bit": 19, "icon": "⚔",
+        "name": "融合 · 嗜血圣盾战神",
+        "requires": {"frenzy": 2, "shield": 2},
+        "reqLabel": "嗜血狂暴 2 + 铁壁护盾 2",
+        "desc": "全军攻速 +8%、伤害 +8%，且全部皇家精锐每次击杀瞬间回复 25 点能量护盾。",
+    },
+    {
+        "id": "hybrid_twin_stars", "bit": 20, "icon": "🌟",
+        "name": "融合 · 帝国双星共鸣",
+        "requires": {"ace": 2, "ally": 2},
+        "reqLabel": "王牌单核 2 + 联军协同 2",
+        "desc": "【有友军】AI 友军攻速/伤害 +18% 且友军击杀额外提供 50% 共享老兵经验；【孤军】精锐出厂额外 +400 XP 且每 6 杀奖 +35矿/+15气。",
+    },
+    {
+        "id": "hybrid_coalition_drop", "bit": 21, "icon": "🪂",
+        "name": "融合 · 联军空降奇兵",
+        "requires": {"drop": 2, "ally": 2},
+        "reqLabel": "空投突击 2 + 联军协同 2",
+        "desc": "每 42 秒在最前线 AI 友军（孤军改为我方主力）旁空降 1 名战狼卫队与 1 名塞塔皇家急救队协同突击。",
+    },
+]
+
+# 8 项积少成多的局外永久传承（远征殿堂，通过完全通关获得「远征勋章」升级）
+META_UPGRADES: list[dict[str, Any]] = [
+    {
+        "id": "meta_start_credits", "icon": "💰", "name": "远征军需储备",
+        "maxLevel": 10, "baseCost": 1, "costMode": "half_step",
+        "perLevelDesc": "+25 初始军费/级",
+        "desc": "每次新开远征初始军费永久 +25/级（满级 +250 军费）。",
+    },
+    {
+        "id": "meta_start_minerals", "icon": "⛏", "name": "轨道先遣矿舱",
+        "maxLevel": 8, "baseCost": 1, "costMode": "half_step",
+        "perLevelDesc": "+20矿/+10气开局/级",
+        "desc": "每场战役开局额外空投 +20 晶体矿与 +10 高能瓦斯/级（满级 +160矿/+80气）。",
+    },
+    {
+        "id": "meta_xp_rate", "icon": "🎖", "name": "克哈教官传承",
+        "maxLevel": 8, "baseCost": 1, "costMode": "half_step",
+        "perLevelDesc": "+4% 精锐共享经验/级",
+        "desc": "所有皇家精锐获取的共享经验值永久 +4%/级（满级 +32%）。",
+    },
+    {
+        "id": "meta_unit_hp", "icon": "🛡", "name": "皇家合金镀层",
+        "maxLevel": 8, "baseCost": 1, "costMode": "half_step",
+        "perLevelDesc": "+2% 全军最大生命/级",
+        "desc": "全部我方战斗单位最大生命值永久 +2%/级（满级 +16%）。",
+    },
+    {
+        "id": "meta_unit_dmg", "icon": "🎯", "name": "精密火控校准",
+        "maxLevel": 8, "baseCost": 1, "costMode": "half_step",
+        "perLevelDesc": "+2% 全军伤害/级",
+        "desc": "全部我方战斗单位攻击伤害永久 +2%/级（满级 +16%）。",
+    },
+    {
+        "id": "meta_reroll_discount", "icon": "📡", "name": "星区情报暗线",
+        "maxLevel": 5, "baseCost": 2, "costMode": "linear1",
+        "perLevelDesc": "-5 刷新军费/级（满级开局+1免费刷）",
+        "desc": "统一全池军费刷新价格永久 -5/级（满级 -25），且达到 5 级时每轮开局额外 +1 次免费刷新。",
+    },
+    {
+        "id": "meta_tech_slot", "icon": "🧩", "name": "旗舰战术扩容",
+        "maxLevel": 3, "baseCost": 3, "costMode": "linear2",
+        "perLevelDesc": "+1 战术核心槽位上限/级",
+        "desc": "通用战法与常规科技共享的战术核心槽位上限永久 +1/级（满级 +3 槽位）。",
+    },
+    {
+        "id": "meta_forge_chance", "icon": "⚒", "name": "远古锻炉共鸣",
+        "maxLevel": 5, "baseCost": 2, "costMode": "linear1",
+        "perLevelDesc": "+5% 精炼掉落 / -10 商店锻造费/级",
+        "desc": "战后 3 选 1 掉落「+」精炼版概率永久 +5%/级，且黑市商店精工锻造费用 -10/级。",
+    },
+]
+
+
+def meta_upgrade_cost(item: dict[str, Any], current_level: int) -> int:
+    mode = item.get("costMode", "half_step")
+    base = int(item.get("baseCost", 1))
+    lv = max(0, int(current_level))
+    if mode == "linear2":
+        return base + lv * 2
+    if mode == "linear1":
+        return base + lv
+    return base + (lv // 2)
+
+# 8 种可叠加远征负面负担（正负成对抉择时必选 1 项叠加，随层数持续拉高敌军压迫或我方代价）
+DRAWBACKS: list[dict[str, Any]] = [
+    {
+        "id": "db_enemy_hp", "pack": "A", "slot": 0, "maxStacks": 6, "icon": "🧬",
+        "name": "敌军血肉增殖",
+        "perStack": "敌军生命 +14%/层",
+        "desc": "所有敌军战斗单位最大生命 +14%（可叠加至 6 层，最高 +84%）。",
+    },
+    {
+        "id": "db_enemy_dmg", "pack": "A", "slot": 1, "maxStacks": 6, "icon": "⚔",
+        "name": "敌军高能武装",
+        "perStack": "敌军伤害 +10%/层",
+        "desc": "所有敌军战斗单位武器与技能伤害 +10%（可叠加至 6 层，最高 +60%）。",
+    },
+    {
+        "id": "db_enemy_haste", "pack": "A", "slot": 2, "maxStacks": 6, "icon": "💨",
+        "name": "敌军狂热突进",
+        "perStack": "敌军攻速 +7% · 移速 +6%/层",
+        "desc": "所有敌军战斗单位攻击速度 +7%、移动速度 +6%（可叠加至 6 层，最高 +42%/+36%）。",
+    },
+    {
+        "id": "db_enemy_armor", "pack": "A", "slot": 3, "maxStacks": 4, "icon": "🛡",
+        "name": "敌军复合甲壳",
+        "perStack": "敌军护甲 +1/层",
+        "desc": "所有敌军战斗单位护甲 +1（可叠加至 4 层，最高 +4 甲）。",
+    },
+    {
+        "id": "db_enemy_shield", "pack": "B", "slot": 0, "maxStacks": 4, "icon": "💠",
+        "name": "敌军偏导力场",
+        "perStack": "敌军获 +20/+40 护盾/层",
+        "desc": "所有敌军轻型单位获 +20 护盾、重型单位获 +40 可充能护盾与 +1 盾甲（可叠加至 4 层）。",
+    },
+    {
+        "id": "db_enemy_regen", "pack": "B", "slot": 1, "maxStacks": 4, "icon": "🧪",
+        "name": "敌军再生组织",
+        "perStack": "敌军回血 +2.5/秒/层",
+        "desc": "所有敌军战斗单位每秒自动回复 +2.5 生命（可叠加至 4 层，最高 +10/秒）。",
+    },
+    {
+        "id": "db_player_tax", "pack": "B", "slot": 2, "maxStacks": 4, "icon": "💸",
+        "name": "帝国战时苛税",
+        "perStack": "开局 -65矿/-30气 · 物价 +8%/层",
+        "desc": "每层每关开局扣除 65 晶体矿（保底 50 矿）与 30 高能瓦斯，且补给池与黑市物价上涨 +8%（最多 4 层）。",
+    },
+    {
+        "id": "db_player_fragile", "pack": "B", "slot": 3, "maxStacks": 4, "icon": "🩸",
+        "name": "超载损耗协议",
+        "perStack": "我方全军生命 -7%/层",
+        "desc": "我方全部战斗单位（含精锐与常规兵团）最大生命 -7%（可叠加至 4 层，最高 -28%）。",
+    },
+]
+
+# 4 种开局远征学派（新开远征 4 选 1，决定流派基调与起步资源，均含一正一负代价）
+COMMANDER_DOCTRINES: list[dict[str, Any]] = [
+    {
+        "id": "doc_airborne", "bit": 0, "icon": "🪂", "name": "铁卫空降师",
+        "subtitle": "高频轨降 · 快速铺场流",
+        "bonusTags": ["drop"],
+        "startCredits": 340, "startFreeRerolls": 2,
+        "startUnits": ["t_marine"], "startRelics": ["relic_vanguard"],
+        "startPerks": [], "startCurses": [],
+        "startDrawbacks": {"db_player_fragile": 1},
+        "supplyMod": 0, "rerollHalf": False, "extraTechSlots": 0,
+        "loadoutSummary": "正面：开局 340 军费 · 2 次免费刷新 · 自带遗物「轨道先锋空降舱」",
+        "drawbackSummary": "负面代价：轻装空降编制（自带 1 层「超载损耗协议」：全军生命 -7%）",
+        "passiveDesc": "局内每 55 秒在主力旁空降 2 名陆战队员，且加速轨道空投流派节奏；「空投突击」羁绊计数 +1。",
+    },
+    {
+        "id": "doc_armored", "bit": 1, "icon": "🛡", "name": "克哈重装师",
+        "subtitle": "重甲坦炮 · 高质量核心流",
+        "bonusTags": ["blast"],
+        "startCredits": 300, "startFreeRerolls": 1,
+        "startUnits": ["t_marine", "t_marauder", "t_tank"], "startRelics": [],
+        "startPerks": [], "startCurses": [],
+        "startDrawbacks": {"db_player_tax": 1},
+        "supplyMod": -15, "rerollHalf": False, "extraTechSlots": 0,
+        "loadoutSummary": "正面：开局 300 军费 · 1 次免费刷新 · 直接解锁「壁垒卫士」与「冲击分队」",
+        "drawbackSummary": "负面代价：重装后勤负担（人口上限 -15，自带 1 层「帝国战时苛税」：开局 -65矿/-30气、物价 +8%）",
+        "passiveDesc": "全部皇家精锐与常规攻城坦克生命 +15%、护甲 +1；「重炮爆破」羁绊计数 +1。",
+    },
+    {
+        "id": "doc_coalition", "bit": 2, "icon": "🤝", "name": "星区联军统帅",
+        "subtitle": "友军协同 · 战地共荣流",
+        "bonusTags": ["ally"],
+        "startCredits": 360, "startFreeRerolls": 1,
+        "startUnits": ["t_marine"], "startRelics": ["relic_coalition_banner"],
+        "startPerks": ["doc_allied_command"], "startCurses": [],
+        "startDrawbacks": {"db_enemy_hp": 1},
+        "supplyMod": 0, "rerollHalf": False, "extraTechSlots": 0,
+        "loadoutSummary": "正面：开局 360 军费 · 自带「联军统帅战旗」与「战法 · 联军联合指挥」",
+        "drawbackSummary": "负面代价：多线战区压力（自带 1 层「敌军血肉增殖」：敌军生命 +14%）",
+        "passiveDesc": "AI 友军伤害额外 +15% 且每 45 秒群体回复 25 生命/护盾（孤军关改为每 60 秒空降 2 陆战队）；「联军协同」羁绊计数 +1。",
+    },
+    {
+        "id": "doc_smuggler", "bit": 3, "icon": "🎲", "name": "死水黑市总管",
+        "subtitle": "高风险高回报 · 刷牌狂潮流",
+        "bonusTags": ["frenzy"],
+        "startCredits": 520, "startFreeRerolls": 3,
+        "startUnits": ["t_marine"], "startRelics": [],
+        "startPerks": [], "startCurses": ["curse_enemy_frenzy"],
+        "startDrawbacks": {"db_enemy_dmg": 1},
+        "supplyMod": 0, "rerollHalf": True, "extraTechSlots": 2,
+        "loadoutSummary": "正面：开局 520 军费 · 3 次免费刷新 · 军费刷新半价 · 战术槽位 +2",
+        "drawbackSummary": "负面代价：黑市悬赏通缉（自带诅咒「虫群狂躁」+ 1 层「敌军高能武装」：敌军伤害 +10%）",
+        "passiveDesc": "拥有海量启动资金与 +2 战术槽位深度构筑；「嗜血狂暴」羁绊计数 +1。",
+    },
+]
+
+# 6 种持续性远征诅咒（高风险事件或黑市学派带入，可在商店或营地净化移除）
+CURSES: list[dict[str, Any]] = [
+    {"id": "curse_logistics_tax", "bit": 0, "icon": "💸", "name": "后勤克扣", "desc": "每关开局扣除 100 晶体矿（最低保留 50 矿），直到在商店或营地净化。"},
+    {"id": "curse_supply_jam", "bit": 1, "icon": "🚧", "name": "补给线堵塞", "desc": "有效人口上限永久 -10（最低 60），直到在商店或营地净化。"},
+    {"id": "curse_enemy_frenzy", "bit": 2, "icon": "🩸", "name": "虫群狂躁", "desc": "所有敌军单位攻击速度与移动速度 +12%，直到在商店或营地净化。"},
+    {"id": "curse_armor_plating", "bit": 3, "icon": "🪨", "name": "敌阵强化甲壳", "desc": "所有敌军护甲 +1 且最大生命 +12%，直到在商店或营地净化。"},
+    {"id": "curse_market_inflation", "bit": 4, "icon": "📈", "name": "黑市通胀", "desc": "补给池购买、刷新与黑市商店物价上涨 +20%，直到净化。"},
+    {"id": "curse_xp_drain", "bit": 5, "icon": "🪫", "name": "老兵倦怠", "desc": "所有皇家精锐获取的共享经验值 -25%，直到在商店或营地净化。"},
 ]
 
 # 8 种随机战场突变因子（战区节点随机挂载，提供真实规则变化与战后军费加成）
@@ -446,13 +769,13 @@ CONTRACTS: list[dict[str, Any]] = [
 
 THREAT_TIERS: list[dict[str, Any]] = [
     {"level": 1, "label": "标准防线", "desc": "敌军保持原版基础属性"},
-    {"level": 2, "label": "警戒提升", "desc": "敌军生命 +6%、伤害 +4%、攻速 +2%"},
-    {"level": 3, "label": "重装戒备", "desc": "敌军生命 +12%、伤害 +8%、攻速 +4%"},
-    {"level": 4, "label": "精锐集结", "desc": "敌军生命 +20%、伤害 +12%、攻速 +6%"},
-    {"level": 5, "label": "强袭反扑", "desc": "敌军生命 +28%、伤害 +16%、攻速 +8%"},
-    {"level": 6, "label": "铁壁围剿", "desc": "敌军生命 +36%、伤害 +20%、攻速 +10%、护甲 +1，周期派出敌军反扑小队"},
-    {"level": 7, "label": "末日防线", "desc": "敌军生命 +45%、伤害 +25%、攻速 +12%、护甲 +1，周期敌军反扑"},
-    {"level": 8, "label": "终极决战", "desc": "敌军生命 +55%、伤害 +30%、攻速 +15%、护甲 +1，周期敌军反扑"},
+    {"level": 2, "label": "警戒提升", "desc": "敌军生命 +12%、伤害 +6%、攻速 +3%"},
+    {"level": 3, "label": "重装戒备", "desc": "敌军生命 +24%、伤害 +12%、攻速 +6%"},
+    {"level": 4, "label": "精锐集结", "desc": "敌军生命 +38%、伤害 +18%、攻速 +9%、护甲 +1"},
+    {"level": 5, "label": "强袭反扑", "desc": "敌军生命 +55%、伤害 +24%、攻速 +12%、护甲 +1，周期派出敌军反扑小队"},
+    {"level": 6, "label": "铁壁围剿", "desc": "敌军生命 +75%、伤害 +30%、攻速 +15%、护甲 +1，周期派出敌军反扑小队"},
+    {"level": 7, "label": "末日防线", "desc": "敌军生命 +95%、伤害 +36%、攻速 +18%、护甲 +2，周期敌军强袭反扑"},
+    {"level": 8, "label": "终极决战", "desc": "敌军生命 +120%、伤害 +42%、攻速 +21%、护甲 +2，周期敌军强袭反扑"},
 ]
 
 # 8 种高抉择随机肉鸽事件
@@ -528,6 +851,7 @@ TACTICAL_EVENTS: dict[str, dict[str, Any]] = {
         "choices": [
             {"id": "shrine_relic", "label": "献祭 100 军费激活共鸣：开启「遗物 3 选 1」", "cost": 100},
             {"id": "shrine_credits", "label": "拆解凯达林水晶出售：直接获得 +200 军费", "cost": 0},
+            {"id": "shrine_greed", "label": "强夺凯达林核心：立得 +320 军费与 +1 免费刷新，但获得 1 张随机持续诅咒", "cost": 0, "addsCurse": True},
         ],
     },
     "coalition_liaison": {
@@ -540,6 +864,26 @@ TACTICAL_EVENTS: dict[str, dict[str, Any]] = {
             {"id": "ally_funds", "label": "交换战区补给配额：立即获得 +150 军费与 +1 次全池免费刷新", "cost": 0},
         ],
     },
+    "forbidden_reliquary": {
+        "id": "forbidden_reliquary",
+        "title": "禁忌萨尔纳加圣物库",
+        "desc": "高能辐射包裹着远古密封箱，强行攫取宝藏会让你背负持续诅咒，也可借圣物之力洗去隐患。",
+        "choices": [
+            {"id": "reliquary_greed", "label": "强取禁忌圣物：开启「遗物 3 选 1」并 +150 军费，但获得 1 张随机持续诅咒", "cost": 0, "addsCurse": True},
+            {"id": "reliquary_cleanse", "label": "启动圣化净化仪：清除 1 张当前诅咒并 +80 军费（无诅咒则直接 +150 军费）", "cost": 0},
+            {"id": "reliquary_safe", "label": "封存外围残片：安全获得 +130 军费", "cost": 0},
+        ],
+    },
+    "void_smuggle_bet": {
+        "id": "void_smuggle_bet",
+        "title": "虚空裂隙黑市熔炉",
+        "desc": "走私技师带来了一台来路不明的轨道精炼熔炉，能锻造现役卡牌，也可签下高风险黑市契约。",
+        "choices": [
+            {"id": "smuggle_bet", "label": "签署走私契约：免费随机解锁 1 名皇家精锐与 1 项天赋，但获得 1 张随机持续诅咒", "cost": 0, "addsCurse": True},
+            {"id": "smuggle_forge", "label": "借用虚空熔炉：免费将 1 张已拥有的卡牌锻造为「+」精炼版", "cost": 0, "requiresTarget": "forge"},
+            {"id": "smuggle_safe", "label": "转卖星区坐标：安全获得 +140 军费", "cost": 0},
+        ],
+    },
 }
 
 CAMP_ACTIONS: list[dict[str, Any]] = [
@@ -547,6 +891,10 @@ CAMP_ACTIONS: list[dict[str, Any]] = [
     {"id": "train_elite", "title": "皇家王牌特训", "cost": 120, "desc": "花费 120 军费：下一关所有精锐出厂直接达到 ★★精英 (2000 XP)。"},
     {"id": "resupply", "title": "后勤休整补给", "cost": 0, "desc": "免费：立即获得 +140 军费，且获得 +1 次全池免费刷新。"},
     {"id": "coalition_pact", "title": "联军联合战前简报", "cost": 0, "desc": "免费：下一关全部 AI 友军伤害 +35%、最大生命 +35%、每秒回血 +5（孤军关改为开局空投 +250矿/+120气与 2 名陆战队员）。"},
+    {"id": "forge_card", "title": "精工锻造台（卡牌 + 强化）", "cost": 0, "requiresTarget": "forge", "desc": "免费：选择 1 张已拥有的精锐天赋或常规科技锻造为「+」精炼版（局内全轨战力强化，且主羁绊计数翻倍为 2 点）！"},
+    {"id": "reforge_card", "title": "战术重构熔炉（拆解换定向3选1）", "cost": 0, "requiresTarget": "reforge", "desc": "免费：拆解 1 张不需要的已拥有天赋或常规科技，立刻回收 +100 军费并触发 1 次主流行派定向 3 选 1！"},
+    {"id": "purge_curse", "title": "战地纪律整肃（净化诅咒）", "cost": 0, "requiresTarget": "curse", "desc": "免费：清除 1 张当前携带的持续诅咒，并提振军心获 +60 军费！"},
+    {"id": "hero_training", "title": "指挥官极限特训（英雄+1级）", "cost": 0, "desc": "免费：远征英雄立即免费提升 +1 级（若已满 Lv.10，则改为获得 +180 军费且下关英雄自带 ★★精英经验）。"},
 ]
 
 DIFFICULTIES = [
@@ -836,3 +1184,35 @@ def special_mechanic_index() -> dict[str, dict[str, Any]]:
 
 def contract_index() -> dict[str, dict[str, Any]]:
     return {c["id"]: c for c in CONTRACTS}
+
+
+def synergy_index() -> dict[str, dict[str, Any]]:
+    return {s["id"]: s for s in SYNERGIES}
+
+
+def doctrine_index() -> dict[str, dict[str, Any]]:
+    return {d["id"]: d for d in COMMANDER_DOCTRINES}
+
+
+def curse_index() -> dict[str, dict[str, Any]]:
+    return {c["id"]: c for c in CURSES}
+
+
+def drawback_index() -> dict[str, dict[str, Any]]:
+    return {d["id"]: d for d in DRAWBACKS}
+
+
+def hybrid_synergy_index() -> dict[str, dict[str, Any]]:
+    return {h["id"]: h for h in HYBRID_SYNERGIES}
+
+
+def meta_upgrade_index() -> dict[str, dict[str, Any]]:
+    return {m["id"]: m for m in META_UPGRADES}
+
+
+def hero_skill_index() -> dict[str, dict[str, Any]]:
+    idx: dict[str, dict[str, Any]] = {}
+    for tier_cfg in HERO_CONFIG["tiers"]:
+        for sk in tier_cfg["skills"]:
+            idx[sk["id"]] = {**sk, "tier": tier_cfg["tier"], "unlockLevel": tier_cfg["unlockLevel"]}
+    return idx

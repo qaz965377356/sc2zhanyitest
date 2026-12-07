@@ -389,3 +389,229 @@ body {
 }
 .toast.err { border-color: var(--red); color: #fecaca; }
 .hidden { display: none !important; }
+
+/* ===== v0.3.1 肉鸽增强：学派 / 羁绊 / 诅咒 / 锻造 / 槽位 ===== */
+.pill-red { border-color: rgba(248, 113, 113, 0.55); color: #fecaca; background: rgba(69, 10, 10, 0.72); }
+.modal-wide { max-width: 1080px; }
+.doctrine-draft-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px;
+}
+@media (max-width: 980px) { .doctrine-draft-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .doctrine-draft-grid { grid-template-columns: 1fr; } }
+.doctrine-card {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 8px;
+  padding: 16px 14px; border-radius: 12px; cursor: pointer; color: var(--text);
+  background: rgba(8, 14, 28, 0.94); border: 2px solid var(--border); transition: 0.18s;
+}
+.doctrine-card:hover { transform: translateY(-4px); border-color: var(--cyan); box-shadow: 0 0 24px rgba(56, 189, 248, 0.25); }
+.doctrine-icon { font-size: 32px; }
+.doctrine-sub { font-size: 11px; color: var(--cyan); font-weight: 600; }
+.doctrine-loadout {
+  font-size: 11px; color: #fde047; background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.28); padding: 5px 8px; border-radius: 7px; width: 100%; line-height: 1.4;
+}
+
+.synergy-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 14px; padding: 10px 14px;
+  border-color: rgba(56, 189, 248, 0.28); background: rgba(11, 20, 38, 0.78);
+}
+.synergy-bar-title { font-size: 12px; font-weight: 700; color: #bae6fd; margin-right: 4px; }
+.syn-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.25); color: var(--muted);
+  cursor: help;
+}
+.syn-chip.tier1 {
+  border-color: rgba(56, 189, 248, 0.65); color: #e0f2fe;
+  background: rgba(14, 116, 144, 0.28); box-shadow: 0 0 10px rgba(56, 189, 248, 0.18);
+}
+.syn-chip.tier2 {
+  border-color: rgba(250, 204, 21, 0.78); color: #fef08a; font-weight: 700;
+  background: rgba(113, 63, 18, 0.36); box-shadow: 0 0 12px rgba(250, 204, 21, 0.25);
+}
+.syn-cnt { font-weight: 800; font-size: 11px; }
+
+.curse-chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(127, 29, 29, 0.45); border: 1px solid rgba(248, 113, 113, 0.65); color: #fecaca;
+}
+
+.tag-row { display: inline-flex; gap: 4px; flex-wrap: wrap; margin-left: 4px; vertical-align: middle; }
+.syn-tag {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28); color: #bae6fd;
+}
+.forge-badge {
+  display: inline-block; font-size: 10px; font-weight: 900; padding: 1px 6px;
+  border-radius: 5px; margin-left: 4px;
+  background: linear-gradient(135deg, #f59e0b, #eab308); color: #090d16;
+}
+.slot-counter-badge {
+  display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px;
+  border-radius: 999px; margin-left: 8px;
+  background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.shop-service-box {
+  margin-top: 10px; padding: 10px; border-radius: 9px;
+  border: 1px solid rgba(250, 204, 21, 0.3); background: rgba(18, 26, 44, 0.72);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.shop-service-box select, .target-select {
+  width: 100%; background: rgba(5, 9, 18, 0.94); border: 1px solid var(--border);
+  border-radius: 7px; padding: 7px 9px; color: var(--text); font-size: 12px;
+}
+.target-picker-panel {
+  margin-top: 10px; padding: 10px; border-radius: 9px;
+  border: 1px solid var(--border-hi); background: rgba(10, 20, 38, 0.85);
+}
+
+/* ===== 宗师羁绊 / 融合技 / 锁卡 / 远征殿堂 ===== */
+.syn-chip.tier3 {
+  border-color: rgba(249, 115, 22, 0.9); color: #fff7ed; font-weight: 800;
+  background: linear-gradient(135deg, rgba(154, 52, 18, 0.55), rgba(161, 98, 7, 0.55));
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.35);
+}
+.hybrid-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  width: 100%; padding-top: 6px; margin-top: 4px;
+  border-top: 1px dashed rgba(94, 155, 255, 0.22);
+}
+.hybrid-chip {
+  font-size: 11px; padding: 3px 9px; border-radius: 999px; cursor: help;
+  background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.22); color: #64748b;
+}
+.hybrid-chip.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(56, 189, 248, 0.28));
+  border-color: rgba(52, 211, 153, 0.75); color: #ecfdf5; font-weight: 700;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.25);
+}
+.draft-item.locked {
+  border-color: rgba(250, 204, 21, 0.65); background: rgba(113, 63, 18, 0.22);
+}
+.draft-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.btn-lock {
+  padding: 5px 8px; font-size: 11px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--border); background: rgba(15, 23, 42, 0.85); color: var(--muted);
+}
+.btn-lock.locked {
+  border-color: rgba(250, 204, 21, 0.7); background: rgba(250, 204, 21, 0.2); color: #fef08a; font-weight: 700;
+}
+.clear-banner {
+  margin-bottom: 14px; padding: 14px 18px;
+  border-color: rgba(250, 204, 21, 0.65);
+  background: linear-gradient(135deg, rgba(113, 63, 18, 0.42), rgba(6, 78, 59, 0.35));
+}
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px;
+}
+.meta-card {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.meta-card.maxed { border-color: rgba(52, 211, 153, 0.55); }
+.meta-progress {
+  height: 6px; border-radius: 999px; background: rgba(15, 23, 42, 0.9); overflow: hidden;
+  border: 1px solid rgba(94, 155, 255, 0.2);
+}
+.meta-progress > div {
+  height: 100%; background: linear-gradient(90deg, #38bdf8, #facc15);
+}
+.doc-clear-chip {
+  font-size: 12px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(15, 23, 42, 0.72); color: var(--muted);
+}
+.doc-clear-chip.done {
+  border-color: rgba(250, 204, 21, 0.75); background: rgba(113, 63, 18, 0.36); color: #fef08a; font-weight: 700;
+}
+
+/* ===== 一正一负成对抉择弹窗 & 负面负担芯片 ===== */
+.doctrine-con {
+  font-size: 11px; color: #fecaca; background: rgba(127, 29, 29, 0.32);
+  border: 1px solid rgba(248, 113, 113, 0.42); padding: 5px 8px; border-radius: 7px; width: 100%; line-height: 1.4;
+}
+.pair-section-label {
+  margin-top: 14px; font-size: 12px; font-weight: 800; letter-spacing: 0.4px;
+  padding: 5px 10px; border-radius: 7px; display: inline-block;
+}
+.pair-section-label.pos {
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.38); color: #bae6fd;
+}
+.pair-section-label.neg {
+  background: rgba(127, 29, 29, 0.35); border: 1px solid rgba(248, 113, 113, 0.5); color: #fecaca;
+}
+.drawback-pick-card {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 6px;
+  padding: 13px 14px; border-radius: 12px; cursor: pointer; color: var(--text);
+  background: rgba(34, 12, 18, 0.88); border: 2px solid rgba(248, 113, 113, 0.35); transition: 0.16s;
+}
+.drawback-pick-card:hover { transform: translateY(-2px); border-color: rgba(248, 113, 113, 0.8); }
+.pick-selected-pos {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.42), inset 0 0 12px rgba(250, 204, 21, 0.14);
+  transform: translateY(-2px);
+}
+.pick-selected-neg {
+  border-color: #ef4444 !important;
+  background: rgba(69, 10, 10, 0.72) !important;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.45), inset 0 0 12px rgba(239, 68, 68, 0.16);
+  transform: translateY(-2px);
+}
+.pair-confirm-bar {
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(94, 155, 255, 0.2);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.drawback-chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px; cursor: help;
+  background: rgba(127, 29, 29, 0.38); border: 1px solid rgba(251, 146, 60, 0.6); color: #fed7aa;
+}
+
+/* ===== 远征英雄（凯瑞甘式局外养成与 5 阶 3 选 1 技能树） ===== */
+.hero-banner {
+  display: flex; justify-content: space-between; align-items: stretch; gap: 18px; flex-wrap: wrap;
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, rgba(14, 34, 66, 0.92), rgba(15, 24, 43, 0.94));
+}
+.hero-info-col { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 8px; }
+.hero-upgrade-col {
+  min-width: 260px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  padding: 12px 14px; border-radius: 10px;
+  background: rgba(7, 13, 26, 0.72); border: 1px solid rgba(250, 204, 21, 0.28);
+}
+.hero-lv-badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.55); color: #bae6fd;
+}
+.hero-stats-grid {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;
+}
+.hero-stat-pill {
+  font-size: 12px; padding: 4px 10px; border-radius: 8px;
+  background: rgba(8, 15, 30, 0.8); border: 1px solid rgba(94, 155, 255, 0.22); color: var(--text);
+}
+.hero-tier-list { display: flex; flex-direction: column; gap: 14px; }
+.hero-tier-row {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+}
+.hero-tier-row.locked { opacity: 0.7; border-color: rgba(148, 163, 184, 0.2); }
+.hero-tier-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.hero-skills-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+@media (max-width: 900px) { .hero-skills-grid { grid-template-columns: 1fr; } }
+.hero-skill-card {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 6px;
+  padding: 12px; border-radius: 10px; cursor: pointer; color: var(--text);
+  background: rgba(8, 14, 28, 0.9); border: 1.5px solid rgba(94, 155, 255, 0.22); transition: 0.15s;
+}
+.hero-skill-card:hover:not(:disabled) {
+  border-color: var(--cyan); transform: translateY(-2px);
+}
+.hero-skill-card.selected {
+  border-color: var(--gold); background: rgba(113, 63, 18, 0.26);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.28);
+}
+.hero-skill-card:disabled { cursor: not-allowed; opacity: 0.65; }

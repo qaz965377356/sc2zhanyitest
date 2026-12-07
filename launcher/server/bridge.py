@@ -79,6 +79,9 @@ class BridgeApp:
             aces=report.get("aces", 0),
             elapsed_sec=report.get("elapsedSec", 0),
         )
+        clear_summary = res["profile"].get("run", {}).get("lastClearSummary")
+        if clear_summary and res["entry"].get("outcome") == "victory":
+            self.logs.add("info", f"★ 远征彻底凯旋！获颁 +{clear_summary['medals']} 枚远征勋章（可用于远征殿堂永久传承）")
         self.logs.add("info", f"军费结算完成：+{res['entry']['reward']} 军费")
 
     def refresh_sc2(self) -> None:
@@ -99,6 +102,13 @@ class BridgeApp:
                 "doctrinePerks": catalog.DOCTRINE_PERKS,
                 "regularUpgrades": catalog.REGULAR_UPGRADES,
                 "relics": catalog.RELICS,
+                "synergies": catalog.SYNERGIES,
+                "hybrids": catalog.HYBRID_SYNERGIES,
+                "hybridSynergies": catalog.HYBRID_SYNERGIES,
+                "metaUpgrades": catalog.META_UPGRADES,
+                "doctrines": catalog.COMMANDER_DOCTRINES,
+                "curses": catalog.CURSES,
+                "drawbacks": catalog.DRAWBACKS,
                 "mutators": catalog.MUTATORS,
                 "mechanics": catalog.MECHANICS,
                 "specialMechanics": catalog.SPECIAL_MECHANICS,
@@ -108,6 +118,7 @@ class BridgeApp:
                 "campActions": catalog.CAMP_ACTIONS,
                 "difficulties": catalog.DIFFICULTIES,
                 "gameSpeeds": catalog.GAME_SPEEDS,
+                "hero": catalog.HERO_CONFIG,
             },
             "logs": self.logs.list(),
         }
@@ -218,8 +229,34 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     self._send_json(200, {"ok": True, **res})
                     return
 
+                if path == "/api/draft/lock":
+                    prof = app.profile.toggle_lock_offer(
+                        str(body.get("itemId") or ""),
+                        bool(body.get("locked")),
+                    )
+                    self._send_json(200, {"ok": True, "profile": prof})
+                    return
+
                 if path == "/api/relic/pick":
-                    res = app.profile.pick_relic(str(body.get("relicId") or ""))
+                    res = app.profile.pick_relic(
+                        str(body.get("relicId") or ""),
+                        drawback_id=str(body.get("drawbackId") or ""),
+                    )
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
+                if path == "/api/reward/pick":
+                    res = app.profile.pick_card_reward(
+                        str(body.get("targetId") or ""),
+                        drawback_id=str(body.get("drawbackId") or ""),
+                    )
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
+                if path == "/api/run/doctrine":
+                    res = app.profile.select_doctrine(str(body.get("doctrineId") or ""))
                     app.logs.add("info", res["message"])
                     self._send_json(200, {"ok": True, **res})
                     return
@@ -233,10 +270,73 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     self._send_json(200, {"ok": True, **res})
                     return
 
+                if path == "/api/shop/forge":
+                    res = app.profile.forge_card(
+                        str(body.get("cardId") or ""),
+                        source="shop",
+                        node_id=str(body.get("nodeId") or ""),
+                    )
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
+                if path == "/api/shop/reforge":
+                    res = app.profile.reforge_card(
+                        str(body.get("cardId") or ""),
+                        source="shop",
+                        node_id=str(body.get("nodeId") or ""),
+                    )
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
+                if path == "/api/shop/purge":
+                    res = app.profile.purge_curse(
+                        str(body.get("curseId") or ""),
+                        source="shop",
+                        node_id=str(body.get("nodeId") or ""),
+                    )
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
+                if path == "/api/meta/buy":
+                    res = app.profile.buy_meta_upgrade(str(body.get("upgradeId") or ""))
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
+                if path == "/api/hero/upgrade":
+                    res = app.profile.upgrade_hero()
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
+                if path == "/api/hero/skill":
+                    res = app.profile.select_hero_skill(
+                        int(body.get("tier") or 0),
+                        str(body.get("skillId") or ""),
+                    )
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
+                if path == "/api/meta/grant":
+                    amt = int(body.get("amount") or 3)
+                    prof = app.profile.grant_test_medals(amt)
+                    app.logs.add("info", f"测试勋章：发放 +{amt} 远征勋章")
+                    self._send_json(200, {"ok": True, "profile": prof})
+                    return
+
                 if path == "/api/run/new":
                     seed = body.get("seed")
                     keep = bool(body.get("keepUnlocks", False))
-                    prof = app.profile.new_run(seed=int(seed) if seed not in (None, "") else None, keep_unlocks=keep)
+                    doc_id = str(body.get("doctrineId") or "")
+                    prof = app.profile.new_run(
+                        seed=int(seed) if seed not in (None, "") else None,
+                        keep_unlocks=keep,
+                        doctrine_id=doc_id,
+                    )
                     app.logs.add("info", f"已开启新一轮爬塔远征 (seed={prof['run']['seed']})")
                     self._send_json(200, {"ok": True, "profile": prof})
                     return
@@ -245,6 +345,7 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     res = app.profile.resolve_non_combat_node(
                         str(body.get("nodeId") or ""),
                         str(body.get("choiceId") or ""),
+                        target_id=str(body.get("targetId") or ""),
                     )
                     app.logs.add("info", res["message"])
                     self._send_json(200, {"ok": True, **res})
@@ -318,7 +419,7 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     masks["threatLevel"] = threat_level
                     app.logs.add(
                         "info",
-                        f"战区随机词条 [{mission['name']}] 威胁=Lv.{threat_level} | BUFF={node_mutators} | 机制={node_mechs} | 专属={special_mech_id or '无'} | 友军增幅={masks['allyBoost']}",
+                        f"战区随机词条 [{mission['name']}] 威胁=Lv.{threat_level} | BUFF={node_mutators} | 机制={node_mechs} | 专属={special_mech_id or '无'} | 友军增幅={masks['allyBoost']} | 羁绊={masks.get('synergy', 0)} | 诅咒={masks.get('curse', 0)} | 学派={masks.get('doctrine', 0)} | 锻造={masks.get('forgedPack', 0)} | 殿堂={masks.get('metaPack', 0)}",
                     )
                     start_vet_xp = int(snap.get("run", {}).get("nextStartVetXP", 0))
                     launch_state = app.launcher.launch_mission(
