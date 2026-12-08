@@ -36,11 +36,5 @@ Desktop.ini
 # Imported external custom assets staging & generated showcase gallery
 custom_assets/
 
-# Staged Umojan Overdrive external Mods & map sources (imported via tools/import_umojan.py)
-umojan_maps/
-Mods/RevolutionOverdrive_Umojan.SC2Mod/
-Mods/RevolutionOverdrive_Umojan.Raw.SC2Mod
-Mods/SCORE-Umojan.SC2Mod/
-Mods/SCORE-HTXL.SC2Mod/
-Mods/SCORE-Other.SC2Mod/
-Mods/Zhelus.SC2Mod
+# Note: umojan_maps/ and the 6 Umojan dependency Mods in Mods/ are committed directly
+# (protected by .gitattributes binary rules) so cross-machine git pull works out of the box.

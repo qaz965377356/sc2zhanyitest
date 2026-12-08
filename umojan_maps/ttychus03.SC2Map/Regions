@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Regions>
+    <region id="3">
+        <name value="REGION - Zerg Inital Invasion drop"/>
+        <color value="255,128,0,128"/>
+        <shape type="rect">
+            <quad value="31.3437,31.8522,34.658,35.1513"/>
+        </shape>
+    </region>
+    <region id="13">
+        <name value="REGION - Site 3 Surrounding Area"/>
+        <color value="255,192,192,192"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="51.491,126.8984"/>
+            <radius value="42.1962"/>
+        </shape>
+    </region>
+    <region id="7">
+        <name value="REGION - Ultra Patrol Units"/>
+        <color value="255,0,255,0"/>
+        <shape type="circle">
+            <center value="57.5002,151.5002"/>
+            <radius value="4.409"/>
+        </shape>
+    </region>
+    <region id="35">
+        <name value="REGION - Intro Medivac Destination"/>
+        <shape type="circle">
+            <center value="185.0004,163.5002"/>
+            <radius value="3.041"/>
+        </shape>
+    </region>
+    <region id="1">
+        <name value="REGION - Players Base"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="180.4426,122.6611"/>
+            <radius value="16.9038"/>
+        </shape>
+    </region>
+    <region id="66">
+        <name value="REGION - Shark Patrol Start"/>
+        <color value="255,0,128,128"/>
+        <shape type="circle">
+            <center value="158.5002,156.5002"/>
+            <radius value="5.8684"/>
+        </shape>
+    </region>
+    <region id="68">
+        <name value="REGION - Air Traffic Patrollers"/>
+        <color value="255,0,255,0"/>
+        <shape type="circle">
+            <center value="61.5002,37.0004"/>
+            <radius value="2.9868"/>
+        </shape>
+    </region>
+    <region id="64">
+        <name value="REGION - Hydra Patrol South"/>
+        <color value="255,0,255,0"/>
+        <shape type="circle">
+            <center value="18.5002,92.0012"/>
+            <radius value="2.0671"/>
+        </shape>
+    </region>
+    <region id="38">
+        <name value="REGION - Point 2 Nydus Far"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="143.5002,115.0004"/>
+            <radius value="3.7243"/>
+        </shape>
+    </region>
+    <region id="61">
+        <name value="REGION - Hydra Patrol North"/>
+        <color value="255,0,255,0"/>
+        <shape type="circle">
+            <center value="130.5268,91.9958"/>
+            <radius value="1.3647"/>
+        </shape>
+        <shape type="circle">
+            <center value="132.4782,94.0078"/>
+            <radius value="1.3647"/>
+        </shape>
+    </region>
+    <region id="79">
+        <name value="REGION - Main Nydus Close"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="157.5002,164.0002"/>
+            <radius value="2.2248"/>
+        </shape>
+    </region>
+    <region id="80">
+        <name value="REGION - Expo Nydus"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="119.0002,71.0002"/>
+            <radius value="2.2248"/>
+        </shape>
+    </region>
+    <region id="85">
+        <name value="REGION - Site 3 Militia Heads Up"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="74.633,137.933"/>
+            <radius value="12.5"/>
+        </shape>
+    </region>
+    <region id="88">
+        <name value="Revealer - Site 3 NW"/>
+        <color value="255,255,0,128"/>
+        <shape type="circle">
+            <center value="15.5002,172.0002"/>
+            <radius value="15.4052"/>
+        </shape>
+    </region>
+    <region id="2">
+        <name value="REGION - Site 3 East Roof"/>
+        <shape type="circle">
+            <center value="63.8405,111.8344"/>
+            <radius value="3.649"/>
+        </shape>
+        <shape type="circle">
+            <center value="66.1794,114.313"/>
+            <radius value="3.649"/>
+        </shape>
+        <shape type="circle">
+            <center value="68.0263,116"/>
+            <radius value="3.649"/>
+        </shape>
+        <shape type="circle">
+            <center value="67.9555,119.7036"/>
+            <radius value="1.3615"/>
+        </shape>
+        <shape type="circle">
+            <center value="71.5437,115.9665"/>
+            <radius value="1.3615"/>
+        </shape>
+        <shape type="circle">
+            <center value="64.0305,108.239"/>
+            <radius value="1.3615"/>
+        </shape>
+        <shape type="circle">
+            <center value="59.9602,111.924"/>
+            <radius value="1.3615"/>
+        </shape>
+    </region>
+    <region id="16">
+        <name value="REGION - Victory Player MoveTo"/>
+        <shape type="circle">
+            <center value="188.7685,182.3315"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="189.6364,181.3818"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="190.4274,180.5151"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="191.374,179.232"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="192.2912,178.4106"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="193.1281,177.67"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="194.0954,176.8867"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="195.1135,175.9887"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="195.8708,175.3994"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="196.7685,174.5168"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="197.625,173.6777"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="198.3937,172.7902"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="199.4487,171.5827"/>
+            <radius value="1.0097"/>
+        </shape>
+        <shape type="circle">
+            <center value="200.1215,170.6713"/>
+            <radius value="1.0097"/>
+        </shape>
+    </region>
+    <region id="89">
+        <name value="Kerrigan Briefing"/>
+        <shape type="circle">
+            <center value="33.5024,33.5014"/>
+            <radius value="1.7551"/>
+        </shape>
+    </region>
+    <region id="92">
+        <name value="Victory SCVs"/>
+        <shape type="circle">
+            <center value="187.0002,175.0002"/>
+            <radius value="5.8891"/>
+        </shape>
+    </region>
+    <region id="93">
+        <name value="Brutalisk Revealer"/>
+        <shape type="circle">
+            <center value="125.1342,24.4877"/>
+            <radius value="9.8474"/>
+        </shape>
+        <shape type="circle">
+            <center value="117.907,17.9992"/>
+            <radius value="7.8332"/>
+        </shape>
+        <shape type="circle">
+            <center value="135.5895,25.382"/>
+            <radius value="5.3657"/>
+        </shape>
+        <shape type="circle">
+            <center value="132.319,19.447"/>
+            <radius value="5.3657"/>
+        </shape>
+        <shape type="circle">
+            <center value="124.9172,15.857"/>
+            <radius value="5.3657"/>
+        </shape>
+        <shape type="circle">
+            <center value="121.8803,12.5397"/>
+            <radius value="5.3657"/>
+        </shape>
+        <shape type="circle">
+            <center value="111.6718,20.041"/>
+            <radius value="5.3657"/>
+        </shape>
+        <shape type="circle">
+            <center value="115.6977,22.8293"/>
+            <radius value="5.3657"/>
+        </shape>
+        <shape type="circle">
+            <center value="119.9826,31.4555"/>
+            <radius value="5.3657"/>
+        </shape>
+        <shape type="circle">
+            <center value="125.6098,35.347"/>
+            <radius value="5.3657"/>
+        </shape>
+    </region>
+    <region id="67">
+        <name value="SCVs Gather Minerals"/>
+        <shape type="rect">
+            <quad value="185.4333,172.8273,190.5671,181.173"/>
+        </shape>
+    </region>
+    <region id="94">
+        <name value="SCVs Gather Gas"/>
+        <shape type="rect">
+            <quad value="181.0437,174.5373,184.9592,178.4653"/>
+        </shape>
+    </region>
+    <region id="105">
+        <name value="REGION - Point 2 Nydus Close"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="174.501,134.001"/>
+            <radius value="2.7248"/>
+        </shape>
+    </region>
+    <region id="112">
+        <name value="REGION - Main Nydus Far"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="100.5004,138.501"/>
+            <radius value="2.7248"/>
+        </shape>
+    </region>
+    <region id="113">
+        <name value="Player Main"/>
+        <shape type="circle">
+            <center value="186.0002,171.0002"/>
+            <radius value="20.7136"/>
+        </shape>
+    </region>
+    <region id="4">
+        <name value="Capture Region 1"/>
+        <invisible/>
+        <shape type="diamond">
+            <center value="82.0002,175.0002"/>
+            <width value="21.46"/>
+            <height value="27.93"/>
+        </shape>
+    </region>
+    <region id="5">
+        <name value="Capture Region 2"/>
+        <invisible/>
+        <shape type="diamond">
+            <center value="164.0002,118.0002"/>
+            <width value="21.46"/>
+            <height value="31.93"/>
+        </shape>
+    </region>
+    <region id="6">
+        <name value="Capture Region 3"/>
+        <invisible/>
+        <shape type="diamond">
+            <center value="94.5002,100.5002"/>
+            <width value="32.46"/>
+            <height value="32.93"/>
+        </shape>
+    </region>
+    <region id="8">
+        <name value="Capture Region 4"/>
+        <invisible/>
+        <shape type="diamond">
+            <center value="96.0002,47.0002"/>
+            <width value="26.46"/>
+            <height value="26.93"/>
+        </shape>
+    </region>
+    <region id="9">
+        <name value="Capture Region 5"/>
+        <invisible/>
+        <shape type="diamond">
+            <center value="29.0002,111.5002"/>
+            <width value="32.46"/>
+            <height value="32.93"/>
+        </shape>
+    </region>
+    <region id="95">
+        <name value="Civ Despawn"/>
+        <shape type="diamond">
+            <center value="189.503,59.5043"/>
+            <width value="1.7675"/>
+            <height value="2.4746"/>
+        </shape>
+    </region>
+    <region id="12">
+        <name value="Core 1 Bullies - Stage 1"/>
+        <shape type="diamond">
+            <center value="82.75,181.25"/>
+            <width value="18.3828"/>
+            <height value="19.0898"/>
+        </shape>
+    </region>
+    <region id="18">
+        <name value="Core 1 Bullies - Stage 2"/>
+        <shape type="diamond">
+            <center value="83.75,175.25"/>
+            <width value="24.746"/>
+            <height value="28.2812"/>
+        </shape>
+    </region>
+    <region id="19">
+        <name value="Core 1 Bullies - Stage 3"/>
+        <shape type="diamond">
+            <center value="83.5,169.25"/>
+            <width value="32.877"/>
+            <height value="34.998"/>
+        </shape>
+    </region>
+    <region id="20">
+        <name value="Core 2 Bullies - Stage 1"/>
+        <shape type="diamond">
+            <center value="159.5002,122.5"/>
+            <width value="20.8574"/>
+            <height value="19.4433"/>
+        </shape>
+    </region>
+    <region id="21">
+        <name value="Core 2 Bullies - Stage 2"/>
+        <shape type="diamond">
+            <center value="172.5002,113.0002"/>
+            <width value="43.129"/>
+            <height value="12.7265"/>
+        </shape>
+    </region>
+    <region id="22">
+        <name value="Core 2 Bullies - Stage 3"/>
+        <shape type="diamond">
+            <center value="162.5002,122.5002"/>
+            <width value="44.1894"/>
+            <height value="15.9082"/>
+        </shape>
+    </region>
+    <region id="23">
+        <name value="Core 3 Bullies - Stage 1"/>
+        <shape type="diamond">
+            <center value="94.25,100.25"/>
+            <width value="41.7148"/>
+            <height value="11.3125"/>
+        </shape>
+    </region>
+    <region id="24">
+        <name value="Core 3 Bullies - Stage 2"/>
+        <shape type="diamond">
+            <center value="89,106"/>
+            <width value="27.5742"/>
+            <height value="10.6054"/>
+        </shape>
+    </region>
+    <region id="25">
+        <name value="Core 3 Bullies - Stage 3"/>
+        <shape type="diamond">
+            <center value="103.5002,95.5"/>
+            <width value="33.9375"/>
+            <height value="9.8984"/>
+        </shape>
+    </region>
+    <region id="26">
+        <name value="Core 4 Bullies - Stage 1"/>
+        <shape type="diamond">
+            <center value="100.5,42"/>
+            <width value="27.5698"/>
+            <height value="17.43"/>
+        </shape>
+    </region>
+    <region id="27">
+        <name value="Core 4 Bullies - Stage 2"/>
+        <shape type="diamond">
+            <center value="90.0002,56.5002"/>
+            <width value="31.463"/>
+            <height value="19.4433"/>
+        </shape>
+    </region>
+    <region id="28">
+        <name value="Core 4 Bullies - Stage 3"/>
+        <shape type="diamond">
+            <center value="82.25,31"/>
+            <width value="13.787"/>
+            <height value="27.9277"/>
+        </shape>
+    </region>
+    <region id="29">
+        <name value="Core 5 Bullies - Stage 1"/>
+        <shape type="diamond">
+            <center value="24.5,115"/>
+            <width value="24.746"/>
+            <height value="17.6757"/>
+        </shape>
+    </region>
+    <region id="30">
+        <name value="Core 5 Bullies - Stage 2"/>
+        <shape type="diamond">
+            <center value="35.75,104"/>
+            <width value="25.0996"/>
+            <height value="13.787"/>
+        </shape>
+    </region>
+    <region id="31">
+        <name value="Core 5 Bullies - Stage 3"/>
+        <shape type="diamond">
+            <center value="20.5002,94"/>
+            <width value="13.08"/>
+            <height value="22.9785"/>
+        </shape>
+    </region>
+    <region id="10">
+        <name value="REGION - Shark Patrol 1"/>
+        <color value="255,0,128,128"/>
+        <shape type="circle">
+            <center value="118.5002,118.5002"/>
+            <radius value="3.8146"/>
+        </shape>
+    </region>
+    <region id="14">
+        <name value="REGION - Shark Patrol 2"/>
+        <color value="255,0,128,128"/>
+        <shape type="circle">
+            <center value="99.5004,137.0002"/>
+            <radius value="3.0856"/>
+        </shape>
+    </region>
+    <region id="15">
+        <name value="Bullies - Early Jorm Hatch"/>
+        <shape type="diamond">
+            <center value="38.75,78"/>
+            <width value="8.838"/>
+            <height value="7.4238"/>
+        </shape>
+    </region>
+    <region id="17">
+        <name value="Bullies - Mid Jorm Hatch"/>
+        <shape type="diamond">
+            <center value="52.0002,59.5002"/>
+            <width value="8.838"/>
+            <height value="7.4238"/>
+        </shape>
+    </region>
+    <region id="32">
+        <name value="Bullies - Late Jorm Hatch"/>
+        <shape type="diamond">
+            <center value="57.5002,46.5002"/>
+            <width value="8.838"/>
+            <height value="7.4238"/>
+        </shape>
+    </region>
+    <region id="33">
+        <name value="Bullies - Brutal+ Jorm Hatch"/>
+        <shape type="diamond">
+            <center value="77.5002,38.5002"/>
+            <width value="8.838"/>
+            <height value="7.4238"/>
+        </shape>
+    </region>
+    <region id="34">
+        <name value="Bullies - Moebius Right Roadblock"/>
+        <shape type="diamond">
+            <center value="134,87.5"/>
+            <width value="8.4843"/>
+            <height value="12.7265"/>
+        </shape>
+    </region>
+    <region id="36">
+        <name value="Bullies - Moebius Left Roadblock"/>
+        <shape type="diamond">
+            <center value="45,133"/>
+            <width value="8.4843"/>
+            <height value="12.7265"/>
+        </shape>
+    </region>
+    <region id="37">
+        <name value="Bullies - Moebius Mid Roadblock"/>
+        <shape type="diamond">
+            <center value="119.5,120"/>
+            <width value="8.4843"/>
+            <height value="12.7265"/>
+        </shape>
+    </region>
+    <region id="39">
+        <name value="Bullies - Grendel Mid"/>
+        <shape type="diamond">
+            <center value="58.5,151"/>
+            <width value="9.8984"/>
+            <height value="8.4843"/>
+        </shape>
+    </region>
+    <region id="40">
+        <name value="Bullies - Grendel Late"/>
+        <shape type="diamond">
+            <center value="52.0002,117.5002"/>
+            <width value="9.8984"/>
+            <height value="8.4843"/>
+        </shape>
+    </region>
+</Regions>

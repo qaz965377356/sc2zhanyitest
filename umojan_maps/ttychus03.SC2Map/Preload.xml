@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Preload>
+<Asset path="assets\textures\wireframe-protoss-celestiallock.dds" Type="Image"/>
+<Asset path="assets\textures\sc2_ui_userprofile_ladderlist_icon_exclamation.dds" Type="Image"/>
+<Asset path="assets\textures\btn-building-terran-sciencefacility.dds" Type="Image"/>
+<Achievement id="TTychus03_1"/>
+<Achievement id="TTychus03_2"/>
+<Achievement id="TTychus03_3"/>
+<Actor id="SYSTEM_ActorConfig"/>
+<Actor id="LightOmniOrange"/>
+<Actor id="LightOmniOrangeLarge"/>
+<Actor id="Aiur_City_CreepWebbing" Variations="0,1,4,5"/>
+<Actor id="Aiur_Zerg_GlowingPods" Variations="0,1,2,5"/>
+<Actor id="Aiur_Zerg_Intestines" Variations="0,1,2"/>
+<Actor id="Aiur_Zerg_Ribs" Variations="2"/>
+<Actor id="BattleStation_Number_Decals" Variations="0,1,5,7"/>
+<Actor id="Blast_Craters" Variations="0,1,2,3"/>
+<Actor id="Blast_Craters_Big" Variations="0,1,4,5"/>
+<Actor id="CompoundMansion_Bench" Variations="0,2,3,5"/>
+<Actor id="CompoundSewers_Vent"/>
+<Actor id="DOM_Fire_Large"/>
+<Actor id="DefendersCity_Ramps" Variations="0,1"/>
+<Actor id="DefendersCity_StreetLight" Variations="1"/>
+<Actor id="DesertPlanetLandingLight" Variations="0,2"/>
+<Actor id="DominionLandingPad" Variations="0,5"/>
+<Actor id="Elsecaro_Barricade" Variations="0"/>
+<Actor id="Elsecaro_BeachPeople_Dead" Variations="0,1,2,3,4"/>
+<Actor id="Elsecaro_Buoy" Variations="0"/>
+<Actor id="Elsecaro_Bush1x1" Variations="0,1,2,4"/>
+<Actor id="Elsecaro_Bush2x2" Variations="2,3,4"/>
+<Actor id="Elsecaro_Bush4x4" Variations="0,1,2,3"/>
+<Actor id="Elsecaro_Catamaran" Variations="0,1,3"/>
+<Actor id="Elsecaro_Catamaran_Destroyed" Variations="2"/>
+<Actor id="Elsecaro_Civilian_Car" Variations="0,1,2,3,4,5,6,7"/>
+<Actor id="Elsecaro_Civilian_Car_Orange" Variations="7"/>
+<Actor id="Elsecaro_Civilian_Car_Red" Variations="4"/>
+<Actor id="Elsecaro_Colonist_Hut_Doodad" Variations="1,2"/>
+<Actor id="Elsecaro_Dock" Variations="1,3,8"/>
+<Actor id="Elsecaro_Dock_Hut" Variations="0,1,2"/>
+<Actor id="Elsecaro_Dock_Hut_Destroyed" Variations="0,1,2"/>
+<Actor id="Elsecaro_Downtown_Building" Variations="1,2,3"/>
+<Actor id="Elsecaro_Downtown_Building_Destroyed" Variations="0,1,2,5,7"/>
+<Actor id="Elsecaro_Foliage" Variations="6,7,8,11,14,15,17"/>
+<Actor id="Elsecaro_Mengsk_Statue"/>
+<Actor id="Elsecaro_Palmtree" Variations="0,3"/>
+<Actor id="Elsecaro_Resorts_Hotels" Variations="1"/>
+<Actor id="Elsecaro_Resorts_Hotels_Destroyed" Variations="0,2"/>
+<Actor id="Elsecaro_Small_Rock_Group" Variations="1,2"/>
+<Actor id="Elsecaro_StoreFront" Variations="2,5,7,10,11"/>
+<Actor id="Elsecaro_StoreFront_Destroyed" Variations="1,3,4,7,8,11"/>
+<Actor id="Elsecaro_Tree" Variations="0,1,5"/>
+<Actor id="Elsecaro_Waves"/>
+<Actor id="Elsecaro_Zerg_Damage_Splat" Variations="0,1,2,3,4"/>
+<Actor id="GenericFire_Large"/>
+<Actor id="GenericFire_Medium"/>
+<Actor id="GhostCorpses" Variations="0,1,2,3"/>
+<Actor id="GroundCracks" Variations="4"/>
+<Actor id="GunTowerBase"/>
+<Actor id="Korhal_BuildingsMedium_Destroyed" Variations="2"/>
+<Actor id="Korhal_Platform_Debris" Variations="0,1,3,4"/>
+<Actor id="Korhal_Platform_Road_EndCap"/>
+<Actor id="Korhal_Residential_Building_Destroyed" Variations="0,1,2"/>
+<Actor id="Korhal_TarmacSplat" Variations="1"/>
+<Actor id="Korhal_Thor_Building_Destroyed"/>
+<Actor id="PortCity_CargoBoat" Variations="0"/>
+<Actor id="PortCity_Downtown_Building_Destroyed" Variations="10"/>
+<Actor id="PortCity_Fountain"/>
+<Actor id="PortCity_Garden_Plants" Variations="5,6"/>
+<Actor id="PortCity_SubwayEntrance"/>
+<Actor id="RoadEndCap" Variations="1"/>
+<Actor id="SpacePrisonPlatformBarrier" Variations="0,1,2,3"/>
+<Actor id="Tarsonis_Bridge_Diagonal"/>
+<Actor id="Tarsonis_Bridge_DiagonalAlt"/>
+<Actor id="Tarsonis_Building_Roof" Variations="1"/>
+<Actor id="Tarsonis_Garden_Plant" Variations="3,11"/>
+<Actor id="Tarsonis_Garden_Topiary_Plant" Variations="0"/>
+<Actor id="Tarsonis_Ornate_Door" Variations="4"/>
+<Actor id="Tarsonis_Rubble" Variations="2"/>
+<Actor id="Tarsonis_TargetDummy" Variations="0,3,5"/>
+<Actor id="ZergCarcasses" Variations="1,3"/>
+<Actor id="ZergCarcassesMedium" Variations="0,1,2,3,4,5"/>
+<Actor id="Antenna" Variations="0"/>
+<Actor id="AvernusBarrier" Variations="3,4,5"/>
+<Actor id="BarracksWrecked"/>
+<Actor id="BelShirFoliage" Variations="3,5"/>
+<Actor id="BelShirTree" Variations="0,1,2,3,4,5,6,7"/>
+<Actor id="BillboardScrollingText" Variations="1,2"/>
+<Actor id="BillboardTall" Variations="2,3"/>
+<Actor id="BloodSplats" Variations="0,1,2,3,4,5"/>
+<Actor id="BunkerWrecked"/>
+<Actor id="ChainLinkFenceDiagonal" Variations="0,1,2,3"/>
+<Actor id="ChainLinkFencePost"/>
+<Actor id="CityBillboards" Variations="0,4,5,6"/>
+<Actor id="CommandCenterWrecked"/>
+<Actor id="Decal" Variations="0,1,3,21,24,28"/>
+<Actor id="FanVent" Variations="1"/>
+<Actor id="FanVentCliff" Variations="0,1"/>
+<Actor id="FireMedium"/>
+<Actor id="KorhalBuilding" Variations="0,1,2,3,4,5,6,7,8,9"/>
+<Actor id="KorhalBuildingWrecked" Variations="4"/>
+<Actor id="KorhalBuildingWreckedSmall" Variations="5,9"/>
+<Actor id="KorhalLoneMarineStatue"/>
+<Actor id="KorhalStoreFront" Variations="0,1,2,3,4,5"/>
+<Actor id="KorhalWraithSquadronStatue"/>
+<Actor id="LandingLights" Variations="0,2"/>
+<Actor id="MarSaraBridgeDestroyed"/>
+<Actor id="BridgeOrdinalFootprint"/>
+<Actor id="MarSaraCrack" Variations="0,1,2,3,4,5,6"/>
+<Actor id="MarSaraGroundProps" Variations="0,1,4"/>
+<Actor id="MonoCar" Variations="1"/>
+<Actor id="MonoTrackVertical"/>
+<Actor id="MonoTrackDiagonalULDR"/>
+<Actor id="MonoTrackDiagonalURDL"/>
+<Actor id="MonoTrackBendRight45"/>
+<Actor id="MonoTrackBendRight45_90"/>
+<Actor id="MonoTrackBendRight45_180"/>
+<Actor id="MonoTrackBendRight45_270"/>
+<Actor id="MonoTrackBendLeft45"/>
+<Actor id="MonoTrackBendLeft45_180"/>
+<Actor id="MonoTrackBendLeft45_270"/>
+<Actor id="MonoTrackDestroyed0" Variations="0"/>
+<Actor id="MonoTrackDestroyed90" Variations="1"/>
+<Actor id="MonoTrackDestroyed180" Variations="0"/>
+<Actor id="MonoTrackDestroyed270" Variations="1"/>
+<Actor id="MonoTrackPost"/>
+<Actor id="NewFolsomSandbags" Variations="0,1,2,3,4,5,6,7"/>
+<Actor id="PipesCorner45" Variations="0"/>
+<Actor id="PipesLong45" Variations="0"/>
+<Actor id="PortZionGroundMix" Variations="0,2,4,6,8,9"/>
+<Actor id="PowerLine" Variations="0,2,4,5"/>
+<Actor id="RainEmitterMedium"/>
+<Actor id="RainSprinkle"/>
+<Actor id="RooftopAC" Variations="1,2"/>
+<Actor id="RooftopACCreeped" Variations="3"/>
+<Actor id="RooftopEntrance"/>
+<Actor id="RooftopSolarPanels" Variations="0,1,2"/>
+<Actor id="Rubble" Variations="0,1,2,3,4"/>
+<Actor id="RubbleBuilding" Variations="0,1"/>
+<Actor id="RubbleWall45" Variations="2,3,4,5"/>
+<Actor id="RubbleWall90" Variations="0,3,4,5"/>
+<Actor id="RubbleWallCorner" Variations="0,1"/>
+<Actor id="Searchlight" Variations="0,2"/>
+<Actor id="SecurityFenceDiagonal" Variations="0"/>
+<Actor id="SignsIcons" Variations="0,8"/>
+<Actor id="SignsWarning" Variations="1"/>
+<Actor id="SmokePillarsTall"/>
+<Actor id="SpacePlatformBarrier" Variations="0,1,2,3"/>
+<Actor id="SpacePlatformBillboard" Variations="0,1"/>
+<Actor id="SpacePlatformBillboardTall"/>
+<Actor id="SpacePlatformExhaust" Variations="1"/>
+<Actor id="SpacePlatformHatch"/>
+<Actor id="SpacePlatformSign" Variations="0,1,2,3,9"/>
+<Actor id="SpacePlatformSignLarge" Variations="7"/>
+<Actor id="StoreFront2Story" Variations="0,1"/>
+<Actor id="StoreFrontCanopy" Variations="0,1"/>
+<Actor id="StoreFrontCityProps" Variations="0,1,2"/>
+<Actor id="StoreFrontNeonTubes" Variations="2"/>
+<Actor id="StoreFrontNeonSigns" Variations="2"/>
+<Actor id="StoreFrontWindows" Variations="1,3"/>
+<Actor id="Streetlight" Variations="0,2"/>
+<Actor id="SupplyTanks"/>
+<Actor id="TrafficSignalBroken" Variations="2"/>
+<Actor id="WindowBoards" Variations="0,1,3"/>
+<Actor id="WreckedBattlecruiser"/>
+<Actor id="WreckedCargoTruckCorpse" Variations="0,1,2"/>
+<Actor id="WreckedVehicles" Variations="1,4,5"/>
+<Actor id="XelNagaTornPlates" Variations="1,2,3"/>
+<Actor id="CargoTruck" Variations="1"/>
+<Actor id="CargoTruckCreep" Variations="0,1"/>
+<Actor id="ColonistVehicleWrecked" Variations="0,1,2"/>
+<Actor id="WreckedCargoTruck" Variations="1,2"/>
+<Actor id="KorhalBuildingDebris" Variations="4,7"/>
+<Actor id="TrainDockingDoor"/>
+<Actor id="CivilianCars" Variations="1,2,3,4"/>
+<Actor id="KorhalFlag" Variations="0"/>
+<Actor id="ColonistHutBurntOut" Variations="3"/>
+<Actor id="BelShirFlowers" Variations="1,2,3,5,8,9"/>
+<Actor id="BillboardPropaganda" Variations="1"/>
+<Actor id="ColonistCorpse" Variations="1,2,3,4,5,6,9,11,13,14,16,17,18,19"/>
+<Actor id="CreepWebbing" Variations="0,1,2,3,4"/>
+<Actor id="MarineCorpse" Variations="1,2,3,5,6,7,8,9"/>
+<Actor id="MengskStatueCreep"/>
+<Actor id="PipesSmallLong45"/>
+<Actor id="ScientistCorpseGory" Variations="0,1,4,7"/>
+<Actor id="SpacePlatformSignTowerLargeZerged" Variations="1"/>
+<Actor id="SplatAliveInside"/>
+<Actor id="TerrainObjectSubwayEntranceLeftRoof"/>
+<Actor id="TerrainObjectSubwayEntranceRightRoof"/>
+<Actor id="TRaynor01Signs" Variations="1"/>
+<Actor id="ZergedCliff" Variations="2"/>
+<Actor id="ZergInfestedCliff" Variations="1"/>
+<Actor id="TruckFlatbed"/>
+<Actor id="Cougher"/>
+<Behavior id="AddStructureTag"/>
+<Model id="PingAlert"/>
+<Model id="PingObjective"/>
+<Model id="PingSimple"/>
+<Model id="TalkIcon"/>
+<Model id="BriefingUnitSelectLargeRed"/>
+<Model id="PingTriangle"/>
+<Model id="NarudPortrait"/>
+<Sound id="NydusWorm_Unload"/>
+<Sound id="NydusWorm_Birth"/>
+<Sound id="UI_ObjectiveUpdate"/>
+<Sound id="UI_TerranReminderPing"/>
+<Sound id="Hercules_Ready"/>
+<Sound id="TTychus03Raynor00001"/>
+<Sound id="TTychus03Narud00004"/>
+<Sound id="TTychus03Raynor00011"/>
+<Sound id="TTychus03Tychus00013"/>
+<Sound id="TTychus03Kerrigan00023"/>
+<Sound id="TTychus03Kerrigan00025"/>
+<Sound id="TTychus03Raynor00026"/>
+<Sound id="TTychus03Horner00033"/>
+<Sound id="TTychus03Narud00034"/>
+<Sound id="TTychus03Raynor00035"/>
+<Sound id="TTychus03Raynor00036"/>
+<Sound id="TTychus03Kerrigan00046"/>
+<Sound id="TTychus03Kerrigan00047"/>
+<Sound id="TTychus03Raynor00048"/>
+<Sound id="TTychus03Narud00049"/>
+<Sound id="TTychus03BriefingNarud00001"/>
+<Sound id="TTychus03BriefingRaynor00002"/>
+<Sound id="TTychus03BriefingNarud00003"/>
+<Sound id="TTychus03BriefingNarud00004"/>
+<Sound id="TTychus03BriefingNarud00005"/>
+<Sound id="TTychus03BriefingRaynor00006"/>
+<Sound id="TTychus03BriefingRaynor00007"/>
+<Sound id="TTychus03BriefingAdjutant00012"/>
+<Sound id="TValerian03Kerrigan00015"/>
+<Sound id="TValerian03Adjutant00039"/>
+<Sound id="TValerian03Kerrigan00049"/>
+<Sound id="TValerian03Kerrigan00061"/>
+<Sound id="NarudPlayerDataCoreCaptured1"/>
+<Sound id="NarudMissionIntro"/>
+<Sound id="NarudPlayerDataCoreCaptured2"/>
+<Sound id="NarudPlayerDataCoreCaptured3"/>
+<Sound id="NarudPlayerDataCoreCaptured4"/>
+<Sound id="NarudPlayerDataCoreCaptured5"/>
+<Sound id="NarudZergDataCoreCaptured"/>
+<Sound id="NarudWarbots"/>
+<Sound id="NarudWarbots2"/>
+<Sound id="NarudHerculesIntro"/>
+<Sound id="NarudZergDataCoreCaptured2"/>
+<Sound id="NarudZergDataCoreCaptured3"/>
+<Sound id="NarudZergDataCoreCaptured4"/>
+<Sound id="NarudZergDataCoreCaptured5"/>
+<Sound id="NarudMissionComplete"/>
+<Soundtrack id="Music_TerrLow_All"/>
+<Soundtrack id="TTychus03MusicEventB"/>
+<Soundtrack id="TTychus03MusicIntro"/>
+<Soundtrack id="TTychus03MusicOutro"/>
+<Terrain id="TyradorEx1"/>
+<TerrainObject id="SubwayEntranceLeft"/>
+<TerrainObject id="SubwayEntranceRight"/>
+<TerrainObject id="TerrainObjectSkylight2"/>
+<TerrainObject id="TerrainObjectRooftopBroken3"/>
+<Unit id="InfestorTerran"/>
+<Unit id="Baneling"/>
+<Unit id="CommandCenter"/>
+<Unit id="Barracks"/>
+<Unit id="EngineeringBay"/>
+<Unit id="MissileTurret"/>
+<Unit id="Factory"/>
+<Unit id="Armory"/>
+<Unit id="SCV"/>
+<Unit id="Medivac"/>
+<Unit id="Hatchery"/>
+<Unit id="Extractor"/>
+<Unit id="SpawningPool"/>
+<Unit id="EvolutionChamber"/>
+<Unit id="HydraliskDen"/>
+<Unit id="UltraliskCavern"/>
+<Unit id="InfestationPit"/>
+<Unit id="BanelingNest"/>
+<Unit id="RoachWarren"/>
+<Unit id="SpineCrawler"/>
+<Unit id="SporeCrawler"/>
+<Unit id="Hive"/>
+<Unit id="GreaterSpire"/>
+<Unit id="Drone"/>
+<Unit id="Zergling"/>
+<Unit id="Overlord"/>
+<Unit id="Hydralisk"/>
+<Unit id="Mutalisk"/>
+<Unit id="Ultralisk"/>
+<Unit id="Infestor"/>
+<Unit id="Corruptor"/>
+<Unit id="BroodLord"/>
+<Unit id="Queen"/>
+<Unit id="Overseer"/>
+<Unit id="CreepTumorBurrowed"/>
+<Unit id="NydusCanal"/>
+<Unit id="LurkerMPBurrowed"/>
+<Unit id="LurkerMP"/>
+<Unit id="Ravager"/>
+<Unit id="Larva"/>
+<Unit id="Cyclone"/>
+<Unit id="MineralField" Variations="0,1,2,4,5,7,8"/>
+<Unit id="VespeneGeyser"/>
+<Unit id="WolfStatue" Variations="0,1"/>
+<Unit id="InfestedCivilian" Variations="0,1,2"/>
+<Unit id="PerditionTurret"/>
+<Unit id="SpartanCompany"/>
+<Unit id="KerriganChar"/>
+<Unit id="InfestedAbomination"/>
+<Unit id="HunterKiller"/>
+<Unit id="InfestedTerranCampaign"/>
+<Unit id="BarracksTechReactor"/>
+<Unit id="FactoryTechReactor"/>
+<Unit id="HerculesLander"/>
+<Unit id="Predator"/>
+<Unit id="ScienceFacility"/>
+<Unit id="InfestedCocoon"/>
+<Unit id="Scourge"/>
+<Unit id="Brutalisk"/>
+<Unit id="Kerrigan"/>
+<Unit id="DataCore" Variations="0,1"/>
+<Unit id="PalletGas"/>
+<Unit id="PalletMinerals"/>
+<Unit id="RoachCorpser"/>
+<Unit id="HotSRaptor"/>
+<Unit id="RoachVile"/>
+<Unit id="Devourer"/>
+<Unit id="ExtendingBridgeNEShort8Out"/>
+<Unit id="ExtendingBridgeNWShort8Out"/>
+<Unit id="ExtendingBridgeNEShort10Out"/>
+<Unit id="CreepTumorUsed"/>
+<Unit id="UmojanLabMicrobot"/>
+<Unit id="UmojanLabWarbot"/>
+<Unit id="QueenClassic"/>
+<Unit id="GuardianMP"/>
+<Unit id="DefilerMP"/>
+<Unit id="HERC"/>
+<Unit id="Blightbringer"/>
+<Unit id="ConstrictionDisabler3x3"/>
+<Unit id="SunkenColony"/>
+<Unit id="BarracksU"/>
+<Unit id="MarineU"/>
+<Unit id="MedicU"/>
+<Unit id="PerditionTurretU"/>
+<Unit id="CommandCenterU"/>
+<Unit id="SCVU"/>
+<Unit id="SupplyDepotU"/>
+<Unit id="SiegeTankU"/>
+<Unit id="StarportU"/>
+<Unit id="MedivacU"/>
+<Unit id="RefineryU"/>
+<Unit id="EngineeringBayU"/>
+<Unit id="MissileTurretU"/>
+<Unit id="BunkerU"/>
+<Unit id="MercCompoundU"/>
+<Unit id="PlasmaTurret"/>
+<Unit id="LightArray"/>
+<Unit id="Hunterling"/>
+<Unit id="Kaboomer"/>
+<Unit id="Choker"/>
+<Unit id="Desecrator"/>
+<Unit id="IronWarrior"/>
+<Unit id="ShockTrooper"/>
+<Unit id="Saboteur"/>
+<Unit id="BileTank"/>
+<Unit id="TyradorBridgeControl" Variations="0"/>
+<Unit id="DamagedGenerator"/>
+<Unit id="UnpoweredGenerator"/>
+<Unit id="MalfunctioningGenerator"/>
+</Preload>

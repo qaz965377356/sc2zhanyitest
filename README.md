@@ -35,9 +35,9 @@
 
 - `metadata.json` / `package.json`：弥音启动器 Companion v1（`format: 3`）清单
 - `Mods/EliteEpoch.SC2Mod/`：核心游戏引擎 MOD（XML 数据 + `EliteEpoch.galaxy` 引擎 + `Assets/` 下 40 个克哈 `.m3/.dds`）
-- `Mods/RevolutionOverdrive_Umojan.SC2Mod` 等 6 个尤摩扬资产目录/Mod：已直接复制到项目 `Mods/` 内（自包含，无需再引用外部压缩包）
-- `umojan_maps/`：27 张尤摩扬重制自由之翼底图源码（自包含）
-- `Maps/EliteEpoch/`：独立注入 `EliteEpoch.SC2Mod` 依赖与脚本钩子的 35 张单文件 MPQ 战役地图
+- `Mods/RevolutionOverdrive_Umojan.SC2Mod` 等 6 个尤摩扬资产目录/Mod：已直接纳入 Git 仓库 `Mods/` 内（经 `.gitattributes` `binary` 保护跨平台字节一致，无需 Git LFS）
+- `umojan_maps/`：27 张尤摩扬重制自由之翼底图源码（已直接纳入 Git 仓库）
+- `Maps/EliteEpoch/`：独立注入 `EliteEpoch.SC2Mod` 依赖与脚本钩子的 35 张单文件 MPQ 战役地图（构建产物，`.gitignore` 排除）
 - `raw_maps/`：从本机 SC2 `CASC` 离线提取的虫心/虚空及原版纯净底图
 - `launcher/server/`：Python 本地控制桥（HTTP REST + SC2 Protobuf 直连 + 状态机/星图/存档管理）
 - `launcher/ui/dist/`：零构建依赖的深色星际战术风 Web 控制台（`index.html` / `app.css` / `app.js`）
@@ -84,4 +84,4 @@
    - **严禁在自定义 `<CUnit>` 上使用 `parent=`**，自定义 `<CActorUnit>` / `<CModel>` / `<CActorBeamSimple>` 只允许继承暴雪 `default="1"` 模板（否则游戏内会变成黑白棋盘球）。
    - `EliteEpoch.galaxy` 必须严格遵守 **C89 声明规范**（局部变量放函数顶部、禁用 `++`/`--`/`switch`/`for(int)` 与嵌套 `UnitGroupLoopBegin`），改动后务必运行 `attach_maps.py` → `deploy_to_sc2.py` → `selftest.py`（会自动连接本地 CASC `natives.galaxy` 核验）。
 5. **外部定制美术资产注意**：`Mods/EliteEpoch.SC2Mod/Assets/` 中包含借鉴自本地《帝国之翼皇家兵工厂》（`WoMRoyalGuards.SC2Mod`）等来源的克哈皇家卫队 `.m3`/`.dds` 文件，当前用于个人本地研究与体验；如需公开发布整合包，请确认相关定制模型与尤摩扬 Mod 的授权范围或替换为纯暴雪 CASC 原生资产。
-6. **跨机 Git 同步与遗留工作清单**：由于 6 个尤摩扬依赖 Mod（约 849 MB）、`umojan_maps/` 与已打包的 `Maps/EliteEpoch/` 体积较大，已在 `.gitignore` 中排除、不随 Git 仓库传输；跨机器 `git clone` 后可运行 `tools/import_umojan.py --zip "<尤摩扬狂潮v1.30.zip>"` 一键还原尤摩扬资产，并在 Windows 端执行 `extract_casc_maps.py` → `attach_maps.py` 补齐虫心/虚空 8 关。完整待实测项与后续迭代规划见 [docs/开发复盘与工作量.md](docs/开发复盘与工作量.md)。
+6. **跨机 Git 同步与遗留工作清单**：6 个尤摩扬依赖 Mod 与 27 张 `umojan_maps/` 底图源码已直接纳入 Git 仓库（经 `.gitattributes` `binary` 保护 Windows 检出字节一致、无需安装 Git LFS），在家里 Windows 电脑直接 `git pull` / `git clone` 即可就绪、无需携带原压缩包；仅 `raw_maps/` 与构建产物 `Maps/EliteEpoch/` 不入库，按「快速开始」执行 `extract_casc_maps.py` → `attach_maps.py --vanilla-dir raw_maps --umojan-dir umojan_maps` → `deploy_to_sc2.py` 即可生成全部 35 张地图。完整待实测项与后续迭代规划见 [docs/开发复盘与工作量.md](docs/开发复盘与工作量.md)。

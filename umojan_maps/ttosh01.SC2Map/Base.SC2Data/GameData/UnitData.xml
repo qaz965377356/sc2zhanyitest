@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CUnit id="AvernusGateControl"/>
+    <CUnit id="YagdraEggBig">
+        <BehaviorArray Link="Gestating"/>
+    </CUnit>
+</Catalog>

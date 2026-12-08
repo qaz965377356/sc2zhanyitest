@@ -1,0 +1,175 @@
+Behavior/Tooltip/DefensiveShields=A nearby Hybrid is shielding this structure, rendering it immune to damage.
+Button/Name/WarpinArchon=Warp in Archon
+Conversation/THorner05S/Line00011=Looks like the same creature was mutated and cloned over and over. Matt, you got any additional info?
+DocInfo/Author=Blizzard Entertainment
+DocInfo/DescLong=
+DocInfo/DescShort=THorner05S
+DocInfo/Name=Piercing the Shroud
+MapInfo/Player00/Name=Neutral
+MapInfo/Player01/Name=Raynor's Raiders
+MapInfo/Player02/Name=Dominion Survivors
+MapInfo/Player03/Name=Hazrad
+MapInfo/Player04/Name=Hybrid Thralls
+MapInfo/Player05/Name=Moebius Thralls
+MapInfo/Player06/Name=Moebius Masterminds
+MapInfo/Player07/Name=Blightspreader Specimens
+MapInfo/Player08/Name=Dominion Survivors
+MapInfo/Player09/Name=Enthralled Dominion
+MapInfo/Player10/Name=Leviathan Specimens
+MapInfo/Player11/Name=Horror from Beyond
+MapInfo/Player12/Name=Captured Khalai
+MapInfo/Player13/Name=Captured Nerazim
+MapInfo/Player14/Name=Captured Nerazim
+Param/Expression/898DF7CE=Weapon Kills = ~A~
+Param/Value/00228AC0=<c val="00FF00">Computer Terminal</c>
+Param/Value/02B05A66=Your minds shall be torn ASUNDER!
+Param/Value/03A3425A=Moebius Spectre
+Param/Value/0429E4FE=Reactor Stabilizer
+Param/Value/055EC923=Grenade Ammo
+Param/Value/06CBBC96=Can be picked up by any ground unit, granting weapon ammo for Raynor's use.
+Param/Value/0725AA97=Earn Zerg Research Points
+Param/Value/07BD8A25=Hazrad
+Param/Value/08B18B76=
+Param/Value/09123B43=50% Dead
+Param/Value/09781FD7=<s val="THorner05sAllButtons">Activate Security Monitor</s>
+Param/Value/09830014=
+Param/Value/09B2F7A5=
+Param/Value/09DF416D=Move ground units here to load them into the Hercules.
+Param/Value/0B54EACA=Stabilizers Killed
+Param/Value/0BFAB47A=Do not let Raynor fall in battle
+Param/Value/0C0A6F8B=Move ground units here<n/>Activate Combat Robot.
+Param/Value/0CA5CD4B=<s val="THorner05sAllButtons">Equip Anti-Armor<n/>Missiles</s>
+Param/Value/0E2AB04E=Eliminate the Brutalisk
+Param/Value/0E6B1062=<s val="ScreenButtonText"><c val="FFFFFF">Select One</c></s>
+Param/Value/12F822AB=Can be picked up by any ground unit, granting weapon ammo for Raynor's use.
+Param/Value/141ECFDD=<s val="ScreenButtonText"><c val="FFFFFF">Select One</c></s>
+Param/Value/1457697A=
+Param/Value/163D9C3F=<s val="THorner05sAllButtons">Release 20 Zealots</s>
+Param/Value/17F59DAF=Can be picked up by any ground unit.
+Param/Value/1A4547FA=<s val="THorner05sAllButtons">Release 75 Zerglings</s>
+Param/Value/1BFAE0E5=Recharge
+Param/Value/1E1BB522=
+Param/Value/1F273B6C=Plasma Gun +6 Rounds
+Param/Value/21A2E42C=<s val="THorner05sAllButtons">Activate Security Monitor</s>
+Param/Value/21C884CE=Grenade Ammo
+Param/Value/21D24269=
+Param/Value/21E41046=<s val="THorner05sAllButtons">Release 17 Zealots</s>
+Param/Value/25108B5E=The Imperial Laboratory is powered by a Fusion Reactor. Destroying it will shut down the laboratory's operations.
+Param/Value/2529EEA7=<s val="ScreenButtonText"><c val="FFFFFF">Select One</c></s>
+Param/Value/25AD674B=All of your structures have been destroyed.
+Param/Value/26E26C95=
+Param/Value/2739659D=
+Param/Value/27AF4044=<s val="THorner05sAllButtons">Return</s>
+Param/Value/281988E0=<s val="THorner05sAllButtons">Release 4 Ultralisks</s>
+Param/Value/28F7B3F3=+6 Grenades
+Param/Value/29B20723=Can be picked up by any ground unit, granting weapon ammo for Raynor's use.
+Param/Value/2A815D7A=Can be picked up by any ground unit.
+Param/Value/2B2188EF=Evacuate the Research Facility
+Param/Value/2D006445=Nerazim Kills
+Param/Value/2D902983=<s val="THorner05sAllButtons">Requires: 4 Firebats</s>
+Param/Value/2DB57A9D=Destroying Reactor Stabilizers will weaken the central reactor, making it easier to destroy.
+Param/Value/2FFFD9B8=
+Param/Value/304679E2=<s val="THorner05sAllButtons">Return</s>
+Param/Value/30CE4193=Protoss Forces Rescued
+Param/Value/31655236=Find the Protoss Artifact:
+Param/Value/31FE07F1=<s val="ScreenButtonText"><c val="FFFFFF">Select One</c></s>
+Param/Value/32123B42=Protoss Artifact
+Param/Value/322A1BDF=Collect Protoss Fusion Reactors for Stetmann's research in the Hyperion's laboratory
+Param/Value/32A92353=75% Dead
+Param/Value/38345242=New Info has been added to the Tips Menu (F12)
+Param/Value/3BE3EE28=Propagators
+Param/Value/4740E3F3=Stabilizer Killed
+Param/Value/49249EBF=Reactor Core
+Param/Value/4C4C5FC7=Hazrad is reviving here.
+Param/Value/50CA5B7A=Hazrad Revive Count
+Param/Value/549DD505=Imprisoned Khalai
+Param/Value/56508909=Usher them unto the infinite abyss!
+Param/Value/57773D89=Hazrad
+Param/Value/5C3E959E=Hazrad
+Param/Value/5D16ABF7=Any unit that comes in contact with a Propagator will be converted into one. Best keep them at arm's length
+Param/Value/5D283B44=No
+Param/Value/5D808B30=Hazrad
+Param/Value/5EA8D263=Let fear CONSUME you!
+Param/Value/61ED8108=Nerazim Freed
+Param/Value/679B78A0=Shambling Horror Killed
+Param/Value/6A0C703F=The Hybrid is draining power from the station's central reactor, rendering it functionally immortal while it still stands.<n/><n/>The Reactor itself draws power from the 5 stabilizers in the station. Destroying them will weaken the Reactor and make it easier to destroy.
+Param/Value/6BAA964C=By blood and fire, we shall be reborn!
+Param/Value/6BBE6ABB=Shambling Horror
+Param/Value/6F73F2E0=Reactor Core
+Param/Value/773A858E=New Info has been added to the Tips Menu (F12)
+Param/Value/79C576CF=25% Dead
+Param/Value/80CD54AD=Your hope... is a LIE!
+Param/Value/83A5BF8A=Hazrad
+Param/Value/89F27F0D=Lab Investigated
+Param/Value/8B60A720=Khalai Kills
+Param/Value/8D4C8F19=Hazrad
+Param/Value/92FAAC39=Mission Mechanics
+Param/Value/982164E9=
+Param/Value/99E02034=Shambler Killed
+Param/Value/9C68C38F=Mission Start
+Param/Value/A47D0EB0=Yes
+Param/Value/A6BA07DB=Hazrad Revives In:
+Param/Value/AF77A862=Hazrad
+Param/Value/B2ACFA86=Shambling Horror Killed
+Param/Value/BB007F32=Let fear CONSUME you!
+Param/Value/C8005109=Moebius Saboteur
+Param/Value/C8D9919C=All of your forces have died.
+Param/Value/C9CE141C=<s val="THorner05sAllButtons">Return</s>
+Param/Value/CBAEDFC9=
+Param/Value/CC0A0AF7=
+Param/Value/CC5D376D=<s val="ScreenButtonText"><c val="FFFFFF">Select One</c></s>
+Param/Value/CC5F84C4=
+Param/Value/CC9ADFD9=<s val="THorner05sAllButtons">Activate Right Machine Gun</s>
+Param/Value/D02808D8=
+Param/Value/D20106AB=The Hybrids have gone rogue. They are too powerful to eliminate. Escape is the only way out.
+Param/Value/D36C0B30=DIE!
+Param/Value/D4519C80=Time Rift Device
+Param/Value/D4546CB9=Matt, we need to blow this place to pieces, we can't leave it standing.
+Param/Value/D58B32C7=Imprisoned Nerazim
+Param/Value/D8282D88=Evacuate
+Param/Value/DA645A23=
+Param/Value/DAB0A3B0=
+Param/Value/DB2720BB=Time Rift Device
+Param/Value/DCBED363=<s val="ScreenButtonText"><c val="FFFFFF">Click to Use</c></s>
+Param/Value/DF845446=<s val="THorner05sAllButtons">Release 70 Zerglings</s>
+Param/Value/E0AB3011=Brutalisk Location
+Param/Value/E1FE759F=Can be picked up by any ground unit.
+Param/Value/E38056A1=/
+Param/Value/E59B7255=<s val="THorner05sAllButtons">Equip Riot<n/>Napalm</s>
+Param/Value/E624C386=<s val="THorner05sAllButtons">Release 5 Ultralisks</s>
+Param/Value/E6AE60D0=+1 Time Rift Charge
+Param/Value/E94F8409=<s val="ScreenButtonText"><c val="FFFFFF">Select One</c></s>
+Param/Value/E971B55B=
+Param/Value/E9797FD9=Move ground units here<n/>Activate Security Monitor.
+Param/Value/EA2B4AA7=
+Param/Value/EA5A26DE=Find the Protoss Artifact
+Param/Value/EAB4BA13=Plasma Ammo
+Param/Value/EC539FE4=<s val="THorner05sAllButtons">Hacking in Progress……    </s>
+Param/Value/ECD96742=
+Param/Value/ED378059=Fusion Reactor
+Param/Value/EDE6B222=Plasma Gun +5 Rounds
+Param/Value/EE248095=Time Rift Device
+Param/Value/EEC0388A=<s val="ScreenButtonText"><c val="FFFFFF">Select One</c></s>
+Param/Value/F02B5B60=Can be picked up by any ground unit, granting weapon ammo for Raynor's use.
+Param/Value/F03D5FA5=<s val="THorner05sAllButtons">Hacking in Progress        </s>
+Param/Value/F2D7048C=+3 Plasma Rounds
+Param/Value/F54E31A4=<s val="THorner05sAllButtons">Activate Security Monitor</s>
+Param/Value/F5C7AC1A=/13
+Param/Value/F6A253F7=
+Param/Value/F6FE2311=+2 Grenades
+Param/Value/F7927309=Destroy the power core inside the facility
+Param/Value/F7EEB73B=Plasma Ammo
+Param/Value/F81CFBC7=<s val="THorner05sAllButtons">Activate Left Machine Gun</s>
+Param/Value/F8BA0C74=Eliminate the Brutalisk:
+Param/Value/FA1FB40A=<s val="THorner05sAllButtons">Return</s>
+Param/Value/FBB03FCE=Khalai Freed
+Param/Value/FC067EC6=Grenade Ammo
+Param/Value/FC3BF07C=Grenade Ammo
+Param/Value/FCB36CB8=Time Rift Device
+Param/Value/FD08D3F3=All shall SUBMIT!
+Param/Value/FD376361=
+Param/Value/FD7595D3=
+Param/Value/FF4B30F8=Do not let Raynor fall in battle
+Unit/Name/PlatformConnector=Station Reactor Stabilizer
+Unit/Name/PlatformPowerCore=Station Fusion Reactor
+Unit/Name/Tarsonis_DoorN=Gate

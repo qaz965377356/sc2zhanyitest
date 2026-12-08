@@ -1,0 +1,140 @@
+﻿DocInfo/Author=暴雪娱乐
+DocInfo/DescLong=
+DocInfo/DescShort=TRaynor03
+DocInfo/Name=零点行动
+MapInfo/Player00/Name=中立
+MapInfo/Player01/Name=雷诺的游骑兵
+MapInfo/Player02/Name=虫群
+MapInfo/Player03/Name=虫群
+MapInfo/Player04/Name=虫群
+MapInfo/Player05/Name=虫群
+MapInfo/Player06/Name=玛·萨拉起义军
+MapInfo/Player07/Name=休伯利安号
+MapInfo/Player08/Name=80级牛头人太空陆战队员！
+MapInfo/Player09/Name=玛·萨拉移民
+MapInfo/Player10/Name=帝国军幸存者
+MapInfo/Player11/Name=帝国军幸存者
+MapInfo/Player12/Name=帝国军幸存者
+MapInfo/Player13/Name=帝国军星港幸存者
+MapInfo/Player14/Name=异虫蹂躏者
+Param/Value/04D269FC=任务开始
+Param/Value/05794432=反抗军团队6已解救
+Param/Value/09407687=新信息已添加至提示选单（F12）
+Param/Value/0F88706E=英雄是支援单位，可以支持你的军队的各个方面以及提供可靠的战斗支援。<n/><n/>英雄可以在佣兵营地招募，并将随战役进程解锁<n/><n/>最大英雄可用额度从1起始，随任务完成数量最终可以增加到3。<n/><n/>被击杀后，英雄将自动在佣兵营地复活。
+Param/Value/117D1CB3=反抗军团队3已解救
+Param/Value/1392B36E=营救陆战队员
+Param/Value/14F8338E=起义军战士
+Param/Value/15C552A2=<c val="00FF00">倒数3秒！</c>
+Param/Value/169A91DE=普通或简单
+Param/Value/17C611E4=
+Param/Value/17E2C1E1=惊讶1
+Param/Value/1BEEEE4F=陆战队员可在地堡的全面掩护下作战
+Param/Value/1E2D895D=陆战队员升级
+Param/Value/1EDE9CD3=<c val="00FF00">工程站</c>
+Param/Value/219771E3=陆战队员可在地堡的全面掩护下作战
+Param/Value/2365FCD3=地堡已摧毁
+Param/Value/24851E7E=<c val="00FF00">未装载单位的地堡</c><n/>选中陆战队员，右键点击<n/>进行装载。
+Param/Value/24D71291=回收或损失建筑
+Param/Value/252F3104=营救陆战队员
+Param/Value/28341DB3=营救起义军（
+Param/Value/28F3F94C=营救陆战队员
+Param/Value/2DF54CEC=将您的单位移至这里，<n/>营救起义军。
+Param/Value/36A98A35=
+Param/Value/375DF249=武器和护甲升级
+Param/Value/4129B82E=反抗军团队4已解救
+Param/Value/424A3B35=
+Param/Value/42811A4C=重型防空塔获得钛钢外壁升级。
+Param/Value/43FACC21=<c val="00FF00">未装载单位的地堡</c><n/>选中陆战队员，右键点击<n/>进行装载。
+Param/Value/4496F91B=碉堡获得精钢框架升级。
+Param/Value/44A00372=<c val="00FF00">1！</c>
+Param/Value/44FEB281=
+Param/Value/46206E52=只能对空
+Param/Value/474B29B5=起义军战士
+Param/Value/4A55E086=将您的单位移至这里，<n/>营救起义军。
+Param/Value/4ACA922A=
+Param/Value/4B8241F4=撤离时间：
+Param/Value/4C8DA9AD=星轨现在可从指挥中心变形
+Param/Value/4D1ED7EB=反抗军团队5已解救
+Param/Value/4FB8BA12=起义军战士
+Param/Value/51615F10=起义军战士
+Param/Value/53895D62=陆战队员升级
+Param/Value/58ACACB4=坚守等待撤离
+Param/Value/5A139B4F=/3
+Param/Value/5B24E1E1=
+Param/Value/609220D0=
+Param/Value/62BDD509=）
+Param/Value/62DF0124=
+Param/Value/6341641B=运输碎片
+Param/Value/66738ACE=营救起义军（
+Param/Value/6C654A08=距撤离时间还有5分钟…
+Param/Value/6C722AC4=修理地堡
+Param/Value/6CA5E126=起义军战士
+Param/Value/6FE9661F=帝国大力神
+Param/Value/6FEBAEC8=营救陆战队员
+Param/Value/705A7CB8=异虫狂暴进攻时间：
+Param/Value/70E2BFED=<c val="ff0000">英雄</c>
+Param/Value/70F33CF2=起义军战士
+Param/Value/71995348=将您的单位移至这里，<n/>营救起义军。
+Param/Value/7243E536=摧毁孵化场
+Param/Value/73E2F5FA=只能对空
+Param/Value/7B12E251=营救起义军（
+Param/Value/7E8669C7=将您的单位移至这里，<n/>营救起义军。
+Param/Value/817B9623=营救陆战队员
+Param/Value/85796E57=<c val="00FF00">导弹塔</c>
+Param/Value/85B6A1D8=）
+Param/Value/86090DF1=异虫似乎被神器吸引到了，确保你的部队时刻留在卡车附近。
+Param/Value/86605294=
+Param/Value/88CFB03A=）
+Param/Value/8B1D16B7=
+Param/Value/910A49EF=<c val="ff0000">星轨</c>
+Param/Value/9140EFF9=疯狂
+Param/Value/92440993=/3
+Param/Value/92EF22E3=武器和护甲升级
+Param/Value/9C5A9C47=
+Param/Value/9D72E7AD=
+Param/Value/9E6D4DC9=护国军基础升级已为本任务解锁
+Param/Value/A06599A2=撤离
+Param/Value/A1EE5B7F=异虫阵线的持续推进将一部分起义军战士拦在了基地外围。他们靠自己支撑不了多久，营救他们！
+Param/Value/A6ED12DE=
+Param/Value/AA88D3B3=营救起义军小队
+Param/Value/ABB708F2=起义军战士
+Param/Value/AD7F6CAA=反抗军团队1已解救
+Param/Value/B5E9056A=惊讶2
+Param/Value/B772C0E0=<c val="ff0000">神器卡车</c>
+Param/Value/B8ACA28F=<c val="00FF00">导弹塔</c>
+Param/Value/B965C69B=困难
+Param/Value/BDD4AF76=反抗军团队2已解救
+Param/Value/BF2A5B9F=营救陆战队员
+Param/Value/C27EDDD5=您的建筑已全部被摧毁。
+Param/Value/C3011260=
+Param/Value/C5438079=将您的单位移至这里，<n/>营救起义军。
+Param/Value/C8DDF9EF=起义军战士
+Param/Value/C95BAC98=距撤离时间还有10分钟…
+Param/Value/CAB93CB5=起义军战士
+Param/Value/CAF01B4A=/8
+Param/Value/CC8FD2DD=起义军战士
+Param/Value/D0B3E765=将单位移至这里营救起义军。
+Param/Value/D4649464=<c val="00FF00">工程站</c>
+Param/Value/DBBC8F23=/3
+Param/Value/DC706388=<c val="00FF00">未装载单位的地堡</c><n/>选中陆战队员，右键点击<n/>进行装载。
+Param/Value/DC769176=起义军战士
+Param/Value/DCFB668E=起义军战士
+Param/Value/DD630F5C=<c val="00FF00">未装载单位的地堡</c><n/>选中陆战队员，右键点击<n/>进行装载。
+Param/Value/DD79C5B5=营救起义军
+Param/Value/DE63FD4D=）
+Param/Value/DEE92A7D=
+Param/Value/E05B5D7B=任务机制
+Param/Value/E68CA25F=异虫回来了！防守基地，等待运输机到达，将您的部队撤出玛·萨拉。
+Param/Value/E7BF84D7=<c val="00FF00">2！</c>
+Param/Value/E7E8684A=/3
+Param/Value/E87246E9=
+Param/Value/E8C1841A=玛·萨拉行星上的虫群势力已无法抵挡。在被虫群吞噬前，立即向星港撤离，护送神器运输车搭上撤离飞船！
+Param/Value/F29197A1=异虫逼近
+Param/Value/F4091673=坚持到撤离时间
+Param/Value/F5D64116=神器卡车
+Param/Value/F6B6EFD6=<c val="00FF00">发现隐藏点！</c>
+Param/Value/F805BF8E=营救起义军（
+Param/Value/F820EA3E=
+Param/Value/F88EB373=/3
+Param/Value/FF59296E=
+Unit/Name/AvernusGateControl=桥梁控制装置

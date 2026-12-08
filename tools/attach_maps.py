@@ -168,9 +168,12 @@ def _verify_mpq(out_path: Path, expected: dict[str, bytes]) -> None:
 def _read_dir_files(map_dir: Path) -> tuple[dict[str, bytes], bytes]:
     files: dict[str, bytes] = {}
     for p in map_dir.rglob("*"):
-        if p.is_file():
-            rel = p.relative_to(map_dir).as_posix().replace("/", "\\")
-            files[rel] = p.read_bytes()
+        if not p.is_file():
+            continue
+        if p.suffix.lower() in {".bak", ".tmp"} or p.name in {".DS_Store", "Thumbs.db"}:
+            continue
+        rel = p.relative_to(map_dir).as_posix().replace("/", "\\")
+        files[rel] = p.read_bytes()
     return files, b""
 
 
@@ -264,12 +267,12 @@ def attach_all(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build 18 single-file MPQ maps attached with EliteEpoch.SC2Mod")
+    parser = argparse.ArgumentParser(description="Build 35 single-file MPQ maps attached with EliteEpoch.SC2Mod")
     parser.add_argument("--sc2-root", default=r"E:\wfzw\StarCraft II")
     parser.add_argument("--vanilla-dir", default="", help="可选：存放原版官方战役地图的目录")
     parser.add_argument("--umojan-dir", default="", help="可选：存放尤摩扬重制 WoL 地图目录（默认自动探测 umojan_maps/）")
-    parser.add_argument("--umojan-zip", default="", help="可选：直接从尤摩扬狂潮 .zip 读取 10 张重制 WoL 地图")
-    parser.add_argument("--only-umojan", action="store_true", help="仅打包 10 张尤摩扬重制自由之翼地图（跳过虫心/虚空）")
+    parser.add_argument("--umojan-zip", default="", help="可选：直接从尤摩扬狂潮 .zip 读取 27 张重制 WoL 地图")
+    parser.add_argument("--only-umojan", action="store_true", help="仅打包 27 张尤摩扬重制自由之翼地图（跳过虫心/虚空）")
     args = parser.parse_args()
     vdir = Path(args.vanilla_dir) if args.vanilla_dir.strip() else None
     udir = Path(args.umojan_dir) if args.umojan_dir.strip() else None

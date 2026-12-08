@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CAbilResearch id="ArmoryResearch">
+        <InfoArray index="Research3" Time="0"/>
+        <InfoArray index="Research4" Time="0"/>
+        <InfoArray index="Research5" Time="0"/>
+        <InfoArray index="Research6" Time="0"/>
+        <InfoArray index="Research7" Time="0"/>
+        <InfoArray index="Research8" Time="0"/>
+        <InfoArray index="Research9" Time="0"/>
+        <InfoArray index="Research10" Time="0"/>
+        <InfoArray index="Research11" Time="0"/>
+        <InfoArray index="Research12" Time="0"/>
+        <InfoArray index="Research13" Time="0"/>
+        <InfoArray index="Research14" Time="0"/>
+    </CAbilResearch>
+    <CAbilResearch id="EngineeringBayResearch">
+        <InfoArray index="Research1" Time="0"/>
+        <InfoArray index="Research2" Time="0"/>
+        <InfoArray index="Research3" Time="0"/>
+        <InfoArray index="Research4" Time="0"/>
+        <InfoArray index="Research5" Time="0"/>
+        <InfoArray index="Research6" Time="0"/>
+        <InfoArray index="Research7" Time="0"/>
+        <InfoArray index="Research8" Time="0"/>
+        <InfoArray index="Research9" Time="0"/>
+    </CAbilResearch>
+    <CAbilResearch id="HeroSelection">
+        <InfoArray index="Research10">
+            <Cooldown TimeUse="0"/>
+        </InfoArray>
+        <InfoArray index="Research11">
+            <Cooldown TimeUse="0"/>
+        </InfoArray>
+        <InfoArray index="Research12">
+            <Cooldown TimeUse="0"/>
+        </InfoArray>
+        <InfoArray index="Research13">
+            <Cooldown TimeUse="0"/>
+        </InfoArray>
+        <InfoArray index="Research15">
+            <Cooldown TimeUse="0"/>
+        </InfoArray>
+        <InfoArray index="Research16">
+            <Cooldown TimeUse="0"/>
+        </InfoArray>
+        <InfoArray index="Research18">
+            <Cooldown TimeUse="0"/>
+        </InfoArray>
+    </CAbilResearch>
+    <CAbilTrain id="LarvaTrain">
+        <InfoArray index="Train2">
+            <Button Requirements=""/>
+        </InfoArray>
+        <InfoArray index="Train4">
+            <Button Requirements=""/>
+        </InfoArray>
+        <InfoArray index="Train5">
+            <Button Requirements=""/>
+        </InfoArray>
+        <InfoArray index="Train6">
+            <Button Requirements=""/>
+        </InfoArray>
+        <InfoArray index="Train7">
+            <Button Requirements=""/>
+        </InfoArray>
+        <InfoArray index="Train8">
+            <Button Requirements=""/>
+        </InfoArray>
+        <InfoArray index="Train10">
+            <Button Requirements=""/>
+        </InfoArray>
+        <InfoArray index="Train11">
+            <Button Requirements=""/>
+        </InfoArray>
+        <InfoArray index="Train12">
+            <Button Requirements=""/>
+        </InfoArray>
+    </CAbilTrain>
+    <CAbilMorph id="MorphToBroodLord">
+        <CmdButtonArray index="Execute" Requirements=""/>
+    </CAbilMorph>
+    <CAbilTrain id="MorphZerglingToBaneling">
+        <InfoArray index="Train1">
+            <Button Requirements=""/>
+        </InfoArray>
+    </CAbilTrain>
+    <CAbilMorph id="MorphtoRadbat">
+        <CmdButtonArray index="Execute" Requirements=""/>
+    </CAbilMorph>
+</Catalog>

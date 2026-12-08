@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CWeaponLegacy id="Omegalisk">
+        <MinScanRange value="12"/>
+        <Period value="0.86"/>
+    </CWeaponLegacy>
+</Catalog>

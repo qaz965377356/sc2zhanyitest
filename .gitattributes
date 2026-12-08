@@ -1,0 +1,22 @@
+# Windows batch scripts must keep CRLF
+*.cmd text eol=crlf
+
+# Preserve exact bytes for Umojan reworked maps & dependency Mods across macOS/Windows (disable autocrlf & giant diffs)
+umojan_maps/** binary
+Mods/RevolutionOverdrive_Umojan.SC2Mod/** binary
+Mods/RevolutionOverdrive_Umojan.Raw.SC2Mod binary
+Mods/SCORE-Umojan.SC2Mod/** binary
+Mods/SCORE-HTXL.SC2Mod/** binary
+Mods/SCORE-Other.SC2Mod/** binary
+Mods/Zhelus.SC2Mod binary
+
+# General SC2 binary assets & map/mod metadata
+*.SC2Mod binary
+*.SC2Map binary
+*.m3 binary
+*.dds binary
+*.tga binary
+*.ogg binary
+*.wav binary
+DocumentHeader binary
+MapInfo binary

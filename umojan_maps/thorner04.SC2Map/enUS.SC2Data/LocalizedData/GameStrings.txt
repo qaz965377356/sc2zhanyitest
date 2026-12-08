@@ -1,0 +1,112 @@
+DocInfo/Author=Blizzard Entertainment
+DocInfo/DescLong=
+DocInfo/DescShort=THorner04
+DocInfo/Name=Media Blitz
+Effect/Name/HeavyDamage=Heavy Damage
+MapInfo/Player00/Name=Neutral
+MapInfo/Player01/Name=Raynor's Raiders
+MapInfo/Player02/Name=Dominion Reserves
+MapInfo/Player03/Name=Alpha Squadron
+MapInfo/Player04/Name=Fleet of the Emperor
+MapInfo/Player05/Name=Korhal Shadow Ops
+MapInfo/Player06/Name=Korhal Civilians
+MapInfo/Player07/Name=Raynor's Raiders
+MapInfo/Player08/Name=The Dominion
+MapInfo/Player09/Name=Augustgrad Garrison
+MapInfo/Player10/Name=Augustgrad Aerial Patrols
+MapInfo/Player11/Name=Dogs of War
+MapInfo/Player12/Name=Emperor's Shadows
+MapInfo/Player13/Name=Korhal Fleet
+MapInfo/Player14/Name=Dominion Kill Teams
+Param/Value/0065C6BF=Nuclear Arsenal Ready In:
+Param/Value/05372AB8=Dominion Fleet Warp-In In:
+Param/Value/05E3338B=Access Broadcast Tower 1
+Param/Value/086EA164=<c val="ff0000">Mission Strategy</c>
+Param/Value/0930E285=Mission Start
+Param/Value/0A4F3766=Access Broadcast Tower 2
+Param/Value/0EAB756E=New Info has been added to the Tips Menu (F12)
+Param/Value/10B0314C=Security Outpost
+Param/Value/10F24A77=
+Param/Value/159C9C00=Use Odin to eliminate as many enemies as possible before Imperial forces move to intervene.
+Param/Value/16C0437F=
+Param/Value/1B8B3377=Security Outpost
+Param/Value/1D6989D7=Broadcast Tower 2
+Param/Value/26108934=Access Broadcast Tower 1
+Param/Value/2642EE49=Base
+Param/Value/27D40CB2=Nuclear Launch Detected
+Param/Value/3488A711=Mira's report also mentioned the statue in the center of town being a prized possession to Mengsk and she is offering a sizable amount of credits if we destroy it. Surely Arcturus won't miss his precious statue that much, right?
+Param/Value/36760F8C=No
+Param/Value/37412DFF=One Dominion Broadcast Tower accessed
+Param/Value/3A40DEA3=
+Param/Value/3DF4DD57=After Odin sneak attack
+Param/Value/4111D2AB=<c val="00FF00">Upload Complete</c>
+Param/Value/41F86A27=<c val="#ColorAttackInfo">Hard mode active.</c> Nuclear Ordinance, Cerberus Zerg, and Fleet Warp-Ins are enabled
+Param/Value/42AC0C70=Move the Odin here to disable this defense system
+Param/Value/4377BBC3=Secret Found
+Param/Value/43AA9BFF=Capture and hold 3 Imperial Broadcast Towers until evidence of Mengsk's treachery finishes uploading.
+Param/Value/43CDC499=Nuclear Arsenal Console
+Param/Value/47D958C6=Broadcast Tower 3
+Param/Value/4F602271=<c val="00FF00">Upload Progress</c>
+Param/Value/50DCAAE9=Secret Mission Unlocked
+Param/Value/523513A8=Security Outpost
+Param/Value/54432DE1=Dominion Fleet Console
+Param/Value/574A6351=Security Outpost
+Param/Value/5A0F2DD9=Nuclear Missile
+Param/Value/5F35D842=Eliminate Imperial forces during the raid
+Param/Value/60581E90=Access Broadcast Tower 3
+Param/Value/63E47237=Secret Found
+Param/Value/64685A91=
+Param/Value/70C4D678=Broadcast Tower 3
+Param/Value/719688DC=Yes
+Param/Value/785CE852=Cerberus Zerg disabled
+Param/Value/7B03FE31=Access Broadcast Tower 2
+Param/Value/7B98881E=<c val="00FF00">0%</c>
+Param/Value/7BDC6FB2=Dominion Reinforcements Arrive In:
+Param/Value/7C54A1E1=Capture and hold 3 Imperial Broadcast Towers until evidence of Mengsk's treachery finishes uploading.
+Param/Value/7F6061D4=Broadcast Tower 1
+Param/Value/813608F7=
+Param/Value/8BC7C58B=<c val="ff0000">Throw the Gauntlet</c>
+Param/Value/8F359BA8=Security Outpost
+Param/Value/8F385175=<c val="00FF00">Upload Complete</c>
+Param/Value/9293FAA1=<c val="00FF00">0%</c>
+Param/Value/9401531C=Atlas's armory upgrades are temporarily available for this mission
+Param/Value/9A97EDD4=Two Dominion Broadcast Towers accessed
+Param/Value/A5099609=Attack the Dominion to begin the surprise attack.
+Param/Value/A766779D=THorner04 Achievement Earned
+Param/Value/A7A06D28=Mengsk Statue
+Param/Value/A9280EFD=Capture and hold 3 Imperial Broadcast Towers until evidence of Mengsk's treachery finishes uploading.
+Param/Value/AA6A68E5=These documents reference a secret<n/>Dominion lab.
+Param/Value/AF776ABF=Surprise Attack Ends In:
+Param/Value/B35796C7=<s val="Kicker_Minerals"><c val="FF0000">!</c></s>
+Param/Value/BAA72864=Keep any non-cloaked ground unit on the<n/>Beacon to upload the signal.
+Param/Value/C2EAFB32=<c val="00FF00">
+Param/Value/C3252657=Dominion Battlecruiser warp-ins disabled
+Param/Value/C51AE4DC=
+Param/Value/C7864E59=Nuclear Arsenal disabled
+Param/Value/CA64DF53=Destroy the Imperial base during the raid
+Param/Value/CB469595=
+Param/Value/CCA9A3B1=Broadcast Tower 2
+Param/Value/CE0A4A63=Access Broadcast Tower 3
+Param/Value/CF471179=Units Killed By Odin
+Param/Value/D0906E14=Kill Team
+Param/Value/D3A3981B=The local security grid is unsecured during the sneak attack, allowing the Odin to deactivate specific weapons systems before the sneak attack ends. These systems can be found in the auxiliary bases around the map.<n/><n/>In addition, there is reportedly a top-secret Dominion Research lab concealed in the area. It may be best to find and loot it for any valuable information.
+Param/Value/D9C73D1B=Broadcast Tower 1
+Param/Value/DAF7934D=Hidden Mission Unlocked
+Param/Value/DE6AF8A1=
+Param/Value/E10677B6=
+Param/Value/E2C19B85=Security Outpost
+Param/Value/E3586536=Media Blitz Autosave
+Param/Value/E4408F4A=%</c>
+Param/Value/E6030984=<c val="00FF00">Secret Documents</c>
+Param/Value/E6304B93=Raid Complete:
+Param/Value/E9217D45=All of your structures have been destroyed.
+Param/Value/EBD210CF=
+Param/Value/FA75D0A7=Cerberus Zerg Deployed In:
+Param/Value/FCB0FE8A=<c val="00FF00">0%</c>
+Param/Value/FCD3B5D3=Cerberus Control Console
+Param/Value/FFD0115C=
+Sound/Name/PlaceholderSoundFile2=PlaceholderSoundFile (Mothership)
+Unit/Name/Civilian=Civilian
+Unit/Name/CivilianFemale=Civilian
+Unit/Name/Odin=Odin
+Water/Name/Template 2=Template 2

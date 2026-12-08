@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CUnit id="TerrazineTempleNESW">
+        <Attributes index="Heroic" value="1"/>
+        <LifeStart value="3000"/>
+        <LifeMax value="3000"/>
+        <LifeArmor value="2"/>
+        <LifeRegenDelay value="10"/>
+        <LifeRegenRate value="20"/>
+        <BehaviorArray Link="PsionicProwess"/>
+    </CUnit>
+    <CUnit id="TerrazineTempleNWSE">
+        <Attributes index="Heroic" value="1"/>
+        <LifeStart value="3000"/>
+        <LifeMax value="3000"/>
+        <LifeArmor value="2"/>
+        <LifeRegenDelay value="10"/>
+        <LifeRegenRate value="20"/>
+        <BehaviorArray Link="PsionicProwess"/>
+    </CUnit>
+    <CUnit id="XelNagaConstruct">
+        <MinimapRadius value="1"/>
+    </CUnit>
+</Catalog>

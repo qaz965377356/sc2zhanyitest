@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Regions>
+    <region id="23">
+        <name value="Burrowed Zerg 1"/>
+        <color value="255,255,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="186.5827,66.2683"/>
+            <radius value="6.2468"/>
+        </shape>
+    </region>
+    <region id="24">
+        <name value="Burrowed Zerg 2"/>
+        <color value="255,255,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="154.964,63.5666"/>
+            <radius value="6.8596"/>
+        </shape>
+    </region>
+    <region id="25">
+        <name value="Burrowed Zerg 3"/>
+        <color value="255,255,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="139.088,57.338"/>
+            <radius value="6.4645"/>
+        </shape>
+    </region>
+    <region id="26">
+        <name value="Burrowed Zerg 4"/>
+        <color value="255,255,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="146.5021,82.4545"/>
+            <radius value="4.711"/>
+        </shape>
+    </region>
+    <region id="27">
+        <name value="Burrowed Zerg 5"/>
+        <color value="255,255,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="162.033,84.2702"/>
+            <radius value="4.5278"/>
+        </shape>
+    </region>
+    <region id="2">
+        <name value="Burrowed Zerg 6"/>
+        <color value="255,255,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="130.746,38.4953"/>
+            <radius value="6.4645"/>
+        </shape>
+    </region>
+    <region id="15">
+        <name value="Revealer - East"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="174.6491,54.033"/>
+            <radius value="6.854"/>
+        </shape>
+        <shape type="circle">
+            <center value="172.0808,74.3037"/>
+            <radius value="5.845"/>
+        </shape>
+        <shape type="circle">
+            <center value="183.5087,67.4797"/>
+            <radius value="6.2058"/>
+        </shape>
+        <shape type="circle">
+            <center value="181.0368,62.1914"/>
+            <radius value="8.1762"/>
+        </shape>
+        <shape type="circle">
+            <center value="173.31,73.8747"/>
+            <radius value="6.87"/>
+        </shape>
+        <shape type="circle">
+            <center value="189.4746,69.0515"/>
+            <radius value="8.1083"/>
+        </shape>
+        <shape type="circle">
+            <center value="166.0622,45.9304"/>
+            <radius value="8.2885"/>
+        </shape>
+    </region>
+    <region id="18">
+        <name value="Revealer - West"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="147.8242,43.0456"/>
+            <radius value="6.7875"/>
+        </shape>
+        <shape type="circle">
+            <center value="140.4384,51.4504"/>
+            <radius value="6.9794"/>
+        </shape>
+        <shape type="circle">
+            <center value="131.6174,57.0468"/>
+            <radius value="6.097"/>
+        </shape>
+        <shape type="circle">
+            <center value="158.1938,36.6401"/>
+            <radius value="7.2521"/>
+        </shape>
+        <shape type="circle">
+            <center value="153.0053,29.0522"/>
+            <radius value="8.851"/>
+        </shape>
+    </region>
+    <region id="22">
+        <name value="P2 Nydus Canal Spawn"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="111.008,35.125"/>
+            <radius value="2.0927"/>
+        </shape>
+    </region>
+    <region id="28">
+        <name value="P3 Nydus Canal Spawn"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="119.9926,79.0412"/>
+            <radius value="2.4042"/>
+        </shape>
+    </region>
+    <region id="29">
+        <name value="P4 Nydus Canal Spawn"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="145.0014,207.501"/>
+            <radius value="1.8864"/>
+        </shape>
+    </region>
+    <region id="21">
+        <name value="Intro Cinematic Marines 2"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="141.3273,50.2543"/>
+            <radius value="2.2233"/>
+        </shape>
+    </region>
+    <region id="30">
+        <name value="Intro Cinematic Marines 1"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="183.7353,63.684"/>
+            <radius value="2.2233"/>
+        </shape>
+    </region>
+    <region id="40">
+        <name value="Zerg Expansion Area 3-1"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="181.943,61.5507"/>
+            <radius value="3.9367"/>
+        </shape>
+    </region>
+    <region id="41">
+        <name value="Zerg Expansion Area 3-4"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="156.7978,24.7556"/>
+            <radius value="4.4084"/>
+        </shape>
+    </region>
+    <region id="42">
+        <name value="Zerg Expansion Area 3-2"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="144.1552,46.5561"/>
+            <radius value="3.992"/>
+        </shape>
+    </region>
+    <region id="43">
+        <name value="Zerg Expansion Area 3-3"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="157.4606,34.7263"/>
+            <radius value="4.5046"/>
+        </shape>
+    </region>
+    <region id="44">
+        <name value="Zerg Expansion Area 1-1"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="124.9916,61.8022"/>
+            <radius value="5.6943"/>
+        </shape>
+    </region>
+    <region id="45">
+        <name value="Zerg Expansion Area 1-2"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="163.1362,68.657"/>
+            <radius value="4.7922"/>
+        </shape>
+    </region>
+    <region id="47">
+        <name value="Zerg Expansion Area 1-4"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="194.3732,72.2216"/>
+            <radius value="5.2387"/>
+        </shape>
+    </region>
+    <region id="48">
+        <name value="Zerg Expansion Area 2-2"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="141.0571,60.0627"/>
+            <radius value="5.574"/>
+        </shape>
+    </region>
+    <region id="50">
+        <name value="Zerg Expansion Area 2-1"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="152.842,63.9697"/>
+            <radius value="5.9802"/>
+        </shape>
+    </region>
+    <region id="51">
+        <name value="Zerg Expansion Area 2-4"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="135.292,50.5937"/>
+            <radius value="5.6777"/>
+        </shape>
+    </region>
+    <region id="52">
+        <name value="Zerg Expansion Area 3-5"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="164.367,47.122"/>
+            <radius value="4.4575"/>
+        </shape>
+    </region>
+    <region id="55">
+        <name value="Burrowed Zerg 7"/>
+        <color value="255,255,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="126.8605,51.906"/>
+            <radius value="5.5424"/>
+        </shape>
+    </region>
+    <region id="54">
+        <name value="Zerg Expansion Area 4-3"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="178.3532,30.4223"/>
+            <radius value="4.5341"/>
+        </shape>
+    </region>
+    <region id="58">
+        <name value="Zerg Expansion Area 4-2"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="171.8903,19.1906"/>
+            <radius value="4.5341"/>
+        </shape>
+    </region>
+    <region id="59">
+        <name value="Zerg Expansion Area 4-1"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="181.585,39.542"/>
+            <radius value="4.5341"/>
+        </shape>
+    </region>
+    <region id="17">
+        <name value="Zerg Expansion Area 1-3"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="171.9843,74.8276"/>
+            <radius value="4.7922"/>
+        </shape>
+    </region>
+    <region id="19">
+        <name value="Zerg Expansion Area 2-3"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="181.2663,69.7175"/>
+            <radius value="4.7922"/>
+        </shape>
+    </region>
+    <region id="4">
+        <name value="Muta Spawn - Last Wave NW"/>
+        <color value="255,255,0,0"/>
+        <shape type="rect">
+            <quad value="106.0053,96.2614,109.6186,99.9724"/>
+        </shape>
+    </region>
+    <region id="3">
+        <name value="Rescue Rebel Marines 02"/>
+        <shape type="circle">
+            <center value="82.5002,111.0002"/>
+            <radius value="4.0788"/>
+        </shape>
+    </region>
+    <region id="5">
+        <name value="Zerg Expansion Area 4-4"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="192.716,31.6184"/>
+            <radius value="4.5341"/>
+        </shape>
+    </region>
+    <region id="6">
+        <name value="Victory Cine - Zerg Approach 1"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="121.7058,66.5007"/>
+            <radius value="4.3237"/>
+        </shape>
+    </region>
+    <region id="7">
+        <name value="Victory Cine - Zerg Approach 2"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="152.262,64.9313"/>
+            <radius value="4.5534"/>
+        </shape>
+    </region>
+    <region id="8">
+        <name value="Victory Cine - Muta Spawn West 1"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="136.2468,17.635"/>
+            <radius value="5.91"/>
+        </shape>
+    </region>
+    <region id="9">
+        <name value="Victory Cine - Muta Spawn West 2"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="128.1242,51.8317"/>
+            <radius value="5.91"/>
+        </shape>
+    </region>
+    <region id="10">
+        <name value="Victory Cine - Muta Spawn East 1"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="199.1384,59.5065"/>
+            <radius value="5.91"/>
+        </shape>
+    </region>
+    <region id="11">
+        <name value="Victory Cine - Muta Spawn East 2"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="180.4755,68.5617"/>
+            <radius value="5.91"/>
+        </shape>
+    </region>
+    <region id="12">
+        <name value="Victory Cine - Muta West Destination"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="164.5207,27.4711"/>
+            <radius value="6.8352"/>
+        </shape>
+    </region>
+    <region id="20">
+        <name value="Victory Cine - Muta East Destination"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="180.8918,44.0087"/>
+            <radius value="6.8352"/>
+        </shape>
+    </region>
+    <region id="31">
+        <name value="Victory Cine - Muta Center Destination"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="178.7927,30.2163"/>
+            <radius value="6.8352"/>
+        </shape>
+    </region>
+    <region id="32">
+        <name value="End Game P02 Nydus Spawn 1"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="112.7102,18.4833"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="33">
+        <name value="End Game P02 Nydus Spawn 2"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="116.7626,26.17"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="34">
+        <name value="End Game P02 Nydus Spawn 3"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="124.3112,23.5981"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="35">
+        <name value="End Game P03 Nydus Spawn 1"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="131.3872,87.0888"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="36">
+        <name value="End Game P03 Nydus Spawn 2"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="124.953,82.3322"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="37">
+        <name value="End Game P03 Nydus Spawn 3"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="115.9707,83.575"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="38">
+        <name value="End Game P03 Nydus Spawn 4"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="121.9558,70.443"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="39">
+        <name value="End Game P04 Nydus Spawn 1"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="169.001,204.001"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="46">
+        <name value="End Game P04 Nydus Spawn 2"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="165.501,211.001"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="49">
+        <name value="End Game P04 Nydus Spawn 3"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="156.5002,205.5012"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="53">
+        <name value="End Game P04 Nydus Spawn 4"/>
+        <color value="255,128,0,128"/>
+        <shape type="circle">
+            <center value="154.501,211.5004"/>
+            <radius value="2.384"/>
+        </shape>
+    </region>
+    <region id="56">
+        <name value="Lower Level Bunkers"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="154.9267,36.7775"/>
+            <radius value="6.661"/>
+        </shape>
+        <shape type="circle">
+            <center value="171.4038,50.0063"/>
+            <radius value="6.9616"/>
+        </shape>
+        <shape type="circle">
+            <center value="163.721,43.8041"/>
+            <radius value="6.661"/>
+        </shape>
+        <shape type="circle">
+            <center value="153.8642,27.0615"/>
+            <radius value="6.661"/>
+        </shape>
+    </region>
+    <region id="1">
+        <name value="Tauren Marine Sighted"/>
+        <shape type="circle">
+            <center value="142.8986,95.357"/>
+            <radius value="8.592"/>
+        </shape>
+    </region>
+    <region id="62">
+        <name value="Muta Spawn - Last Wave NE"/>
+        <color value="255,255,0,0"/>
+        <shape type="rect">
+            <quad value="202.3793,96.3085,205.9926,100.0195"/>
+        </shape>
+    </region>
+    <region id="63">
+        <name value="Muta Spawn - Last Wave SW"/>
+        <color value="255,255,0,0"/>
+        <shape type="rect">
+            <quad value="106.0251,4.019,109.6384,7.73"/>
+        </shape>
+    </region>
+    <region id="64">
+        <name value="Zerg Expansion Area 4-3 (Insane)"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="185.2512,22.0166"/>
+            <radius value="4.5341"/>
+        </shape>
+    </region>
+    <region id="65">
+        <name value="Spine Crawler Bullies 01"/>
+        <color value="255,255,255,0"/>
+        <shape type="circle">
+            <center value="121.8662,46.2302"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="128.09,59.9785"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="171.0095,72.9914"/>
+            <radius value="2.1376"/>
+        </shape>
+    </region>
+    <region id="66">
+        <name value="Spine Crawler Bullies 02"/>
+        <color value="255,0,255,0"/>
+        <shape type="circle">
+            <center value="183.8908,72.1538"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="158.0275,68.083"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="139.0556,60.8"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="133.1108,52.135"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="187.9804,62.994"/>
+            <radius value="2.1376"/>
+        </shape>
+    </region>
+    <region id="67">
+        <name value="Spine Crawler Bullies 03"/>
+        <shape type="circle">
+            <center value="179.6511,64.2517"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="166.9348,49.141"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="162.0764,40.1086"/>
+            <radius value="2.1376"/>
+        </shape>
+        <shape type="circle">
+            <center value="140.9765,50.0412"/>
+            <radius value="2.1376"/>
+        </shape>
+    </region>
+    <region id="68">
+        <name value="Burrowed Zerg 8"/>
+        <color value="255,255,0,0"/>
+        <shape type="circle">
+            <center value="196.0512,73.2001"/>
+            <radius value="5.5424"/>
+        </shape>
+    </region>
+    <region id="69">
+        <name value="Victory Cine - Truck"/>
+        <invisible/>
+        <shape type="rect">
+            <quad value="181.9843,36.0356,183.9926,38.0625"/>
+        </shape>
+    </region>
+    <region id="70">
+        <name value="Zerg Expansion Area 1-5"/>
+        <color value="255,128,0,128"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="125.9611,42.7912"/>
+            <radius value="4.7922"/>
+        </shape>
+    </region>
+    <region id="71">
+        <name value="Rescue Rebel Marines 03"/>
+        <shape type="circle">
+            <center value="36.0002,81.0002"/>
+            <radius value="5.2941"/>
+        </shape>
+    </region>
+    <region id="72">
+        <name value="Rescue Rebel Marines 01"/>
+        <shape type="circle">
+            <center value="97.0004,28.0004"/>
+            <radius value="3.6247"/>
+        </shape>
+    </region>
+    <region id="73">
+        <name value="Zerg Base P02"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="rect">
+            <quad value="105.8896,10.6115,136.262,31.469"/>
+        </shape>
+    </region>
+    <region id="74">
+        <name value="Zerg Base P04"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="rect">
+            <quad value="166.2392,79.2114,202.8488,99.789"/>
+        </shape>
+        <shape type="circle">
+            <center value="145.7807,81.513"/>
+            <radius value="7.6271"/>
+        </shape>
+    </region>
+    <region id="75">
+        <name value="Zerg Base P03"/>
+        <color value="255,0,0,0"/>
+        <invisible/>
+        <shape type="circle">
+            <center value="129.2497,83.4011"/>
+            <radius value="11.2778"/>
+        </shape>
+        <shape type="circle">
+            <center value="117.619,89.952"/>
+            <radius value="7.1684"/>
+        </shape>
+        <shape type="circle">
+            <center value="120.4062,80.46"/>
+            <radius value="7.633"/>
+        </shape>
+    </region>
+    <region id="13">
+        <name value="Workers Minerals"/>
+        <shape type="rect">
+            <quad value="183.0354,19.1601,190.9941,23.196"/>
+        </shape>
+        <shape type="rect">
+            <quad value="188.0227,22.7812,191.0227,27.7812"/>
+        </shape>
+    </region>
+    <region id="14">
+        <name value="Top Zerg Base"/>
+        <shape type="circle">
+            <center value="175,207"/>
+            <radius value="33.8598"/>
+        </shape>
+    </region>
+    <region id="16">
+        <name value="Bottom Zerg Base"/>
+        <shape type="circle">
+            <center value="42.0002,31.5002"/>
+            <radius value="26.4006"/>
+        </shape>
+    </region>
+    <region id="57">
+        <name value="Big Dominion Base"/>
+        <shape type="circle">
+            <center value="186.5002,111.0002"/>
+            <radius value="26.45"/>
+        </shape>
+    </region>
+    <region id="60">
+        <name value="RED INIT BULLIES"/>
+        <shape type="circle">
+            <center value="118.5002,31.0002"/>
+            <radius value="18.3115"/>
+        </shape>
+    </region>
+    <region id="61">
+        <name value="Battleground Bullies"/>
+        <shape type="rect">
+            <quad value="159.5,150.5,204.5,176"/>
+        </shape>
+    </region>
+    <region id="76">
+        <name value="Bullies - P14 Main"/>
+        <shape type="circle">
+            <center value="35.5002,110.5002"/>
+            <radius value="27.6506"/>
+        </shape>
+    </region>
+    <region id="77">
+        <name value="Bullies - P13 Main"/>
+        <shape type="circle">
+            <center value="40.5,194.75"/>
+            <radius value="30.5622"/>
+        </shape>
+    </region>
+    <region id="78">
+        <name value="Bullies - P5"/>
+        <shape type="circle">
+            <center value="103.5,194"/>
+            <radius value="27.045"/>
+        </shape>
+    </region>
+    <region id="79">
+        <name value="Bullies - P12"/>
+        <shape type="circle">
+            <center value="110,138.25"/>
+            <radius value="31.021"/>
+        </shape>
+    </region>
+    <region id="80">
+        <name value="Bullies - P3"/>
+        <shape type="circle">
+            <center value="122.5,86.75"/>
+            <radius value="20.256"/>
+        </shape>
+    </region>
+    <region id="82">
+        <name value="Bullies - P4 Endgame"/>
+        <shape type="rect">
+            <quad value="181.25,143.25,193.75,153.75"/>
+        </shape>
+    </region>
+    <region id="83">
+        <name value="Endgame Zerg Attacks"/>
+        <shape type="circle">
+            <center value="30.5,193.5002"/>
+            <radius value="17.946"/>
+        </shape>
+    </region>
+    <region id="84">
+        <name value="Attack Drop Pods - Blue"/>
+        <shape type="circle">
+            <center value="122.25,137.75"/>
+            <radius value="15.1037"/>
+        </shape>
+    </region>
+    <region id="85">
+        <name value="Attack Drop Pods - Red"/>
+        <shape type="circle">
+            <center value="121.0002,24.0002"/>
+            <radius value="15.1037"/>
+        </shape>
+    </region>
+    <region id="86">
+        <name value="Rescue Rebel Marines 04"/>
+        <shape type="circle">
+            <center value="77.0004,212.0004"/>
+            <radius value="3.6247"/>
+        </shape>
+    </region>
+    <region id="87">
+        <name value="Rescue Rebel Marines 05"/>
+        <shape type="circle">
+            <center value="152.5004,152.5004"/>
+            <radius value="3.6247"/>
+        </shape>
+    </region>
+    <region id="88">
+        <name value="Rescue Rebel Marines 06"/>
+        <shape type="circle">
+            <center value="151.5004,116.5004"/>
+            <radius value="3.6247"/>
+        </shape>
+    </region>
+    <region id="89">
+        <name value="Burrowed Zerg 9"/>
+        <color value="255,255,0,0"/>
+        <shape type="circle">
+            <center value="126.5002,171.0002"/>
+            <radius value="5.5424"/>
+        </shape>
+    </region>
+    <region id="90">
+        <name value="Burrowed Zerg 10"/>
+        <color value="255,255,0,0"/>
+        <shape type="circle">
+            <center value="111.5002,171.5002"/>
+            <radius value="5.5424"/>
+        </shape>
+    </region>
+    <region id="91">
+        <name value="Burrowed Zerg 11"/>
+        <color value="255,255,0,0"/>
+        <shape type="circle">
+            <center value="133.0002,187.5002"/>
+            <radius value="5.5424"/>
+        </shape>
+    </region>
+    <region id="92">
+        <name value="Burrowed Zerg 12"/>
+        <color value="255,255,0,0"/>
+        <shape type="circle">
+            <center value="125.5002,161.0002"/>
+            <radius value="5.5424"/>
+        </shape>
+    </region>
+    <region id="93">
+        <name value="End Mutalisk Region"/>
+        <shape type="circle">
+            <center value="38.5,192.75"/>
+            <radius value="14.648"/>
+        </shape>
+    </region>
+    <region id="81">
+        <name value="Dominion Checkpoint"/>
+        <shape type="circle">
+            <center value="57.75,61.75"/>
+            <radius value="18.5505"/>
+        </shape>
+    </region>
+</Regions>

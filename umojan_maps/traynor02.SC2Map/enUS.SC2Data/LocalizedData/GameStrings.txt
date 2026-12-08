@@ -1,0 +1,134 @@
+Behavior/Tooltip/ReinforcedCombatShield=This unit has a 50% chance to block ranged attacks. Melee damage, splash damage, abilities, or fire damage can bypass this effect.
+Button/Name/Drop Item=Drop Item
+Button/Name/PickUpItem=Pick Up Item
+Button/Name/YamatoCannonEngine=Yamato Cannon Engine
+Button/Tooltip/YamatoCannonEngine=Yamato Cannon Engine
+DocInfo/Author=Blizzard Entertainment
+DocInfo/DescLong=
+DocInfo/DescShort=TRaynor02
+DocInfo/Name=The Outlaws
+MapInfo/Player00/Name=Neutral
+MapInfo/Player01/Name=Raynor's Raiders
+MapInfo/Player02/Name=The Dominion
+MapInfo/Player03/Name=Mar Sara Colonists
+MapInfo/Player04/Name=Mar Sara Rebels
+MapInfo/Player05/Name=The Dominion
+MapInfo/Player06/Name=Tal'darim Relic Hunters
+Param/Value/0298E5C5=
+Param/Value/05C35D24=<c val="ff000">Supply Depot Enhancements</c>
+Param/Value/082D660C=Trains infantry units.
+Param/Value/09D741B1=Build Structure
+Param/Value/0B80F9CB=
+Param/Value/0BEA285D=Dominion Base
+Param/Value/0C325DA5=<c val="00FF00">Vespene Geyser</c>
+Param/Value/0DC99D36=Move any ground unit here to rescue the rebels.
+Param/Value/14364272=Battle Protector gains Stabilizer Medkit Upgrade.
+Param/Value/1489A356=You need sufficient Minerals and Vespene Gas to train units or build structures. To gather these resources, select an SCV and right-click on a mineral field or Refinery.
+Param/Value/1834D61B=The Empire is forcing civilians of Deadwater to work at Whiterock Base, compelling them to excavate an alien artifact of immense value. Destroy the base there and retrieve the artifact.
+Param/Value/1DA9A544=<c val="00FF00">Supply Depot</c>
+Param/Value/2192741C=Rescue the Rebels
+Param/Value/25E4FBE5=
+Param/Value/28EB0F55=Moebius has outfitted your supply depots with experimental warp technology based off of Protoss Warp Gates. Any ground unit can be loaded into Supply Depots to allow fast travel to any other Depot on the map.
+Param/Value/29D14701=
+Param/Value/29F1550E=Use an SCV to build a Refinery here.
+Param/Value/29FB49B3=Use any ground unit to collect 100 minerals.
+Param/Value/2C1A7BF3=Rescue the Rebels
+Param/Value/30C0C1F4=All of your structures have been destroyed.
+Param/Value/315FAFA9=Trains additional Marines.
+Param/Value/31DE28AE=Rescue the Rebels
+Param/Value/369CE5DF=
+Param/Value/3874BE18=
+Param/Value/3DED6760=<c val="00FF00">Barracks</c>
+Param/Value/426DB1C2=Anniversary_TRaynor_02
+Param/Value/436ADBC9=Increases maximum supply.
+Param/Value/44A4540A=Battle Protector gains Caduceus Reactor Upgrade.
+Param/Value/459758FC=You require sufficient Supply to train units. Build more Supply Depots to increase your supply limit.
+Param/Value/47F20DBA=Training Units
+Param/Value/4CD2C215=
+Param/Value/4E851134=Use this SCV to build a Supply Depot.
+Param/Value/4FEBF75F=Allows more units to be trained.<n/>Built by SCVs.
+Param/Value/5267F819=You can train Marines and other units from the Barracks. To train a Marine, select your Barracks and click on the Train Marine button.
+Param/Value/553C5320=
+Param/Value/55F09492=New Info has been added to the Tips Menu (F12)
+Param/Value/5D83C509=Use any ground unit to collect 100 minerals.
+Param/Value/5DF05CC8=
+Param/Value/5E553DF6=The attack on Deadwater Base has sparked a widespread rebellion across Mar Sara. A small resistance force is under siege by Imperial troops. Aid the rebels and stand against Imperial tyranny.
+Param/Value/5F57FEAF=<c val="00FF00">Command Center</c>
+Param/Value/67C1B22E=<c val="00FF00">Supply Depot</c>
+Param/Value/6AFBD4E8=
+Param/Value/6C1DC930=Move any ground unit here to rescue the rebels.
+Param/Value/6CCF5141=Building Structures
+Param/Value/700B4B10=
+Param/Value/70259BE1=Move any ground unit here once the area is cleared to loot the Command Center.
+Param/Value/7A6D409B=
+Param/Value/7AD4780A=Allows more units to be trained.<n/>Built by SCVs.
+Param/Value/7BE218AF=
+Param/Value/7CBDAD7D=Gather Resources
+Param/Value/7EC9B6E6=Use any ground unit to collect 100 vespene gas.
+Param/Value/7EFFD911=
+Param/Value/8042104E=No! Spare us!
+Param/Value/829A73B4=
+Param/Value/8A2F86ED=Technicians Trained
+Param/Value/8BA552E2=Rebels rescued.
+Param/Value/8BC6DA5C=Trains additional SCVs.
+Param/Value/8EDE287C=
+Param/Value/97842D38=Tutorials
+Param/Value/99CE4751=Structures give you the ability to train units and upgrade your forces. To build a structure, select an SCV and use its Build Structure ability.
+Param/Value/9A089644=Move any ground unit here once the area is cleared to loot the Command Center.
+Param/Value/9A21E0BE=
+Param/Value/A0322401=SCV reinforcements.
+Param/Value/A087C9B6=Reinforcements
+Param/Value/A089141C=Use any ground unit to collect 100 vespene gas.
+Param/Value/A3A30B03=SCV
+Param/Value/A47B85AE=
+Param/Value/A4B6BC33=
+Param/Value/A4D579C0=<c val="00FF00">Mineral Pallet</c>
+Param/Value/A5344D12=
+Param/Value/A9228879=Click on the <c val="FFFF00">Tutorials</c> tab from the <c val="FFFF00">Help (F12)</c> menu to view the available tutorial videos.
+Param/Value/A9CFF182=You can train Marines and other units from the Barracks. To train Marines, select the Barracks and click the Train Marine button.
+Param/Value/AA5B6118=Training Unit
+Param/Value/AA758DDC=
+Param/Value/AC22A39E=Tutorials
+Param/Value/AF2A7BB4=<c val="ff0000">Forlorn Command Center.</c>
+Param/Value/B2E2692C=Command Center Investigated
+Param/Value/B32015BB=You can construct structures to train units or research upgrades for your forces. To build a structure, select an SCV and click the corresponding build button.
+Param/Value/B469D2B4=<c val="00FF00">Supply Depot</c>
+Param/Value/B796C5DF=Use any ground unit to collect 100 minerals.
+Param/Value/BAFF2804=
+Param/Value/BE3FE3C7=Bridge Extended
+Param/Value/BE45965F=
+Param/Value/C2FBFDD1=Imperial Base
+Param/Value/C76B65CC=Gathering Resources
+Param/Value/C84857DE=
+Param/Value/C9C6EF31=<c val="00FF00">Gas Pallet</c>
+Param/Value/C9F1F8E6=Increases maximum supply.
+Param/Value/CA7E8680=This bridge has been retracted. There should be bridge controls in the area that can be destroyed to extend it.
+Param/Value/CBC05FCF=
+Param/Value/CDB1B9E6=You can only train units if you have enough supply. Build more Supply Depots to increase your supply.
+Param/Value/CF60F8FD=Rescue the Rebels
+Param/Value/D2CA8D27=<c val="00FF00">Mineral Field</c>
+Param/Value/D2FCCA4E=Medic
+Param/Value/D35CB257=Allows more units to be trained at once.<n/>Use SCV to construct.
+Param/Value/DBA4CA97=Multiple SCVs can now be used to speed up the construction rate of a building
+Param/Value/DBBA5088=New Info has been added to the Tips Menu (F12)
+Param/Value/DE2A16B2=
+Param/Value/DE4A6E49=Destroy the Imperial Base
+Param/Value/E0ECCB59=Rebel base under attack
+Param/Value/E1E7A872=/
+Param/Value/E20B6E76=Use any ground unit to collect 100 vespene gas.
+Param/Value/E32D7A50=Rebels Reached
+Param/Value/E355EE50=Move any ground unit here<n/>to rescue the rebels.
+Param/Value/E64A5DCD=Trains SCVs to collect resources and build structures.
+Param/Value/EBDA9E89=Use an SCV to gather from this Mineral Field.
+Param/Value/EC8781B5=Reports from the local rebels indicate a Dominion Command Center carrying advanced SCV modules crash-landed in the hills near their base. No idea what took them out, but it may be worth looting the crash site.
+Param/Value/EFAB11C2=Forlorn Command Center
+Param/Value/F014BD9E=Destroy the Imperial Base
+Param/Value/F222C207=This bridge has been retracted. There should be bridge controls in the area that can be destroyed to extend it.
+Param/Value/F5878C5F=Supply
+Param/Value/F60E71B0=Resource Pallets Found
+Param/Value/F6A2B90D=Increases supply limit.
+Param/Value/F712AA84=Supply
+Param/Value/FA29FBD9=
+Param/Value/FD5DE4D7=In order to train units and build structures, you must have the necessary minerals and vespene gas. To gather these resources, select an SCV and right-click on a Mineral Field or Refinery.
+Sound/Name/RebelRescue=RebelRescue
+Unit/Name/AvernusGateControl=Bridge Control
