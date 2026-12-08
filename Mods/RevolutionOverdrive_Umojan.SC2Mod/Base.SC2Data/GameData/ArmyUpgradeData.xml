@@ -1,0 +1,781 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CArmyUpgrade default="1">
+        <Requirements value="ArmyUpgrade/Requirements/##id##"/>
+        <UserReference value="TechUpgrade;##id##"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_HiveMindEmulator_1">
+        <Name value="ConversationState/Tech/Tech_HiveMindEmulator_1"/>
+        <Icon value="Assets\Textures\BTN-Upgrade-Protoss-ResearchGravitySling.dds"/>
+        <Description value="ConversationState/Tech/Tech_HiveMindEmulator_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_HiveMindEmulator_1/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <Movie value="Assets\Textures\research_psidisruptor.ogv"/>
+        <UpgradeArray value="CDXMU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_PsiDisruptor_1">
+        <Name value="ConversationState/Tech/Tech_PsiDisruptor_1"/>
+        <Icon value="Assets\Textures\btn-research-zerg-psidisruptor.dds"/>
+        <Description value="ConversationState/Tech/Tech_PsiDisruptor_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_PsiDisruptor_1/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <Movie value="Assets\Textures\research_psidisruptor.ogv"/>
+        <UpgradeArray value="lnlczfq"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Building_2">
+        <Name value="ConversationState/Tech/Tech_Building_2"/>
+        <Icon value="Assets\Textures\BTN-Upgrade-Terran-hisecautotracking.dds"/>
+        <Description value="ConversationState/Tech/Tech_Building_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Building_2/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <UpgradeArray value="MTsszzU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_LightArray_2">
+        <Name value="ConversationState/Tech/Tech_LightArray_2"/>
+        <Icon value="Assets\Textures\btn-ability-protoss-beambounce.dds"/>
+        <Description value="ConversationState/Tech/Tech_LightArray_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_LightArray_2/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <Movie value="Assets\Textures\terranarmory_missileturret_upgrade2.ogv"/>
+        <UpgradeArray value="PrismaticSpray"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_LightArray_1">
+        <Name value="ConversationState/Tech/Tech_LightArray_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-swann-vehiclerangeincrease.dds"/>
+        <Description value="ConversationState/Tech/Tech_LightArray_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_LightArray_1/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_missileturret_upgrade1.ogv"/>
+        <UpgradeArray value="U3RefractoringLenses"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Building_1">
+        <Name value="ConversationState/Tech/Tech_Building_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-swann-firesuppressionsystem.dds"/>
+        <Description value="ConversationState/Tech/Tech_Building_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Building_1/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <UpgradeArray value="sgxtU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_PlasmaTurret_1">
+        <Name value="ConversationState/Tech/Tech_PlasmaTurret_1"/>
+        <Icon value="Assets\Textures\btn-ability-zerg-banelingspooge.dds"/>
+        <Description value="ConversationState/Tech/Tech_PlasmaTurret_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_PlasmaTurret_1/Info/Tooltip"/>
+        <Cost value="40000"/>
+        <Movie value="Assets\Textures\terranarmory_bunker_upgrade1.ogv"/>
+        <UpgradeArray value="SmokingRemains"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_PlasmaTurret_2">
+        <Name value="ConversationState/Tech/Tech_PlasmaTurret_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-tychus-warhound-umojanframe.dds"/>
+        <Description value="ConversationState/Tech/Tech_PlasmaTurret_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_PlasmaTurret_2/Info/Tooltip"/>
+        <Cost value="55000"/>
+        <Movie value="Assets\Textures\terranarmory_bunker_upgrade2.ogv"/>
+        <UpgradeArray value="UmojanFrame"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Herc_1">
+        <Name value="ConversationState/Tech/Tech_Herc_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-infantryweaponslevel3.dds"/>
+        <Description value="ConversationState/Tech/Tech_HERC_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_HERC_1/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <UpgradeArray value="HERCWeaponU"/>
+        <UserReference value="TechUpgrade;Tech_HERC_1"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_HercExtra_1">
+        <Name value="ConversationState/Tech/Tech_HercExtra_1"/>
+        <Icon value="Assets\Textures\sc2_ui_collection_warchest_selectedbundle_lockicon.dds"/>
+        <Description value="ConversationState/Tech/Tech_HERCExtra_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_HERCExtra_1/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <UpgradeArray value="HercPhasingArmorU"/>
+        <UserReference value="TechUpgrade;Tech_HERCExtra_1"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Herc_2">
+        <Name value="ConversationState/Tech/Tech_Herc_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-tychus-herc-redlinepowerU.dds"/>
+        <Description value="ConversationState/Tech/Tech_HERC_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_HERC_2/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <UpgradeArray value="HercPowerHealU"/>
+        <UserReference value="TechUpgrade;Tech_HERC_2"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_HercExtra_2">
+        <Name value="ConversationState/Tech/Tech_HercExtra_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-tychus-herc-criticalsystemU.dds"/>
+        <Description value="ConversationState/Tech/Tech_HERCExtra_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_HERCExtra_2/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <UpgradeArray value="HercRebornU"/>
+        <UserReference value="TechUpgrade;Tech_HERCExtra_2"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_PsiDisruptor_2">
+        <Name value="ConversationState/Tech/Tech_PsiDisruptor_2"/>
+        <Icon value="Assets\Textures\btn-ability-zeratul-hero-propheticvision.dds"/>
+        <Description value="ConversationState/Tech/Tech_PsiDisruptor_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_PsiDisruptor_2/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <Movie value="Assets\Textures\research_psidisruptor.ogv"/>
+        <UpgradeArray value="senjzlP"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_HiveMindEmulator_2">
+        <Name value="ConversationState/Tech/Tech_HiveMindEmulator_2"/>
+        <Icon value="Assets\Textures\btn-ability-zeratul-hero-propheticvision.dds"/>
+        <Description value="ConversationState/Tech/Tech_HiveMindEmulator_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_HiveMindEmulator_2/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <Movie value="Assets\Textures\research_psidisruptor.ogv"/>
+        <UpgradeArray value="senjzlH"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Raven_1">
+        <Name value="ConversationState/Tech/Tech_Raven_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-corvidreactor.dds"/>
+        <Description value="ConversationState/Tech/Tech_Raven_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Raven_1/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\research_raven.ogv"/>
+        <UpgradeArray value="KWDFYDU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Raven_2">
+        <Name value="ConversationState/Tech/Tech_Raven_2"/>
+        <Icon value="Assets\Textures\btn-ability-mengsk-battlecruiser-decksights.dds"/>
+        <Description value="ConversationState/Tech/Tech_Raven_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Raven_2/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\research_raven.ogv"/>
+        <UpgradeArray value="RavenFZMZXT"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_ScienceVessel_2">
+        <Name value="ConversationState/Tech/Tech_ScienceVessel_2"/>
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Description value="ConversationState/Tech/Tech_ScienceVessel_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_ScienceVessel_2/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <Movie value="Assets\Textures\research_sciencevessel.ogv"/>
+        <UpgradeArray value="DefensiveMatrixU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_VehiclesExtra_2">
+        <Name value="ConversationState/Tech/Tech_VehiclesExtra_2"/>
+        <Icon value="Assets\Textures\BTN-upgrade-terran-buildingarmor.dds"/>
+        <Description value="ConversationState/Tech/Tech_VehiclesExtra_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_VehiclesExtra_2/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="VehicleSteelFrameBU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_VoidConduit_1">
+        <Name value="ConversationState/Tech/Tech_VoidConduit_1"/>
+        <Icon value="Assets\Textures\btn-ability-protoss-beambounce.dds"/>
+        <Description value="ConversationState/Tech/Tech_VoidConduit_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_VoidConduit_1/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <UpgradeArray value="BloodshardReactor"/>
+        <UserReference value="TechUpgrade;Tech_Battlecruiser_1"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_VoidConduit_2">
+        <Name value="ConversationState/Tech/Tech_VoidConduit_2"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-burstcapacitors.dds"/>
+        <Description value="ConversationState/Tech/Tech_VoidConduit_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_VoidConduit_2/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <UpgradeArray value="TerrazineCapacitors"/>
+        <UserReference value="TechUpgrade;Tech_Battlecruiser_2"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Hercules_1">
+        <Name value="ConversationState/Tech/Tech_Hercules_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-highcapacityfueltanks.dds"/>
+        <Description value="ConversationState/Tech/Tech_Hercules_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Hercules_1/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <UpgradeArray value="ExpandedHullHerc"/>
+        <Movie value="Assets\Textures\research_hercules.ogv"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Hercules_2">
+        <Name value="ConversationState/Tech/Tech_Hercules_2"/>
+        <Icon value="Assets\Textures\btn-ability-mengsk-medivac-igniteafterburners.dds"/>
+        <Description value="ConversationState/Tech/Tech_Hercules_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Hercules_2/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <Movie value="Assets\Textures\research_hercules.ogv"/>
+        <UpgradeArray value="EmergencyBoosters"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_VehiclesExtra_1">
+        <Name value="ConversationState/Tech/Tech_VehiclesExtra_1"/>
+        <Icon value="Assets\Textures\btn-ability-protoss-targetlock.dds"/>
+        <Description value="ConversationState/Tech/Tech_VehiclesExtra_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_VehiclesExtra_1/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="SmartMoveAtk"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Bunker_1">
+        <Name value="ConversationState/Tech/Tech_Bunker_1"/>
+        <Icon value="Assets\Textures\btn-building-terran-bunkerneosteelshriketurret.dds"/>
+        <Description value="ConversationState/Tech/Tech_Bunker_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Bunker_1/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <Movie value="Assets\Textures\terranarmory_bunker_upgrade1.ogv"/>
+        <UpgradeArray value="UpgradeToBunkerUU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Bunker_2">
+        <Name value="ConversationState/Tech/Tech_Bunker_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-neosteelframe.dds"/>
+        <Description value="ConversationState/Tech/Tech_Bunker_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Bunker_2/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <Movie value="Assets\Textures\terranarmory_bunker_upgrade2.ogv"/>
+        <UpgradeArray value="BunkerSteelFrameBU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_ScatterMines_1">
+        <Name value="ConversationState/Tech/Tech_ScatterMines_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-raynor-cerberusmines.dds"/>
+        <Description value="ConversationState/Tech/Tech_ScatterMines_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_ScatterMines_1/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <Movie value="Assets\Textures\terranarmory_diamondback_upgrade1.ogv"/>
+        <UpgradeArray value="CerberusMinesScatter"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_ScatterMines_2">
+        <Name value="ConversationState/Tech/Tech_ScatterMines_2"/>
+        <Icon value="Assets\Textures\btn-ability-hornerhan-widowmine-deathblossom.dds"/>
+        <Description value="ConversationState/Tech/Tech_ScatterMines_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_ScatterMines_2/Info/Tooltip"/>
+        <Cost value="90000"/>
+        <Movie value="Assets\Textures\terranarmory_diamondback_upgrade2.ogv"/>
+        <UpgradeArray value="BlackMarketLaunchers"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Marine_1">
+        <Name value="ConversationState/Tech/Tech_Marine_1"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-impalerrounds.dds"/>
+        <Description value="ConversationState/Tech/Tech_Marine_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Marine_1/Info/Tooltip"/>
+        <Cost value="45000"/>
+        <Movie value="Assets\Textures\terranarmory_marine_upgrade1.ogv"/>
+        <UpgradeArray value="xjhjU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Infantry_2">
+        <Name value="ConversationState/Tech/Tech_Infantry_2"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-combatshield.dds"/>
+        <Description value="ConversationState/Tech/Tech_Infantry_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Marine_3/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="CombatShieldU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_MedicExtra_2">
+        <Name value="ConversationState/Tech/Tech_MedicExtra_2"/>
+        <Icon value="Assets\Textures\btn-ability-stetmann-stetzonegenerator-speed.dds"/>
+        <Description value="ConversationState/Tech/Tech_MedicExtra_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_MedicExtra_2/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <UpgradeArray value="MedicShieldUM"/>
+        <UserReference value="TechUpgrade;Tech_MedicEtxra_2"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_MedicExtra_1">
+        <Name value="ConversationState/Tech/Tech_MedicExtra_1"/>
+        <Icon value="Assets\Textures\btn-ability-protoss-invulnerabilityshield.dds"/>
+        <Description value="ConversationState/Tech/Tech_MedicExtra_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_MedicExtra_1/Info/Tooltip"/>
+        <Cost value="85000"/>
+        <UpgradeArray value="DefensiveMatrixUM"/>
+        <UserReference value="TechUpgrade;Tech_MedicEtxra_1"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Predator_3">
+        <Name value="ConversationState/Tech/Tech_Predator_3"/>
+        <Icon value="Assets\Textures\btn-ability-protoss-invulnerabilityshield.dds"/>
+        <Description value="ConversationState/Tech/Tech_Predator_3/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Predator_3/Info/Tooltip"/>
+        <Cost value="40000"/>
+        <UpgradeArray value="Kit@PredatorShieldModule"/>
+        <Movie value="Assets\Textures\research_predator.ogv"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Predator_4">
+        <Name value="ConversationState/Tech/Tech_Predator_4"/>
+        <Icon value="Assets\Textures\btn-ability-mengsk-ghost-staticempblast.dds"/>
+        <Description value="ConversationState/Tech/Tech_Predator_4/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Predator_4/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <UpgradeArray value="Kit@PredatorElectromagneticField"/>
+        <Movie value="Assets\Textures\research_predator.ogv"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_HHBomberPlatform_1">
+        <Name value="ConversationState/Tech/Tech_HHBomberPlatform_1"/>
+        <Icon value="Assets\Textures\btn-ability-mengsk-ghost-staticempblast.dds"/>
+        <Description value="ConversationState/Tech/Tech_HHBomberPlatform_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_HHBomberPlatform_2/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <Movie value="Assets\Textures\terranarmory_reaper_upgrade1.ogv"/>
+        <UpgradeArray value="BlackoutMunitions"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_HHBomberPlatform_2">
+        <Name value="ConversationState/Tech/Tech_HHBomberPlatform_2"/>
+        <Icon value="Assets\Textures\btn-ability-hornerhan-bomberplatform-napalm.dds"/>
+        <Description value="ConversationState/Tech/Tech_HHBomberPlatform_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_HHBomberPlatform_1/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <Movie value="Assets\Textures\terranarmory_reaper_upgrade2.ogv"/>
+        <UpgradeArray value="NapalmPayload"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_SCV_1">
+        <Name value="ConversationState/Tech/Tech_SCV_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-swann-scvdoublerepair.dds"/>
+        <Movie value="Assets\Textures\terranarmory_scv_upgrade1.ogv"/>
+        <Description value="ConversationState/Tech/Tech_SCV_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_SCV_1/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="DualFusionWelders"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_SCV_2">
+        <Name value="ConversationState/Tech/Tech_SCV_2"/>
+        <Icon value="Assets\Textures\btn-research-terran-vanadiumplating.dds"/>
+        <Description value="ConversationState/Tech/Tech_SCV_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_SCV_2/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <Movie value="Assets\Textures\terranarmory_scv_upgrade2.ogv"/>
+        <UpgradeArray value="TitaniumFrame"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_CommandCenter_1">
+        <Name value="ConversationState/Tech/Tech_CommandCenter_1"/>
+        <Icon value="Assets\Textures\btn-ability-terran-scannersweep-color.dds"/>
+        <Description value="ConversationState/Tech/Tech_CommandCenter_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_CommandCenter_1/Info/Tooltip"/>
+        <Cost value="90000"/>
+        <Movie value="Assets\Textures\terranarmory_commandcenter_upgrade2.ogv"/>
+        <UpgradeArray value="OrbitalStabilizers"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_CommandCenter_2">
+        <Name value="ConversationState/Tech/Tech_CommandCenter_2"/>
+        <Icon value="Assets\Textures\BTN-Building-Terran-SurveillanceStation.dds"/>
+        <Description value="ConversationState/Tech/Tech_CommandCenter_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_CommandCenter_2/Info/Tooltip"/>
+        <Cost value="125000"/>
+        <Movie value="Assets\Textures\terranarmory_commandcenter_upgrade1.ogv"/>
+        <UpgradeArray value="TitanServos"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_MissileTurret_1">
+        <Name value="ConversationState/Tech/Tech_MissileTurret_1"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-titaniumhousing.dds"/>
+        <Description value="ConversationState/Tech/Tech_MissileTurret_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_MissileTurret_1/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_missileturret_upgrade1.ogv"/>
+        <UpgradeArray value="ReinforcedSuperstructureU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_MissileTurret_2">
+        <Name value="ConversationState/Tech/Tech_MissileTurret_2"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-hellstormbatteries.dds"/>
+        <Description value="ConversationState/Tech/Tech_MissileTurret_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_MissileTurret_2/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_missileturret_upgrade2.ogv"/>
+        <UpgradeArray value="HailstormMissilePods"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Infantry_1">
+        <Name value="ConversationState/Tech/Tech_Infantry_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-mengsk-armory-smartservos.dds"/>
+        <Description value="ConversationState/Tech/Tech_Infantry_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Infantry_1/Info/Tooltip"/>
+        <Cost value="120000"/>
+        <Movie value="Assets\Textures\terranarmory_marine_upgrade1.ogv"/>
+        <UpgradeArray value="StimU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Marine_2">
+        <Name value="ConversationState/Tech/Tech_Marine_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-mobiusreactor.dds"/>
+        <Description value="ConversationState/Tech/Tech_Marine_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Marine_2/Info/Tooltip"/>
+        <Cost value="55000"/>
+        <Movie value="Assets\Textures\terranarmory_marine_upgrade2.ogv"/>
+        <UpgradeArray value="ChargeWeaponU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Medic_1">
+        <Name value="ConversationState/Tech/Tech_Medic_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-caduceusreactor.dds"/>
+        <Description value="ConversationState/Tech/Tech_Medic_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Medic_2/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <Movie value="Assets\Textures\terranarmory_medic_upgrade1.ogv"/>
+        <UpgradeArray value="AD20U2"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Medic_2">
+        <Name value="ConversationState/Tech/Tech_Medic_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-raynor-stabilizermedpacks.dds"/>
+        <Description value="ConversationState/Tech/Tech_Medic_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Medic_1/Info/Tooltip"/>
+        <Cost value="55000"/>
+        <Movie value="Assets\Textures\terranarmory_medic_upgrade2.ogv"/>
+        <UpgradeArray value="ExpandedRepairBay"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Firebat_1">
+        <Name value="ConversationState/Tech/Tech_Firebat_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-karax-energyregen200.dds"/>
+        <Description value="ConversationState/Tech/Tech_Firebat_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Firebat_1/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <Movie value="Assets\Textures\terranarmory_firebat_upgrade1.ogv"/>
+        <UpgradeArray value="FirebatPowerHealU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Firebat_2">
+        <Name value="ConversationState/Tech/Tech_Firebat_2"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-bearclawnozzles.dds"/>
+        <Description value="ConversationState/Tech/Tech_Firebat_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Firebat_2/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <Movie value="Assets\Textures\terranarmory_firebat_upgrade2.ogv"/>
+        <UpgradeArray value="IncineratorNozzlesU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Marauder_2">
+        <Name value="ConversationState/Tech/Tech_Marauder_2"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-attacksair.dds"/>
+        <Description value="ConversationState/Tech/Tech_Marauder_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Marauder_1/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_marauder_upgrade1.ogv"/>
+        <UpgradeArray value="U12Armor"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Marauder_1">
+        <Name value="ConversationState/Tech/Tech_Marauder_1"/>
+        <Icon value="Assets\Textures\btn-ability-stetmann-garystetelliteovercharge-speed.dds"/>
+        <Description value="ConversationState/Tech/Tech_Marauder_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Marauder_2/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <Movie value="Assets\Textures\terranarmory_marauder_upgrade2.ogv"/>
+        <UpgradeArray value="JackhammerConcussionGrenadeU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Reaper_1">
+        <Name value="ConversationState/Tech/Tech_Reaper_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-tychus-reaper-shadesuit.dds"/>
+        <Description value="ConversationState/Tech/Tech_Reaper_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Reaper_2/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <Movie value="Assets\Textures\terranarmory_reaper_upgrade1.ogv"/>
+        <UpgradeArray value="zgfU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Reaper_2">
+        <Name value="ConversationState/Tech/Tech_Reaper_2"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-u238rounds.dds"/>
+        <Description value="ConversationState/Tech/Tech_Reaper_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Reaper_1/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <Movie value="Assets\Textures\terranarmory_reaper_upgrade2.ogv"/>
+        <UpgradeArray value="ReaperRangeU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Hellion_1">
+        <Name value="ConversationState/Tech/Tech_Hellion_1"/>
+        <Icon value="Assets\Textures\btn-ability-hornerhan-mechbioarmorupgrades-b.dds"/>
+        <Description value="ConversationState/Tech/Tech_Hellion_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Hellion_2/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <UpgradeArray value="HellionArmorU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Hellion_2">
+        <Name value="ConversationState/Tech/Tech_Hellion_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-infernalpreigniter.dds"/>
+        <Description value="ConversationState/Tech/Tech_Hellion_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Hellion_1/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_hellion_upgrade2.ogv"/>
+        <UpgradeArray value="HellBatDamageU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Goliath_1">
+        <Name value="ConversationState/Tech/Tech_Goliath_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-swann-aresclasstargetingsystem.dds"/>
+        <Description value="ConversationState/Tech/Tech_Goliath_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Goliath_1/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <Movie value="Assets\Textures\terranarmory_goliath_upgrade1.ogv"/>
+        <UpgradeArray value="AresClassWeaponsSystemU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Goliath_2">
+        <Name value="ConversationState/Tech/Tech_Goliath_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-swann-multilockweaponsystem.dds"/>
+        <Description value="ConversationState/Tech/Tech_Goliath_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Goliath_2/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <Movie value="Assets\Textures\terranarmory_goliath_upgrade2.ogv"/>
+        <UpgradeArray value="MultiLockTargetingSystemU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Diamondback_1">
+        <Name value="ConversationState/Tech/Tech_Diamondback_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-magfieldaccelerator.dds"/>
+        <Description value="ConversationState/Tech/Tech_Diamondback_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Diamondback_1/Info/Tooltip"/>
+        <Cost value="75000"/>
+        <Movie value="Assets\Textures\terranarmory_diamondback_upgrade1.ogv"/>
+        <UpgradeArray value="CycloneLockOnDamageUpgradeU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Diamondback_2">
+        <Name value="ConversationState/Tech/Tech_Diamondback_2"/>
+        <Icon value="Assets\Textures\btn-ability-terran-surfacetoairtargeting.dds"/>
+        <Description value="ConversationState/Tech/Tech_Diamondback_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Diamondback_2/Info/Tooltip"/>
+        <Cost value="90000"/>
+        <Movie value="Assets\Textures\terranarmory_diamondback_upgrade2.ogv"/>
+        <UpgradeArray value="CycloneLockOnAirU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_SensorTower_2">
+        <Name value="ConversationState/Tech/Tech_SensorTower_2"/>
+        <Icon value="Assets\Textures\btn-ability-mengsk-blimp-propagandamode.dds"/>
+        <Description value="ConversationState/Tech/Tech_SensorTower_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_SensorTower_2/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_vulture_upgrade2.ogv"/>
+        <UpgradeArray value="RadioFreeZerg"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Vulture_1">
+        <Name value="ConversationState/Tech/Tech_Vulture_1"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-ripwavemissiles.dds"/>
+        <Description value="ConversationState/Tech/Tech_Vulture_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Vulture_1/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <Movie value="Assets\Textures\terranarmory_vulture_upgrade1.ogv"/>
+        <UpgradeArray value="VultureAOEMissileU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Predator_1">
+        <Name value="ConversationState/Tech/Tech_Predator_1"/>
+        <Icon value="Assets\Textures\btn-ability-zerg-genemutation-lifeleech.dds"/>
+        <Description value="ConversationState/Tech/Tech_Predator_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Predator_1/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\research_predator.ogv"/>
+        <UpgradeArray value="BloodisFuel"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_WarHound_1">
+        <Name value="ConversationState/Tech/Tech_WarHound_1"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-ripwavemissiles.dds"/>
+        <Description value="ConversationState/Tech/Tech_WarHound_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_WarHound_1/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <UpgradeArray value="TornadoMissileUUpgrade"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Vulture_2">
+        <Name value="ConversationState/Tech/Tech_Vulture_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-jumpjetsU.dds"/>
+        <Description value="ConversationState/Tech/Tech_Vulture_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Vulture_2/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <Movie value="Assets\Textures\terranarmory_vulture_upgrade2.ogv"/>
+        <UpgradeArray value="VultureCerberusMines"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_SiegeTank_1">
+        <Name value="ConversationState/Tech/Tech_SiegeTank_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-nova-siegetankrange.dds"/>
+        <Description value="ConversationState/Tech/Tech_SiegeTank_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_SiegeTank_1/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_siegetank_upgrade1.ogv"/>
+        <UpgradeArray value="dwxgctkdk"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_SiegeTank_2">
+        <Name value="ConversationState/Tech/Tech_SiegeTank_2"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-maelstromrounds.dds"/>
+        <Description value="ConversationState/Tech/Tech_SiegeTank_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_SiegeTank_2/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <UpgradeArray value="dwxgctksh"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Medivac_1">
+        <Name value="ConversationState/Tech/Tech_Medivac_1"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-rapiddeployment.dds"/>
+        <Description value="ConversationState/Tech/Tech_Medivac_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Medivac_1/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <UpgradeArray value="RapidDeploymentTubesU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Medivac_2">
+        <Name value="ConversationState/Tech/Tech_Medivac_2"/>
+        <Icon value="Assets\Textures\BTN-Upgrade-Terran-MedivacEmergencyThrusters.dds"/>
+        <Description value="ConversationState/Tech/Tech_Medivac_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Medivac_2/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <Movie value="Assets\Textures\terranarmory_medivac_upgrade2.ogv"/>
+        <UpgradeArray value="MedivacSpeedBoostU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_SensorTower_1">
+        <Name value="ConversationState/Tech/Tech_SensorTower_1"/>
+        <Icon value="Assets\Textures\btn-ability-mengsk-viking-speed.dds"/>
+        <Description value="ConversationState/Tech/Tech_SensorTower_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_SensorTower_1/Info/Tooltip"/>
+        <Cost value="50000"/>
+        <Movie value="Assets\Textures\terranarmory_vulture_upgrade2.ogv"/>
+        <UpgradeArray value="AmplifiedSensors"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Predator_2">
+        <Name value="ConversationState/Tech/Tech_Predator_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-nova-blink.dds"/>
+        <Description value="ConversationState/Tech/Tech_Predator_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Predator_2/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <Movie value="Assets\Textures\research_predator.ogv"/>
+        <UpgradeArray value="PhasingModule"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_WarHound_2">
+        <Name value="ConversationState/Tech/Tech_WarHound_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-jumpjetsU.dds"/>
+        <Description value="ConversationState/Tech/Tech_WarHound_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_WarHound_2/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="WarHoundHeavyShieldU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Wraith_1">
+        <Name value="ConversationState/Tech/Tech_Wraith_1"/>
+        <Icon value="Assets\Textures\btn-ability-terran-cloak.dds"/>
+        <Description value="ConversationState/Tech/Tech_Wraith_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Wraith_1/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="SingularityAnchorU"/>
+        <Movie value="Assets\Textures\terranarmory_wraith_upgrade1.ogv"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Liberator_1">
+        <Name value="ConversationState/Tech/Tech_Liberator_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-mengsk-armory-smartservos.dds"/>
+        <Description value="ConversationState/Tech/Tech_Liberator_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Liberator_1/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="V3RocketryServosU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_ScienceVessel_1">
+        <Name value="ConversationState/Tech/Tech_ScienceVessel_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-interferencematrix.dds"/>
+        <Description value="ConversationState/Tech/Tech_ScienceVessel_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_ScienceVessel_1/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\research_sciencevessel.ogv"/>
+        <UpgradeArray value="ScramblerMissileU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Wraith_2">
+        <Name value="ConversationState/Tech/Tech_Wraith_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-swann-displacementfield.dds"/>
+        <Description value="ConversationState/Tech/Tech_Wraith_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Wraith_2/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_wraith_upgrade2.ogv"/>
+        <UpgradeArray value="CloakDistortionFieldU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Viking_1">
+        <Name value="ConversationState/Tech/Tech_Viking_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-raynor-phobosclassweaponssystem.dds"/>
+        <Description value="ConversationState/Tech/Tech_Viking_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Viking_1/Info/Tooltip"/>
+        <Cost value="90000"/>
+        <Movie value="Assets\Textures\terranarmory_viking_upgrade1.ogv"/>
+        <UpgradeArray value="AresClassWeaponsSystemvikingU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Viking_2">
+        <Name value="ConversationState/Tech/Tech_Viking_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-nova-droneexplosion.dds"/>
+        <Description value="ConversationState/Tech/Tech_Viking_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Viking_2/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_viking_upgrade2.ogv"/>
+        <UpgradeArray value="VikingWeaponU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Banshee_1">
+        <Name value="ConversationState/Tech/Tech_Banshee_1"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-crossspectrumdampeners.dds"/>
+        <Description value="ConversationState/Tech/Tech_Banshee_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Banshee_1/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="BansheeCloackAdv"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Banshee_2">
+        <Name value="ConversationState/Tech/Tech_Banshee_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-lazertargetingsystem.dds"/>
+        <Description value="ConversationState/Tech/Tech_Banshee_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Banshee_2/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <Movie value="Assets\Textures\terranarmory_banshee_upgrade2.ogv"/>
+        <UpgradeArray value="LaserTargetingSystemBansheeU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Battlecruiser_1">
+        <Name value="ConversationState/Tech/Tech_Battlecruiser_1"/>
+        <Icon value="Assets\Textures\btn-tips-laserdrillantiair.dds"/>
+        <Description value="ConversationState/Tech/Tech_VoidConduit_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_VoidConduit_1/Info/Tooltip"/>
+        <Cost value="125000"/>
+        <UpgradeArray value="MultiLockTargetingSystemBU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Battlecruiser_2">
+        <Name value="ConversationState/Tech/Tech_Battlecruiser_2"/>
+        <Icon value="Assets\Textures\btn-ability-hornerhan-fleethyperjump.dds"/>
+        <Description value="ConversationState/Tech/Tech_Battlecruiser_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Battlecruiser_2/Info/Tooltip"/>
+        <Cost value="80000"/>
+        <UpgradeArray value="HyperjumpU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Ghost_1">
+        <Name value="ConversationState/Tech/Tech_Ghost_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-tychus-ghost-persuader.dds"/>
+        <Description value="ConversationState/Tech/Tech_Ghost_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Ghost_1/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <Movie value="Assets\Textures\terranarmory_ghost_upgrade1.ogv"/>
+        <UpgradeArray value="CalldownREFMTU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Ghost_2">
+        <Name value="ConversationState/Tech/Tech_Ghost_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-nova-tacticalstealthsuit.dds"/>
+        <Description value="ConversationState/Tech/Tech_Ghost_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Ghost_2/Info/Tooltip"/>
+        <Cost value="90000"/>
+        <Movie value="Assets\Textures\terranarmory_ghost_upgrade2.ogv"/>
+        <UpgradeArray value="CriusSuit2"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Spectre_1">
+        <Name value="ConversationState/Tech/Tech_Spectre_1"/>
+        <Icon value="Assets\Textures\btn-tips-droppedterrazine.dds"/>
+        <Description value="ConversationState/Tech/Tech_Spectre_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Spectre_1/Info/Tooltip"/>
+        <Cost value="100000"/>
+        <Movie value="Assets\Textures\terranarmory_spectre_upgrade1.ogv"/>
+        <UpgradeArray value="TerrazineFury"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Spectre_2">
+        <Name value="ConversationState/Tech/Tech_Spectre_2"/>
+        <Icon value="Assets\Textures\btn-techupgrade-terran-nyxcloakingclassmodule.dds"/>
+        <Movie value="Assets\Textures\terranarmory_spectre_upgrade2.ogv"/>
+        <Description value="ConversationState/Tech/Tech_Spectre_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Spectre_2/Info/Tooltip"/>
+        <Cost value="90000"/>
+        <UpgradeArray value="PermanentCloakSpectre"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Thor_1">
+        <Name value="ConversationState/Tech/Tech_Thor_1"/>
+        <Icon value="Assets\Textures\btn-ability-mengsk-thor-bigboycover.dds"/>
+        <Description value="ConversationState/Tech/Tech_Thor_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Thor_1/Info/Tooltip"/>
+        <Cost value="90000"/>
+        <UpgradeArray value="ThorArmor"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Thor_2">
+        <Name value="ConversationState/Tech/Tech_Thor_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-mobiusreactor.dds"/>
+        <Description value="ConversationState/Tech/Tech_Thor_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Thor_2/Info/Tooltip"/>
+        <Cost value="110000"/>
+        <UpgradeArray value="ThorWeaponU"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_PerditionTurret_1">
+        <Name value="ConversationState/Tech/Tech_PerditionTurret_1"/>
+        <Icon value="Assets\Textures\btn-upgrade-swann-targetingoptics.dds"/>
+        <Description value="ConversationState/Tech/Tech_PerditionTurret_1/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_PerditionTurret_1/Info/Tooltip"/>
+        <Cost value="60000"/>
+        <UpgradeArray value="Kit@PerditionAutoTracking"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_PerditionTurret_2">
+        <Name value="ConversationState/Tech/Tech_PerditionTurret_2"/>
+        <Icon value="Assets\Textures\btn-unit-terran-spidermine.dds"/>
+        <Description value="ConversationState/Tech/Tech_PerditionTurret_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_PerditionTurret_2/Info/Tooltip"/>
+        <Cost value="95000"/>
+        <UpgradeArray value="Kit@PerditionMineField"/>
+    </CArmyUpgrade>
+    <CArmyUpgrade id="Tech_Liberator_2">
+        <Name value="ConversationState/Tech/Tech_Liberator_2"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-advanceballistics.dds"/>
+        <Description value="ConversationState/Tech/Tech_Liberator_2/Info/Description"/>
+        <Tooltip value="ConversationState/Tech/Tech_Liberator_2/Info/Tooltip"/>
+        <Cost value="70000"/>
+        <Movie value="Assets\Textures\terranarmory_wraith_upgrade2.ogv"/>
+        <UpgradeArray value="LiberatorAGWeaponU"/>
+    </CArmyUpgrade>
+</Catalog>

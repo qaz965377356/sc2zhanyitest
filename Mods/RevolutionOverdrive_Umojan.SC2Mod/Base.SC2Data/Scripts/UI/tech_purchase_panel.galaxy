@@ -1,0 +1,548 @@
+// 引入核心库：WoL核心库、UI工具库、UI核心库
+include "LibWolC_h"
+include "Scripts/UI/utils_h"
+include "Scripts/UI/ui_h"
+
+// ===================== 全局变量定义 =====================
+// UI对话框核心句柄
+static int dialog = -1;       // 科技购买对话框主句柄（-1表示未创建）
+static int root;              // 对话框根容器控件句柄
+
+// 功能按钮句柄
+static int reset_button;      // 重置按钮句柄
+static int close_button;      // 关闭按钮句柄
+
+// 选中项信息展示区域控件句柄
+static int selection_info;    // 选中项信息容器
+static int credits;           // 资源（Credits）显示控件
+static int tech_name;         // 科技/升级名称标签
+static int tech_description;  // 科技/升级描述标签
+static int tech_cost;         // 科技/升级成本标签
+static int tech_movie;        // 科技预览视频控件
+static int tech_image;        // 科技预览图片控件（视频备选）
+
+// 科技分类结构体（对应UI上的分类按钮区域）
+struct TechCategory {
+    int container;  // 分类容器控件
+    int button;     // 分类按钮控件
+    int flash;      // 分类闪烁提示控件
+};
+static const int categories_count = 8;          // 分类总数（固定6个）
+static TechCategory[categories_count] categories; // 分类数组
+
+// 升级项结构体（每个兵种组下的具体升级项）
+struct TechItem {
+    int container;  // 升级项容器控件
+    int mask;       // 升级项遮罩图片
+    int button;     // 升级项按钮
+    int icon;       // 升级项图标
+    int flash;      // 升级项闪烁提示
+};
+static const int items_count = 2;  // 每个兵种组下的升级项数量（固定2个）
+
+// 兵种组结构体（对应UI上的兵种/科技组区域）
+struct TechGroup {
+    int container;          // 兵种组容器控件
+    int name;               // 兵种组名称标签
+    int icon;               // 兵种组图标
+    int model;              // 兵种3D模型预览控件
+    int flash;              // 兵种组闪烁提示
+    TechItem[items_count] items; // 该兵种组下的升级项数组
+};
+static const int groups_count = 6; // 兵种组总数（固定6个）
+static TechGroup[groups_count] groups; // 兵种组数组
+
+// 触发器（响应UI交互事件）
+static trigger CategoryClicked = TriggerCreate("Kit_UITechPurchase_CategoryClicked");         // 分类按钮点击触发器
+static trigger UpgradeItemMouseEnter = TriggerCreate("Kit_UITechPurchase_UpgradeItemMouseEnter"); // 升级项鼠标进入触发器
+static trigger UpgradeItemMouseExit = TriggerCreate("Kit_UITechPurchase_UpgradeItemMouseExit");   // 升级项鼠标离开触发器
+static trigger UpgradeItemClicked = TriggerCreate("Kit_UITechPurchase_UpgradeItemClicked");       // 升级项点击触发器
+static trigger ResetButtonClicked = TriggerCreate("Kit_UITechPurchase_ResetButtonClicked");       // 重置按钮点击触发器
+static trigger CloseButtonClicked = TriggerCreate("Kit_UITechPurchase_CloseButtonClicked");       // 关闭按钮点击触发器
+
+static trigger UserTrigger; // 外部传入的退出触发器（关闭界面时执行）
+
+// 选中状态变量
+static string selected_tech_group; // 当前选中的科技分类
+static string selected_upgrade;    // 当前选中的升级项
+
+// ===================== 核心方法：创建UI界面 =====================
+static void Create() {
+    int i = 0;
+    int j = 0;
+
+    // 避免重复创建对话框
+    if (dialog != -1) {
+        return;
+    }
+
+    // 创建1920x1080全屏对话框（居中锚点，无背景图）
+    dialog = DialogCreate(1920, 1080, c_anchorCenter, 0, 0, true);
+    DialogSetImageVisible(dialog, false);
+    DialogSetFullscreen(dialog, true);
+    DialogSetVisible(dialog, PlayerGroupAll(), false);
+    
+    // 从模板创建根容器
+    root = DialogControlCreateFromTemplate(dialog, c_triggerControlTypePanel, "Kit_PurchasePanel/PurchasePanelTemplate");
+
+    // 绑定选中项信息展示区域控件
+    selection_info = DialogControlHookup(root, c_triggerControlTypePanel, "SelectionInfoFrame");
+    credits = DialogControlHookup(selection_info, c_triggerControlTypePanel, "Credits");
+    tech_name = DialogControlHookup(selection_info, c_triggerControlTypeLabel, "NameLabel");
+    tech_description = DialogControlHookup(selection_info, c_triggerControlTypeLabel, "DescriptionLabel");
+    tech_cost = DialogControlHookup(selection_info, c_triggerControlTypeLabel, "CostLabel");
+    tech_movie = DialogControlHookup(selection_info, c_triggerControlTypeMovie, "MovieFrame");
+    tech_image = DialogControlHookup(selection_info, c_triggerControlTypeImage, "MovieFrameAlternative");
+    
+    DialogControlSetVisible(credits, PlayerGroupAll(), true);
+
+    // 绑定重置按钮并绑定点击事件
+    reset_button = DialogControlHookup(root, c_triggerControlTypeButton,  "ResetButton");
+    TriggerAddEventDialogControl(ResetButtonClicked, 1, reset_button, c_triggerControlEventTypeClick);
+
+    // 绑定关闭按钮并绑定点击事件
+    close_button = DialogControlHookup(root, c_triggerControlTypeButton,  "CloseButton");
+    TriggerAddEventDialogControl(CloseButtonClicked, 1, close_button, c_triggerControlEventTypeClick);
+
+    // 初始化6个分类控件
+    for (i = 0; i < categories_count; i += 1) {
+        categories[i].container = DialogControlHookup(root, c_triggerControlTypePanel, "PurchaseCategoryFrame" + IntToString(i));
+        categories[i].button = DialogControlHookup(categories[i].container, c_triggerControlTypeButton, "Button");
+        categories[i].flash = DialogControlHookup(categories[i].container, c_triggerControlTypeFlash, "FlashFrame");
+
+        // 绑定分类按钮点击事件
+        TriggerAddEventDialogControl(CategoryClicked, 1, categories[i].button, c_triggerControlEventTypeClick);
+
+        // 闪烁提示初始化（注释未启用）
+        // DialogControlSetVisible(Categories[i].flash, PlayerGroupAll(), true);
+        // DialogControlInvokeAsString(Categories[i].flash, PlayerGroupAll(), "Birth", null, null, null, null);
+    }
+
+    // 初始化6个兵种组控件（每个组包含2个升级项）
+    for (i = 0; i < groups_count; i += 1) {
+        groups[i].container = DialogControlHookup(root, c_triggerControlTypePanel, "PurchaseGroupFrame" + IntToString(i));
+        groups[i].name = DialogControlHookup(groups[i].container, c_triggerControlTypeLabel, "NameLabel");
+        groups[i].icon = DialogControlHookup(groups[i].container, c_triggerControlTypeImage, "IconImage");
+        groups[i].model = DialogControlHookup(groups[i].container, c_triggerControlTypeUnitModel, "UnitModelFrame");
+        groups[i].flash = DialogControlHookup(groups[i].container, c_triggerControlTypeFlash, "FlashFrame");
+
+        // 闪烁提示初始化（注释未启用）
+        // DialogControlSetVisible(groups[i].flash, PlayerGroupAll(), true);
+        // DialogControlInvokeAsString(groups[i].flash, PlayerGroupAll(), "Birth", null, null, null, null);
+
+        // 初始化当前兵种组下的2个升级项
+        for (j = 0; j < 2; j += 1) {
+            groups[i].items[j].container = DialogControlHookup(groups[i].container, c_triggerControlTypePanel, "PurchaseItemFrame" + IntToString(j));
+            groups[i].items[j].button = DialogControlHookup(groups[i].items[j].container, c_triggerControlTypeButton, "Button");
+            groups[i].items[j].mask = DialogControlHookup(groups[i].items[j].container, c_triggerControlTypeImage, "MaskImage");
+            groups[i].items[j].icon = DialogControlHookup(groups[i].items[j].container, c_triggerControlTypeImage, "IconImage");
+            groups[i].items[j].flash = DialogControlHookup(groups[i].items[j].container, c_triggerControlTypeFlash, "FlashFrame");
+
+            // 绑定升级项鼠标进入/离开/点击事件
+            TriggerAddEventDialogControl(UpgradeItemMouseEnter, 1, groups[i].items[j].button, c_triggerControlEventTypeMouseEnter);
+            TriggerAddEventDialogControl(UpgradeItemMouseExit, 1, groups[i].items[j].button, c_triggerControlEventTypeMouseExit);
+            TriggerAddEventDialogControl(UpgradeItemClicked, 1, groups[i].items[j].button, c_triggerControlEventTypeClick);
+
+            // 闪烁提示初始化（注释未启用）
+            // DialogControlSetVisible(Groups[i].items[j].flash, PlayerGroupAll(), true);
+            // DialogControlInvokeAsString(Groups[i].items[j].flash, PlayerGroupAll(), "Birth", null, null, null, null);
+        }
+    }
+}
+
+// ===================== 核心方法：初始化科技分类 =====================
+static void InitializeTechGroup() {
+    int i;
+    int j = 0;
+    string tech_group;
+    text tech_group_name;
+    int tech_group_count = UserDataInstanceCount("TechGroup");
+
+    // 遍历所有TechGroup自定义数据，初始化分类按钮
+    for (i = 0; i < tech_group_count; i += 1) {
+        tech_group = UserDataInstance("TechGroup", i + 1);
+
+        // 跳过空/锁定的科技组
+        if (tech_group == null) {
+            continue;
+        }
+        if (libWoLC_gf_WC_ArmyCategoryGroupUpgradeState(tech_group) == "Locked") {
+            continue;
+        }
+
+        // 默认选中第一个可用的科技组
+        if (selected_tech_group == null) {
+            selected_tech_group = tech_group;
+        }
+
+        // 设置分类按钮文本和选中状态
+        tech_group_name = libWoLC_gf_WC_ArmyCategoryGroupName(tech_group);
+        DialogControlSetVisible(categories[j].container, PlayerGroupAll(), true);
+        libNtve_gf_SetDialogItemText(categories[j].button, tech_group_name, PlayerGroupAll());
+        libNtve_gf_SetDialogItemToggled(categories[j].button, tech_group == selected_tech_group, PlayerGroupAll());
+
+        // 绑定科技组ID到按钮自定义数据
+        Kit_SetDialogItemCustomValue(categories[j].button, 0, tech_group);
+
+        j += 1;
+    }
+
+    // 隐藏未使用的分类容器
+    for (i = j; i < categories_count; i += 1) {
+        DialogControlSetVisible(categories[i].container, PlayerGroupAll(), false);
+    }
+}
+
+// ===================== 核心方法：切换选中的科技分类 =====================
+static void SelectTechGroup(string group) {
+    int i;
+    string tech_group;
+
+    selected_tech_group = group;
+
+    // 更新所有分类按钮的选中状态
+    for(i = 0; i < categories_count; i += 1) {
+        tech_group = Kit_GetDialogItemCustomValue(categories[i].button, 0);
+        libNtve_gf_SetDialogItemToggled(categories[i].button, tech_group == selected_tech_group, PlayerGroupAll());
+    }
+}
+
+// ===================== 核心方法：初始化兵种组/升级项 =====================
+static void InitializeArmyCategory() {
+    int i = 0;
+    string unit_type;
+    string unit_actor;
+    string unit_model;
+    string unit_model_camera;
+    string unit_wireframe;
+    string army_upgrade;
+    string army_upgrade_state;
+    string army_category;
+    string army_category_state;
+    string tech_unit;
+    int tech_units_count = UserDataInstanceCount("TechUnit");
+    int group_index = 0;
+    int item_index = 0;
+    structref<TechItem> item;
+
+    // 遍历所有TechUnit自定义数据，初始化兵种组和升级项
+    for (i = 1; i <= tech_units_count; i += 1) {
+        tech_unit = UserDataInstance("TechUnit", i);
+        army_category = libWoLC_gf_WC_ArmyCategoryOfTechUnit(tech_unit);
+
+        // 跳过无效/非当前分类/锁定的兵种分类
+        if (army_category == null) {
+            continue;
+        }
+        if (libWoLC_gf_WC_ArmyCategoryGroup(army_category) != selected_tech_group) {
+            continue;
+        }
+        if (!libWoLC_gf_WC_ArmyCategoryUsedInUI(army_category)) {
+            continue;
+        }
+        if (libWoLC_gf_WC_ArmyCategoryState(army_category) == c_armyCategoryStateLocked) {
+            continue;
+        }
+
+        // 获取兵种分类状态并设置动画
+        army_category_state = libWoLC_gf_WC_ArmyCategoryUpgradeState(army_category);
+        if (army_category_state == "Locked") {
+            continue;
+        }
+        DialogControlSetAnimationState(groups[group_index].container, PlayerGroupAll(), "StatusState", army_category_state);
+
+        // 设置兵种组名称
+        libNtve_gf_SetDialogItemText(groups[group_index].name, libWoLC_gf_WC_ArmyCategoryName(army_category), PlayerGroupAll());
+
+        // 加载兵种3D模型预览（雷神特殊处理相机）
+        unit_type = libWoLC_gf_WC_ArmyCategoryUnitType(army_category);
+        unit_actor = Kit_GetUnitActorType(unit_type);
+        unit_model = CatalogFieldValueGet(c_gameCatalogActor, unit_actor, "Model", 1);
+        unit_wireframe = CatalogFieldValueGet(c_gameCatalogActor, unit_actor, "Wireframe.Image[0]", 1);
+        unit_model_camera = CatalogFieldValueGet(c_gameCatalogModel, unit_model, "TechPurchaseCamera", 1);
+        if (army_category == "Thor") {
+            unit_model_camera = "TechPurchaseGoliath";
+        }
+        libNtve_gf_SetDialogItemUnitLink(groups[group_index].model, unit_type, PlayerGroupAll());
+        libNtve_gf_SetDialogItemCamera(groups[group_index].model, unit_model_camera, PlayerGroupAll());
+
+        // 闪烁提示（注释未启用）
+        // if (libWoLC_gf_WC_ArmyCategoryToastShown(army_category) && (libNtve_gf_DifficultyValueInt(1, 1, 1, 0) == 1)) {
+        //     DialogControlSetVisible(groups[group_index].flash, PlayerGroupAll(), true);
+        //     DialogControlInvokeAsString(groups[group_index].flash, PlayerGroupAll(), "Birth", null, null, null, null);
+        // } else {
+        //     DialogControlSetVisible(groups[group_index].flash, PlayerGroupAll(), false);
+        // }
+
+        // 设置兵种组线框图（隐藏）
+        libNtve_gf_SetDialogItemImage(groups[group_index].icon, unit_wireframe, PlayerGroupAll());
+        DialogControlSetVisible(groups[group_index].icon, PlayerGroupAll(), false);
+
+        // 初始化当前兵种组下的2个升级项
+        for (item_index = 0; item_index < 2; item_index += 1) {
+            item = groups[group_index].items[item_index];
+
+            // 获取升级项数据并设置状态、图标、Tooltip
+            army_upgrade = libWoLC_gf_WC_ArmyCategoryUpgrade(army_category, item_index);
+            army_upgrade_state = libWoLC_gf_WC_ArmyUpgradeState(army_upgrade);
+            DialogControlSetAnimationState(item.container, PlayerGroupAll(), "StatusState", army_upgrade_state);
+            
+            libNtve_gf_SetDialogItemImage(item.icon, libWoLC_gf_WC_ArmyUpgradeIcon(army_upgrade), PlayerGroupAll());
+            libNtve_gf_SetDialogItemTooltip(item.button, libWoLC_gf_WC_ArmyUpgradeTooltip(army_upgrade), PlayerGroupAll());
+
+            // 绑定升级项ID和兵种分类ID到按钮自定义数据
+            Kit_SetDialogItemCustomValue(item.button, 0, army_upgrade);
+            Kit_SetDialogItemCustomValue(item.button, 1, army_category);
+        }
+
+        // 显示当前兵种组并绑定自定义数据
+        DialogControlSetVisible(groups[group_index].container, PlayerGroupAll(), true);
+        Kit_SetDialogItemCustomValue(groups[group_index].container, 0, army_category);
+
+        group_index += 1;
+    }
+
+    // 隐藏未使用的兵种组容器
+    for (i = group_index; i < groups_count; i += 1) {
+        DialogControlSetVisible(groups[i].container, PlayerGroupAll(), false);
+    }
+}
+
+// ===================== 核心方法：更新兵种组/升级项状态 =====================
+static void UpdateArmyCategory() {
+    int i = 0;
+    int j = 0;
+    string army_upgrade;
+    string army_upgrade_state;
+    string army_category;
+    string army_category_state;
+    structref<TechItem> item;
+
+    // 遍历所有兵种组，更新状态
+    for (i = 0; i < groups_count; i += 1) {
+        army_category = Kit_GetDialogItemCustomValue(groups[i].container, 0);
+
+        // 跳过无效的兵种分类
+        if (!CatalogEntryIsValid(c_gameCatalogArmyCategory, army_category)) {
+            continue;
+        }
+
+        // 更新兵种组状态
+        army_category_state = libWoLC_gf_WC_ArmyCategoryUpgradeState(army_category);
+        DialogControlSetAnimationState(groups[i].container, PlayerGroupAll(), "StatusState", army_category_state);
+
+        // 闪烁提示（注释未启用）
+        // if (libWoLC_gf_WC_ArmyCategoryToastShown(army_category) && (libNtve_gf_DifficultyValueInt(1, 1, 1, 0) == 1)) {
+        //     DialogControlSetVisible(groups[i].flash, PlayerGroupAll(), true);
+        //     DialogControlInvokeAsString(groups[i].flash, PlayerGroupAll(), "Birth", null, null, null, null);
+        // } else {
+        //     DialogControlSetVisible(groups[i].flash, PlayerGroupAll(), false);
+        // }
+
+        // 遍历当前兵种组下的升级项，更新状态
+        for (j = 0; j < items_count; j += 1) {
+            item = groups[i].items[j];
+            army_upgrade = Kit_GetDialogItemCustomValue(item.button, 0);
+            army_upgrade_state = libWoLC_gf_WC_ArmyUpgradeState(army_upgrade);
+            DialogControlSetAnimationState(item.container, PlayerGroupAll(), "StatusState", army_upgrade_state);
+        }
+    }
+}
+
+// ===================== 辅助方法：隐藏兵种分类闪烁提示 =====================
+static void HideArmyCategoryToast(string highlighted_category) {
+    int i;
+    string category;
+
+    // 未显示闪烁提示则直接返回
+    if (!libWoLC_gf_WC_ArmyCategoryToastShown(highlighted_category)) {
+        return;
+    }
+
+    // 标记闪烁提示为已隐藏
+    libWoLC_gf_WC_SetArmyCategoryToastShown(highlighted_category, false);
+
+    // 隐藏对应兵种组的闪烁控件
+    for(i = 0; i < categories_count; i += 1) {
+        category = Kit_GetDialogItemCustomValue(groups[i].container, 0);
+        if (category == highlighted_category) {
+            DialogControlSetVisible(groups[i].flash, PlayerGroupAll(), false);
+        }
+    }
+}
+
+// ===================== 核心方法：更新资源显示 =====================
+static void UpdateCredits(bool animation) {
+    int value = libWoLC_gf_CreditsAvailable();
+    // 同步玩家资源属性
+    PlayerModifyPropertyInt(1, c_playerPropCredits, c_playerPropOperSetTo, value);
+
+    // 确保资源控件可见
+    DialogControlSetVisible(credits, PlayerGroupAll(), true);
+}
+
+// ===================== 核心方法：更新选中升级项状态 =====================
+static void UpdateSelectedUpgrade() {
+    string army_upgrade_state;
+
+    // 无选中项则返回
+    if (selected_upgrade == null) {
+        return;
+    }
+
+    // 更新选中项信息面板的状态
+    army_upgrade_state = libWoLC_gf_WC_ArmyUpgradeState(selected_upgrade);
+    DialogControlSetAnimationState(selection_info, PlayerGroupAll(), "StatusState", army_upgrade_state);
+}
+
+// ===================== 核心方法：选中升级项（显示详情） =====================
+static void SelectUpgrade(string army_upgrade) {
+    string army_upgrade_state = libWoLC_gf_WC_ArmyUpgradeState(army_upgrade);
+    string movie = libWoLC_gf_WC_ArmyUpgradeMovie(army_upgrade);
+    string image = libWoLC_gf_WC_ArmyUpgradeImage(army_upgrade);
+
+    selected_upgrade = army_upgrade;
+
+    // 显示选中项信息面板并设置状态
+    DialogControlSetAnimationState(selection_info, PlayerGroupAll(), "SelectionState", "On");
+    DialogControlSetAnimationState(selection_info, PlayerGroupAll(), "StatusState", army_upgrade_state);
+
+    // 设置升级项名称、描述、成本
+    libNtve_gf_SetDialogItemText(tech_name, libWoLC_gf_WC_ArmyUpgradeName(army_upgrade), PlayerGroupAll());
+    libNtve_gf_SetDialogItemText(tech_description, libWoLC_gf_WC_ArmyUpgradeDescription(army_upgrade), PlayerGroupAll());
+    libNtve_gf_SetDialogItemText(tech_cost, FormatNumber(libWoLC_gf_WC_ArmyUpgradeCost(army_upgrade)), PlayerGroupAll());
+
+    // 显示预览图或预览视频
+    if ((image != null) && (image != "")) {
+        libNtve_gf_SetDialogItemImage(tech_image, image, PlayerGroupAll());
+        DialogControlSetVisible(tech_image, PlayerGroupAll(), true);
+        DialogControlSetVisible(tech_movie, PlayerGroupAll(), false);
+    } else {
+        libNtve_gf_SetDialogItemMovie(tech_movie, movie, PlayerGroupAll());
+        DialogControlSetVisible(tech_image, PlayerGroupAll(), false);
+        DialogControlSetVisible(tech_movie, PlayerGroupAll(), true);
+    }
+}
+
+// ===================== 核心方法：取消选中升级项 =====================
+static void DeselectUpgrade() {
+    selected_upgrade = null;
+
+    // 隐藏选中项信息面板
+    DialogControlSetAnimationState(selection_info, PlayerGroupAll(), "SelectionState", "Off");
+}
+
+// ===================== 外部调用：显示科技购买界面 =====================
+void Kit_UITechPurchase_Show(trigger exit_trigger) {
+    UserTrigger = exit_trigger;
+
+    // 初始化流程：创建UI → 初始化分类 → 初始化兵种组 → 更新资源 → 取消选中 → 显示界面
+    Create();
+    InitializeTechGroup();
+    InitializeArmyCategory();
+    UpdateCredits(false);
+    DeselectUpgrade();
+
+    DialogSetVisible(dialog, PlayerGroupAll(), true);
+}
+
+// ===================== 外部调用：隐藏科技购买界面 =====================
+void Kit_UITechPurchase_Hide() {
+    DialogSetVisible(dialog, PlayerGroupAll(), false);
+    // 执行外部传入的退出触发器
+    TriggerExecute(UserTrigger, true, true);
+}
+
+// ===================== 事件响应：分类按钮点击 =====================
+bool Kit_UITechPurchase_CategoryClicked(bool check, bool run) {
+    string tech_group = Kit_GetDialogItemCustomValue(EventDialogControl(), 0);
+
+    if (!run) { return true; }
+
+    // 停止鼠标离开触发器，避免误取消选中
+    TriggerStop(UpgradeItemMouseExit);
+    DeselectUpgrade();
+
+    // 切换分类并重新初始化兵种组
+    SelectTechGroup(tech_group);
+    InitializeArmyCategory();
+
+    return true;
+}
+
+// ===================== 事件响应：升级项鼠标进入 =====================
+bool Kit_UITechPurchase_UpgradeItemMouseEnter(bool check, bool run) {
+    int button = EventDialogControl();
+    string army_upgrade = Kit_GetDialogItemCustomValue(button, 0);
+    string army_category = Kit_GetDialogItemCustomValue(button, 1);
+
+    if (!run) { return true; }
+
+    TriggerStop(UpgradeItemMouseExit);
+    // 显示升级项详情，隐藏闪烁提示
+    SelectUpgrade(army_upgrade);
+    HideArmyCategoryToast(army_category);
+
+    return true;
+}
+
+// ===================== 事件响应：升级项鼠标离开 =====================
+bool Kit_UITechPurchase_UpgradeItemMouseExit(bool check, bool run) {
+    if (!run) { return true; }
+
+    // 延迟1秒后取消选中
+    Wait(1, c_timeReal);
+    DeselectUpgrade();
+
+    return true;
+}
+
+// ===================== 事件响应：升级项点击（购买/取消购买） =====================
+bool Kit_UITechPurchase_UpgradeItemClicked(bool check, bool run) {
+    int button = EventDialogControl();
+    string army_upgrade = Kit_GetDialogItemCustomValue(button, 0);
+    string army_upgrade_state = libWoLC_gf_WC_ArmyUpgradeState(army_upgrade);
+
+    if (!run) { return true; }
+
+    // 根据状态处理购买/取消购买
+    if (army_upgrade_state == "Available") {
+        libWoLC_gf_WC_ArmyUpgradeSetPurchased(army_upgrade, true);
+    } else if (army_upgrade_state == "Purchased") {
+        libWoLC_gf_WC_ArmyUpgradeSetPurchased(army_upgrade, false);
+    } else {
+        return false;
+    }
+
+    // 同步更新UI状态
+    UpdateCredits(true);
+    UpdateSelectedUpgrade();
+    UpdateArmyCategory();
+
+    return true;
+}
+
+// ===================== 事件响应：关闭按钮点击 =====================
+bool Kit_UITechPurchase_CloseButtonClicked(bool check, bool run) {
+    if (!run) { return true; }
+
+    // 隐藏界面
+    Kit_UITechPurchase_Hide();
+
+    return true;
+}
+
+// ===================== 事件响应：重置按钮点击 =====================
+bool Kit_UITechPurchase_ResetButtonClicked(bool check, bool run) {
+    if (!run) { return true; }
+
+    // 重置所有升级项状态
+    libWoLC_gf_WC_ArmyUpgradeResetAll();
+
+    // 同步更新UI状态
+    UpdateCredits(true);
+    UpdateSelectedUpgrade();
+    UpdateArmyCategory();
+
+    return true;
+}

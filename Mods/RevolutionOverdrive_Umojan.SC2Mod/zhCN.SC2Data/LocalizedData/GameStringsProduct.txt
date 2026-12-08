@@ -1,0 +1,1 @@
+﻿UI/ResourceName2=可用的英雄

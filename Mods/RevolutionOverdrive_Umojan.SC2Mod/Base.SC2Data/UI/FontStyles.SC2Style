@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StyleFile>
+    <Style name="Kit_ProductionPanelUnitCount" template="InternationalTemplate" height="20" fontflags="Bold" styleflags="Shadow"/>
+    <Style name="Kit_DamageStat" template="InternationalTemplate" height="16" vjustify="Middle" hjustify="Left" fontflags="Bold" styleflags="Shadow" textcolor="beffffff"/>
+    <Style name="Kit_MissionRewardHeading" font="#FontHeaderExtended" height="15" vjustify="Middle" hjustify="Left" styleflags="Shadow|UpperCase" textcolor="4b7dd4ec" shadowoffset="1"/>
+    <Style name="Kit_MissionRewardCurrency" font="#FontHeaderExtended" height="18" hjustify="Left" textcolor="bea2dceb"/>
+    <Style name="Kit_TravelRewardUnitTitle" font="#FontHeaderExtended" height="18" vjustify="Bottom" hjustify="Center" textcolor="bea2dceb"/>
+    <Style name="Kit_MissionTitle" font="#FontHeaderExtended" height="34" vjustify="Bottom" hjustify="Center" styleflags="Uppercase" textcolor="aaffffff"/>
+    <Style name="Kit_MissionObjective" font="#FontHeaderExtended" height="18" vjustify="Top" hjustify="Center" styleflags="Shadow|Uppercase" textcolor="bea2dceb"/>
+    <Style name="Kit_MissionContactFluff" font="#FontHeaderExtended" height="12" vjustify="Bottom" hjustify="Left" styleflags="UpperCase|Shadow" textcolor="bea2dceb" shadowoffset="1"/>
+    <Style name="Kit_TravelPlanetSelectedTitle" font="#FontHeaderExtended" height="24" vjustify="Top" hjustify="Left" textcolor="aaffffff"/>
+    <Style name="Kit_TravelPlanetTitle" font="#FontHeaderExtended" height="20" vjustify="Top" hjustify="Left" textcolor="bea2dceb"/>
+    <Style name="Kit_DifficultyPulldown" template="HeaderExtendedTemplate" height="18" vjustify="Middle" hjustify="Left" styleflags="!Shadow" textcolor="be7eff87" highlightcolor="ffffff" hotkeycolor="ffffff"/>
+    <Style name="Kit_CampaignActionButton" template="HeaderExtendedTemplate" height="20" vjustify="Middle" hjustify="Center" textcolor="be7eff87" highlightcolor="ffffff" hotkeycolor="ffffff"/>
+    <Style name="Kit_MissionArchiveScreenTitle" font="#FontHeaderExtended" height="38" vjustify="Middle" hjustify="Center" styleflags="Uppercase" textcolor="7dd4ec"/>
+    <Style name="Kit_MissionArchiveScreenPrompt" font="#FontHeaderExtended" height="24" vjustify="Top" hjustify="Center" textcolor="bea2dceb"/>
+    <Style name="Kit_MissionArchiveTitle" font="#FontHeaderExtended" height="34" vjustify="Bottom" hjustify="Center" styleflags="Uppercase" textcolor="aaffffff"/>
+    <Style name="Kit_MissionArchiveBonusObjective" font="#FontHeaderExtended" height="18" vjustify="Top" hjustify="Center" textcolor="bea2dceb"/>
+    <Style name="Kit_MissionArchiveListItem" template="HeaderTemplate" height="18" vjustify="Middle" hjustify="Left" styleflags="Uppercase"/>
+    <Style name="Kit_MissionArchiveCompletedTitle" template="HeaderExtendedTemplate" height="18" vjustify="Middle" hjustify="Right" styleflags="Shadow|UpperCase" textcolor="4b7dd4ec"/>
+    <Style name="Kit_MissionArchiveCompletedValue" template="HeaderExtendedTemplate" height="18" vjustify="Middle" hjustify="Left" styleflags="Shadow|UpperCase" textcolor="4b7dd4ec"/>
+    <Style name="Kit_MissionArchivesDifficultyLabel" font="#FontHeaderExtended" height="18" vjustify="Middle" hjustify="Center" styleflags="Shadow|Uppercase" textcolor="545b60"/>
+    <Style name="Kit_MissionArchivesDifficultyTimeLabel" font="#FontStandard" height="18" styleflags="Shadow" textcolor="8a97a1"/>
+    <Style name="Kit_MissionArchivesDifficultyCompletedLabel" template="Kit_MissionArchivesDifficultyLabel" textcolor="84d9ec"/>
+    <Style name="Kit_MissionArchivesDifficultyTimeCompletedLabel" template="Kit_MissionArchivesDifficultyTimeLabel" textcolor="84d9ec"/>
+    <Style name="Kit_VictoryTitleLabel" template="Void_BoldExtendedXXLarge" height="50" vjustify="Bottom" hjustify="Center" styleflags="Uppercase" textcolor="aaffffff"/>
+    <Style name="Kit_VictoryMissionLabel" template="Void_BoldExtendedMedium1" height="18" vjustify="Middle" hjustify="Center" styleflags="Shadow|Uppercase" textcolor="bea2dceb"/>
+    <Style name="Kit_VictoryTimerTitle" template="Void_RegularExtendedXSmall" vjustify="Bottom" hjustify="Center" styleflags="Uppercase" textcolor="a2dceb"/>
+    <Style name="Kit_VictoryTimerText" template="Void_BoldExtendedXLarge28" vjustify="Bottom" hjustify="Center" textcolor="beffffff"/>
+    <Style name="Kit_VictoryMissionRewardTitle" template="Void_BoldExtendedSmall" vjustify="Middle" hjustify="Left" textcolor="beffffff"/>
+    <Style name="Kit_VictoryMissionRewardText" template="Void_RegularExtendedXSmall" vjustify="Middle" hjustify="Left" textcolor="a2dceb"/>
+    <Style name="TooltipTitle_Tech" textcolor="c887f2f5"/>
+    <Style name="TooltipDescription_Tech" textcolor="c887f2f5"/>
+    <Style name="Kit_MaarUnitStatusNameLabel" template="Swarm_BoldExtendedXSmall" hjustify="Center" styleflags="Shadow" textcolor="#Swarm_ColorOrange4"/>
+    <Style name="RODamageHighlight" font="LocalizedData\Fonts\UGCSG00M.ttf" height="18" vjustify="Top" hjustify="Left" textcolor="255,255,128,128" highlightcolor="255,0,0,0" disabledcolor="255,0,0,0" hotkeycolor="255,0,0,0" hyperlinkcolor="255,0,0,0" glowcolor="255,0,0,0" shadowoffset="2" outlinewidth="0"/>
+    <Style name="ROBuffHighlight" font="LocalizedData\Fonts\UGCSG00M.ttf" height="18" vjustify="Top" hjustify="Left" textcolor="255,0,255,255" highlightcolor="255,0,0,0" disabledcolor="255,0,0,0" hotkeycolor="255,0,0,0" hyperlinkcolor="255,0,0,0" glowcolor="255,0,0,0" shadowoffset="2" outlinewidth="0"/>
+    <Style name="RONameHighlight" font="LocalizedData\Fonts\UGCSG00M.ttf" height="18" vjustify="Top" hjustify="Left" textcolor="255,255,255,128" highlightcolor="255,0,0,0" disabledcolor="255,0,0,0" hotkeycolor="255,0,0,0" hyperlinkcolor="255,0,0,0" glowcolor="255,0,0,0" shadowoffset="2" outlinewidth="0"/>
+</StyleFile>

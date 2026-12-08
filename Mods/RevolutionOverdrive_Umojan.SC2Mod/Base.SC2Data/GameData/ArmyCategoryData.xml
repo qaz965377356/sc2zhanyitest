@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CArmyCategory default="1">
+        <BankPath File="WArmy" Section="WStory|WArmyCategory"/>
+        <UserReference value="TechUnit;##id##"/>
+        <Title value="ArmyCategory/Title/##id##"/>
+        <Description value="Button/Tooltip/##id##"/>
+        <Unit value="##id##"/>
+        <ArmyUpgradeArray value="Tech_##id##_1"/>
+        <ArmyUpgradeArray value="Tech_##id##_2"/>
+    </CArmyCategory>
+    <CArmyCategory id="Banshee">
+        <Unit value="BansheeU"/>
+        <UpgradeArray value="BansheeCloak"/>
+    </CArmyCategory>
+    <CArmyCategory id="Battlecruiser">
+        <Unit value="BattlecruiserU"/>
+        <UpgradeArray value="BattlecruiserEnableSpecializations"/>
+        <AbilCommandArray value="TerranBuildU,Build16"/>
+    </CArmyCategory>
+    <CArmyCategory id="Bunker">
+        <Unit value="BunkerU"/>
+        <AbilCommandArray value="UpgradeToOrbitalU,Execute"/>
+        <AbilCommandArray value="TerranBuildU,Build18"/>
+        <AbilCommandArray value="SummonMercenaries,Train9"/>
+        <AbilCommandArray value="HeroSelection,Research10"/>
+    </CArmyCategory>
+    <CArmyCategory id="CommandCenter">
+        <Unit value="CommandCenterU"/>
+        <AbilCommandArray value="TerranBuildU,Build2"/>
+        <AbilCommandArray value="TerranBuildDropU,Build1"/>
+        <AbilCommandArray value="TerranBuildU,Build3"/>
+        <AbilCommandArray value="TerranBuildU,Build8"/>
+    </CArmyCategory>
+    <CArmyCategory id="DevilDog">
+        <Flags index="Hidden" value="1"/>
+        <Unit value="Stetmann"/>
+        <AbilCommandArray value="HeroSelection,Research12"/>
+    </CArmyCategory>
+    <CArmyCategory id="Diamondback">
+        <Unit value="CycloneU"/>
+        <AbilCommandArray value="TerranBuildU,Build11"/>
+        <AbilCommandArray value="TerranBuildU,Build14"/>
+        <AbilCommandArray value="ArmoryResearch,Research6"/>
+        <AbilCommandArray value="ArmoryResearch,Research3"/>
+    </CArmyCategory>
+    <CArmyCategory id="LightArray">
+        <ArmyUpgradeArray index="0" value="Tech_LightArray_2"/>
+        <ArmyUpgradeArray index="1" value="Tech_LightArray_1"/>
+    </CArmyCategory>
+    <CArmyCategory id="PlasmaTurret">
+        <ArmyUpgradeArray index="0" value="Tech_PlasmaTurret_2"/>
+        <ArmyUpgradeArray index="1" value="Tech_PlasmaTurret_1"/>
+    </CArmyCategory>
+    <CArmyCategory id="BuildingExtra">
+        <Unit value="PlanetaryFortressU"/>
+        <ArmyUpgradeArray index="0" value="Tech_Building_2"/>
+        <ArmyUpgradeArray index="1" value="Tech_Building_1"/>
+        <UserReference value="TechUnit;Building"/>
+    </CArmyCategory>
+    <CArmyCategory id="PredatorExtra">
+        <Unit value="PredatorU"/>
+        <ArmyUpgradeArray index="0" value="Tech_Predator_3"/>
+        <ArmyUpgradeArray index="1" value="Tech_Predator_4"/>
+    </CArmyCategory>
+    <CArmyCategory id="WarHound">
+        <Unit value="WarHoundU"/>
+        <UpgradeArray value=""/>
+    </CArmyCategory>
+    <CArmyCategory id="Herc">
+        <Unit value="HERC"/>
+        <AbilCommandArray value="BarracksTrainU,Train7"/>
+    </CArmyCategory>
+    <CArmyCategory id="HercExtra">
+        <Unit value="HERC"/>
+        <UserReference value="TechUnit;HERCExtra"/>
+    </CArmyCategory>
+    <CArmyCategory id="VehiclesExtra">
+        <BankPath Key="Vehicles"/>
+        <Unit value="Diamondback"/>
+        <UserReference value="TechUnit;Vehicles"/>
+    </CArmyCategory>
+    <CArmyCategory id="ScatterMines">
+        <Unit value="SpiderMineBurrowed2"/>
+        <UpgradeArray value="HaveScatterMines"/>
+        <AbilCommandArray value="ScatterMines,Execute"/>
+        <ArmyUpgradeArray index="0" value="Tech_ScatterMines_2"/>
+        <ArmyUpgradeArray index="1" value="Tech_ScatterMines_1"/>
+    </CArmyCategory>
+    <CArmyCategory id="DukesRevenge">
+        <Flags index="Hidden" value="1"/>
+        <AbilCommandArray value="HeroSelection,Research19"/>
+    </CArmyCategory>
+    <CArmyCategory id="DuskWing">
+        <Flags index="Hidden" value="1"/>
+        <Unit value=""/>
+        <UpgradeArray value="HaveMaximumDefenseDrone"/>
+        <AbilCommandArray value="MaximumDefenseDrone,Execute"/>
+    </CArmyCategory>
+    <CArmyCategory id="Firebat">
+        <Unit value="FirebatU"/>
+        <AbilCommandArray value="BarracksTrainU,Train6"/>
+    </CArmyCategory>
+    <CArmyCategory id="Ghost">
+        <Unit value="GhostU"/>
+        <UpgradeArray value="Kit@GhostReducedNukeCalldown"/>
+        <AbilCommandArray value="BarracksTrainU,Train3"/>
+        <AbilCommandArray value="HeroSelection,Research20"/>
+        <AbilCommandArray value="TerranBuildU,Build10"/>
+    </CArmyCategory>
+    <CArmyCategory id="Goliath">
+        <Unit value="GoliathU"/>
+        <AbilCommandArray value="TerranBuildU,Build11"/>
+        <AbilCommandArray value="TerranBuildU,Build14"/>
+        <AbilCommandArray value="ArmoryResearch,Research6"/>
+        <AbilCommandArray value="ArmoryResearch,Research3"/>
+    </CArmyCategory>
+    <CArmyCategory id="HammerSecurity">
+        <Flags index="Hidden" value="1"/>
+        <AbilCommandArray value="HeroSelection,Research13"/>
+        <Unit value="Swann"/>
+    </CArmyCategory>
+    <CArmyCategory id="Hellion">
+        <Unit value="HellionU"/>
+        <AbilCommandArray value="TerranBuildU,Build11"/>
+        <AbilCommandArray value="TerranBuildU,Build14"/>
+        <AbilCommandArray value="FactoryTrainU,Train7"/>
+        <AbilCommandArray value="ArmoryResearch,Research6"/>
+        <AbilCommandArray value="ArmoryResearch,Research3"/>
+    </CArmyCategory>
+    <CArmyCategory id="HelsAngelFighter">
+        <Flags index="Hidden" value="1"/>
+        <Unit value="HybridDominatorVoid"/>
+        <AbilCommandArray value="GeneticScrambler,Execute"/>
+        <AbilCommandArray value="HeroSelection,Research17"/>
+    </CArmyCategory>
+    <CArmyCategory id="Hercules">
+        <Unit value="HerculesU"/>
+        <AbilCommandArray value="TerranBuildU,Build12"/>
+        <AbilCommandArray value="TerranBuildU,Build14"/>
+        <AbilCommandArray value="TerranBuildU,Build16"/>
+    </CArmyCategory>
+    <CArmyCategory id="HiveMindEmulator">
+        <Unit value="HiveMindEmulatorU"/>
+        <AbilCommandArray value="TerranBuildU,Build19"/>
+    </CArmyCategory>
+    <CArmyCategory id="MedicExtra">
+        <BankPath Key="MedicU"/>
+        <Unit value="MercMedic"/>
+        <UserReference value="TechUnit;MedicU"/>
+    </CArmyCategory>
+    <CArmyCategory id="Marauder">
+        <Unit value="MarauderU"/>
+        <AbilCommandArray value="BarracksTrainU,Train4"/>
+        <ArmyUpgradeArray index="0" value="Tech_Marauder_2"/>
+        <ArmyUpgradeArray index="1" value="Tech_Marauder_1"/>
+    </CArmyCategory>
+    <CArmyCategory id="Marine">
+        <Unit value="MarineU"/>
+    </CArmyCategory>
+    <CArmyCategory id="Infantry">
+        <Unit value="Marine"/>
+    </CArmyCategory>
+    <CArmyCategory id="Medic">
+        <AbilCommandArray value="TerranBuildU,Build5"/>
+        <AbilCommandArray value="EngineeringBayResearch,Research3"/>
+        <AbilCommandArray value="EngineeringBayResearch,Research7"/>
+    </CArmyCategory>
+    <CArmyCategory id="Medivac">
+        <AbilCommandArray value="TerranBuildU,Build12"/>
+        <AbilCommandArray value="ArmoryResearch,Research12"/>
+        <AbilCommandArray value="ArmoryResearch,Research9"/>
+    </CArmyCategory>
+    <CArmyCategory id="MissileTurret">
+        <Unit value="MissileTurretU"/>
+    </CArmyCategory>
+    <CArmyCategory id="PerditionTurret">
+        <UpgradeArray value="DistortionSensors"/>
+        <AbilCommandArray value="TerranBuildU,Build17"/>
+    </CArmyCategory>
+    <CArmyCategory id="Predator">
+        <Unit value="PredatorU"/>
+    </CArmyCategory>
+    <CArmyCategory id="PsiDisruptor">
+        <Unit value="PsiDisruptorU"/>
+        <AbilCommandArray value="TerranBuildU,Build15"/>
+    </CArmyCategory>
+    <CArmyCategory id="Raven">
+        <Unit value="RavenU"/>
+        <AbilCommandArray value="TerranBuildU,Build12"/>
+        <AbilCommandArray value="ArmoryResearch,Research12"/>
+        <AbilCommandArray value="ArmoryResearch,Research9"/>
+    </CArmyCategory>
+    <CArmyCategory id="Reaper">
+        <Unit value="ReaperU"/>
+    </CArmyCategory>
+    <CArmyCategory id="SCV">
+        <Unit value="SCVU"/>
+    </CArmyCategory>
+    <CArmyCategory id="ScienceVessel">
+        <Unit value="ScienceVesselU"/>
+        <AbilCommandArray value="TerranBuildU,Build12"/>
+        <AbilCommandArray value="ArmoryResearch,Research12"/>
+        <AbilCommandArray value="ArmoryResearch,Research9"/>
+    </CArmyCategory>
+    <CArmyCategory id="SiegeBreaker">
+        <Flags index="Hidden" value="1"/>
+        <Unit value="DrakkenLaserDrillCoop"/>
+        <AbilCommandArray value="HeroSelection,Research14"/>
+        <AbilCommandArray value="TerranBuild,Build24"/>
+    </CArmyCategory>
+    <CArmyCategory id="SiegeTank">
+        <Unit value="SiegeTankU"/>
+        <AbilCommandArray value="TerranBuildU,Build11"/>
+        <AbilCommandArray value="TerranBuildU,Build14"/>
+        <AbilCommandArray value="ArmoryResearch,Research6"/>
+        <AbilCommandArray value="ArmoryResearch,Research3"/>
+    </CArmyCategory>
+    <CArmyCategory id="SpartanCompany">
+        <Flags index="Hidden" value="1"/>
+        <Unit value=""/>
+        <UpgradeArray value="HaveCombatDrop"/>
+        <AbilCommandArray value="SpecialDelivery,Execute"/>
+    </CArmyCategory>
+    <CArmyCategory id="Spectre">
+        <UpgradeArray value="Kit@GhostReducedNukeCalldown"/>
+        <AbilCommandArray value="HeroSelection,Research15"/>
+        <AbilCommandArray value="TerranBuildU,Build10"/>
+    </CArmyCategory>
+    <CArmyCategory id="Thor">
+        <Unit value="ThorAP"/>
+        <UpgradeArray value="ThorHeal"/>
+        <AbilCommandArray value="FactoryTrainU,Train5"/>
+        <AbilCommandArray value="HeroSelection,Research18"/>
+    </CArmyCategory>
+    <CArmyCategory id="HHBomberPlatform">
+        <ArmyUpgradeArray index="0" value="Tech_HHBomberPlatform_2"/>
+        <ArmyUpgradeArray index="1" value="Tech_HHBomberPlatform_1"/>
+        <UpgradeArray value="HavePrecisionStrike"/>
+        <AbilCommandArray value="HHBomberPlatformAreaBombTopBarOrder,Execute"/>
+        <AbilCommandArray value="HHBomberPlatformAreaBombTopBarDummyTimer,Execute"/>
+    </CArmyCategory>
+    <CArmyCategory id="VikingFighter">
+        <Unit value="VikingFighterU"/>
+        <AbilCommandArray value="TerranBuildU,Build12"/>
+        <AbilCommandArray value="ArmoryResearch,Research12"/>
+        <AbilCommandArray value="ArmoryResearch,Research9"/>
+        <ArmyUpgradeArray index="0" value="Tech_Viking_1"/>
+        <ArmyUpgradeArray index="1" value="Tech_Viking_2"/>
+    </CArmyCategory>
+    <CArmyCategory id="Vulture">
+        <Unit value="VultureU"/>
+        <AbilCommandArray value="TerranBuildU,Build11"/>
+        <AbilCommandArray value="TerranBuildU,Build14"/>
+        <AbilCommandArray value="ArmoryResearch,Research6"/>
+        <AbilCommandArray value="ArmoryResearch,Research3"/>
+    </CArmyCategory>
+    <CArmyCategory id="WarPig">
+        <Flags index="Hidden" value="1"/>
+        <Unit value="TychusChaingun"/>
+        <AbilCommandArray value="HeroSelection,Research11"/>
+    </CArmyCategory>
+    <CArmyCategory id="Wraith">
+        <Unit value="WraithU"/>
+        <AbilCommandArray value="TerranBuildU,Build12"/>
+    </CArmyCategory>
+    <CArmyCategory id="SensorTower">
+        <Unit value="SensorTowerU"/>
+    </CArmyCategory>
+    <CArmyCategory id="Liberator">
+        <Unit value="LiberatorU"/>
+        <AbilCommandArray value="TerranBuildU,Build12"/>
+        <AbilCommandArray value="ArmoryResearch,Research12"/>
+        <AbilCommandArray value="ArmoryResearch,Research9"/>
+        <ArmyUpgradeArray index="0" value="Tech_Liberator_2"/>
+        <ArmyUpgradeArray index="1" value="Tech_Liberator_1"/>
+    </CArmyCategory>
+    <CArmyCategory id="Zeratul">
+        <Flags index="Hidden" value="1"/>
+        <AbilCommandArray value="HeroSelection,Research16"/>
+        <AbilCommandArray value="SummonMercenaries,Train14"/>
+    </CArmyCategory>
+</Catalog>
