@@ -117,6 +117,11 @@
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
         <AbilArray Link="RaynorSnipe"/>
+        <AbilArray Link="EE_Abil_Cmd_Bombard"/>
+        <AbilArray Link="EE_Abil_Cmd_DropPod"/>
+        <AbilArray Link="EE_Abil_Cmd_Overdrive"/>
+        <AbilArray Link="EE_Abil_Raynor_Orbital"/>
+        <AbilArray Link="EE_Abil_Raynor_Rally"/>
         <BehaviorArray Link="RaynorRadar"/>
         <BehaviorArray Link="RaynorRadarDummy"/>
         <WeaponArray Link="CommandoRifle"/>
@@ -126,8 +131,13 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="EE_Btn_Cmd_Bombard" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_Bombard,Execute" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_Cmd_DropPod" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_DropPod,Execute" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_Cmd_Overdrive" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_Overdrive,Execute" Row="1" Column="2"/>
             <LayoutButtons Face="RaynorSnipe" Type="AbilCmd" AbilCmd="RaynorSnipe,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="RaynorRadar" Type="Passive" Behavior="RaynorRadarDummy" Row="2" Column="1"/>
+            <LayoutButtons Face="EE_Btn_Raynor_Orbital" Type="AbilCmd" AbilCmd="EE_Abil_Raynor_Orbital,Execute" Row="2" Column="2"/>
+            <LayoutButtons Face="EE_Btn_Raynor_Rally" Type="AbilCmd" AbilCmd="EE_Abil_Raynor_Rally,Execute" Row="2" Column="3"/>
         </CardLayouts>
         <Fidget>
             <ChanceArray index="Anim" value="33"/>
@@ -418,6 +428,12 @@
         <AbilArray Link="stop"/>
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
+        <AbilArray Link="EE_Abil_Cmd_Bombard"/>
+        <AbilArray Link="EE_Abil_Cmd_DropPod"/>
+        <AbilArray Link="EE_Abil_Cmd_Overdrive"/>
+        <AbilArray Link="EE_Abil_Hybrid_Slam"/>
+        <AbilArray Link="EE_Abil_Hybrid_Barrier"/>
+        <AbilArray Link="EE_Abil_Hybrid_Surge"/>
         <WeaponArray Link="PsionicShockwave"/>
         <CardLayouts>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
@@ -425,6 +441,12 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="EE_Btn_Cmd_Bombard" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_Bombard,Execute" Row="1" Column="0"/>
+            <LayoutButtons Face="EE_Btn_Cmd_DropPod" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_DropPod,Execute" Row="1" Column="1"/>
+            <LayoutButtons Face="EE_Btn_Cmd_Overdrive" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_Overdrive,Execute" Row="1" Column="2"/>
+            <LayoutButtons Face="EE_Btn_Hybrid_Slam" Type="AbilCmd" AbilCmd="EE_Abil_Hybrid_Slam,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="EE_Btn_Hybrid_Barrier" Type="AbilCmd" AbilCmd="EE_Abil_Hybrid_Barrier,Execute" Row="2" Column="1"/>
+            <LayoutButtons Face="EE_Btn_Hybrid_Surge" Type="AbilCmd" AbilCmd="EE_Abil_Hybrid_Surge,Execute" Row="2" Column="2"/>
         </CardLayouts>
         <EditorCategories value="ObjectType:Hero,ObjectFamily:Campaign"/>
         <GlossaryCategory value="Unit/Category/TerranUnits"/>
@@ -483,6 +505,7 @@
         <AbilArray Link="move"/>
         <AbilArray Link="heal"/>
         <AbilArray Link="Flare"/>
+        <AbilArray Link="EE_Abil_BlackOps_Stim"/>
         <WeaponArray Link="GuassRifle"/>
         <CardLayouts>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
@@ -492,6 +515,7 @@
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MedicHeal" Type="AbilCmd" AbilCmd="heal,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="Flare" Type="AbilCmd" AbilCmd="Flare,0" Row="2" Column="1"/>
+            <LayoutButtons Face="EE_Btn_BlackOps_Stim" Type="AbilCmd" AbilCmd="EE_Abil_BlackOps_Stim,Execute" Row="2" Column="2"/>
             <LayoutButtons Face="EE_Btn_Vet_BlackOpsMedic" Type="Passive" Row="1" Column="0"/>
             <LayoutButtons Face="EE_Btn_R1_BlackOpsMedic" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
             <LayoutButtons Face="EE_Btn_R2_BlackOpsMedic" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
@@ -548,6 +572,7 @@
         <AbilArray Link="stop"/>
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
+        <AbilArray Link="EE_Abil_Gorka_EMP"/>
         <WeaponArray Link="PunisherGrenades"/>
         <WeaponArray Link="GoliathA"/>
         <CardLayouts>
@@ -556,6 +581,7 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="EE_Btn_Gorka_EMP" Type="AbilCmd" AbilCmd="EE_Abil_Gorka_EMP,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="EE_Btn_Vet_UmojanGorka" Type="Passive" Row="1" Column="0"/>
             <LayoutButtons Face="EE_Btn_R1_UmojanGorka" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
             <LayoutButtons Face="EE_Btn_R2_UmojanGorka" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
@@ -619,6 +645,7 @@
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
         <AbilArray Link="Yamato"/>
+        <AbilArray Link="EE_Abil_Gehenna_Aegis"/>
         <WeaponArray Link="ATSLaserBattery"/>
         <WeaponArray Link="ATALaserBattery"/>
         <CardLayouts>
@@ -628,6 +655,7 @@
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="Yamato" Type="AbilCmd" AbilCmd="Yamato,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="EE_Btn_Gehenna_Aegis" Type="AbilCmd" AbilCmd="EE_Abil_Gehenna_Aegis,Execute" Row="2" Column="1"/>
             <LayoutButtons Face="EE_Btn_Vet_GehennaCruiser" Type="Passive" Row="1" Column="0"/>
             <LayoutButtons Face="EE_Btn_R1_GehennaCruiser" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
             <LayoutButtons Face="EE_Btn_R2_GehennaCruiser" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>
@@ -685,6 +713,7 @@
         <AbilArray Link="stop"/>
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
+        <AbilArray Link="EE_Abil_Warhound_Haywire"/>
         <WeaponArray Link="ThorsHammer"/>
         <WeaponArray Link="JavelinMissileLaunchers"/>
         <CardLayouts>
@@ -693,6 +722,7 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="EE_Btn_Warhound_Haywire" Type="AbilCmd" AbilCmd="EE_Abil_Warhound_Haywire,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="EE_Btn_Vet_RoyalWarhound" Type="Passive" Row="1" Column="0"/>
             <LayoutButtons Face="EE_Btn_R1_RoyalWarhound" Type="Passive" Requirements="EE_Req_Rank1" Row="1" Column="1"/>
             <LayoutButtons Face="EE_Btn_R2_RoyalWarhound" Type="Passive" Requirements="EE_Req_Rank2" Row="1" Column="2"/>

@@ -329,6 +329,7 @@ body {
 .m-tag.zerg { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; }
 .m-tag.protoss { background: rgba(250, 204, 21, 0.18); color: #fde047; }
 .m-tag.ally { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+.m-tag.umojan { background: rgba(6, 182, 212, 0.2); border: 1px solid rgba(56, 189, 248, 0.35); color: #67e8f9; }
 .m-title { font-size: 16px; font-weight: 700; margin: 6px 0 2px; }
 .m-desc { font-size: 12px; color: #c5d6f0; line-height: 1.5; margin: 6px 0 0; }
 .m-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
@@ -629,4 +630,103 @@ body {
 .hero-arch-card.selected {
   border-color: var(--gold); background: rgba(113, 63, 18, 0.24);
   box-shadow: 0 0 18px rgba(250, 204, 21, 0.26);
+}
+
+/* ===== P0/P1/P2 进阶・连携・专精锻造・主动技 UI ===== */
+.asc-select {
+  background: rgba(11, 20, 38, 0.95);
+  color: var(--text);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.fail-banner {
+  border-color: rgba(248, 113, 113, 0.72) !important;
+  background: linear-gradient(135deg, rgba(69, 10, 10, 0.85), rgba(30, 14, 26, 0.9)) !important;
+}
+.combo-row, .forge-track-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(94, 155, 255, 0.2);
+}
+.combo-chip {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: var(--muted);
+  cursor: help;
+}
+.combo-chip.active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.7);
+  color: #a7f3d0;
+  font-weight: 600;
+}
+.forge-track-chip {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(120, 53, 15, 0.24);
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+  cursor: help;
+}
+.unit-focus-btn {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 34, 66, 0.85);
+  color: #bae6fd;
+  cursor: pointer;
+}
+.unit-focus-btn.focused {
+  border-color: var(--gold);
+  background: rgba(113, 63, 18, 0.45);
+  color: #fef08a;
+  font-weight: 700;
+}
+.unit-active-skill-box {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(14, 34, 66, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.hero-actives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  width: 100%;
+}
+.hero-active-card {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(8, 16, 34, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 12px;
+}
+.forge-preview {
+  font-size: 11px;
+  color: #fcd34d;
+  margin-top: 2px;
+}
+.practice-note {
+  font-size: 11px;
+  color: #93c5fd;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(30, 58, 138, 0.35);
+  border: 1px solid rgba(96, 165, 250, 0.4);
 }

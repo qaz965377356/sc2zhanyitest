@@ -69,6 +69,7 @@ class BridgeApp:
         self.logs.add("info", f"Python 解释器: {sys.executable}")
 
     def _on_mission_finish(self, mission_id: str, node_id: str, outcome: str, report: dict[str, int]) -> None:
+        is_practice = bool(report.get("practice", not bool(node_id)))
         res = self.profile.record_mission_result(
             mission_id=mission_id,
             node_id=node_id,
@@ -79,7 +80,11 @@ class BridgeApp:
             aces=report.get("aces", 0),
             elapsed_sec=report.get("elapsedSec", 0),
             bonus_objectives=report.get("bonusObjectives", 0),
+            practice=is_practice,
         )
+        if is_practice:
+            self.logs.add("info", "自由练兵练习模式完成：未改动攀登路线、续航生命与军费。")
+            return
         clear_summary = res["profile"].get("run", {}).get("lastClearSummary")
         if clear_summary and res["entry"].get("outcome") == "victory":
             self.logs.add("info", f"★ 远征彻底凯旋！获颁 +{clear_summary['medals']} 枚远征勋章（可用于远征殿堂永久传承）")
@@ -122,7 +127,11 @@ class BridgeApp:
                 "campActions": catalog.CAMP_ACTIONS,
                 "difficulties": catalog.DIFFICULTIES,
                 "gameSpeeds": catalog.GAME_SPEEDS,
+                "aiAllyModes": catalog.AI_ALLY_MODES,
                 "hero": catalog.HERO_CONFIG,
+                "squadCombos": catalog.SQUAD_COMBOS,
+                "forgeTracks": catalog.FORGE_TRACKS,
+                "ascensionTiers": catalog.ASCENSION_TIERS,
             },
             "logs": self.logs.list(),
         }
@@ -198,6 +207,13 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                 if path == "/api/unit/unlock":
                     prof = app.profile.unlock_unit(str(body.get("unitId") or ""))
                     app.logs.add("info", f"已解锁精锐兵种: {body.get('unitId')}")
+                    self._send_json(200, {"ok": True, "profile": prof})
+                    return
+
+                if path == "/api/unit/focus":
+                    uid = str(body.get("unitId") or "")
+                    prof = app.profile.set_focus_unit(uid)
+                    app.logs.add("info", f"定向专注目标更新: {uid or '取消定向'}")
                     self._send_json(200, {"ok": True, "profile": prof})
                     return
 
@@ -304,6 +320,16 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     self._send_json(200, {"ok": True, **res})
                     return
 
+                if path == "/api/shop/relieve-drawback":
+                    res = app.profile.relieve_drawback(
+                        str(body.get("drawbackId") or ""),
+                        source="shop",
+                        node_id=str(body.get("nodeId") or ""),
+                    )
+                    app.logs.add("info", res["message"])
+                    self._send_json(200, {"ok": True, **res})
+                    return
+
                 if path == "/api/meta/buy":
                     res = app.profile.buy_meta_upgrade(str(body.get("upgradeId") or ""))
                     app.logs.add("info", res["message"])
@@ -342,12 +368,14 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     seed = body.get("seed")
                     keep = bool(body.get("keepUnlocks", False))
                     doc_id = str(body.get("doctrineId") or "")
+                    asc = body.get("ascensionLevel")
                     prof = app.profile.new_run(
                         seed=int(seed) if seed not in (None, "") else None,
                         keep_unlocks=keep,
                         doctrine_id=doc_id,
+                        ascension_level=int(asc) if asc not in (None, "") else None,
                     )
-                    app.logs.add("info", f"已开启新一轮爬塔远征 (seed={prof['run']['seed']})")
+                    app.logs.add("info", f"已开启新一轮爬塔远征 (seed={prof['run']['seed']}, A{prof['run'].get('ascensionLevel', 0)})")
                     self._send_json(200, {"ok": True, "profile": prof})
                     return
 
@@ -385,13 +413,22 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     node_mechs: list[str] = []
                     special_mech_id = ""
                     threat_level = 1
+                    snap_now = app.profile.snapshot()
+                    run_now = snap_now.get("run", {})
                     if node_id:
-                        nodes = app.profile.snapshot()["run"]["nodes"]
+                        if run_now.get("failed"):
+                            raise ValueError("本次爬塔续航生命已耗尽，请先重新开启新一轮远征！")
+                        if run_now.get("pendingRelicDraft") or run_now.get("pendingCardDraft"):
+                            raise ValueError("当前仍有待挑选的战利品或遗物奖励，请先完成选择后再出征下一关！")
+                        nodes = run_now["nodes"]
                         node = next((n for n in nodes if n["id"] == node_id), None)
                         if not node:
                             raise ValueError(f"未知星图节点: {node_id}")
                         if node["status"] != "available":
                             raise ValueError("该星图节点尚未解锁或已完成，请沿路线推进")
+                        max_c = 2 if (node.get("dualContract") or (node.get("type") == "boss" and int(run_now.get("ascensionLevel", 0)) >= 9)) else 1
+                        if len(snap_now.get("activeContracts", [])) > max_c:
+                            raise ValueError(f"当前节点最多装配 {max_c} 项额外战区高危契约")
                         mission_id = node["missionId"]
                         forced_contract = str(node.get("forcedContract") or "")
                         node_mutators = list(node.get("mutators") or [])
@@ -435,7 +472,7 @@ def make_handler(app: BridgeApp, ui_dir: Path):
                     masks["threatLevel"] = threat_level
                     app.logs.add(
                         "info",
-                        f"战区随机词条 [{mission['name']}] 威胁=Lv.{threat_level} | BUFF={node_mutators} | 机制={node_mechs} | 专属={special_mech_id or '无'} | 友军增幅={masks['allyBoost']} | 羁绊={masks.get('synergy', 0)} | 诅咒={masks.get('curse', 0)} | 学派={masks.get('doctrine', 0)} | 锻造={masks.get('forgedPack', 0)} | 殿堂={masks.get('metaPack', 0)}",
+                        f"战区随机词条 [{mission['name']}] 威胁=Lv.{threat_level} | A{masks.get('ascensionLevel', 0)} | BUFF={node_mutators} | 机制={node_mechs} | 专属={special_mech_id or '无'} | 专注={masks.get('focusUnitMask', 0)} | 锻造专精={masks.get('forgedSpecMask', 0)} | 连携={masks.get('squadComboMask', 0)}",
                     )
                     start_vet_xp = int(snap.get("run", {}).get("nextStartVetXP", 0))
                     launch_state = app.launcher.launch_mission(

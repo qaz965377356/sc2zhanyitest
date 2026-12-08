@@ -5,11 +5,22 @@ import json
 import os
 import re
 import shutil
+import struct
+import zlib
 from pathlib import Path
 from typing import Any
 
 import catalog
 import datapath
+
+UMOJ_MOD_NAMES: tuple[str, ...] = (
+    "RevolutionOverdrive_Umojan.SC2Mod",
+    "RevolutionOverdrive_Umojan.Raw.SC2Mod",
+    "SCORE-Umojan.SC2Mod",
+    "SCORE-HTXL.SC2Mod",
+    "SCORE-Other.SC2Mod",
+    "Zhelus.SC2Mod",
+)
 
 COMMON_PATHS = (
     "E:/wfzw/StarCraft II",
@@ -115,9 +126,131 @@ def detect_sc2(package_root: Path) -> dict[str, Any]:
     return {"found": False, "path": "", "version": "", "source": "未探测到"}
 
 
+def _mpq_crypt_table() -> list[int]:
+    seed = 0x00100001
+    table = [0] * 0x500
+    for i in range(256):
+        idx = i
+        for _ in range(5):
+            seed = (seed * 125 + 3) % 0x2AAAAB
+            t1 = (seed & 0xFFFF) << 16
+            seed = (seed * 125 + 3) % 0x2AAAAB
+            t2 = seed & 0xFFFF
+            table[idx] = t1 | t2
+            idx += 0x100
+    return table
+
+
+_MPQ_CRYPT = _mpq_crypt_table()
+_MPQ_HASH_TYPE = {"TABLE_OFFSET": 0, "HASH_A": 1, "HASH_B": 2, "TABLE": 3}
+
+
+def _mpq_hash(name: str, hash_type: str) -> int:
+    seed1 = 0x7FED7FED
+    seed2 = 0xEEEEEEEE
+    base = _MPQ_HASH_TYPE[hash_type] << 8
+    for b in name.upper().encode("utf-8"):
+        seed1 = (_MPQ_CRYPT[base + b] ^ (seed1 + seed2)) & 0xFFFFFFFF
+        seed2 = (b + seed1 + seed2 + (seed2 << 5) + 3) & 0xFFFFFFFF
+    return seed1
+
+
+def _mpq_decrypt(data: bytes, key: int) -> bytes:
+    seed1 = key & 0xFFFFFFFF
+    seed2 = 0xEEEEEEEE
+    out = bytearray(len(data))
+    for i in range(0, len(data) - (len(data) % 4), 4):
+        seed2 = (seed2 + _MPQ_CRYPT[0x400 + (seed1 & 0xFF)]) & 0xFFFFFFFF
+        val = struct.unpack_from("<I", data, i)[0]
+        plain = (val ^ (seed1 + seed2)) & 0xFFFFFFFF
+        struct.pack_into("<I", out, i, plain)
+        seed1 = (((~seed1 << 0x15) + 0x11111111) | (seed1 >> 0x0B)) & 0xFFFFFFFF
+        seed2 = (plain + seed2 + (seed2 << 5) + 3) & 0xFFFFFFFF
+    return bytes(out)
+
+
+def _read_docinfo_bytes(map_path: Path) -> bytes:
+    if map_path.is_dir():
+        doc = map_path / "DocumentInfo"
+        return doc.read_bytes() if doc.is_file() else b""
+    if not map_path.is_file():
+        return b""
+    try:
+        import mpyq
+        arch = mpyq.MPQArchive(str(map_path))
+        return arch.read_file(b"DocumentInfo") or b""
+    except Exception:
+        pass
+    try:
+        raw = map_path.read_bytes()
+        offset = 0
+        if raw[:4] == b"MPQ\x1b" and len(raw) >= 16:
+            offset = struct.unpack_from("<I", raw, 8)[0]
+        if raw[offset : offset + 4] != b"MPQ\x1a" or len(raw) < offset + 32:
+            return b""
+        _, _, fmt_ver, s_shift, ht_off, bt_off, ht_cnt, bt_cnt = struct.unpack_from(
+            "<IIHHIIII", raw, offset + 4
+        )
+        if fmt_ver != 0:
+            return b""
+        ht_raw = _mpq_decrypt(raw[offset + ht_off : offset + ht_off + ht_cnt * 16], _mpq_hash("(hash table)", "TABLE"))
+        bt_raw = _mpq_decrypt(raw[offset + bt_off : offset + bt_off + bt_cnt * 16], _mpq_hash("(block table)", "TABLE"))
+        ha = _mpq_hash("DocumentInfo", "HASH_A")
+        hb = _mpq_hash("DocumentInfo", "HASH_B")
+        slot = _mpq_hash("DocumentInfo", "TABLE_OFFSET") & (ht_cnt - 1)
+        block_idx = None
+        for _ in range(ht_cnt):
+            eh, eb, _, _, bidx = struct.unpack_from("<IIHHI", ht_raw, slot * 16)
+            if bidx == 0xFFFFFFFF:
+                break
+            if eh == ha and eb == hb and bidx < bt_cnt:
+                block_idx = bidx
+                break
+            slot = (slot + 1) & (ht_cnt - 1)
+        if block_idx is None:
+            return b""
+        f_off, _, f_size, flags = struct.unpack_from("<IIII", bt_raw, block_idx * 16)
+        if f_size == 0:
+            return b""
+        file_start = offset + f_off
+        if not (flags & 0x00000200):
+            return raw[file_start : file_start + f_size]
+        sec_size = 512 << s_shift
+        num_sec = (f_size + sec_size - 1) // sec_size
+        sec_offs = struct.unpack_from(f"<{num_sec + 1}I", raw, file_start)
+        out = bytearray()
+        for i in range(num_sec):
+            chunk = raw[file_start + sec_offs[i] : file_start + sec_offs[i + 1]]
+            expected = min(sec_size, f_size - len(out))
+            if len(chunk) < expected and len(chunk) >= 2 and chunk[0] == 2:
+                out.extend(zlib.decompress(chunk[1:]))
+            else:
+                out.extend(chunk)
+        return bytes(out)
+    except Exception:
+        return b""
+
+
+def _uses_umojan_maps(maps_dir: Path) -> bool:
+    if not maps_dir.is_dir():
+        return False
+    for p in maps_dir.glob("ee_wol_*.SC2Map"):
+        if b"RevolutionOverdrive_Umojan.SC2Mod" in _read_docinfo_bytes(p):
+            return True
+    return False
+
+
 def check_content(sc2_root_str: str) -> dict[str, Any]:
     if not sc2_root_str:
-        return {"installed": False, "missing": ["未配置 SC2 目录"], "mapsReady": 0, "mapsTotal": len(catalog.MISSIONS)}
+        return {
+            "installed": False,
+            "missing": ["未配置 SC2 目录"],
+            "mapsReady": 0,
+            "mapsTotal": len(catalog.MISSIONS),
+            "umojanActive": False,
+            "umojanModsReady": 0,
+            "umojanModsTotal": len(UMOJ_MOD_NAMES),
+        }
     sc2_root = Path(sc2_root_str)
     missing: list[str] = []
     mod_galaxy = sc2_root / "Mods" / "EliteEpoch.SC2Mod" / "Base.SC2Data" / "EliteEpoch.galaxy"
@@ -130,16 +263,37 @@ def check_content(sc2_root_str: str) -> dict[str, Any]:
             ready_maps += 1
         else:
             missing.append(f"Maps/{m['mapRelPath']}")
+    umojan_present = [name for name in UMOJ_MOD_NAMES if (sc2_root / "Mods" / name).exists()]
+    uses_umojan = _uses_umojan_maps(sc2_root / "Maps" / "EliteEpoch")
+    if uses_umojan:
+        for name in UMOJ_MOD_NAMES:
+            if not (sc2_root / "Mods" / name).exists():
+                missing.append(f"Mods/{name}")
     return {
         "installed": len(missing) == 0,
         "missing": missing,
         "mapsReady": ready_maps,
         "mapsTotal": len(catalog.MISSIONS),
+        "umojanActive": uses_umojan,
+        "umojanModsReady": len(umojan_present),
+        "umojanModsTotal": len(UMOJ_MOD_NAMES),
     }
 
 
+def _same_entry(src: Path, dst: Path) -> bool:
+    if src.is_dir() and dst.is_dir():
+        sfp = _dir_fingerprint(src)
+        dfp = _dir_fingerprint(dst)
+        return sfp[0] == dfp[0] and sfp[1] == dfp[1] and dfp[2] >= sfp[2] - 0.5
+    if src.is_file() and dst.is_file():
+        ss = src.stat()
+        ds = dst.stat()
+        return ss.st_size == ds.st_size and ds.st_mtime >= ss.st_mtime - 0.5
+    return False
+
+
 def sync_content_to_sc2(package_root: Path, sc2_root_str: str) -> dict[str, Any]:
-    """将包内 Mods/EliteEpoch.SC2Mod 和 Maps/EliteEpoch 同步到 SC2 目录（仅写本 MOD 专属目录，零污染）。"""
+    """将包内 Mods/EliteEpoch.SC2Mod、Maps/EliteEpoch 及（如存在）尤摩扬依赖 Mod 同步到 SC2 目录。"""
     if not sc2_root_str:
         raise ValueError("尚未探测到星际争霸 II 目录")
     sc2_root = Path(sc2_root_str)
@@ -153,6 +307,23 @@ def sync_content_to_sc2(package_root: Path, sc2_root_str: str) -> dict[str, Any]
     if dst_mod.exists():
         shutil.rmtree(dst_mod)
     shutil.copytree(src_mod, dst_mod)
+
+    for umod in UMOJ_MOD_NAMES:
+        src_u = package_root / "Mods" / umod
+        if not src_u.exists():
+            continue
+        dst_u = sc2_root / "Mods" / umod
+        if _same_entry(src_u, dst_u):
+            continue
+        if dst_u.is_dir():
+            shutil.rmtree(dst_u)
+        elif dst_u.is_file():
+            dst_u.unlink()
+        dst_u.parent.mkdir(parents=True, exist_ok=True)
+        if src_u.is_dir():
+            shutil.copytree(src_u, dst_u)
+        else:
+            shutil.copy2(src_u, dst_u)
 
     src_maps = package_root / "Maps" / "EliteEpoch"
     copied_maps = 0

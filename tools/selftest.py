@@ -192,6 +192,7 @@ def check_mod_and_manifests() -> None:
         mod / "ComponentList.SC2Components",
         mod / "DocumentInfo",
         mod / "Base.SC2Data" / "GameData" / "AbilData.xml",
+        mod / "Base.SC2Data" / "GameData" / "EffectData.xml",
         mod / "Base.SC2Data" / "GameData" / "UnitData.xml",
         mod / "Base.SC2Data" / "GameData" / "ActorData.xml",
         mod / "Base.SC2Data" / "GameData" / "ModelData.xml",
@@ -321,9 +322,12 @@ def check_mod_and_manifests() -> None:
         finally:
             casc.close()
 
-    for mid, m3_path in model_m3s.items():
-        norm_m3 = m3_path.lower().replace("\\", "/")
-        assert norm_m3 in mod_rel_files or norm_m3 in casc_paths, f"ModelData.xml 中 {mid} 的 .m3 路径既不在 Mod 内也不在本地 CASC: {m3_path}"
+    if casc_paths:
+        for mid, m3_path in model_m3s.items():
+            norm_m3 = m3_path.lower().replace("\\", "/")
+            assert norm_m3 in mod_rel_files or norm_m3 in casc_paths, f"ModelData.xml 中 {mid} 的 .m3 路径既不在 Mod 内也不在本地 CASC: {m3_path}"
+    else:
+        print("[SKIP] 本地未探测到 SC2 CASC，跳过外部 Blizzard .m3/.dds CASC 闭包校验（仅校验 Mod 内文件与 XML 引用）")
 
     assert "EE_RaynorSnipeBeam" in model_m3s, "ModelData.xml 缺少 EE_RaynorSnipeBeam 光束模型"
     assert "EE_RankUpFX" in model_m3s, "ModelData.xml 缺少 EE_RankUpFX 升星特效模型"
@@ -473,18 +477,33 @@ def check_mod_and_manifests() -> None:
         "EE_T_Warhound_Cannon",
         "EE_Rank_WarhoundShield",
         "EE_Rank_WarPigHonor",
+        "EE_EnemyArmorCap",
+        "EE_EnemyArmorOverflowHP",
+        "EE_Drop_TempTimed",
+        "EE_Asc_EnemyScale",
+        "EE_Cast_CmdBombard",
+        "EE_Buff_CmdOverdrive",
+        "EE_Forge_SplashAmp",
+        "EE_Combo_BioBall",
+        "EE_Rank_BlackOpsCloakSpeed",
+        "EE_Rank_GorkaFrenzy",
+        "EE_Rank_GehennaBroadside",
+        "EE_Rank_WarhoundAntiArmor",
+        "EE_Umojan_EnemySoften",
+        "EE_Ally_GarrisonStim",
     ):
         assert expected_ally_buff in beh_ids, f"BehaviorData.xml 缺少联军 Buff: {expected_ally_buff}"
 
-    for dds_ref in sorted(all_dds_refs):
-        norm_dds = dds_ref.lower().replace("\\", "/")
-        assert norm_dds in mod_rel_files or norm_dds in casc_paths, f"图标路径缺失: {dds_ref}"
+    if casc_paths:
+        for dds_ref in sorted(all_dds_refs):
+            norm_dds = dds_ref.lower().replace("\\", "/")
+            assert norm_dds in mod_rel_files or norm_dds in casc_paths, f"图标路径缺失: {dds_ref}"
 
-    for m3_file in (mod / "Assets").rglob("*.m3"):
-        raw = m3_file.read_bytes()
-        for m in re.findall(rb"[A-Za-z0-9_\\/\-\. ]+\.dds", raw, flags=re.I):
-            norm_tex = m.decode("ascii", errors="ignore").replace("\\", "/").lstrip("/").lower()
-            assert norm_tex in mod_rel_files or norm_tex in casc_paths, f"{m3_file.name} 缺少贴图: {norm_tex}"
+        for m3_file in (mod / "Assets").rglob("*.m3"):
+            raw = m3_file.read_bytes()
+            for m in re.findall(rb"[A-Za-z0-9_\\/\-\. ]+\.dds", raw, flags=re.I):
+                norm_tex = m.decode("ascii", errors="ignore").replace("\\", "/").lstrip("/").lower()
+                assert norm_tex in mod_rel_files or norm_tex in casc_paths, f"{m3_file.name} 缺少贴图: {norm_tex}"
 
     galaxy = (mod / "Base.SC2Data" / "EliteEpoch.galaxy").read_text(encoding="utf-8")
     _check_galaxy_c89(galaxy)
@@ -563,6 +582,28 @@ def check_mod_and_manifests() -> None:
         "EE_RankUpFX",
         "BonusObjectives",
         "ObjectiveGetPrimary",
+        "EE_HandlePlayerKill",
+        "EE_SpawnDropUnit",
+        "EE_OnFastSkillTick_Func",
+        "EE_AddEnemyArmorStacks",
+        "EE_ForgeTrackLevel",
+        "StringWord(msg, 25)",
+        "StringWord(msg, 28)",
+        "StringWord(msg, 29)",
+        "g_eeAiAllyMode",
+        "g_eeSynthAllyPlayer",
+        "EE_PickIdleAllySlot",
+        "EE_FindOutpostBuildSpot",
+        "EE_RunAllyRepairSCVs",
+        "EE_SetUmojanEdition",
+        "g_eeIsUmojanMap",
+        "EE_DetectUmojanMap",
+        "EE_SyncGarrisonUpgrades",
+        "CommandCenterU",
+        "MarineU",
+        "BattlecruiserU",
+        "Zeratul",
+        "if (g_eeIsUmojanMap || !g_eeIsNonTerranMap)",
     ):
         assert token in galaxy, f"EliteEpoch.galaxy 缺少关键符号: {token}"
     obj_fn_m = re.search(r"void EE_ObjectiveSetState\(int obj, int state\)\s*\{(.*?)\n\}", galaxy, re.S)
@@ -576,7 +617,7 @@ def check_mod_and_manifests() -> None:
 
 def check_attached_maps() -> None:
     import mpyq
-    assert len(catalog.MISSIONS) == 18
+    assert len(catalog.MISSIONS) == 35
     for m in catalog.MISSIONS:
         mpath = ROOT / "Maps" / m["mapRelPath"]
         assert mpath.is_file(), f"缺少单文件 MPQ 地图: {mpath}"
@@ -603,7 +644,7 @@ def check_attached_maps() -> None:
         if m["race"] == "zerg":
             assert "EE_ReplaceHeroWithTerran(" in script
             assert "libSwaC_gf_SetHeroPanelUnit(1, gv_kerrigan);" in script
-    print(f"[PASS] 2/3 全部 {len(catalog.MISSIONS)} 张纯净单文件 MPQ 地图（含虫心英雄/面板钩子与0外部依赖）校验通过")
+    print(f"[PASS] 2/3 全部 {len(catalog.MISSIONS)} 张单文件 MPQ 地图（含虫心英雄/面板钩子）校验通过")
 
 
 def check_bridge_http() -> None:
@@ -683,9 +724,17 @@ def check_bridge_http() -> None:
         assert picked["profile"]["masks"]["relic"] != 0
         assert picked["profile"]["drawbackTotalStacks"] == 1
 
-        # 校验全 18 张友军关卡标记、1层温和开局、半价池与常规改造掩码
+        # 校验真实 24 张有友军关卡与 11 张无原生友军关卡标记、27 张尤摩扬重制 WoL 标记、地图风格标签与常规改造掩码
+        assert len(catalog.MISSIONS) == 35
         ally_missions = [m for m in catalog.MISSIONS if m.get("hasAlly")]
-        assert len(ally_missions) == 18, f"预期全 18 张友军关卡，实际 {len(ally_missions)}"
+        solo_missions = [m for m in catalog.MISSIONS if not m.get("hasAlly")]
+        assert len(ally_missions) == 24, f"预期 24 张真实友军关卡，实际 {len(ally_missions)}"
+        assert len(solo_missions) == 11, f"预期 11 张无原生友军关卡，实际 {len(solo_missions)}"
+        wol_missions = [m for m in catalog.MISSIONS if m["campaignCode"] == "WoL"]
+        assert len(wol_missions) == 27 and all(
+            m.get("mapEdition") == "umojan" and bool(m.get("umojanHighlights")) for m in wol_missions
+        )
+        assert all(m.get("mapStyle") and m.get("mapStyleLabel") for m in catalog.MISSIONS)
         assert len(catalog.REGULAR_UPGRADES) == 26
         store_tmp.grant_test_credits(1200)
         camp_node = next(n for n in store_tmp.data["run"]["nodes"] if n["type"] == "camp")
@@ -791,18 +840,23 @@ def check_bridge_http() -> None:
                         min_combats[nxt_id] = cand
             assert min_combats["n_8_1"] >= 5, f"seed={test_seed} 存在少于 5 战的路线: {min_combats['n_8_1']}"
 
-        # 校验支线任务军费加成（胜利 +60/项，失败 +40/项）
+        # 校验支线任务军费加成（非练习模式下胜利 +60/项，首次失败 +40/项），且练习模式隔绝军费与续航
         cr_before_bo = int(store_tmp.data["credits"])
+        lives_before_bo = int(store_tmp.data["run"]["lives"])
+        prac_res = store_tmp.record_mission_result("wol_outlaws", "victory", 12, 0, 0, 0, 120, node_id="", bonus_objectives=2, practice=True)
+        assert prac_res["entry"]["practice"] is True and prac_res["entry"]["reward"] == 0
+        assert int(store_tmp.data["credits"]) == cr_before_bo and int(store_tmp.data["run"]["lives"]) == lives_before_bo
+
         bo_win = store_tmp.record_mission_result(
-            "wol_liberation_day", "victory", 12, 0, 0, 0, 120, bonus_objectives=2
+            "wol_liberation_day", "victory", 12, 0, 0, 0, 120, bonus_objectives=2, practice=False
         )
         assert bo_win["entry"]["bonusObjectives"] == 2 and bo_win["entry"]["bonusObjCredits"] == 120
         bo_no = store_tmp.record_mission_result(
-            "wol_liberation_day", "victory", 12, 0, 0, 0, 120, bonus_objectives=0
+            "wol_liberation_day", "victory", 12, 0, 0, 0, 120, bonus_objectives=0, practice=False
         )
         assert bo_win["entry"]["reward"] == bo_no["entry"]["reward"] + 120
         bo_loss = store_tmp.record_mission_result(
-            "wol_liberation_day", "defeat", 0, 0, 0, 0, 60, bonus_objectives=2
+            "wol_liberation_day", "defeat", 0, 0, 0, 0, 60, node_id="test_bo_node", bonus_objectives=2, practice=False
         )
         assert bo_loss["entry"]["bonusObjCredits"] == 80 and bo_loss["entry"]["reward"] == 80
         assert int(store_tmp.data["credits"]) == cr_before_bo + bo_win["entry"]["reward"] + bo_no["entry"]["reward"] + 80
@@ -859,6 +913,7 @@ def check_bridge_http() -> None:
         assert picked_card["profile"]["run"]["pendingCardDrawbacks"] == []
         assert picked_card["profile"]["drawbackTotalStacks"] == 2
         # 测试战时苛税正确拉高物价，且放弃领取不叠加负面
+        store_rg.data["run"]["drawbacks"].pop("db_player_tax", None)
         store_rg._add_drawback_unlocked("db_player_tax", 1)
         assert store_rg.effective_cost(100) == 108
         store_rg.data["run"]["drawbacks"].pop("db_player_tax", None)
@@ -874,8 +929,12 @@ def check_bridge_http() -> None:
         assert store_rg.effective_cost(100) == 120
         store_rg.grant_test_credits(1000)
 
-        # 卡牌锻造后主羁绊权重翻倍，且反映在 forgedPack
-        store_rg.data["ownedPerks"].extend(["t_marine_stim", "t_marine_gauss", "t_marine_shield"])
+        # 卡牌锻造后主羁绊权重翻倍，且反映在 forgedPack（先去重清理随机奖励可能已自动装配的海军陆战队天赋）
+        for _pid in ("t_marine_stim", "t_marine_gauss", "t_marine_shield"):
+            if _pid not in store_rg.data["ownedPerks"]:
+                store_rg.data["ownedPerks"].append(_pid)
+            while _pid in store_rg.data["equippedPerks"]:
+                store_rg.data["equippedPerks"].remove(_pid)
         store_rg.data["equippedPerks"].extend(["t_marine_stim", "t_marine_gauss"])
         try:
             store_rg.toggle_perk("t_marine_shield", True)
@@ -993,13 +1052,143 @@ def check_bridge_http() -> None:
         res_ht = store_rg.resolve_non_combat_node(camp_h["id"], "hero_training")
         assert res_ht["profile"]["run"]["hero"]["level"] == 2
 
+        # 6) 校验 P0/P1/P2 新增深度机制：定向专注、单层买次配额、黑市/营地卸压、英雄技能标签羁绊、编队连携、专精锻造、首次战败限制与进阶 A0~A10
+        # 6a) 护送关排除自毁 + 星图每层转换>=1条非交叉斜边
+        for test_s in range(1001, 1021):
+            m_esc, _, _ = catalog.roll_battle_modifiers("wol_evacuation", elite=True, boss=True, floor=8, ascension_level=5)
+            assert "mut_self_destruct" not in m_esc
+            rn = catalog.generate_spire_route(test_s, ascension_level=9)
+            by_nid = {x["id"]: x for x in rn}
+            for f in range(1, 7):
+                f_nodes = [x for x in rn if x["floor"] == f]
+                diags = [1 for x in f_nodes for tid in x["next"] if by_nid[tid]["lane"] != x["lane"]]
+                assert len(diags) >= 1, f"seed={test_s} F{f} 缺少斜边"
+
+        # 6b) 定向专注 API + 英雄技能标签计入羁绊 + 编队连携 + 专精锻造打包掩码
+        _http_json(f"{base}/api/run/new", "POST", {"seed": 889900, "keepUnlocks": False})
+        _http_json(f"{base}/api/profile/grant", "POST", {"amount": 2000})
+        code, foc_res = _http_json(f"{base}/api/unit/focus", "POST", {"unitId": "t_marine"})
+        assert code == 200 and foc_res["profile"]["masks"]["focusUnitMask"] == 1
+        _http_json(f"{base}/api/hero/upgrade", "POST", {})
+        _http_json(f"{base}/api/hero/upgrade", "POST", {})
+        code, st_hero_syn = _http_json(f"{base}/api/hero/skill", "POST", {"tier": 1, "skillId": "h_t1_snipe"})
+        assert code == 200
+        syn_counts = {s["id"]: s["count"] for s in st_hero_syn["profile"]["synergies"]}
+        assert syn_counts["blast"] >= 1 and syn_counts["ace"] >= 1
+
+        store_p2 = ProfileStore(Path(tmp_data) / "pkg_p2")
+        store_p2._path = Path(tmp_data) / "Save" / "profile_p2.json"
+        store_p2.data = store_p2._load()
+        store_p2.grant_test_credits(2000)
+        store_p2.data["unlockedUnits"].extend(["t_marauder", "t_medic"])
+        assert (store_p2.compute_masks()["squadComboMask"] & 1) == 1
+
+        # 单层购买配额 (2次) 与推进恢复
+        d_q = store_p2.data["run"]["draft"]
+        assert store_p2.data["run"]["floorBuysLeft"] == 2
+        buy_uid = next(uid for uid in d_q["unitOffers"] if uid not in store_p2.data["unlockedUnits"])
+        store_p2.unlock_unit(buy_uid)
+        store_p2.buy_regular(d_q["regularOffers"][0])
+        assert store_p2.data["run"]["floorBuysLeft"] == 0
+        try:
+            store_p2.buy_perk(d_q["perkOffers"][0])
+            raise AssertionError("超出单层补给买次配额应被拒绝")
+        except ValueError:
+            pass
+        reg_for_forge = store_p2.data["ownedRegular"][0]
+        store_p2._forge_card_unlocked(reg_for_forge)
+        assert store_p2.compute_masks()["forgedSpecMask"] > 0
+
+        # 战败扣续航生命 + 首次战败安慰奖 + 归零失败锁 + 5层+保底勋章 + 营地恢复/商店卸压
+        store_p2._add_drawback_unlocked("db_enemy_hp", 2)
+        shop_p2 = next(n for n in store_p2.data["run"]["nodes"] if n["type"] == "shop")
+        shop_p2["status"] = "available"
+        rel_shop = store_p2.relieve_drawback("db_enemy_hp", source="shop", node_id=shop_p2["id"])
+        assert rel_shop["profile"]["run"]["drawbacks"]["db_enemy_hp"] == 1
+        camp_p2 = next(n for n in store_p2.data["run"]["nodes"] if n["type"] == "camp")
+        camp_p2["status"] = "available"
+        store_p2.resolve_non_combat_node(camp_p2["id"], "relieve_drawback", target_id="db_enemy_hp")
+        assert "db_enemy_hp" not in store_p2.data["run"]["drawbacks"]
+
+        f1_p2 = next(n for n in store_p2.data["run"]["nodes"] if n["floor"] == 1 and n["status"] == "available")
+        def1 = store_p2.record_mission_result(f1_p2["missionId"], "defeat", 30, 5, 2, 0, 120, node_id=f1_p2["id"], bonus_objectives=1, practice=False)
+        assert def1["entry"]["reward"] > 0 and def1["profile"]["run"]["lives"] == 2
+        def2 = store_p2.record_mission_result(f1_p2["missionId"], "defeat", 30, 5, 2, 0, 120, node_id=f1_p2["id"], bonus_objectives=1, practice=False)
+        assert def2["entry"]["reward"] == 0 and def2["profile"]["run"]["lives"] == 1
+        camp_heal = next(n for n in store_p2.data["run"]["nodes"] if n["type"] == "camp")
+        camp_heal["status"] = "available"
+        res_heal = store_p2.resolve_non_combat_node(camp_heal["id"], "repair_morale")
+        assert res_heal["profile"]["run"]["lives"] == 2 and res_heal["profile"]["run"]["floorBuysLeft"] == 2
+
+        store_p2.data["run"]["currentFloor"] = 5
+        store_p2.record_mission_result(f1_p2["missionId"], "defeat", 10, 5, 0, 0, 60, node_id=f1_p2["id"], practice=False)
+        res_fail = store_p2.record_mission_result(f1_p2["missionId"], "defeat", 10, 5, 0, 0, 60, node_id=f1_p2["id"], practice=False)
+        assert res_fail["profile"]["run"]["lives"] == 0 and res_fail["profile"]["run"]["failed"] is True
+        assert res_fail["profile"]["run"]["failRewarded"] is True and res_fail["profile"]["meta"]["medals"] >= 1
+
+        # Boss 通关自动解锁下一阶进阶并可在 keepUnlocks 时步进
+        store_p2.new_run(seed=556677, keep_unlocks=False)
+        boss_p2 = next(n for n in store_p2.data["run"]["nodes"] if n["type"] == "boss")
+        boss_p2["status"] = "available"
+        store_p2.record_mission_result(boss_p2["missionId"], "victory", 120, 4, 3, 2, 360, node_id=boss_p2["id"])
+        assert store_p2.data["maxUnlockedAscension"] == 1
+        ng_p2 = store_p2.new_run(seed=556678, keep_unlocks=True)
+        assert ng_p2["run"]["ascensionLevel"] == 1
+
+        # AI 驻防队友模式（关闭 / 轻量防线 / 重装基地）配置下发与新局保留校验
+        assert [m["id"] for m in catalog.AI_ALLY_MODES] == ["off", "light", "heavy"]
+        code, st_modes = _http_json(f"{base}/api/state")
+        assert code == 200 and [m["id"] for m in st_modes["data"]["catalog"]["aiAllyModes"]] == ["off", "light", "heavy"]
+        for mode_id, mode_code in (("heavy", 2), ("off", 0), ("light", 1)):
+            code, set_resp = _http_json(f"{base}/api/settings", "POST", {"aiAllyMode": mode_id})
+            assert code == 200
+            assert set_resp["profile"]["aiAllyMode"] == mode_id
+            assert set_resp["profile"]["masks"]["aiAllyMode"] == mode_code
+        code, bad_resp = _http_json(f"{base}/api/settings", "POST", {"aiAllyMode": "invalid"})
+        assert code == 400 and bad_resp["ok"] is False
+
+        store_p2.update_settings({"aiAllyMode": "heavy"})
+        ng_ally = store_p2.new_run(seed=556679, keep_unlocks=False)
+        assert ng_ally["aiAllyMode"] == "heavy" and ng_ally["masks"]["aiAllyMode"] == 2
+
+        # 项目内完全自包含核验：6 个尤摩扬依赖 Mod、27 张已打包 WoL 重制 MPQ 地图与样本注入钩子（不依赖外部下载目录）
+        import sc2_site
+        for umod in sc2_site.UMOJ_MOD_NAMES:
+            assert (ROOT / "Mods" / umod).exists(), f"项目 Mods/ 缺少内置尤摩扬依赖 Mod: {umod}"
+        for wm in [m for m in catalog.MISSIONS if m["campaignCode"] == "WoL"]:
+            mpq_p = ROOT / "Maps" / wm["mapRelPath"]
+            assert mpq_p.is_file(), f"缺少已构建尤摩扬 WoL 地图 MPQ: {mpq_p}"
+            doc_b = sc2_site._read_docinfo_bytes(mpq_p)
+            assert b"EliteEpoch.SC2Mod" in doc_b and b"RevolutionOverdrive_Umojan.SC2Mod" in doc_b, (
+                f"{mpq_p.name} DocumentInfo 依赖不完整"
+            )
+        assert sc2_site._uses_umojan_maps(ROOT / "Maps" / "EliteEpoch") is True
+        if (ROOT / "umojan_maps").is_dir():
+            sys.path.insert(0, str(ROOT / "tools"))
+            import attach_maps
+            for sample_id in ("wol_in_utter_darkness", "wol_all_in"):
+                sm = next(m for m in catalog.MISSIONS if m["id"] == sample_id)
+                files, _ = attach_maps._read_dir_files(ROOT / "umojan_maps" / sm["vanillaFile"])
+                attach_maps._patch_document_info(files)
+                attach_maps._patch_document_header(files)
+                attach_maps._patch_map_script(files, mission=sm, is_umojan=True)
+                doc_txt = next(v for k, v in files.items() if k.casefold() == "documentinfo").decode("utf-8", errors="replace")
+                hdr_bytes = next(v for k, v in files.items() if k.casefold() == "documentheader")
+                ms_txt = next(v for k, v in files.items() if k.casefold() == "mapscript.galaxy").decode("utf-8", errors="replace")
+                assert "EliteEpoch.SC2Mod" in doc_txt and "RevolutionOverdrive_Umojan.SC2Mod" in doc_txt
+                assert b"EliteEpoch.SC2Mod" in hdr_bytes and b"RevolutionOverdrive_Umojan.SC2Mod" in hdr_bytes
+                assert "EE_SetUmojanEdition(true);" in ms_txt and "EliteEpoch_Init();" in ms_txt
+                assert "EE_RecordMissionOutcome(1);" in ms_txt and "EE_RecordMissionOutcome(2);" in ms_txt
+
         with urllib.request.urlopen(f"{base}/", timeout=5) as resp:
             html = resp.read().decode("utf-8")
             assert "统一一键全池刷新" in html and "免费刷新全部补给池" in html
             assert "doctrineModal" in html and "cardRewardModal" in html and "spireSynergyBar" in html
             assert "tab-meta" in html and "metaUpgradeGrid" in html and "metaMedalPill" in html
             assert "tab-hero" in html and "heroTierList" in html and "heroPill" in html
-        print("[PASS] 3/3 本地桥 v0.3.1 全接口（统一全池刷新 / 每图随机BUFF+机制 / 遗物 / 肉鸽深化 / 局外殿堂）校验通过")
+            assert "livesPill" in html and "ascPill" in html and "ascSelect" in html and "floorBuysTag" in html
+            assert "aiAllyChoices" in html and "aiAllyDesc" in html
+        print("[PASS] 3/3 本地桥 v0.3.1 全接口（统一全池刷新 / 随机BUFF+机制 / 遗物 / 进阶A0~A10 / 连携专精锻造）校验通过")
     finally:
         proc.terminate()
         try:

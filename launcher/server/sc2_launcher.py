@@ -322,7 +322,9 @@ class SC2LaunchManager:
                 f"{masks.get('synergy', 0)} {masks.get('curse', 0)} {masks.get('doctrine', 0)} "
                 f"{masks.get('forgedPack', 0)} {masks.get('metaPack', 0)} "
                 f"{masks.get('drawbackPackA', 0)} {masks.get('drawbackPackB', 0)} "
-                f"{masks.get('heroPack', 100000)}"
+                f"{masks.get('heroPack', 100000)} {masks.get('focusUnitMask', 0)} "
+                f"{masks.get('forgedSpecMask', 0)} {masks.get('ascensionLevel', 0)} "
+                f"{masks.get('squadComboMask', 0)} {masks.get('aiAllyMode', 1)}"
             )
             await send_chat(cfg_cmd)
             self._log("info", f"已下发双轨精锐配置: {cfg_cmd}")
@@ -431,6 +433,7 @@ class SC2LaunchManager:
             "info",
             f"战局结算 ({outcome}) | 击杀 {report['kills']} / 老兵晋升 {report['veterans']} / 王牌 {report['aces']} / 战损 {report['losses']}",
         )
+        report["practice"] = 0 if node_id else 1
         self._on_finish(mission["id"], node_id, outcome, report)
         self._set_state(
             status="ended",

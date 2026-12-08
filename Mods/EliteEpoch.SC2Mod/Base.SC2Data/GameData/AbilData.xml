@@ -57,4 +57,124 @@
             <Unit value="EE_RoyalWarhound"/>
         </InfoArray>
     </CAbilTrain>
+
+    <!-- ===== 3 项全局指挥官战区呼叫主动技能 ===== -->
+    <CAbilEffectTarget id="EE_Abil_Cmd_Bombard">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_CmdBombardSet"/>
+        <Cost>
+            <Cooldown TimeUse="38"/>
+        </Cost>
+        <Range value="18"/>
+        <Arc value="360"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Cmd_Bombard"/>
+    </CAbilEffectTarget>
+    <CAbilEffectInstant id="EE_Abil_Cmd_DropPod">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_Apply_CmdDropPodCast"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="42"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Cmd_DropPod"/>
+    </CAbilEffectInstant>
+    <CAbilEffectInstant id="EE_Abil_Cmd_Overdrive">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_CmdOverdriveSet"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="36"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Cmd_Overdrive"/>
+    </CAbilEffectInstant>
+
+    <!-- ===== 雷诺原型主动技能 ===== -->
+    <CAbilEffectTarget id="EE_Abil_Raynor_Orbital">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_RaynorOrbitalSet"/>
+        <Cost>
+            <Cooldown TimeUse="18"/>
+        </Cost>
+        <Range value="13"/>
+        <Arc value="360"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Raynor_Orbital"/>
+    </CAbilEffectTarget>
+    <CAbilEffectInstant id="EE_Abil_Raynor_Rally">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_RaynorRallySet"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="24"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Raynor_Rally"/>
+    </CAbilEffectInstant>
+
+    <!-- ===== 混合体原型主动技能 ===== -->
+    <CAbilEffectInstant id="EE_Abil_Hybrid_Slam">
+        <EditorCategories value="Race:Protoss,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_HybridSlamSet"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="14"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Hybrid_Slam"/>
+    </CAbilEffectInstant>
+    <CAbilEffectInstant id="EE_Abil_Hybrid_Barrier">
+        <EditorCategories value="Race:Protoss,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_HybridBarrierSet"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="22"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Hybrid_Barrier"/>
+    </CAbilEffectInstant>
+    <CAbilEffectInstant id="EE_Abil_Hybrid_Surge">
+        <EditorCategories value="Race:Protoss,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_HybridSurgeSet"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="24"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Hybrid_Surge"/>
+    </CAbilEffectInstant>
+
+    <!-- ===== 4 名新精锐主动技能 ===== -->
+    <CAbilEffectInstant id="EE_Abil_BlackOps_Stim">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_BlackOpsStimSet"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="18"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_BlackOps_Stim"/>
+    </CAbilEffectInstant>
+    <CAbilEffectTarget id="EE_Abil_Gorka_EMP">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_GorkaEMPSet"/>
+        <Cost>
+            <Cooldown TimeUse="18"/>
+        </Cost>
+        <Range value="10"/>
+        <Arc value="360"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Gorka_EMP"/>
+    </CAbilEffectTarget>
+    <CAbilEffectInstant id="EE_Abil_Gehenna_Aegis">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_GehennaAegisSet"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="22"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Gehenna_Aegis"/>
+    </CAbilEffectInstant>
+    <CAbilEffectTarget id="EE_Abil_Warhound_Haywire">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="EE_Eff_WarhoundHaywireSet"/>
+        <Cost>
+            <Cooldown TimeUse="16"/>
+        </Cost>
+        <Range value="9"/>
+        <Arc value="360"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Warhound_Haywire"/>
+    </CAbilEffectTarget>
 </Catalog>

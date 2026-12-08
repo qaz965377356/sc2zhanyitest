@@ -12,17 +12,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 TARGET_MAPS = {
-    # 自由之翼 WoL (10 关)
+    # 自由之翼 WoL (27 关)
     "traynor02.sc2map",
     "traynor03.sc2map",
     "thanson01.sc2map",
     "thanson02.sc2map",
+    "thanson03a.sc2map",
+    "thanson03b.sc2map",
     "ttychus01.sc2map",
-    "ttosh01.sc2map",
-    "thorner01.sc2map",
     "ttychus02.sc2map",
+    "ttychus03.sc2map",
+    "ttychus04.sc2map",
+    "ttychus05.sc2map",
+    "ttosh01.sc2map",
+    "ttosh02.sc2map",
+    "ttosh03a.sc2map",
+    "thorner01.sc2map",
+    "thorner02.sc2map",
+    "thorner03.sc2map",
     "thorner04.sc2map",
+    "thorner05s.sc2map",
     "tvalerian01.sc2map",
+    "tvalerian02a.sc2map",
+    "tvalerian02b.sc2map",
+    "tvalerian03.sc2map",
+    "tzeratul01.sc2map",
+    "tzeratul02.sc2map",
+    "tzeratul03.sc2map",
+    "tzeratul04.sc2map",
     # 虫群之心 HotS (4 关)
     "zexpedition01.sc2map",
     "zexpedition02.sc2map",

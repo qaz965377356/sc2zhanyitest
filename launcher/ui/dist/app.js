@@ -80,6 +80,33 @@ function findCurse(id) {
   return (state.data?.catalog?.curses || []).find((c) => c.id === id) || null;
 }
 
+function getAiAllyMode(profile) {
+  const mode = profile?.aiAllyMode || "light";
+  return mode === "off" || mode === "light" || mode === "heavy" ? mode : "light";
+}
+
+function formatMissionAllyText(mission, profile, variant = "compact") {
+  const mode = getAiAllyMode(profile);
+  if (mission?.hasAlly) {
+    if (variant === "detailed") return `🤝 ${mission.allyDesc}（享联军强化/遗物加成）`;
+    if (variant === "badge") return `🤝 ${mission.allyDesc}`;
+    return "🤝有友军";
+  }
+  if (mode === "heavy") {
+    if (variant === "detailed") return "🏰 联军重装基地（行星要塞 + 兵营 + 重工厂 + 双防空 + 双工兵，享全部联军加成）";
+    if (variant === "badge") return "🏰 驻防前哨(重装)";
+    return "🏰重装前哨";
+  }
+  if (mode === "light") {
+    if (variant === "detailed") return "🛡 联军轻量前哨（兵营 + 双防空 + 维修工兵 + 驻防分队，享全部联军加成）";
+    if (variant === "badge") return "🛡 驻防前哨(轻量)";
+    return "🛡轻量前哨";
+  }
+  if (variant === "detailed") return "🗡 孤军独立作战（触发全【孤军】机制；可在右下方开启 AI 驻防队友）";
+  if (variant === "badge") return "🗡 孤军作战";
+  return "🗡孤军";
+}
+
 function findDrawback(id) {
   return (state.data?.catalog?.drawbacks || []).find((d) => d.id === id) || null;
 }
@@ -121,12 +148,12 @@ function getForgeEligibleCards() {
   for (const pid of prof.ownedPerks || []) {
     if (forged.has(pid)) continue;
     const p = findCardMeta("perk", pid);
-    if (p) res.push({ id: pid, label: `[天赋·${p.unitName}] ${p.name}` });
+    if (p) res.push({ id: pid, label: `[天赋·${p.unitName}] ${p.name}`, forgeDesc: p.forgeDesc || "" });
   }
   for (const rid of prof.ownedRegular || []) {
     if (forged.has(rid)) continue;
     const r = findCardMeta("regular", rid);
-    if (r) res.push({ id: rid, label: `[科技·${r.categoryLabel}] ${r.name}` });
+    if (r) res.push({ id: rid, label: `[科技·${r.categoryLabel}] ${r.name}`, forgeDesc: r.forgeDesc || "" });
   }
   return res;
 }
@@ -163,6 +190,8 @@ function renderTopbar() {
   const curses = run.curses || [];
 
   $("verTag").textContent = `v${version}`;
+  if ($("livesVal")) $("livesVal").textContent = `${run.lives ?? 3}/${run.maxLives ?? 3}`;
+  if ($("ascVal")) $("ascVal").textContent = `A${run.ascensionLevel ?? 0}`;
   $("creditsVal").textContent = profile.credits;
   $("supplyVal").textContent = profile.effectiveSupplyCap;
   $("relicCountVal").textContent = (run.relics || []).length;
@@ -463,6 +492,8 @@ function renderRelicBars() {
 
   const syns = state.data?.profile?.synergies || [];
   const hybrids = state.data?.profile?.hybridSynergies || [];
+  const combos = state.data?.profile?.squadCombos || [];
+  const fTracks = (state.data?.profile?.forgeTracks || []).filter((t) => Number(t.count || 0) > 0);
   for (const sbarId of ["spireSynergyBar", "armorySynergyBar"]) {
     const sbar = $(sbarId);
     if (!sbar) continue;
@@ -477,7 +508,17 @@ function renderRelicBars() {
           return `<span class="hybrid-chip ${h.active ? "active" : ""}" title="需求：${h.reqLabel}\n${h.desc}">${h.icon} ${h.name}${h.active ? " ✓" : ` (${h.reqLabel})`}</span>`;
         }).join("") + `</div>`
       : "";
-    sbar.innerHTML = synHtml + hybHtml;
+    const comboHtml = combos.length
+      ? `<div class="combo-row"><span class="synergy-bar-title" style="color:#7dd3fc">多兵种连携：</span>` + combos.map((c) => {
+          return `<span class="combo-chip ${c.active ? "active" : ""}" title="${c.desc}">${c.icon} ${c.name} ${c.active ? "✓" : `(${c.ownedCount}/${c.totalCount})`}</span>`;
+        }).join("") + `</div>`
+      : "";
+    const forgeHtml = fTracks.length
+      ? `<div class="forge-track-row"><span class="synergy-bar-title" style="color:#fcd34d">专精锻造+：</span>` + fTracks.map((t) => {
+          return `<span class="forge-track-chip" title="${t.desc}">${t.icon} ${t.name} Lv.${t.count} (${t.perStack})</span>`;
+        }).join("") + `</div>`
+      : "";
+    sbar.innerHTML = synHtml + hybHtml + comboHtml + forgeHtml;
   }
 }
 
@@ -492,25 +533,61 @@ function nodePercentPos(node) {
 function renderSpire() {
   const { profile, catalog, launch, content } = state.data;
   const run = profile.run;
-  $("runSeedTag").textContent = `Seed #${run.seed}${run.cleared ? " · ★ 远征凯旋!" : ` · 第 ${run.currentFloor}/8 层`}`;
+  const ascLv = Number(run.ascensionLevel || 0);
+  const maxAsc = Number(profile.maxUnlockedAscension || 0);
+  $("runSeedTag").textContent = `Seed #${run.seed} · 进阶 A${ascLv} · ❤ ${run.lives ?? 3}/${run.maxLives ?? 3}${run.cleared ? " · ★ 远征凯旋!" : run.failed ? " · 💀 续航耗尽" : ` · 第 ${run.currentFloor}/8 层`}`;
+
+  const ascSel = $("ascSelect");
+  if (ascSel) {
+    const defaultPick = Math.min(maxAsc, run.cleared ? Math.min(10, ascLv + 1) : ascLv);
+    const chosenVal = state.selectedAscension !== undefined ? Math.min(maxAsc, Number(state.selectedAscension)) : defaultPick;
+    ascSel.innerHTML = "";
+    for (let lv = 0; lv <= maxAsc; lv++) {
+      const tierInfo = (catalog.ascensionTiers || []).find((a) => Number(a.level) === lv);
+      const opt = document.createElement("option");
+      opt.value = String(lv);
+      opt.textContent = tierInfo ? `${tierInfo.name} (${tierInfo.maxLives}❤)` : `A${lv}`;
+      opt.selected = lv === chosenVal;
+      ascSel.appendChild(opt);
+    }
+    ascSel.onchange = () => { state.selectedAscension = Number(ascSel.value); };
+  }
 
   const clearBanner = $("clearBanner");
   if (run.cleared) {
     const cs = run.lastClearSummary || {};
     const docObj = cs.doctrineId ? findDoctrine(cs.doctrineId) : null;
-    clearBanner.classList.remove("hidden");
+    clearBanner.className = "clear-banner card";
     clearBanner.innerHTML = `
       <div class="card-row" style="flex-wrap:wrap;gap:12px">
         <div>
-          <strong style="font-size:16px;color:var(--gold)">🏆 本轮远征已完全通关第 8 层终极决战！</strong>
+          <strong style="font-size:16px;color:var(--gold)">🏆 本轮远征已完全通关第 8 层终极决战（已解锁进阶 A${profile.maxUnlockedAscension ?? 0}）！</strong>
           <div class="muted" style="margin-top:4px;color:#fef08a">
-            获颁 <strong>+${cs.medals ?? 2} 枚远征勋章</strong>（基础 ${cs.base ?? 2} + 难度 ${cs.diffBonus ?? 0} + 契约 ${cs.contractBonus ?? 0}${cs.firstDocBonus ? ` + ${docObj ? docObj.name : "学派"}首通 ${cs.firstDocBonus}` : ""}）
+            获颁 <strong>+${cs.medals ?? 2} 枚远征勋章</strong>（基础 ${cs.base ?? 2} + 难度 ${cs.diffBonus ?? 0}${cs.ascensionBonus ? ` + 进阶 ${cs.ascensionBonus}` : ""} + 契约 ${cs.contractBonus ?? 0}${cs.firstDocBonus ? ` + ${docObj ? docObj.name : "学派"}首通 ${cs.firstDocBonus}` : ""}）
           </div>
         </div>
         <button class="btn btn-gold" id="btnGoMetaFromClear">前往「远征殿堂」永久升级</button>
       </div>
     `;
     $("btnGoMetaFromClear").onclick = () => switchTab("meta");
+  } else if (run.failed) {
+    clearBanner.className = "clear-banner card fail-banner";
+    clearBanner.innerHTML = `
+      <div class="card-row" style="flex-wrap:wrap;gap:12px">
+        <div>
+          <strong style="font-size:16px;color:#fca5a5">💀 本轮攀登远征续航生命已耗尽（❤ 0/${run.maxLives ?? 3}）</strong>
+          <div class="muted" style="margin-top:4px;color:#fecaca">
+            请开启新一轮远征继续挑战${run.failRewarded ? "（已抵达第5+层，获颁 +1 远征抚恤勋章！）" : "（进入第5+层后战败可获 +1 保底勋章）"}。
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="btnRestartFromFailKeep">开启新远征（保留解锁）</button>
+          <button class="btn btn-ghost" id="btnRestartFromFailFresh">纯净开局</button>
+        </div>
+      </div>
+    `;
+    $("btnRestartFromFailKeep").onclick = () => $("btnNewRunKeep").click();
+    $("btnRestartFromFailFresh").onclick = () => $("btnNewRunFresh").click();
   } else {
     clearBanner.classList.add("hidden");
   }
@@ -603,8 +680,10 @@ function renderSpire() {
     else if (n.type === "camp") subHtml = "特训升星 / 补给刷新";
     else {
       const parts = [];
+      if (m?.mapEdition === "umojan") parts.push("⚡尤摩扬重制");
+      if (m?.mapStyleLabel) parts.push(m.mapStyleLabel);
       if (m?.terranSwapped) parts.push("泰伦换装");
-      if (m?.hasAlly) parts.push("🤝有友军");
+      parts.push(formatMissionAllyText(m, profile, "compact"));
       if (n.bonusPct) parts.push(`+${n.bonusPct}%军费`);
       if (n.grantsRelic) parts.push("掉遗物");
       subHtml = parts.join(" · ") || "常规战区";
@@ -696,6 +775,8 @@ function renderSpire() {
     }
     const svcWrap = $("shopServiceWrap");
     if (sel.status === "available") {
+      const forgeCands = getForgeEligibleCards();
+      const selCard = forgeCands.find((x) => x.id === state.shopForgeId) || forgeCands[0] || null;
       const fBox = document.createElement("div");
       fBox.className = "shop-service-box";
       if (!forgeCands.some((x) => x.id === state.shopForgeId)) {
@@ -705,17 +786,21 @@ function renderSpire() {
         <div class="card-row">
           <div>
             <div class="perk-name">⚒ 精工锻造台（升级为 + 版）</div>
-            <div class="perk-desc">局内战力强化 + 主羁绊计数翻倍（每店限 1 次）</div>
+            <div class="perk-desc">局内专精强化 + 主羁绊计数翻倍（每店限 1 次）</div>
           </div>
           <button class="btn btn-gold btn-sm" id="btnShopForge" ${sel.shopForgedUsed || !forgeCands.length || profile.credits < forgeCost ? "disabled" : ""}>
             ${sel.shopForgedUsed ? "已锻造" : !forgeCands.length ? "无可锻造" : `锻造 · ${forgeCost}`}
           </button>
         </div>
-        ${forgeCands.length && !sel.shopForgedUsed ? `<select id="shopForgeSelect">${forgeCands.map((c) => `<option value="${c.id}" ${c.id === state.shopForgeId ? "selected" : ""}>${c.label}</option>`).join("")}</select>` : ""}
+        ${forgeCands.length && !sel.shopForgedUsed ? `<select id="shopForgeSelect">${forgeCands.map((c) => `<option value="${c.id}" ${c.id === state.shopForgeId ? "selected" : ""}>${c.label}</option>`).join("")}</select><div id="shopForgePreview" class="forge-preview">${selCard?.forgeDesc || ""}</div>` : ""}
       `;
       svcWrap.appendChild(fBox);
       if (forgeCands.length && !sel.shopForgedUsed) {
-        $("shopForgeSelect").onchange = (ev) => { state.shopForgeId = ev.target.value; };
+        $("shopForgeSelect").onchange = (ev) => {
+          state.shopForgeId = ev.target.value;
+          const curC = forgeCands.find((x) => x.id === state.shopForgeId);
+          if ($("shopForgePreview")) $("shopForgePreview").textContent = curC?.forgeDesc || "";
+        };
         $("btnShopForge").onclick = async () => {
           try {
             const cardId = $("shopForgeSelect").value;
@@ -750,6 +835,34 @@ function renderSpire() {
           pBtns.appendChild(pb);
         }
         svcWrap.appendChild(pBox);
+      }
+
+      const dbEntriesShop = Object.entries(profile.run?.drawbacks || {}).filter(([, lv]) => Number(lv) > 0);
+      const relieveCost = profile.shopRelieveCost ?? effectiveCost(90);
+      if (dbEntriesShop.length) {
+        const dbBox = document.createElement("div");
+        dbBox.className = "shop-service-box";
+        dbBox.innerHTML = `
+          <div class="perk-name" style="color:#fed7aa">🔧 黑市整肃卸压（移除 1 层负面负担 · ${sel.shopDrawbackRelieved ? "本轮已用" : `${relieveCost} 军费`}）</div>
+          <div class="btn-row" id="shopRelieveBtns"></div>
+        `;
+        const dbBtns = dbBox.querySelector("#shopRelieveBtns");
+        for (const [dbid, lv] of dbEntriesShop) {
+          const dObj = findDrawback(dbid);
+          const rb = document.createElement("button");
+          rb.className = "btn btn-secondary btn-sm";
+          rb.textContent = `卸除 ${dObj ? dObj.icon + dObj.name : dbid} (Lv.${lv})`;
+          rb.disabled = Boolean(sel.shopDrawbackRelieved) || profile.credits < relieveCost;
+          rb.onclick = async () => {
+            try {
+              const res = await apiPost("/api/shop/relieve-drawback", { nodeId: sel.id, drawbackId: dbid });
+              showToast(res.message);
+              await refresh();
+            } catch (e) { showToast(e.message, true); }
+          };
+          dbBtns.appendChild(rb);
+        }
+        svcWrap.appendChild(dbBox);
       }
 
       const reforgeCands = getReforgeEligibleCards();
@@ -807,15 +920,19 @@ function renderSpire() {
     } else if (sel.status !== "available") {
       wrap.innerHTML = `<div class="muted">请先完成前置节点以抵达此营地。</div>`;
     } else {
+      const dbEntriesCamp = Object.entries(profile.run?.drawbacks || {}).filter(([, lv]) => Number(lv) > 0);
+      const fullLives = (profile.run?.lives ?? 3) >= (profile.run?.maxLives ?? 3);
       for (const act of catalog.campActions || []) {
         const realCost = effectiveCost(act.cost);
         const noForge = act.requiresTarget === "forge" && !forgeCands.length;
         const noReforge = act.requiresTarget === "reforge" && !reforgeCands.length;
         const noCurse = act.requiresTarget === "curse" && !curses.length;
+        const noDb = act.requiresTarget === "drawback" && !dbEntriesCamp.length;
+        const isFullHp = act.id === "repair_morale" && fullLives;
         const b = document.createElement("button");
         b.className = "choice-btn";
-        b.innerHTML = `<strong>${act.title}${realCost > 0 ? ` (${realCost} 军费)` : " (免费)"}</strong><div class="perk-desc">${noForge ? "当前暂无可锻造的已拥有卡牌。" : noReforge ? "当前暂无可拆解重构的已拥有卡牌。" : noCurse ? "当前未携带任何持续诅咒。" : act.desc}</div>`;
-        b.disabled = (realCost > 0 && profile.credits < realCost) || noForge || noReforge || noCurse;
+        b.innerHTML = `<strong>${act.title}${realCost > 0 ? ` (${realCost} 军费)` : " (免费)"}</strong><div class="perk-desc">${noForge ? "当前暂无可锻造的已拥有卡牌。" : noReforge ? "当前暂无可拆解重构的已拥有卡牌。" : noCurse ? "当前未携带任何持续诅咒。" : noDb ? "当前未携带任何负面负担。" : isFullHp ? "当前远征续航生命已满，无需恢复。" : act.desc}</div>`;
+        b.disabled = (realCost > 0 && profile.credits < realCost) || noForge || noReforge || noCurse || noDb || isFullHp;
         b.onclick = async () => {
           if (act.requiresTarget) {
             state.campTargetMode = state.campTargetMode === act.id ? "" : act.id;
@@ -876,6 +993,23 @@ function renderSpire() {
               tb.onclick = async () => {
                 try {
                   const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id, choiceId: act.id, targetId: cid });
+                  state.campTargetMode = "";
+                  showToast(res.message);
+                  await refresh();
+                } catch (e) { showToast(e.message, true); }
+              };
+              panel.appendChild(tb);
+            }
+          } else if (act.requiresTarget === "drawback") {
+            panel.innerHTML = `<div class="perk-name" style="margin-bottom:6px;color:#fed7aa">选择要卸除 1 层的负面负担：</div>`;
+            for (const [dbid, lv] of dbEntriesCamp) {
+              const dObj = findDrawback(dbid);
+              const tb = document.createElement("button");
+              tb.className = "choice-btn";
+              tb.textContent = `🔧 卸除 ${dObj ? `${dObj.icon} ${dObj.name} (Lv.${lv}) — ${dObj.perStack}` : dbid}`;
+              tb.onclick = async () => {
+                try {
+                  const res = await apiPost("/api/route/node/resolve", { nodeId: sel.id, choiceId: act.id, targetId: dbid });
                   state.campTargetMode = "";
                   showToast(res.message);
                   await refresh();
@@ -968,22 +1102,41 @@ function renderSpire() {
       }),
     ].join("");
 
+    const hasPendingDraft = Boolean((run.pendingRelicDraft || []).length || (run.pendingCardDraft || []).length);
+    const launchBlocked = busy || sel.status !== "available" || Boolean(run.failed) || hasPendingDraft;
+    const launchLabel = run.failed
+      ? "续航生命已耗尽（请新开远征）"
+      : hasPendingDraft
+        ? "请先挑选战利品 / 遗物"
+        : sel.status === "completed"
+          ? "✓ 已征服该节点"
+          : sel.status !== "available"
+            ? "需先完成前置节点"
+            : busy
+              ? "对局进行中..."
+              : "启动出击（进入 SC2）";
+
     detail.innerHTML = `
       <div class="card-row">
         <h3>⚔ ${sel.title}</h3>
-        <span class="m-tag ${m?.race || "terran"}">${m ? m.campaign : ""}${m?.terranSwapped ? " · 泰伦换装" : ""}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <span class="m-tag ${m?.race || "terran"}">${m ? m.campaign : ""}${m?.mapStyleLabel ? ` · ${m.mapStyleLabel}` : ""}${m?.terranSwapped ? " · 泰伦换装" : ""}</span>
+          ${m?.mapEdition === "umojan" ? `<span class="m-tag umojan">⚡ 尤摩扬重制</span>` : ""}
+        </div>
       </div>
       <p class="muted" style="margin-top:6px">${m ? m.summary : ""}</p>
+      ${m?.umojanHighlights ? `<div class="muted" style="font-size:12px;margin-top:4px;color:#67e8f9">🗺 重制差异化特性：${m.umojanHighlights}</div>` : ""}
+      ${m?.mapEdition === "umojan" ? `<div class="muted" style="font-size:11px;margin-top:3px;color:#93c5fd">⚖ 尤摩扬敌军强度校准：自动降档原版波次并折半威胁/进阶倍率，杜绝双倍叠加强度</div>` : ""}
       <div class="kv"><span>战区敌军压迫</span><strong style="color:#f87171">🔥 Lv.${threatLvl}${threatObj ? ` · ${threatObj.label}` : ""}</strong></div>
       ${threatObj && threatLvl > 1 ? `<div class="muted" style="font-size:12px;margin-top:2px;color:#fca5a5">${threatObj.desc}</div>` : ""}
-      ${m?.hasAlly ? `<div class="kv"><span>战区友军</span><strong style="color:var(--green)">🤝 ${m.allyDesc}（享联军强化/遗物加成）</strong></div>` : ""}
+      <div class="kv"><span>战区协同类型</span><strong style="color:${(m?.hasAlly || getAiAllyMode(profile) !== "off") ? "var(--green)" : "var(--cyan)"}">${formatMissionAllyText(m, profile, "detailed")}</strong></div>
       ${(mutHtml || mechHtml) ? `<div class="mut-box">${mutHtml}${mechHtml}</div>` : ""}
       <div class="kv"><span>预估胜利军费</span><strong style="color:var(--gold)">${estReward} (+${totalBonus}%)</strong></div>
       <div class="kv"><span>战后特殊掉落</span><strong>${sel.grantsRelic ? "🎁 遗物 3 选 1" : "常规结算"}</strong></div>
-      <div class="kv"><span>附加风险</span><strong>${sel.forcedContract ? `强制契约 (${sel.forcedContract})` : sel.eliteRisk ? "高危精英战区" : "标准战区"}</strong></div>
+      <div class="kv"><span>附加风险</span><strong>${sel.forcedContract ? `强制契约 (${sel.forcedContract})` : sel.eliteRisk ? "高危精英战区" : "标准战区"}${sel.dualContract ? " · 允许双契约(A9)" : ""}</strong></div>
       <div style="margin-top:14px">
-        <button class="btn btn-primary" style="width:100%" id="btnLaunchNode" ${busy || sel.status !== "available" ? "disabled" : ""}>
-          ${sel.status === "completed" ? "✓ 已征服该节点" : sel.status !== "available" ? "需先完成前置节点" : busy ? "对局进行中..." : "启动出击（进入 SC2）"}
+        <button class="btn btn-primary" style="width:100%" id="btnLaunchNode" ${launchBlocked ? "disabled" : ""}>
+          ${launchLabel}
         </button>
       </div>
     `;
@@ -1029,6 +1182,22 @@ function renderSpire() {
     b.textContent = s.label;
     b.onclick = () => updateSetting({ gameSpeed: s.id });
     spdWrap.appendChild(b);
+  }
+  const allyWrap = $("aiAllyChoices");
+  const allyDesc = $("aiAllyDesc");
+  if (allyWrap) {
+    const activeAlly = getAiAllyMode(profile);
+    const allyModes = catalog.aiAllyModes || [];
+    allyWrap.innerHTML = "";
+    for (const am of allyModes) {
+      const b = document.createElement("button");
+      b.className = "seg-btn" + (activeAlly === am.id ? " active" : "");
+      b.textContent = am.label;
+      b.onclick = () => updateSetting({ aiAllyMode: am.id });
+      allyWrap.appendChild(b);
+    }
+    const activeObj = allyModes.find((am) => am.id === activeAlly);
+    if (allyDesc) allyDesc.textContent = activeObj ? activeObj.desc : "";
   }
 
   const cWrap = $("contractList");
@@ -1090,7 +1259,13 @@ function renderArmory() {
   }
   const regMap = Object.fromEntries((catalog.regularUpgrades || []).map((r) => [r.id, r]));
 
-  // 统一全池刷新按钮
+  // 统一全池刷新按钮与本层补给买次
+  const buysLeft = Number(run.floorBuysLeft ?? 2);
+  const buysMax = Number(run.floorBuysMax ?? 2);
+  if ($("floorBuysTag")) {
+    $("floorBuysTag").textContent = `本层补给买次 ${buysLeft}/${buysMax}`;
+    $("floorBuysTag").className = "slot-counter-badge" + (buysLeft <= 0 ? " full" : "");
+  }
   $("allFreeTag").textContent = `免费刷新 ${freeCnt}`;
   const rerollAllBtn = $("btnRerollAll");
   if (freeCnt > 0) {
@@ -1127,7 +1302,7 @@ function renderArmory() {
   const uOffers = draft.unitOffers || [];
   const halfSet = new Set(draft.halfPriceIds || []);
   if (!uOffers.length) {
-    uDraftEl.innerHTML = `<div class="muted">全部 9 种皇家精锐已解锁！</div>`;
+    uDraftEl.innerHTML = `<div class="muted">全部 ${catalog.units.length} 种皇家精锐已解锁！</div>`;
   } else {
     for (const uid of uOffers) {
       const u = unitMap[uid];
@@ -1147,8 +1322,8 @@ function renderArmory() {
         </div>
         <div class="draft-actions">
           ${!done ? `<button class="btn-lock ${isLocked ? "locked" : ""}" title="锁定保留至下次刷新">${isLocked ? "🔒已锁" : "锁定"}</button>` : ""}
-          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || profile.credits < cost ? "disabled" : ""}>
-            ${done ? "已招募" : isHalf ? `招募 · <s class="old-price">${baseCost}</s> ${cost}` : `招募 · ${cost}`}
+          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || buysLeft <= 0 || profile.credits < cost ? "disabled" : ""} title="${buysLeft <= 0 ? "本层补给池买次已耗尽" : ""}">
+            ${done ? "已招募" : buysLeft <= 0 ? "买次已尽" : isHalf ? `招募 · <s class="old-price">${baseCost}</s> ${cost}` : `招募 · ${cost}`}
           </button>
         </div>
       `;
@@ -1192,11 +1367,12 @@ function renderArmory() {
         <div>
           <div class="perk-name"><span class="cat-badge ${p.unitId === "__all__" ? "doctrine" : "elite"}">${p.unitName}</span> ${p.name}${isHalf && !done ? '<span class="half-badge">🔥 半价</span>' : ""}${renderTagChips(p.tags)}</div>
           <div class="perk-desc">${p.desc}</div>
+          ${p.forgeDesc ? `<div class="forge-preview">${p.forgeDesc}</div>` : ""}
         </div>
         <div class="draft-actions">
           ${!done ? `<button class="btn-lock ${isLocked ? "locked" : ""}" title="锁定保留至下次刷新">${isLocked ? "🔒已锁" : "锁定"}</button>` : ""}
-          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || profile.credits < cost ? "disabled" : ""}>
-            ${done ? "已获取" : isHalf ? `装配 · <s class="old-price">${baseCost}</s> ${cost}` : `装配 · ${cost}`}
+          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || buysLeft <= 0 || profile.credits < cost ? "disabled" : ""} title="${buysLeft <= 0 ? "本层补给池买次已耗尽" : ""}">
+            ${done ? "已获取" : buysLeft <= 0 ? "买次已尽" : isHalf ? `装配 · <s class="old-price">${baseCost}</s> ${cost}` : `装配 · ${cost}`}
           </button>
         </div>
       `;
@@ -1240,11 +1416,12 @@ function renderArmory() {
         <div>
           <div class="perk-name"><span class="cat-badge ${rg.category}">${rg.categoryLabel}</span> ${rg.name}${isHalf && !done ? '<span class="half-badge">🔥 半价</span>' : ""}${renderTagChips(rg.tags)}</div>
           <div class="perk-desc">${rg.desc}</div>
+          ${rg.forgeDesc ? `<div class="forge-preview">${rg.forgeDesc}</div>` : ""}
         </div>
         <div class="draft-actions">
           ${!done ? `<button class="btn-lock ${isLocked ? "locked" : ""}" title="锁定保留至下次刷新">${isLocked ? "🔒已锁" : "锁定"}</button>` : ""}
-          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || profile.credits < cost ? "disabled" : ""}>
-            ${done ? "已研发" : isHalf ? `研发 · <s class="old-price">${baseCost}</s> ${cost}` : `研发 · ${cost}`}
+          <button class="btn ${done ? "btn-toggle-on" : "btn-gold"} btn-sm btn-buy" ${done || buysLeft <= 0 || profile.credits < cost ? "disabled" : ""} title="${buysLeft <= 0 ? "本层补给池买次已耗尽" : ""}">
+            ${done ? "已研发" : buysLeft <= 0 ? "买次已尽" : isHalf ? `研发 · <s class="old-price">${baseCost}</s> ${cost}` : `研发 · ${cost}`}
           </button>
         </div>
       `;
@@ -1268,6 +1445,7 @@ function renderArmory() {
   }
 
   // 下方：已解锁精锐兵种 & 天赋总览
+  const focusUnitId = run.focusUnitId || "";
   $("unlockedCountTag").textContent = `${unlockedUnits.size}/${catalog.units.length}`;
   const ownedGrid = $("ownedUnitGrid");
   ownedGrid.innerHTML = "";
@@ -1275,9 +1453,13 @@ function renderArmory() {
     if (!unlockedUnits.has(u.id)) continue;
     const card = document.createElement("div");
     card.className = "card unit-card";
+    const isFocused = focusUnitId === u.id;
     const rankHtml = (u.rankSkills || []).map(
       (sk) => `<div class="rank-skill-row"><span class="rank-star">${sk.star}</span><strong>${sk.name}</strong>：${sk.desc}</div>`
     ).join("");
+    const activeHtml = u.activeSkill
+      ? `<div class="unit-active-skill-box">🎯 <strong>主动技能 · ${u.activeSkill.name}</strong> (${u.activeSkill.cooldown})：${u.activeSkill.desc}</div>`
+      : "";
     const unitEqCnt = u.perks.filter((p) => equippedPerks.has(p.id)).length;
     card.innerHTML = `
       <div class="unit-head">
@@ -1285,14 +1467,23 @@ function renderArmory() {
           <span class="unit-name">${u.name}</span>
           <span class="unit-sub">${u.subtitle}</span>
         </div>
-        <div style="display:flex;gap:6px;align-items:center">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button class="unit-focus-btn ${isFocused ? "focused" : ""}" type="button" title="设为定向专注：空投/天赋池权重显著提高">${isFocused ? "⭐ 专注中(60%)" : "☆ 设为专注"}</button>
           <span class="slot-counter-badge" style="margin:0;font-size:11px">天赋 ${unitEqCnt}/${unitPerkLimit}</span>
           <span class="unit-cost-tag">${u.inGameCost}</span>
         </div>
       </div>
       ${(u.baseStats || rankHtml) ? `<div class="rank-skills-box"><div class="rank-skills-head">${u.baseStats || ""} · 3★累计成长：+80%生命 / +63%伤害 / +44%攻速</div>${rankHtml}</div>` : ""}
+      ${activeHtml}
       <div class="perk-list"></div>
     `;
+    card.querySelector(".unit-focus-btn").onclick = async () => {
+      try {
+        await apiPost("/api/unit/focus", { unitId: isFocused ? "" : u.id });
+        showToast(isFocused ? `已取消「${u.name}」的定向专注` : `已将「${u.name}」设为定向专注：空投舱 60% 定向且天赋池权重×3！`);
+        await refresh();
+      } catch (e) { showToast(e.message, true); }
+    };
     const list = card.querySelector(".perk-list");
     for (const p of u.perks) {
       const isOwned = ownedPerks.has(p.id);
@@ -1304,6 +1495,7 @@ function renderArmory() {
         <div>
           <div class="perk-name">${isOwned ? p.name : `🔒 ${p.name}（在天赋池刷新获取）`}${isForged ? '<span class="forge-badge">+ 精炼</span>' : ""}${renderTagChips(p.tags)}</div>
           <div class="perk-desc">${p.desc}</div>
+          ${p.forgeDesc ? `<div class="forge-preview">${p.forgeDesc}</div>` : ""}
         </div>
         <div></div>
       `;
@@ -1347,6 +1539,7 @@ function renderArmory() {
           <div>
             <div class="perk-name"><span class="cat-badge doctrine">精锐战法</span> ${dp.name}${isForged ? '<span class="forge-badge">+ 精炼</span>' : ""}${renderTagChips(dp.tags)}</div>
             <div class="perk-desc">${dp.desc}</div>
+            ${dp.forgeDesc ? `<div class="forge-preview">${dp.forgeDesc}</div>` : ""}
           </div>
           <button class="btn btn-sm ${isEq ? "btn-toggle-on" : "btn-toggle-off"}">${isEq ? "生效中" : "已关闭"}</button>
         </div>
@@ -1369,6 +1562,7 @@ function renderArmory() {
           <div>
             <div class="perk-name"><span class="cat-badge ${rg.category}">${rg.categoryLabel}</span> ${rg.name}${isForged ? '<span class="forge-badge">+ 精炼</span>' : ""}${renderTagChips(rg.tags)}</div>
             <div class="perk-desc">${rg.desc}</div>
+            ${rg.forgeDesc ? `<div class="forge-preview">${rg.forgeDesc}</div>` : ""}
           </div>
           <button class="btn btn-sm ${isEq ? "btn-toggle-on" : "btn-toggle-off"}">${isEq ? "生效中" : "已关闭"}</button>
         </div>
@@ -1401,16 +1595,18 @@ function renderFreeMissions() {
       <div>
         <div class="m-top">
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <span class="m-tag ${m.race}">${m.campaign}${m.terranSwapped ? " · 泰伦换装" : ""}</span>
-            ${m.hasAlly ? `<span class="m-tag ally">🤝 ${m.allyDesc}</span>` : ""}
+            <span class="m-tag ${m.race}">${m.campaign}${m.mapStyleLabel ? ` · ${m.mapStyleLabel}` : ""}${m.terranSwapped ? " · 泰伦换装" : ""}</span>
+            ${m.mapEdition === "umojan" ? `<span class="m-tag umojan">⚡ 尤摩扬重制</span>` : ""}
+            ${m.hasAlly ? `<span class="m-tag ally">${formatMissionAllyText(m, profile, "badge")}</span>` : `<span class="m-tag ${getAiAllyMode(profile) !== "off" ? "ally" : ""}">${formatMissionAllyText(m, profile, "badge")}</span>`}
           </div>
           <span style="color:var(--gold);font-size:12px">${tierTxt} (威胁Lv.${threatLv}) ${"★".repeat(m.difficultyStars)}</span>
         </div>
         <div class="m-title">${m.name}</div>
         <p class="m-desc">${m.summary}</p>
+        ${m.umojanHighlights ? `<div class="muted" style="font-size:11px;margin-top:4px;color:#67e8f9">⚡ ${m.umojanHighlights}</div>` : ""}
       </div>
       <div class="m-foot">
-        <span style="color:var(--gold);font-size:13px;font-weight:600">基础军费 ${m.baseReward}</span>
+        <span class="practice-note">🧪 练习模式 · 不计攀登军费/续航</span>
         <button class="btn btn-primary" ${busy ? "disabled" : ""}>自由出击</button>
       </div>
     `;
@@ -1462,7 +1658,7 @@ function renderSystem() {
   const { sc2, content, dataRoot, logs } = state.data;
   $("sysSc2Status").textContent = sc2.found ? `已找到 (${sc2.version} · ${sc2.source})` : "未找到";
   $("sysContentStatus").textContent = content.installed
-    ? `完整就绪 (MOD + ${content.mapsReady}/${content.mapsTotal} 张纯净地图)`
+    ? `完整就绪 (MOD + ${content.mapsReady}/${content.mapsTotal} 张地图${content.umojanActive ? ` + 尤摩扬重制依赖 ${content.umojanModsReady}/${content.umojanModsTotal}` : ""})`
     : `缺失 ${content.missing.length} 项`;
   $("sysDataRoot").textContent = dataRoot;
   if (!$("sc2PathInput").value && sc2.path) $("sc2PathInput").value = sc2.path;
@@ -1620,6 +1816,18 @@ function renderHero() {
       </div>
       <div class="muted" style="font-size:12px">${heroCfg.perLevelDesc}</div>
       ${synergyBadges.length ? `<div class="pill-row">${synergyBadges.join("")}</div>` : `<div class="muted" style="font-size:12px">提示：在天赋池或遗物中抽到「英雄向」组件时，可重点投资培养指挥官！</div>`}
+      <div class="hero-actives-grid">
+        ${(heroCfg.commanderCalldowns || []).map(sk => `
+          <div class="hero-active-card">
+            <div style="display:flex;justify-content:space-between"><strong>⚡ ${sk.name} (${sk.hotkey})</strong><span class="muted">${sk.cooldown}</span></div>
+            <div class="muted" style="margin-top:3px">${sk.desc}</div>
+          </div>`).join("")}
+        ${(activeArch.activeSkills || []).map(sk => `
+          <div class="hero-active-card" style="border-color:rgba(250,204,21,0.35)">
+            <div style="display:flex;justify-content:space-between"><strong>🎯 ${sk.name} (${sk.hotkey})</strong><span class="muted">${sk.cooldown}</span></div>
+            <div class="muted" style="margin-top:3px">${sk.desc}</div>
+          </div>`).join("")}
+      </div>
     </div>
     <div class="hero-upgrade-col">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1772,8 +1980,10 @@ $("btnSkipCardReward").onclick = async () => {
 
 $("btnNewRunKeep").onclick = async () => {
   try {
-    await apiPost("/api/run/new", { keepUnlocks: true });
+    const ascVal = $("ascSelect") ? Number($("ascSelect").value) : null;
+    await apiPost("/api/run/new", { keepUnlocks: true, ascensionLevel: ascVal });
     state.selectedNodeId = "";
+    state.selectedAscension = undefined;
     showToast("已生成全新 8 层爬塔星图（保留已解锁兵种与科技）！");
     await refresh();
   } catch (e) { showToast(e.message, true); }
@@ -1782,8 +1992,10 @@ $("btnNewRunKeep").onclick = async () => {
 $("btnNewRunFresh").onclick = async () => {
   if (!confirm("确定开启纯净新一轮远征吗？已解锁精锐、科技与遗物将重置为开局状态。")) return;
   try {
-    await apiPost("/api/run/new", { keepUnlocks: false });
+    const ascVal = $("ascSelect") ? Number($("ascSelect").value) : 0;
+    await apiPost("/api/run/new", { keepUnlocks: false, ascensionLevel: ascVal });
     state.selectedNodeId = "";
+    state.selectedAscension = undefined;
     showToast("已开启纯净新一轮远征！");
     await refresh();
   } catch (e) { showToast(e.message, true); }

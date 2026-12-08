@@ -18,6 +18,16 @@
       </div>
 
       <div class="topbar-metrics">
+        <div class="pill pill-red" id="livesPill" title="本轮爬塔远征续航生命（归零即本轮结束）">
+          <span class="dot err"></span>
+          <span>生命</span>
+          <strong id="livesVal">3/3</strong>
+        </div>
+        <div class="pill pill-purple" id="ascPill" title="当前进阶难度 (A0 ~ A10)">
+          <span class="dot purple"></span>
+          <span>进阶</span>
+          <strong id="ascVal">A0</strong>
+        </div>
         <div class="pill pill-gold" title="当前可用军费">
           <span class="dot gold"></span>
           <span>军费</span>
@@ -113,7 +123,7 @@
             <h2 style="margin:0 0 4px;font-size:20px;color:var(--gold)">★ 发现战区遗物 · 一正一负成对抉择</h2>
             <p class="hint">必须分别挑选 <strong>1 件正面遗物</strong> 与 <strong>1 项负面代价</strong>（负面负担在本轮永久叠加）；也可选择放弃领取，仅获保底军费。</p>
           </div>
-          <button class="btn btn-ghost" id="btnSkipRelic">放弃挑选（仅获 +65 军费，不加负面）</button>
+          <button class="btn btn-ghost" id="btnSkipRelic">放弃挑选（仅获 +50 军费，不加负面）</button>
         </div>
         <div class="pair-section-label pos">① 选择 1 件正面遗物</div>
         <div id="relicDraftGrid" class="relic-draft-grid"></div>
@@ -136,7 +146,7 @@
             <h2 style="margin:0 0 4px;font-size:20px;color:var(--green)">⚔ 战区凯旋战利品 · 一正一负成对抉择</h2>
             <p class="hint">必须挑选 <strong>1 张正面卡牌</strong> 并承担 <strong>1 项负面代价</strong>（精英与高层有几率掉落「+」精炼版）；重构换卡时免选负面。</p>
           </div>
-          <button class="btn btn-ghost" id="btnSkipCardReward">放弃挑选（仅获 +55 军费，不加负面）</button>
+          <button class="btn btn-ghost" id="btnSkipCardReward">放弃挑选（仅获 +40 军费，不加负面）</button>
         </div>
         <div class="pair-section-label pos">① 选择 1 张正面精锐 / 天赋 / 科技</div>
         <div id="cardRewardGrid" class="relic-draft-grid"></div>
@@ -161,6 +171,7 @@
           </div>
           <div class="btn-row">
             <span id="runBuffBadge" class="badge-bonus hidden"></span>
+            <select id="ascSelect" class="asc-select" title="选择新开远征进阶难度 (A0 ~ 已解锁最高阶)"></select>
             <button class="btn btn-secondary" id="btnNewRunKeep">新开远征（保留解锁）</button>
             <button class="btn btn-ghost" id="btnNewRunFresh">新开远征（纯净开局）</button>
           </div>
@@ -205,6 +216,11 @@
                 <label>游戏速度</label>
                 <div class="seg-group" id="speedChoices"></div>
               </div>
+              <div class="field">
+                <label>AI 驻防队友（无原生友军建造关）</label>
+                <div class="seg-group" id="aiAllyChoices"></div>
+                <div class="muted" id="aiAllyDesc" style="font-size:11px;margin-top:4px;line-height:1.45"></div>
+              </div>
             </div>
 
             <div class="card">
@@ -236,6 +252,7 @@
             <p class="hint">每次刷新同时重置招募池、精锐天赋池与常规科技池，并随机附带 0~2 项半价特惠！每在星图推进一步即赠 +1 次免费刷新。</p>
           </div>
           <div class="armory-actions">
+            <span class="slot-counter-badge" id="floorBuysTag" style="margin:0">本层补给买次 2/2</span>
             <span class="free-pill" id="allFreeTag">免费刷新 1</span>
             <span class="slot-counter-badge" id="lockCountTag" style="margin:0">锁定 0/2</span>
             <button class="btn btn-toggle-on" id="btnRerollAll">免费刷新全部补给池</button>
@@ -281,7 +298,7 @@
 
         <!-- 已解锁部队与科技总览 -->
         <div class="section-head" style="margin-top:26px">
-          <h2>已编成皇家精锐与已装配天赋 (<span id="unlockedCountTag">1/9</span>)</h2>
+          <h2>已编成皇家精锐与已装配天赋 (<span id="unlockedCountTag">1/13</span>)</h2>
           <p class="hint">仅「皇家精锐征召站」出产以下精锐，享蒙斯克式老兵晋升；每名精锐最多同时装配 2 项专属天赋（3选2取舍）。</p>
         </div>
         <div id="ownedUnitGrid" class="unit-grid"></div>
@@ -312,16 +329,16 @@
         <div id="metaUpgradeGrid" class="meta-grid"></div>
       </section>
 
-      <!-- 4. 自由战区（18 张跨战役地图） -->
+      <!-- 4. 自由战区（35 张跨战役地图） -->
       <section id="tab-missions" class="panel">
         <div class="armory-bar">
           <div class="section-head">
-            <h2>自由战区演习（18 张跨战役纯净地图）</h2>
-            <p class="hint">自由之翼(10) · 虫群之心·泰伦换装(4) · 虚空之遗·泰伦换装(4)，随时单测手感。</p>
+            <h2>自由战区演习（35 张跨战役地图 · 练习模式）</h2>
+            <p class="hint">【练习模式】自由之翼·尤摩扬重制(27) · 虫群之心·泰伦换装(4) · 虚空之遗·泰伦换装(4)。演习不消耗远征续航、不影响爬塔进度也不产出攀登军费/战利品。</p>
           </div>
           <div class="race-tabs" id="campaignFilters">
-            <button class="race-btn active" data-camp="all">全部 (18)</button>
-            <button class="race-btn" data-camp="WoL">自由之翼 (10)</button>
+            <button class="race-btn active" data-camp="all">全部 (35)</button>
+            <button class="race-btn" data-camp="WoL">自由之翼·尤摩扬 (27)</button>
             <button class="race-btn" data-camp="HotS">虫群之心·泰伦化 (4)</button>
             <button class="race-btn" data-camp="LotV">虚空之遗·泰伦化 (4)</button>
           </div>
@@ -354,7 +371,7 @@
               </div>
             </div>
             <div class="btn-row" style="margin-top:14px">
-              <button class="btn btn-primary" id="btnSyncContent">一键同步 MOD & 18张地图到游戏目录</button>
+              <button class="btn btn-primary" id="btnSyncContent">一键同步全部 MOD & 35张地图到游戏目录</button>
               <button class="btn btn-danger" id="btnResetProfile">重置全部档案</button>
             </div>
             <div id="missingBox" class="missing-box hidden"></div>

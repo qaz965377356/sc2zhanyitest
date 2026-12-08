@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <!-- ===== 3 项全局指挥官战区呼叫技能效果 ===== -->
+    <CEffectDamage id="EE_Eff_CmdBombardDmg">
+        <Amount value="130"/>
+        <Kind value="Spell"/>
+        <Death value="Blast"/>
+    </CEffectDamage>
+    <CEffectApplyBehavior id="EE_Eff_Apply_ArmShred">
+        <Behavior value="EE_Debuff_ArmShred"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_CmdBombardHit">
+        <EffectArray value="EE_Eff_CmdBombardDmg"/>
+        <EffectArray value="EE_Eff_Apply_ArmShred"/>
+    </CEffectSet>
+    <CEffectEnumArea id="EE_Eff_CmdBombardSearch">
+        <ImpactLocation Value="TargetPoint"/>
+        <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="4.2" Effect="EE_Eff_CmdBombardHit"/>
+    </CEffectEnumArea>
+    <CEffectApplyBehavior id="EE_Eff_Apply_CmdBombardCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_CmdBombard"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_CmdBombardSet">
+        <TargetLocationType value="UnitOrPoint"/>
+        <EffectArray value="EE_Eff_CmdBombardSearch"/>
+        <EffectArray value="EE_Eff_Apply_CmdBombardCast"/>
+    </CEffectSet>
+
+    <CEffectApplyBehavior id="EE_Eff_Apply_CmdDropPodCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_CmdDropPod"/>
+    </CEffectApplyBehavior>
+
+    <CEffectApplyBehavior id="EE_Eff_Apply_CmdOverdriveBuff">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Buff_CmdOverdrive"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="EE_Eff_Apply_CmdOverdriveCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_CmdOverdrive"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_CmdOverdriveSet">
+        <EffectArray value="EE_Eff_Apply_CmdOverdriveBuff"/>
+        <EffectArray value="EE_Eff_Apply_CmdOverdriveCast"/>
+    </CEffectSet>
+
+    <!-- ===== 雷诺原型主动技能效果 ===== -->
+    <CEffectDamage id="EE_Eff_RaynorOrbitalDmg">
+        <Amount value="105"/>
+        <Kind value="Spell"/>
+        <Death value="Blast"/>
+    </CEffectDamage>
+    <CEffectApplyBehavior id="EE_Eff_Apply_Slow35">
+        <Behavior value="EE_Debuff_Slow35"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_RaynorOrbitalHit">
+        <EffectArray value="EE_Eff_RaynorOrbitalDmg"/>
+        <EffectArray value="EE_Eff_Apply_Slow35"/>
+    </CEffectSet>
+    <CEffectEnumArea id="EE_Eff_RaynorOrbitalSearch">
+        <ImpactLocation Value="TargetPoint"/>
+        <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="3.2" Effect="EE_Eff_RaynorOrbitalHit"/>
+    </CEffectEnumArea>
+    <CEffectApplyBehavior id="EE_Eff_Apply_RaynorOrbitalCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_RaynorOrbital"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_RaynorOrbitalSet">
+        <TargetLocationType value="UnitOrPoint"/>
+        <EffectArray value="EE_Eff_RaynorOrbitalSearch"/>
+        <EffectArray value="EE_Eff_Apply_RaynorOrbitalCast"/>
+    </CEffectSet>
+
+    <CEffectApplyBehavior id="EE_Eff_Apply_RaynorRallyBuff">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Buff_RaynorRally"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="EE_Eff_Apply_RaynorRallyCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_RaynorRally"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_RaynorRallySet">
+        <EffectArray value="EE_Eff_Apply_RaynorRallyBuff"/>
+        <EffectArray value="EE_Eff_Apply_RaynorRallyCast"/>
+    </CEffectSet>
+
+    <!-- ===== 混合体原型主动技能效果 ===== -->
+    <CEffectDamage id="EE_Eff_HybridSlamDmg">
+        <Amount value="115"/>
+        <Kind value="Spell"/>
+    </CEffectDamage>
+    <CEffectApplyBehavior id="EE_Eff_Apply_Slow50">
+        <Behavior value="EE_Debuff_Slow50"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_HybridSlamHit">
+        <EffectArray value="EE_Eff_HybridSlamDmg"/>
+        <EffectArray value="EE_Eff_Apply_Slow50"/>
+    </CEffectSet>
+    <CEffectEnumArea id="EE_Eff_HybridSlamSearch">
+        <ImpactLocation Value="CasterPoint"/>
+        <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="4.5" Effect="EE_Eff_HybridSlamHit"/>
+    </CEffectEnumArea>
+    <CEffectApplyBehavior id="EE_Eff_Apply_HybridSlamCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_HybridSlam"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_HybridSlamSet">
+        <EffectArray value="EE_Eff_HybridSlamSearch"/>
+        <EffectArray value="EE_Eff_Apply_HybridSlamCast"/>
+    </CEffectSet>
+
+    <CEffectApplyBehavior id="EE_Eff_Apply_HybridBarrierBuff">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Buff_HybridBarrier"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="EE_Eff_Apply_HybridBarrierCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_HybridBarrier"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_HybridBarrierSet">
+        <EffectArray value="EE_Eff_Apply_HybridBarrierBuff"/>
+        <EffectArray value="EE_Eff_Apply_HybridBarrierCast"/>
+    </CEffectSet>
+
+    <CEffectApplyBehavior id="EE_Eff_Apply_HybridSurgeBuff">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Buff_HybridSurge"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="EE_Eff_Apply_HybridSurgeCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_HybridSurge"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_HybridSurgeSet">
+        <EffectArray value="EE_Eff_Apply_HybridSurgeBuff"/>
+        <EffectArray value="EE_Eff_Apply_HybridSurgeCast"/>
+    </CEffectSet>
+
+    <!-- ===== 4 名新精锐专属主动技能效果 ===== -->
+    <CEffectApplyBehavior id="EE_Eff_Apply_BlackOpsStimBuff">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Buff_BlackOpsStim"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="EE_Eff_Apply_BlackOpsStimCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_BlackOpsStim"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_BlackOpsStimSet">
+        <EffectArray value="EE_Eff_Apply_BlackOpsStimBuff"/>
+        <EffectArray value="EE_Eff_Apply_BlackOpsStimCast"/>
+    </CEffectSet>
+
+    <CEffectDamage id="EE_Eff_GorkaEMPDmg">
+        <Amount value="75"/>
+        <Kind value="Spell"/>
+    </CEffectDamage>
+    <CEffectApplyBehavior id="EE_Eff_Apply_GorkaEMPDebuff">
+        <Behavior value="EE_Debuff_GorkaEMP"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_GorkaEMPHit">
+        <EffectArray value="EE_Eff_GorkaEMPDmg"/>
+        <EffectArray value="EE_Eff_Apply_GorkaEMPDebuff"/>
+    </CEffectSet>
+    <CEffectEnumArea id="EE_Eff_GorkaEMPSearch">
+        <ImpactLocation Value="TargetPoint"/>
+        <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="3.6" Effect="EE_Eff_GorkaEMPHit"/>
+    </CEffectEnumArea>
+    <CEffectApplyBehavior id="EE_Eff_Apply_GorkaEMPCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_GorkaEMP"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_GorkaEMPSet">
+        <TargetLocationType value="UnitOrPoint"/>
+        <EffectArray value="EE_Eff_GorkaEMPSearch"/>
+        <EffectArray value="EE_Eff_Apply_GorkaEMPCast"/>
+    </CEffectSet>
+
+    <CEffectApplyBehavior id="EE_Eff_Apply_GehennaAegisBuff">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Buff_GehennaAegis"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="EE_Eff_Apply_GehennaAegisCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_GehennaAegis"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_GehennaAegisSet">
+        <EffectArray value="EE_Eff_Apply_GehennaAegisBuff"/>
+        <EffectArray value="EE_Eff_Apply_GehennaAegisCast"/>
+    </CEffectSet>
+
+    <CEffectDamage id="EE_Eff_WarhoundHaywireDmg">
+        <Amount value="110"/>
+        <Kind value="Spell"/>
+        <Death value="Blast"/>
+    </CEffectDamage>
+    <CEffectApplyBehavior id="EE_Eff_Apply_WarhoundHaywireDebuff">
+        <Behavior value="EE_Debuff_Haywire"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_WarhoundHaywireHit">
+        <EffectArray value="EE_Eff_WarhoundHaywireDmg"/>
+        <EffectArray value="EE_Eff_Apply_WarhoundHaywireDebuff"/>
+    </CEffectSet>
+    <CEffectEnumArea id="EE_Eff_WarhoundHaywireSearch">
+        <ImpactLocation Value="TargetPoint"/>
+        <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="3.2" Effect="EE_Eff_WarhoundHaywireHit"/>
+    </CEffectEnumArea>
+    <CEffectApplyBehavior id="EE_Eff_Apply_WarhoundHaywireCast">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="EE_Cast_WarhoundHaywire"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="EE_Eff_WarhoundHaywireSet">
+        <TargetLocationType value="UnitOrPoint"/>
+        <EffectArray value="EE_Eff_WarhoundHaywireSearch"/>
+        <EffectArray value="EE_Eff_Apply_WarhoundHaywireCast"/>
+    </CEffectSet>
+</Catalog>

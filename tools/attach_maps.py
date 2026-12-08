@@ -6,6 +6,7 @@ import argparse
 import re
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,12 +15,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import catalog
 import mpq_writer
-import mpyq
 
 MOD_DEP_LINE = "        <Value>file:Mods\\EliteEpoch.SC2Mod</Value>"
 
 
 def _read_mpq_files(mpq_path: Path) -> tuple[dict[str, bytes], bytes]:
+    import mpyq
     archive = mpyq.MPQArchive(str(mpq_path))
     offset = int(archive.header.get("offset") or 0)
     prefix = mpq_path.read_bytes()[:offset] if offset > 0 else b""
@@ -80,7 +81,7 @@ def _patch_document_header(files: dict[str, bytes]) -> None:
     files[key] = updated
 
 
-def _patch_map_script(files: dict[str, bytes], mission: dict | None = None) -> None:
+def _patch_map_script(files: dict[str, bytes], mission: dict | None = None, is_umojan: bool = False) -> None:
     key = next((k for k in files if k.casefold() == "mapscript.galaxy"), None)
     if not key:
         raise FileNotFoundError("底图缺少 MapScript.galaxy")
@@ -101,7 +102,10 @@ def _patch_map_script(files: dict[str, bytes], mission: dict | None = None) -> N
         match = pattern.search(text)
         if not match:
             raise ValueError("MapScript.galaxy 未找到 InitLibs()")
-        text = text[: match.start(2)] + "    EliteEpoch_Init();\n" + text[match.start(2) :]
+        init_inject = "    EE_SetUmojanEdition(true);\n    EliteEpoch_Init();\n" if is_umojan else "    EliteEpoch_Init();\n"
+        text = text[: match.start(2)] + init_inject + text[match.start(2) :]
+    elif is_umojan and "EE_SetUmojanEdition(" not in text:
+        text = text.replace("EliteEpoch_Init();", "EE_SetUmojanEdition(true);\n    EliteEpoch_Init();", 1)
 
     # 虫心关卡开局英雄替换：把 gv_kerrigan = UnitLastCreated() 挂钩替换为泰伦远征指挥官，并同步英雄面板引用
     if mission and mission.get("race") == "zerg":
@@ -144,6 +148,15 @@ def _patch_map_script(files: dict[str, bytes], mission: dict | None = None) -> N
 
 
 def _verify_mpq(out_path: Path, expected: dict[str, bytes]) -> None:
+    try:
+        import mpyq
+    except ImportError:
+        import sc2_site
+        raw = out_path.read_bytes()
+        assert b"MPQ\x1a" in raw[:1024] and len(raw) > 1024, f"无效的 MPQ 头部: {out_path.name}"
+        doc = sc2_site._read_docinfo_bytes(out_path)
+        assert b"EliteEpoch.SC2Mod" in doc, f"MPQ DocumentInfo 回读校验失败: {out_path.name}"
+        return
     arch = mpyq.MPQArchive(str(out_path))
     for check_name in ("DocumentInfo", "MapScript.galaxy", "MapInfo"):
         key = next((k for k in expected if k.casefold() == check_name.casefold()), None)
@@ -161,7 +174,37 @@ def _read_dir_files(map_dir: Path) -> tuple[dict[str, bytes], bytes]:
     return files, b""
 
 
-def attach_all(sc2_root: Path, vanilla_dir: Path | None = None) -> None:
+def _decode_zip_name(raw_name: str) -> str:
+    try:
+        return raw_name.encode("cp437").decode("gb18030")
+    except Exception:
+        return raw_name
+
+
+def _read_zip_map_files(zip_path: Path, map_folder_name: str) -> tuple[dict[str, bytes], bytes]:
+    prefix = f"Maps/Campaign/{map_folder_name}/"
+    files: dict[str, bytes] = {}
+    with zipfile.ZipFile(zip_path) as zf:
+        for info in zf.infolist():
+            if info.is_dir():
+                continue
+            name = _decode_zip_name(info.filename).replace("\\", "/")
+            if name.startswith(prefix):
+                rel = name[len(prefix) :].replace("/", "\\")
+                if rel:
+                    files[rel] = zf.read(info)
+    if not files:
+        raise FileNotFoundError(f"压缩包中未找到地图目录: {prefix} ({zip_path})")
+    return files, b""
+
+
+def attach_all(
+    sc2_root: Path,
+    vanilla_dir: Path | None = None,
+    umojan_dir: Path | None = None,
+    umojan_zip: Path | None = None,
+    only_umojan: bool = False,
+) -> int:
     maps_root = sc2_root / "Maps"
     ee_maps_dir = ROOT / "Maps" / "EliteEpoch"
     ee_maps_dir.mkdir(parents=True, exist_ok=True)
@@ -173,38 +216,66 @@ def attach_all(sc2_root: Path, vanilla_dir: Path | None = None) -> None:
             elif old_item.is_file():
                 old_item.unlink()
 
+    if umojan_dir is None and umojan_zip is None and (ROOT / "umojan_maps").is_dir():
+        umojan_dir = ROOT / "umojan_maps"
+
+    built_count = 0
     for mission in catalog.MISSIONS:
-        if vanilla_dir is not None:
-            src = vanilla_dir / mission["vanillaFile"]
-        else:
-            src = maps_root / mission["sourceRelPath"]
+        want_umojan = mission.get("mapEdition") == "umojan"
+        if only_umojan and not want_umojan:
+            continue
+
         dst = ROOT / "Maps" / mission["mapRelPath"]
-        if not src.exists():
-            raise FileNotFoundError(f"未找到底图源: {src}")
+        is_umojan = False
+        files: dict[str, bytes]
+        prefix: bytes
+
+        if want_umojan and umojan_zip is not None and umojan_zip.is_file():
+            files, prefix = _read_zip_map_files(umojan_zip, mission["vanillaFile"])
+            is_umojan = True
+        elif want_umojan and umojan_dir is not None and (umojan_dir / mission["vanillaFile"]).exists():
+            src = umojan_dir / mission["vanillaFile"]
+            files, prefix = _read_dir_files(src) if src.is_dir() else _read_mpq_files(src)
+            is_umojan = True
+        else:
+            if vanilla_dir is not None:
+                src = vanilla_dir / mission["vanillaFile"]
+            else:
+                src = maps_root / mission["sourceRelPath"]
+            if not src.exists():
+                raise FileNotFoundError(f"未找到底图源: {src}")
+            files, prefix = _read_dir_files(src) if src.is_dir() else _read_mpq_files(src)
 
         if dst.is_dir():
             shutil.rmtree(dst)
         elif dst.is_file():
             dst.unlink()
 
-        files, prefix = _read_dir_files(src) if src.is_dir() else _read_mpq_files(src)
         _patch_document_info(files)
         _patch_document_header(files)
-        _patch_map_script(files, mission=mission)
+        _patch_map_script(files, mission=mission, is_umojan=is_umojan)
         mpq_writer.write_mpq(dst, files, prefix_bytes=prefix)
         _verify_mpq(dst, files)
         size_mb = dst.stat().st_size / (1024 * 1024)
-        print(f"[OK] {mission['campaign']} · {mission['name']} -> {dst.name} ({len(files)} files, {size_mb:.2f} MB, MPQ verified)")
+        tag = "[尤摩扬重制]" if is_umojan else "[原版纯净]"
+        print(f"[OK] {tag} {mission['campaign']} · {mission['name']} -> {dst.name} ({len(files)} files, {size_mb:.2f} MB)")
+        built_count += 1
+    return built_count
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build 5 single-file MPQ maps attached with EliteEpoch.SC2Mod")
+    parser = argparse.ArgumentParser(description="Build 18 single-file MPQ maps attached with EliteEpoch.SC2Mod")
     parser.add_argument("--sc2-root", default=r"E:\wfzw\StarCraft II")
-    parser.add_argument("--vanilla-dir", default="", help="可选：存放 5 张纯净原版官方战役地图的目录（完全脱离 Archipelago）")
+    parser.add_argument("--vanilla-dir", default="", help="可选：存放原版官方战役地图的目录")
+    parser.add_argument("--umojan-dir", default="", help="可选：存放尤摩扬重制 WoL 地图目录（默认自动探测 umojan_maps/）")
+    parser.add_argument("--umojan-zip", default="", help="可选：直接从尤摩扬狂潮 .zip 读取 10 张重制 WoL 地图")
+    parser.add_argument("--only-umojan", action="store_true", help="仅打包 10 张尤摩扬重制自由之翼地图（跳过虫心/虚空）")
     args = parser.parse_args()
     vdir = Path(args.vanilla_dir) if args.vanilla_dir.strip() else None
-    attach_all(Path(args.sc2_root), vanilla_dir=vdir)
-    print(f"\n[DONE] 全部 {len(catalog.MISSIONS)} 张跨战役地图已打包为暴雪标准 MPQ 单文件并校验通过。")
+    udir = Path(args.umojan_dir) if args.umojan_dir.strip() else None
+    uzip = Path(args.umojan_zip).expanduser().resolve() if args.umojan_zip.strip() else None
+    built = attach_all(Path(args.sc2_root), vanilla_dir=vdir, umojan_dir=udir, umojan_zip=uzip, only_umojan=args.only_umojan)
+    print(f"\n[DONE] 共打包 {built} 张战役地图为暴雪标准 MPQ 单文件并校验通过。")
     return 0
 
 

@@ -1,48 +1,57 @@
-"""《精锐纪元》v0.3.0 静态目录：18张跨战役地图、9泰伦精锐+6通用战法、18项军械库/实验室/特别常规强化、16遗物、8突变与8层3泳道爬塔星图。"""
+"""《精锐纪元》v0.3.1 静态目录：35张跨战役地图（尤摩扬重制WoL×27 + HotS×4 + LotV×4）、13泰伦精锐、天赋/科技/遗物/突变/进阶。"""
 from __future__ import annotations
 
 import random
 from typing import Any
 
-# 18 张经本地 CASC 审计无卡关纯净战役底图（WoL×10 + HotS×4 + LotV×4，异族关全自动泰伦换装）
+# 35 张经本地审计无卡关战役底图（自由之翼尤摩扬重制×27 + 虫群之心×4 + 虚空之遗×4）
 MISSIONS: list[dict[str, Any]] = [
-    # ===== Tier 1 前期开局战区 (7 关) =====
+    # ===== Tier 1 前期开局战区 (9 关) =====
     {
         "id": "wol_outlaws", "name": "亡命之徒", "enName": "The Outlaws",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 1,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "伸缩桥机关 · 塔达林伏兵 · 矿区守卫 · 尤摩扬科技底盘",
+        "terranSwapped": False, "hasAlly": False, "allyDesc": "孤军独立作战",
         "mapRelPath": "EliteEpoch/ee_wol_outlaws.SC2Map",
         "vanillaFile": "traynor02.SC2Map", "difficultyStars": 2, "baseReward": 260,
-        "summary": "玛·萨拉叛军突围战：唤醒精锐征召站，以精锐步兵小队击溃帝国前哨。",
+        "summary": "玛·萨拉叛军突围战（尤摩扬重制）：打通可控伸缩桥并突破塔达林伏兵与矿区守卫，击溃帝国前哨。",
     },
     {
         "id": "wol_evacuation", "name": "大撤离", "enName": "The Evacuation",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 1,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "殖民车队与护卫",
+        "mapStyle": "escort", "mapStyleLabel": "护送推进", "mapEdition": "umojan",
+        "umojanHighlights": "左右双民兵AI阵线(153单位) · 坑道虫与利维坦虫群",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "左右双民兵AI阵线与车队",
         "mapRelPath": "EliteEpoch/ee_wol_evacuation.SC2Map",
         "vanillaFile": "thanson01.SC2Map", "difficultyStars": 2, "baseReward": 270,
-        "summary": "护送殖民车队穿越虫群封锁：机动步兵与重装火力的经典护航试炼。",
+        "summary": "护送殖民车队穿越虫群封锁（尤摩扬重制）：与左右两路民兵 AI 阵线并肩突破坑道虫与虫群封锁。",
     },
     {
         "id": "wol_outbreak", "name": "大爆发", "enName": "Outbreak",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 1,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "defense", "mapStyleLabel": "阵地守防", "mapEdition": "umojan",
+        "umojanHighlights": "P7民兵AI基地(清区自动推进布防) · 感染暴君与潜地怪",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "民兵AI前哨(清区推进)",
         "mapRelPath": "EliteEpoch/ee_wol_outbreak.SC2Map",
         "vanillaFile": "thanson02.SC2Map", "difficultyStars": 2, "baseReward": 290,
-        "summary": "昼守夜攻清剿感染城区：白天推进焚毁感染建筑，黑夜构筑防线抵御尸潮。",
+        "summary": "昼守夜攻清剿感染城区（尤摩扬重制）：保护并协同 P7 民兵 AI 基地，每清理一片感染区民兵将自动前移布防。",
     },
     {
         "id": "wol_devils_playground", "name": "恶魔游乐场", "enName": "The Devil's Playground",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 1,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "resource", "mapStyleLabel": "资源抢夺", "mapEdition": "umojan",
+        "umojanHighlights": "7座可控伸缩桥 · 132矿扩容 · 巨型灰烬虫Boss · 凯莫瑞安哨站",
+        "terranSwapped": False, "hasAlly": False, "allyDesc": "孤军独立作战",
         "mapRelPath": "EliteEpoch/ee_wol_devils_playground.SC2Map",
         "vanillaFile": "ttosh01.SC2Map", "difficultyStars": 2, "baseReward": 290,
-        "summary": "岩浆周期涨落的红石峡谷采矿战：避开岩浆爆发并收编失散矿工与精锐。",
+        "summary": "红石峡谷采矿战（尤摩扬重制）：地形大幅扩容并新增 7 座可控伸缩桥、凯莫瑞安哨站与巨型灰烬虫 Boss。",
     },
     {
         "id": "hots_harvest_of_screams", "name": "收割悲鸣", "enName": "Harvest of Screams",
         "campaign": "虫群之心", "campaignCode": "HotS", "race": "zerg", "tier": 1,
-        "terranSwapped": True, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "vanilla",
+        "terranSwapped": True, "hasAlly": False, "allyDesc": "孤军独立作战",
         "mapRelPath": "EliteEpoch/ee_hots_harvest_of_screams.SC2Map",
         "vanillaFile": "zexpedition01.SC2Map", "difficultyStars": 2, "baseReward": 310,
         "summary": "【泰伦远征换装】卡迪尔寒冰风暴突袭：泰伦指挥官率领陆战小队唤醒前线基地。",
@@ -50,7 +59,8 @@ MISSIONS: list[dict[str, Any]] = [
     {
         "id": "hots_shoot_the_messenger", "name": "拦截信使", "enName": "Shoot the Messenger",
         "campaign": "虫群之心", "campaignCode": "HotS", "race": "zerg", "tier": 1,
-        "terranSwapped": True, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "intercept", "mapStyleLabel": "机动拦截", "mapEdition": "vanilla",
+        "terranSwapped": True, "hasAlly": False, "allyDesc": "孤军独立作战",
         "mapRelPath": "EliteEpoch/ee_hots_shoot_the_messenger.SC2Map",
         "vanillaFile": "zexpedition02.SC2Map", "difficultyStars": 3, "baseReward": 320,
         "summary": "【泰伦远征换装】极寒星区截杀星灵穿梭机：全套泰伦空地防空阵线迎战黄金舰队。",
@@ -58,48 +68,78 @@ MISSIONS: list[dict[str, Any]] = [
     {
         "id": "lotv_for_aiur", "name": "为了艾尔", "enName": "For Aiur!",
         "campaign": "虚空之遗", "campaignCode": "LotV", "race": "protoss", "tier": 1,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "vanilla",
         "terranSwapped": True, "hasAlly": True, "allyDesc": "星灵黄金舰队友军",
         "mapRelPath": "EliteEpoch/ee_lotv_for_aiur.SC2Map",
         "vanillaFile": "paiur01.SC2Map", "difficultyStars": 2, "baseReward": 300,
         "summary": "【泰伦远征换装】无基地特种强攻关：星灵部队全员换装泰伦皇家精锐撕碎虫巢防线。",
     },
+    {
+        "id": "wol_welcome_to_the_jungle", "name": "欢迎来到丛林", "enName": "Welcome to the Jungle",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 1,
+        "mapStyle": "resource", "mapStyleLabel": "资源抢夺", "mapEdition": "umojan",
+        "umojanHighlights": "托什双分矿幽魂AI协战 · 61矿扩容 · 塔达林地嗪护卫",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "托什双分矿幽魂AI",
+        "mapRelPath": "EliteEpoch/ee_wol_welcome_to_the_jungle.SC2Map",
+        "vanillaFile": "ttosh02.SC2Map", "difficultyStars": 2, "baseReward": 300,
+        "summary": "拜舍尔抢采地嗪战（尤摩扬重制）：托什建立双分矿幽魂 AI 底座为你掩护推进，与塔达林护卫争夺高能地嗪。",
+    },
+    {
+        "id": "wol_whispers_of_doom", "name": "末日密语", "enName": "Whispers of Doom",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 1,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "RPG重制为完整尤摩扬基地关 · 泽拉图与卡拉斯星灵AI并肩突围",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "卡拉斯星灵AI盟友",
+        "mapRelPath": "EliteEpoch/ee_wol_whispers_of_doom.SC2Map",
+        "vanillaFile": "tzeratul01.SC2Map", "difficultyStars": 2, "baseReward": 300,
+        "summary": "奥拉之行尤摩扬重制版：原版纯潜行 RPG 重制为完整尤摩扬基地推进战，泽拉图联手卡拉斯星灵 AI 硬撼萨古拉斯虫巢。",
+    },
 
-    # ===== Tier 2 中段主力/精英战区 (6 关) =====
+    # ===== Tier 2 中段主力/精英战区 (15 关) =====
     {
         "id": "wol_zero_hour", "name": "零点行动", "enName": "Zero Hour",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "defense", "mapStyleLabel": "阵地守防", "mapEdition": "umojan",
+        "umojanHighlights": "87矿3气扩容 · 四路超大规模虫群 · 6波可救起义军",
+        "terranSwapped": False, "hasAlly": False, "allyDesc": "孤军独立作战",
         "mapRelPath": "EliteEpoch/ee_wol_zero_hour.SC2Map",
         "vanillaFile": "traynor03.SC2Map", "difficultyStars": 3, "baseReward": 360,
-        "summary": "死守20分钟等待休伯利安号撤离：防线抗压与反推虫巢的经典铁血试炼。",
+        "summary": "死守20分钟等待休伯利安号撤离（尤摩扬重制）：主副矿扩容至87矿3气，顶住四路重甲虫潮与潜地奇袭并营救6路起义军。",
     },
     {
         "id": "wol_train_robbery", "name": "火车大劫案", "enName": "The Great Train Robbery",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "intercept", "mapStyleLabel": "机动拦截", "mapEdition": "umojan",
+        "umojanHighlights": "4路帝国列车守军 + 3路潜伏者虫巢混战",
+        "terranSwapped": False, "hasAlly": False, "allyDesc": "孤军独立作战",
         "mapRelPath": "EliteEpoch/ee_wol_train_robbery.SC2Map",
         "vanillaFile": "thorner01.SC2Map", "difficultyStars": 3, "baseReward": 370,
-        "summary": "塔桑尼斯机动伏击战：利用高速火力拦截帝国武装补给列车并反制掠夺者追兵。",
+        "summary": "塔桑尼斯机动伏击战（尤摩扬重制）：三方势力混战，在三路虫群骚扰下拦截 4 路重兵护航的帝国补给列车。",
     },
     {
         "id": "wol_smash_and_grab", "name": "强行夺取", "enName": "Smash and Grab",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "timed", "mapStyleLabel": "限时突袭", "mapEdition": "umojan",
+        "umojanHighlights": "3座可控伸缩桥 · 护盾电池塔达林 · 虫群夹击",
+        "terranSwapped": False, "hasAlly": False, "allyDesc": "孤军独立作战",
         "mapRelPath": "EliteEpoch/ee_wol_smash_and_grab.SC2Map",
         "vanillaFile": "ttychus01.SC2Map", "difficultyStars": 3, "baseReward": 390,
-        "summary": "蒙里斯抢夺萨尔纳加神器：正面强攻塔达林重兵把守的神庙并抗住虫群夹击。",
+        "summary": "蒙里斯抢夺萨尔纳加神器（尤摩扬重制）：夺取 3 座伸缩桥通道，击穿带护盾电池加护的塔达林重兵防线。",
     },
     {
         "id": "wol_the_dig", "name": "挖宝行动", "enName": "The Dig",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "defense", "mapStyleLabel": "阵地守防", "mapEdition": "umojan",
+        "umojanHighlights": "击杀执政官解救莫比斯远征队转为永久AI盟友 · 7路星灵舰队",
+        "terranSwapped": False, "hasAlly": False, "allyDesc": "孤军独立作战(可救莫比斯盟友)",
         "mapRelPath": "EliteEpoch/ee_wol_the_dig.SC2Map",
         "vanillaFile": "ttychus02.SC2Map", "difficultyStars": 4, "baseReward": 410,
-        "summary": "希尔高地激光钻机攻防战：操控激光钻机轰穿神庙大门，死守高地阵线。",
+        "summary": "希尔高地激光钻机攻防战（尤摩扬重制）：优先击杀高台执政官可解救莫比斯远征队（80单位）转为永久无限重建 AI 盟友，协防 7 路星灵重兵。",
     },
     {
         "id": "lotv_amons_reach", "name": "埃蒙之触", "enName": "Amon's Reach",
         "campaign": "虚空之遗", "campaignCode": "LotV", "race": "protoss", "tier": 2,
+        "mapStyle": "defense", "mapStyleLabel": "阵地守防", "mapEdition": "vanilla",
         "terranSwapped": True, "hasAlly": True, "allyDesc": "萨古拉斯星灵守军",
         "mapRelPath": "EliteEpoch/ee_lotv_amons_reach.SC2Map",
         "vanillaFile": "pshakuras01.SC2Map", "difficultyStars": 3, "baseReward": 390,
@@ -108,33 +148,129 @@ MISSIONS: list[dict[str, Any]] = [
     {
         "id": "lotv_sky_shield", "name": "天空之盾", "enName": "Sky Shield",
         "campaign": "虚空之遗", "campaignCode": "LotV", "race": "protoss", "tier": 2,
+        "mapStyle": "escort", "mapStyleLabel": "护送推进", "mapEdition": "vanilla",
         "terranSwapped": True, "hasAlly": True, "allyDesc": "雷诺帝国联军",
         "mapRelPath": "EliteEpoch/ee_lotv_sky_shield.SC2Map",
         "vanillaFile": "pkorhal01.SC2Map", "difficultyStars": 4, "baseReward": 420,
         "summary": "【泰伦远征换装】克哈高空轨道平台攻坚：配合帝国友军修复坠落边缘的天空之盾。",
     },
+    {
+        "id": "wol_safe_haven", "name": "拯救海文", "enName": "Safe Haven",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "defense", "mapStyleLabel": "阵地守防", "mapEdition": "umojan",
+        "umojanHighlights": "三路殖民军团AI防线 · 净化者母舰Boss(漩涡/净化光束)",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "殖民军团陆空三路AI",
+        "mapRelPath": "EliteEpoch/ee_wol_safe_haven.SC2Map",
+        "vanillaFile": "thanson03a.SC2Map", "difficultyStars": 3, "baseReward": 400,
+        "summary": "海文星保卫战（尤摩扬重制）：与三路殖民陆空 AI 军团联防前哨，拆毁星灵枢纽并击落净化者母舰 Boss。",
+    },
+    {
+        "id": "wol_havens_fall", "name": "海文的陷落", "enName": "Haven's Fall",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "塞兰迪斯星灵巡逻舰队协防 · 感染星区与利维坦虫群",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "塞兰迪斯星灵舰队AI",
+        "mapRelPath": "EliteEpoch/ee_wol_havens_fall.SC2Map",
+        "vanillaFile": "thanson03b.SC2Map", "difficultyStars": 3, "baseReward": 400,
+        "summary": "海文星净化战（尤摩扬重制）：在塞兰迪斯黄金舰队 AI 巡航掩护下逐片焚毁感染定居点与利维坦增援。",
+    },
+    {
+        "id": "wol_cutthroat", "name": "博弈", "enName": "Cutthroat",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "resource", "mapStyleLabel": "资源抢夺", "mapEdition": "umojan",
+        "umojanHighlights": "米拉·汉四分矿扩张与打击战机AI · 废料抢矿竞速",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "米拉·汉四矿攻势AI",
+        "mapRelPath": "EliteEpoch/ee_wol_cutthroat.SC2Map",
+        "vanillaFile": "thorner02.SC2Map", "difficultyStars": 3, "baseReward": 390,
+        "summary": "亡者港废料竞速战（尤摩扬重制）：抢集 6000 废料雇佣米拉·汉四矿大军及打击战机 AI 碾平奥兰上校要塞。",
+    },
+    {
+        "id": "wol_engine_of_destruction", "name": "毁灭引擎", "enName": "Engine of Destruction",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "escort", "mapStyleLabel": "护送推进", "mapEdition": "umojan",
+        "umojanHighlights": "护航奥丁扫荡帝国基地 · 200废料5阶强化奥丁 + 伸缩桥机关",
+        "terranSwapped": False, "hasAlly": False, "allyDesc": "孤军独立作战",
+        "mapRelPath": "EliteEpoch/ee_wol_engine_of_destruction.SC2Map",
+        "vanillaFile": "thorner03.SC2Map", "difficultyStars": 3, "baseReward": 400,
+        "summary": "瓦尔哈拉毁灭引擎（尤摩扬重制）：搜集战地废料将奥丁一路强化至 5 阶，打通伸缩桥护航奥丁踏平五座帝国基地。",
+    },
+    {
+        "id": "wol_breakout", "name": "营救", "enName": "Breakout",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "RPG重制为完整基地关 · 托什配合雷诺四路纵队AI总攻监狱",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "雷诺四路纵队AI",
+        "mapRelPath": "EliteEpoch/ee_wol_breakout.SC2Map",
+        "vanillaFile": "ttosh03a.SC2Map", "difficultyStars": 4, "baseReward": 420,
+        "summary": "新福尔松劫狱战（尤摩扬重制）：原版单英雄潜行重制为完整基地攻防，指挥托什协同雷诺四路 AI 部队解放监区。",
+    },
+    {
+        "id": "wol_moebius_factor", "name": "莫比斯代理人", "enName": "The Moebius Factor",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "timed", "mapStyleLabel": "限时突袭", "mapEdition": "umojan",
+        "umojanHighlights": "5组可控伸缩桥 + 莫比斯协防AI · 抢在凯瑞甘前销毁数据核心",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "莫比斯陆空协防AI",
+        "mapRelPath": "EliteEpoch/ee_wol_moebius_factor.SC2Map",
+        "vanillaFile": "ttychus03.SC2Map", "difficultyStars": 4, "baseReward": 420,
+        "summary": "暴君星数据核心突袭（尤摩扬重制）：多组可控伸缩桥打通前线，与莫比斯残部 AI 协防并抢在凯瑞甘前爆破三座核心。",
+    },
+    {
+        "id": "wol_supernova", "name": "超新星", "enName": "Supernova",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "timed", "mapStyleLabel": "限时突袭", "mapEdition": "umojan",
+        "umojanHighlights": "烈焰火墙推进中拆毁死神舰队 · 尤摩扬机动空地攻坚",
+        "terranSwapped": False, "hasAlly": False, "allyDesc": "孤军独立作战",
+        "mapRelPath": "EliteEpoch/ee_wol_supernova.SC2Map",
+        "vanillaFile": "ttychus04.SC2Map", "difficultyStars": 4, "baseReward": 430,
+        "summary": "泰拉多尔九号行星超新星（尤摩扬重制）：在周期逼近的恒星火墙前反复起降迁基地，击溃死神舰队夺取神器。",
+    },
+    {
+        "id": "wol_a_sinister_turn", "name": "恶兆", "enName": "A Sinister Turn",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "尤摩扬基地攻坚 · 解放圣堂/机械/星门三路星灵AI迎战混合体Boss",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "可解放三路星灵AI",
+        "mapRelPath": "EliteEpoch/ee_wol_a_sinister_turn.SC2Map",
+        "vanillaFile": "tzeratul02.SC2Map", "difficultyStars": 4, "baseReward": 410,
+        "summary": "萨古拉斯预言神庙（尤摩扬重制）：尤摩扬基地迎战混合体霸主，打破圣堂、机械与星门囚牢即可唤醒三路星灵 AI 参战。",
+    },
+    {
+        "id": "wol_echoes_of_the_future", "name": "未来回响", "enName": "Echoes of the Future",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 2,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "夺取主宰触须 · 尤摩扬基地配合星灵守护者抗衡利维坦虫潮",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "星灵守护者AI",
+        "mapRelPath": "EliteEpoch/ee_wol_echoes_of_the_future.SC2Map",
+        "vanillaFile": "tzeratul03.SC2Map", "difficultyStars": 4, "baseReward": 420,
+        "summary": "艾尔主宰遗骸（尤摩扬重制）：配合星灵守护者 AI 抢通艾尔折跃网络并击退利维坦虫潮，读取主宰最后记忆。",
+    },
 
-    # ===== Tier 3 高危先锋 / 终极决战 Boss (5 关) =====
+    # ===== Tier 3 高危先锋 / 终极决战 Boss (11 关) =====
     {
         "id": "wol_media_blitz", "name": "媒体轰炸", "enName": "Media Blitz",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 3,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "霍纳独立AI基地 · 拆毁幽灵核弹学院/舰队港反制敌方大招",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "霍纳独立AI基地",
         "mapRelPath": "EliteEpoch/ee_wol_media_blitz.SC2Map",
         "vanillaFile": "thorner04.SC2Map", "difficultyStars": 4, "baseReward": 470,
-        "summary": "克哈帝国首都突袭战：先导突击撕开帝国腹地，同时控制三座广播塔揭露真相。",
+        "summary": "克哈帝国首都突袭战（尤摩扬重制）：霍纳 AI 基地辅助推进，摧毁地图上 16 座幽灵核弹学院与帝国舰队港即可彻底反制敌军核弹与舰队打击。",
     },
     {
         "id": "wol_gates_of_hell", "name": "地狱之门", "enName": "Gates of Hell",
         "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 3,
-        "terranSwapped": False, "hasAlly": True, "allyDesc": "沃菲尔德帝国军团",
+        "mapStyle": "defense", "mapStyleLabel": "阵地守防", "mapEdition": "umojan",
+        "umojanHighlights": "沃菲尔德/莫比斯/渡鸦/祖鲁四路独立AI友军 · 扎加拉Boss + 无限坑道虫",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "沃菲尔德与四路帝国AI",
         "mapRelPath": "EliteEpoch/ee_wol_gates_of_hell.SC2Map",
         "vanillaFile": "tvalerian01.SC2Map", "difficultyStars": 5, "baseReward": 520,
-        "summary": "查尔登陆决战：解救空降溃散的帝国军团，顶住坑道虫潮与虫巢守卫强攻。",
+        "summary": "查尔登陆决战（尤摩扬重制）：配合沃菲尔德、莫比斯、渡鸦与祖鲁四路 AI 盟友全线反攻，直面扎加拉 Boss 与无限坑道虫潮。",
     },
     {
         "id": "hots_hand_of_darkness", "name": "幕后真凶", "enName": "Hand of Darkness",
         "campaign": "虫群之心", "campaignCode": "HotS", "race": "zerg", "tier": 3,
-        "terranSwapped": True, "hasAlly": True, "allyDesc": "帝国联军协防特遣队", "syntheticAlly": True,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "vanilla",
+        "terranSwapped": True, "hasAlly": False, "allyDesc": "孤军独立作战",
         "mapRelPath": "EliteEpoch/ee_hots_hand_of_darkness.SC2Map",
         "vanillaFile": "zhybrid02.SC2Map", "difficultyStars": 4, "baseReward": 480,
         "summary": "【泰伦远征换装】秘密混合体实验室毁灭战：泰伦远征指挥官带队直面强化混合体。",
@@ -142,6 +278,7 @@ MISSIONS: list[dict[str, Any]] = [
     {
         "id": "hots_the_reckoning", "name": "最终审判", "enName": "The Reckoning",
         "campaign": "虫群之心", "campaignCode": "HotS", "race": "zerg", "tier": 3,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "vanilla",
         "terranSwapped": True, "hasAlly": True, "allyDesc": "休伯利安号与游骑兵",
         "mapRelPath": "EliteEpoch/ee_hots_the_reckoning.SC2Map",
         "vanillaFile": "zkorhal03.SC2Map", "difficultyStars": 5, "baseReward": 560,
@@ -150,10 +287,71 @@ MISSIONS: list[dict[str, Any]] = [
     {
         "id": "lotv_brothers_in_arms", "name": "战火兄弟", "enName": "Brothers in Arms",
         "campaign": "虚空之遗", "campaignCode": "LotV", "race": "protoss", "tier": 3,
+        "mapStyle": "escort", "mapStyleLabel": "护送推进", "mapEdition": "vanilla",
         "terranSwapped": True, "hasAlly": True, "allyDesc": "雷诺与瓦伦里安联军",
         "mapRelPath": "EliteEpoch/ee_lotv_brothers_in_arms.SC2Map",
         "vanillaFile": "pkorhal02.SC2Map", "difficultyStars": 5, "baseReward": 540,
         "summary": "【泰伦远征换装】克哈星区联军总攻：协助雷诺和瓦伦里安夺回萨尔纳加基石。",
+    },
+    {
+        "id": "wol_piercing_the_shroud", "name": "揭露黑幕", "enName": "Piercing the Shroud",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 3,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "RPG重制为完整基地推进关 · 毁灭光束混合体Boss + 双路星灵AI",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "卡莱与奈拉齐姆双路AI",
+        "mapRelPath": "EliteEpoch/ee_wol_piercing_the_shroud.SC2Map",
+        "vanillaFile": "thorner05s.SC2Map", "difficultyStars": 4, "baseReward": 490,
+        "summary": "卡斯蒂纳实验室秘密关卡（尤摩扬重制）：从纯 RPG 重制为完整基地大决战，携卡莱与奈拉齐姆 AI 攻破混合体反应堆与暴君 Boss。",
+    },
+    {
+        "id": "wol_maw_of_the_void", "name": "虚空巨口", "enName": "Maw of the Void",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 3,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "撕裂场攻坚 · 4座囚牢释放 + 星灵母舰虫洞Boss + 双路AI盟友",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国与奈拉齐姆双路AI",
+        "mapRelPath": "EliteEpoch/ee_wol_maw_of_the_void.SC2Map",
+        "vanillaFile": "ttychus05.SC2Map", "difficultyStars": 5, "baseReward": 530,
+        "summary": "撕裂场虚空航道（尤摩扬重制）：在时空撕裂场护盾侵蚀中解救四座囚牢，携手帝国与奈拉齐姆 AI 击落虚空母舰 Boss。",
+    },
+    {
+        "id": "wol_belly_of_the_beast", "name": "野兽之腹", "enName": "Belly of the Beast",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 3,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "RPG重制为查尔地底完整基地关 · 帝国三路AI前压清剿虫巢",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国三路前压AI",
+        "mapRelPath": "EliteEpoch/ee_wol_belly_of_the_beast.SC2Map",
+        "vanillaFile": "tvalerian02a.SC2Map", "difficultyStars": 4, "baseReward": 500,
+        "summary": "查尔地下熔岩洞窟（尤摩扬重制）：原版小队 RPG 重制为完整地下基地总攻，配合帝国三路 AI 前压销毁虫族孵化洞窟。",
+    },
+    {
+        "id": "wol_shatter_the_sky", "name": "天崩地坼", "enName": "Shatter the Sky",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 3,
+        "mapStyle": "assault", "mapStyleLabel": "强攻突破", "mapEdition": "umojan",
+        "umojanHighlights": "查尔轨道平台97矿扩容 · 4座冷却塔爆破 + 利维坦Boss + 帝国舰队AI",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国空军舰队AI",
+        "mapRelPath": "EliteEpoch/ee_wol_shatter_the_sky.SC2Map",
+        "vanillaFile": "tvalerian02b.SC2Map", "difficultyStars": 5, "baseReward": 520,
+        "summary": "查尔轨道星站平台（尤摩扬重制）：97 矿超大图空战平台，配合帝国舰队 AI 逐座爆破冷却塔并斩杀巡航利维坦 Boss。",
+    },
+    {
+        "id": "wol_all_in", "name": "背水一战", "enName": "All In",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 3,
+        "mapStyle": "defense", "mapStyleLabel": "阵地守防", "mapEdition": "umojan",
+        "umojanHighlights": "查尔终极守城决战 · 三路AI盟友协防神器新星 + 凯瑞甘与利维坦总攻",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "帝国前线/莫比斯/舰队三路AI",
+        "mapRelPath": "EliteEpoch/ee_wol_all_in.SC2Map",
+        "vanillaFile": "tvalerian03.SC2Map", "difficultyStars": 5, "baseReward": 560,
+        "summary": "查尔终极决战（尤摩扬重制）：联动帝国前线、莫比斯军团与帝国舰队三路 AI 盟友，死守萨尔纳加神器直至 100% 充能。",
+    },
+    {
+        "id": "wol_in_utter_darkness", "name": "究极黑暗", "enName": "In Utter Darkness",
+        "campaign": "自由之翼", "campaignCode": "WoL", "race": "terran", "tier": 3,
+        "mapStyle": "defense", "mapStyleLabel": "阵地守防", "mapEdition": "umojan",
+        "umojanHighlights": "尤摩扬+星灵四路英雄AI末日档案馆大决战 · 伸缩桥防线死守",
+        "terranSwapped": False, "hasAlly": True, "allyDesc": "阿塔尼斯/凯拉克斯/沃拉尊四路AI",
+        "mapRelPath": "EliteEpoch/ee_wol_in_utter_darkness.SC2Map",
+        "vanillaFile": "tzeratul04.SC2Map", "difficultyStars": 5, "baseReward": 550,
+        "summary": "末日档案馆终焉之战（尤摩扬重制）：尤摩扬基地协同阿塔尼斯、凯拉克斯、沃拉尊与援军四路星灵 AI 死守黑暗海啸。",
     },
 ]
 
@@ -309,6 +507,7 @@ UNITS: list[dict[str, Any]] = [
         "name": "黑衣行动战斗医疗兵", "subtitle": "诺娃特种全能战斗医疗兵 · 定制模型",
         "inGameCost": "165矿 / 100气 / 2人口", "role": "战地医疗 / 武装自卫",
         "baseStats": "195血 · 60盾 · 2甲 · 配备自卫步枪",
+        "activeSkill": {"name": "战术纳米兴奋剂 (T)", "cooldown": "18s", "desc": "为自身与 8 码内最多 6 名友军注入兴奋剂 (+35% 攻速/+25% 移速/+5 回血 8s) 并治疗 45 生命。"},
         "rankSkills": [
             {"star": "★1", "name": "潜行医疗核心", "desc": "射程 +1.0、移速 +15%、能量回复 +3/秒"},
             {"star": "★★2", "name": "战术协同光环", "desc": "周围 7 码内我方与友军获得 +12% 攻速与 +10% 伤害光环"},
@@ -325,6 +524,7 @@ UNITS: list[dict[str, Any]] = [
         "name": "尤摩扬突袭机甲", "subtitle": "尤摩扬护国军高机动护盾战甲 · 定制模型",
         "inGameCost": "240矿 / 110气 / 3人口", "role": "机动突击 / 护盾反甲",
         "baseStats": "290血 · 110盾 · 2甲 · 3.1移速",
+        "activeSkill": {"name": "EMP 破盾脉冲炮 (R)", "cooldown": "18s", "desc": "轰击 3.6 码敌群造成 75 点技能伤害、削减护盾并降低 28% 攻速与移速持续 5 秒。"},
         "rankSkills": [
             {"star": "★1", "name": "尤摩扬推进器", "desc": "射程 +1.0、移动速度 +12%"},
             {"star": "★★2", "name": "磁轨破甲溅射", "desc": "每次击杀触发 2.4 码 30 点高爆溅射"},
@@ -341,6 +541,7 @@ UNITS: list[dict[str, Any]] = [
         "name": "盖赫纳巨型战列巡航舰", "subtitle": "超重型泰伦帝国轨道移动堡垒 · 定制模型",
         "inGameCost": "800矿 / 550气 / 10人口", "role": "巨型旗舰 / 全域毁灭",
         "baseStats": "1450血 · 300盾 · 4甲 · 10人口",
+        "activeSkill": {"name": "宙斯盾防护矩阵 (R)", "cooldown": "22s", "desc": "激活 +300 护盾与 +3 护甲矩阵持续 7 秒，同时向 9 码周边战舰辐射舰队护盾光环。"},
         "rankSkills": [
             {"star": "★1", "name": "盖赫纳超级统御", "desc": "9 码内所有我方与友军获得 +18% 攻速、+18% 伤害与 +1 护甲"},
             {"star": "★★2", "name": "盖赫纳齐射阵列", "desc": "每 7 秒自动对 13 码内敌群倾泻 3.5 码 85 点高爆轨道齐射"},
@@ -357,6 +558,7 @@ UNITS: list[dict[str, Any]] = [
         "name": "克哈皇家战犬机甲", "subtitle": "克哈皇家重型反装甲突击机甲 · 定制模型",
         "inGameCost": "300矿 / 150气 / 4人口", "role": "重装反甲 / 防空破阵",
         "baseStats": "380血 · 60盾 · 3甲 · 索尔重炮+标枪导弹",
+        "activeSkill": {"name": "干扰飞弹齐射 (R)", "cooldown": "16s", "desc": "对 3.2 码敌群倾泻电磁干扰弹幕造成 110 点伤害（对机械追加破甲齐射）并削减 25% 火力。"},
         "rankSkills": [
             {"star": "★1", "name": "喷气突击与双联火控", "desc": "射程 +1.2、攻击速度 +15%、移动速度 +12%"},
             {"star": "★★2", "name": "恐惧震慑电磁弹", "desc": "每次击杀触发 2.6 码 35 点电磁爆破并回复 25 点生命"},
@@ -455,6 +657,11 @@ HERO_CONFIG: dict[str, Any] = {
     "maxLevel": 10,
     "levelCosts": [80, 100, 120, 150, 180, 210, 250, 290, 340],
     "perLevelDesc": "每级：+50 生命、+20 护盾、+0.8/秒回盾、+6% 伤害、+3% 攻速（Lv.5 / Lv.9 各额外 +1 护甲）",
+    "commanderCalldowns": [
+        {"id": "cmd_bombard", "hotkey": "Q", "cooldown": "38s", "name": "轨道轰炸支援", "desc": "对指定 4.2 码区域倾泻 130 点技能轰炸并破除 2 点护甲（4.5秒易伤）。"},
+        {"id": "cmd_droppod", "hotkey": "W", "cooldown": "42s", "name": "轨道空投仓增援", "desc": "立即空投 1 名权重精锐 + 2 名陆战队员（超人口时转为 28s 限时突击仓）。"},
+        {"id": "cmd_overdrive", "hotkey": "E", "cooldown": "36s", "name": "全军战术超频", "desc": "周围 15 码友军获得 +35% 攻速、+20% 移速与 +25% 伤害持续 8 秒。"},
+    ],
     "archetypes": [
         {
             "id": "raynor_ultimate",
@@ -466,8 +673,12 @@ HERO_CONFIG: dict[str, Any] = {
             "baseLife": 450,
             "baseShield": 100,
             "baseArmor": 2,
-            "subtitle": "终极雷诺重甲模型 · 步枪连射 + T技能穿透激光狙击",
-            "desc": "身着终极游骑兵动力甲：远程持续压制、具备高爆发穿透狙击（T）与全面阵线统御能力。",
+            "subtitle": "终极雷诺重甲模型 · 穿透狙击(T) + 精准轨道打击(D) + 集结旗帜(F)",
+            "desc": "身着终极游骑兵动力甲：具备穿透狙击与两项主动指挥技，兼顾远程压制与阵线鼓舞。",
+            "activeSkills": [
+                {"id": "raynor_orbital", "hotkey": "D", "cooldown": "18s", "name": "精准战术打击", "desc": "轰炸目标 3.2 码区域造成 105 点伤害并减速 35% 持续 4 秒。"},
+                {"id": "raynor_rally", "hotkey": "F", "cooldown": "24s", "name": "战区集结旗帜", "desc": "10 码内友军获得 +25% 攻速、+2 护甲、+15% 伤害并回 60 血盾。"},
+            ],
         },
         {
             "id": "hybrid_behemoth",
@@ -479,8 +690,13 @@ HERO_CONFIG: dict[str, Any] = {
             "baseLife": 720,
             "baseShield": 280,
             "baseArmor": 3,
-            "subtitle": "实验型混元体巨兽模型 · 灵能重拳 + 每12秒重力震荡波 + 击杀双回",
-            "desc": "超高血盾前排巨兽：自带 +1 护甲/盾甲与高自回，每 12 秒释放 4.5 码灵能重力震荡波并回 60 盾，击杀回复 35 血/35 盾。",
+            "subtitle": "实验型混元体巨兽模型 · 灵能猛击(Z) + 虚空壁垒(X) + 灵能过载(C)",
+            "desc": "超高血盾前排巨兽：自带护甲与自回，拥有 3 项主动灵能战技撕裂敌阵。",
+            "activeSkills": [
+                {"id": "hybrid_slam", "hotkey": "Z", "cooldown": "14s", "name": "灵能震荡猛击", "desc": "引爆 4.5 码 115 点灵能波减速 50%，同时回复 +120 护盾与 40 生命。"},
+                {"id": "hybrid_barrier", "hotkey": "X", "cooldown": "22s", "name": "虚空能量壁垒", "desc": "获得 +250 护盾与 +4 盾甲持续 6 秒，并为周围 8 码友军加护盾。"},
+                {"id": "hybrid_surge", "hotkey": "C", "cooldown": "24s", "name": "灵能裂变过载", "desc": "攻速 +45%、伤害 +30% 持续 8 秒，并立即释放高能虚空冲击。"},
+            ],
         },
     ],
     "tiers": [
@@ -695,10 +911,10 @@ DRAWBACKS: list[dict[str, Any]] = [
         "desc": "所有敌军战斗单位攻击速度 +7%、移动速度 +6%（可叠加至 6 层，最高 +42%/+36%）。",
     },
     {
-        "id": "db_enemy_armor", "pack": "A", "slot": 3, "maxStacks": 4, "icon": "🛡",
+        "id": "db_enemy_armor", "pack": "A", "slot": 3, "maxStacks": 2, "icon": "🛡",
         "name": "敌军复合甲壳",
-        "perStack": "敌军护甲 +1/层",
-        "desc": "所有敌军战斗单位护甲 +1（可叠加至 4 层，最高 +4 甲）。",
+        "perStack": "敌军护甲 +1 · 生命 +5%/层（全源护甲封顶+4）",
+        "desc": "所有敌军战斗单位护甲 +1、生命 +5%（可叠加至 2 层；且所有敌军总护甲封顶 +4，溢出护甲自动折算为生命加成）。",
     },
     {
         "id": "db_enemy_shield", "pack": "B", "slot": 0, "maxStacks": 4, "icon": "💠",
@@ -835,18 +1051,18 @@ SPECIAL_MECHANICS: list[dict[str, Any]] = [
     {"id": "smech_kadir_frostbite", "code": 2, "missionIds": ["hots_harvest_of_screams", "hots_shoot_the_messenger"], "name": "冰川碎裂冲击", "desc": "【专属】我方精锐每次击杀均触发 2.5 码 25 点寒冰溅射伤害。"},
     {"id": "smech_aiur_drop", "code": 3, "missionIds": ["lotv_for_aiur", "lotv_amons_reach"], "name": "艾尔轨道折跃舱", "desc": "【专属】无惧孤军深入：每 35 秒在主力旁强行空降 2 名陆战队员与 1 名皇家精锐。"},
     {"id": "smech_aiur_zeal", "code": 4, "missionIds": ["lotv_for_aiur", "lotv_amons_reach"], "name": "远征狂热冲锋", "desc": "【专属】全军移速 +18%，每次击杀回复 25 生命，每累计 18 杀空投 1 名皇家战地天使。"},
-    {"id": "smech_outbreak_napalm", "code": 5, "missionIds": ["wol_outbreak", "wol_evacuation"], "name": "凝固汽油净火", "desc": "【专属】全军攻速 +18%，每次击杀回复 10 生命并对周围 2 码造成 15 点火焰溅射。"},
-    {"id": "smech_outbreak_dawn", "code": 6, "missionIds": ["wol_outbreak", "wol_evacuation"], "name": "黎明净化小队", "desc": "【专属】每 65 秒在主力旁空投 2 名重装火焰突击兵协助清剿尸潮。"},
-    {"id": "smech_zero_bunker", "code": 7, "missionIds": ["wol_zero_hour", "wol_outlaws"], "name": "帝国预制堡垒网", "desc": "【专属】每 85 秒在基地周边空投 1 座满编陆战队员的防线碉堡。"},
-    {"id": "smech_zero_counter", "code": 8, "missionIds": ["wol_zero_hour", "wol_outlaws"], "name": "反攻号角赏金", "desc": "【专属】每 12 杀奖 +60矿/+30气，每 40 杀免费空投 1 名随机皇家精锐。"},
-    {"id": "smech_lava_mule", "code": 9, "missionIds": ["wol_devils_playground"], "name": "耐热矿螺空投", "desc": "【专属】全军移速 +18% 避险，每 30 秒在基地旁免费空投 1 台矿螺抢采高能晶体。"},
-    {"id": "smech_lava_surge", "code": 10, "missionIds": ["wol_devils_playground"], "name": "地热聚能武器", "desc": "【专属】吸收红石峡谷地热：全军伤害 +16%，精锐击杀触发 2.2 码 18 点灼烧溅射。"},
-    {"id": "smech_train_ambush", "code": 11, "missionIds": ["wol_train_robbery", "wol_smash_and_grab"], "name": "劫掠穿甲伏击", "desc": "【专属】全军移速 +18%，精锐击杀高血目标触发 2.5 码 35 点穿甲爆破。"},
-    {"id": "smech_train_loot", "code": 12, "missionIds": ["wol_train_robbery", "wol_smash_and_grab"], "name": "列车黑市劫掠", "desc": "【专属】每 12 杀掠夺 +80矿/+40气，同时全军进入 4 秒狂暴状态。"},
-    {"id": "smech_dig_overclock", "code": 13, "missionIds": ["wol_the_dig", "lotv_sky_shield"], "name": "高地纳米维修网", "desc": "【专属】每 2 秒全图我方单位回复 4 点生命与 4 点护盾，稳固高地阵线。"},
-    {"id": "smech_dig_bastion", "code": 14, "missionIds": ["wol_the_dig", "lotv_sky_shield"], "name": "激光钻机聚焦打击", "desc": "【专属】每 55 秒对接近我方的敌群发动 3.5 码 65 点高能聚焦打击。"},
-    {"id": "smech_boss_hyperion", "code": 15, "missionIds": ["wol_media_blitz", "wol_gates_of_hell", "hots_hand_of_darkness", "hots_the_reckoning", "lotv_brothers_in_arms"], "name": "休伯利安终局支援", "desc": "【专属】每 45 秒空投 1 名皇家精锐并发射 60 点伤害轨道主炮轰击敌群。"},
-    {"id": "smech_boss_laststand", "code": 16, "missionIds": ["wol_media_blitz", "wol_gates_of_hell", "hots_hand_of_darkness", "hots_the_reckoning", "lotv_brothers_in_arms"], "name": "帝国终局总动员", "desc": "【专属】有效人口上限额外 +20、开局 +400矿/+200气、全精锐出厂直接为 ★老兵！"},
+    {"id": "smech_outbreak_napalm", "code": 5, "missionIds": ["wol_outbreak", "wol_evacuation", "wol_havens_fall", "wol_belly_of_the_beast"], "name": "凝固汽油净火", "desc": "【专属】全军攻速 +18%，每次击杀回复 10 生命并对周围 2 码造成 15 点火焰溅射。"},
+    {"id": "smech_outbreak_dawn", "code": 6, "missionIds": ["wol_outbreak", "wol_evacuation", "wol_havens_fall", "wol_belly_of_the_beast"], "name": "黎明净化小队", "desc": "【专属】每 65 秒在主力旁空投 2 名重装火焰突击兵协助清剿尸潮。"},
+    {"id": "smech_zero_bunker", "code": 7, "missionIds": ["wol_zero_hour", "wol_outlaws", "wol_safe_haven", "wol_whispers_of_doom", "wol_a_sinister_turn"], "name": "帝国预制堡垒网", "desc": "【专属】每 85 秒在基地周边空投 1 座满编陆战队员的防线碉堡。"},
+    {"id": "smech_zero_counter", "code": 8, "missionIds": ["wol_zero_hour", "wol_outlaws", "wol_safe_haven", "wol_whispers_of_doom", "wol_a_sinister_turn"], "name": "反攻号角赏金", "desc": "【专属】每 12 杀奖 +60矿/+30气，每 40 杀免费空投 1 名随机皇家精锐。"},
+    {"id": "smech_lava_mule", "code": 9, "missionIds": ["wol_devils_playground", "wol_welcome_to_the_jungle", "wol_cutthroat", "wol_supernova"], "name": "耐热矿螺空投", "desc": "【专属】全军移速 +18% 避险，每 30 秒在基地旁免费空投 1 台矿螺抢采高能晶体。"},
+    {"id": "smech_lava_surge", "code": 10, "missionIds": ["wol_devils_playground", "wol_welcome_to_the_jungle", "wol_cutthroat", "wol_supernova"], "name": "地热聚能武器", "desc": "【专属】吸收红石峡谷地热：全军伤害 +16%，精锐击杀触发 2.2 码 18 点灼烧溅射。"},
+    {"id": "smech_train_ambush", "code": 11, "missionIds": ["wol_train_robbery", "wol_smash_and_grab", "wol_engine_of_destruction", "wol_breakout", "wol_moebius_factor"], "name": "劫掠穿甲伏击", "desc": "【专属】全军移速 +18%，精锐击杀高血目标触发 2.5 码 35 点穿甲爆破。"},
+    {"id": "smech_train_loot", "code": 12, "missionIds": ["wol_train_robbery", "wol_smash_and_grab", "wol_engine_of_destruction", "wol_breakout", "wol_moebius_factor"], "name": "列车黑市劫掠", "desc": "【专属】每 12 杀掠夺 +80矿/+40气，同时全军进入 4 秒狂暴状态。"},
+    {"id": "smech_dig_overclock", "code": 13, "missionIds": ["wol_the_dig", "lotv_sky_shield", "wol_echoes_of_the_future", "wol_shatter_the_sky"], "name": "高地纳米维修网", "desc": "【专属】每 2 秒全图我方单位回复 4 点生命与 4 点护盾，稳固高地阵线。"},
+    {"id": "smech_dig_bastion", "code": 14, "missionIds": ["wol_the_dig", "lotv_sky_shield", "wol_echoes_of_the_future", "wol_shatter_the_sky"], "name": "激光钻机聚焦打击", "desc": "【专属】每 55 秒对接近我方的敌群发动 3.5 码 65 点高能聚焦打击。"},
+    {"id": "smech_boss_hyperion", "code": 15, "missionIds": ["wol_media_blitz", "wol_gates_of_hell", "wol_piercing_the_shroud", "wol_maw_of_the_void", "wol_all_in", "wol_in_utter_darkness", "hots_hand_of_darkness", "hots_the_reckoning", "lotv_brothers_in_arms"], "name": "休伯利安终局支援", "desc": "【专属】每 45 秒空投 1 名皇家精锐并发射 60 点伤害轨道主炮轰击敌群。"},
+    {"id": "smech_boss_laststand", "code": 16, "missionIds": ["wol_media_blitz", "wol_gates_of_hell", "wol_piercing_the_shroud", "wol_maw_of_the_void", "wol_all_in", "wol_in_utter_darkness", "hots_hand_of_darkness", "hots_the_reckoning", "lotv_brothers_in_arms"], "name": "帝国终局总动员", "desc": "【专属】有效人口上限额外 +20、开局 +400矿/+200气、全精锐出厂直接为 ★老兵！"},
 ]
 
 CONTRACTS: list[dict[str, Any]] = [
@@ -982,11 +1198,49 @@ CAMP_ACTIONS: list[dict[str, Any]] = [
     {"id": "train_vet", "title": "战前实弹演练", "cost": 0, "desc": "免费：下一关所有新征召与替换精锐出厂即达 ★老兵 (800 XP)。"},
     {"id": "train_elite", "title": "皇家王牌特训", "cost": 120, "desc": "花费 120 军费：下一关所有精锐出厂直接达到 ★★精英 (2000 XP)。"},
     {"id": "resupply", "title": "后勤休整补给", "cost": 0, "desc": "免费：立即获得 +140 军费，且获得 +1 次全池免费刷新。"},
+    {"id": "repair_morale", "title": "战损整备续航（+1 生命）", "cost": 0, "desc": "免费：立即回复 +1 点远征续航生命（不超过当前进阶难度生命上限）。"},
+    {"id": "relieve_drawback", "title": "卸除战区负担（-1 层负担）", "cost": 0, "requiresTarget": "drawback", "desc": "免费：选择 1 项已叠加的负面负担减少 1 层，减轻后续高难关压力。"},
     {"id": "coalition_pact", "title": "联军联合战前简报", "cost": 0, "desc": "免费：下一关全部 AI 友军伤害 +35%、最大生命 +35%、每秒回血 +5（孤军关改为开局空投 +250矿/+120气与 2 名陆战队员）。"},
-    {"id": "forge_card", "title": "精工锻造台（卡牌 + 强化）", "cost": 0, "requiresTarget": "forge", "desc": "免费：选择 1 张已拥有的精锐天赋或常规科技锻造为「+」精炼版（局内全轨战力强化，且主羁绊计数翻倍为 2 点）！"},
+    {"id": "forge_card", "title": "精工锻造台（卡牌 + 专精强化）", "cost": 0, "requiresTarget": "forge", "desc": "免费：选择 1 张已拥有的精锐天赋或常规科技锻造为「+」精炼版（激活对应专精轨道加成，且主羁绊计数翻倍为 2 点）！"},
     {"id": "reforge_card", "title": "战术重构熔炉（拆解换定向3选1）", "cost": 0, "requiresTarget": "reforge", "desc": "免费：拆解 1 张不需要的已拥有天赋或常规科技，立刻回收 +100 军费并触发 1 次主流行派定向 3 选 1！"},
     {"id": "purge_curse", "title": "战地纪律整肃（净化诅咒）", "cost": 0, "requiresTarget": "curse", "desc": "免费：清除 1 张当前携带的持续诅咒，并提振军心获 +60 军费！"},
     {"id": "hero_training", "title": "指挥官极限特训（英雄+1级）", "cost": 0, "desc": "免费：远征英雄立即免费提升 +1 级（若已满 Lv.10，则改为获得 +180 军费且下关英雄自带 ★★精英经验）。"},
+]
+
+# 8 条专精锻造方向（每张「+」卡除提供基础微幅全军加成外，更按其方向注入深度机制加成，每方向3位上限7层）
+FORGE_TRACKS: list[dict[str, Any]] = [
+    {"id": "forge_drop", "index": 0, "icon": "🪂", "name": "轨降速递专精", "perStack": "全军攻速/移速 +3% · 缩短空投冷却", "desc": "缩短空投羁绊与机制冷却；达到 3 层以上每周期自动空投精锐。"},
+    {"id": "forge_shield", "index": 1, "icon": "🛡", "name": "偏导护盾专精", "perStack": "全军 +35 护盾上限 · +3.5/s 护盾再生", "desc": "大幅强化全军护盾容错，让高难度持久战不再依靠纯堆伤害硬冲。"},
+    {"id": "forge_frenzy", "index": 2, "icon": "🔥", "name": "狂热突袭专精", "perStack": "全军攻速 +4% · 伤害 +3%", "desc": "全面拉升火力输出频率，滚雪球清场效率显著提高。"},
+    {"id": "forge_splash", "index": 3, "icon": "💥", "name": "爆裂溅射专精", "perStack": "溅射/技能伤害 +8% · 强化脚本轰炸", "desc": "提升所有范围击杀溅射与主动技能打击伤害，专克虫群密集编队。"},
+    {"id": "forge_pen", "index": 4, "icon": "🔩", "name": "重型穿甲专精", "perStack": "近远武器伤害 +5%", "desc": "专注单体精准破甲与持续火力输出，对阵重装/Boss 尤为高效。"},
+    {"id": "forge_xp", "index": 5, "icon": "🎖", "name": "王牌淬炼专精", "perStack": "经验获取 +8% · 生命 +4%/伤 +3%", "desc": "加速全军精锐升星至 ★老兵/★★精英/★★★王牌。"},
+    {"id": "forge_econ", "index": 6, "icon": "💰", "name": "战略后勤专精", "perStack": "每 45 秒 +12矿/+6气 · 生命 +3%", "desc": "持久作战自动空投资源补给，保障高人口重装部队顺利成型。"},
+    {"id": "forge_ally", "index": 7, "icon": "🤝", "name": "联军统筹专精", "perStack": "AI 友军 +4% 攻速/伤害 · +1 护甲", "desc": "全面强化任务 AI 友军与护送目标战力，提升联军协同表现。"},
+]
+
+# 5 组多兵种编队连携（同时解锁指定精锐兵种即激活对应战术连携 Buff）
+SQUAD_COMBOS: list[dict[str, Any]] = [
+    {"id": "combo_bio_ball", "bit": 0, "icon": "🔫", "name": "连携 · 皇家生化铁拳", "requiredUnits": ["t_marine", "t_marauder", "t_medic"], "desc": "同时解锁【战狼卫队 + 壁垒卫士 + 塞塔急救队】：全军攻速 +12%、每秒自动回复 +3 生命。"},
+    {"id": "combo_mech_line", "bit": 1, "icon": "⚙", "name": "连携 · 机械化钢铁防线", "requiredUnits": ["t_tank", "t_goliath"], "desc": "同时解锁【冲击分队 + 布瓦克连队】：全军护甲 +1、远程与溅射伤害 +14%。"},
+    {"id": "combo_air_superiority", "bit": 2, "icon": "✈", "name": "连携 · 克哈天穹制空", "requiredUnits": ["t_viking", "t_banshee"], "desc": "同时解锁【天空之怒 + 夜狼中队】：全军移动速度 +12%、全部伤害 +15%。"},
+    {"id": "combo_spec_ops", "bit": 3, "icon": "🕶", "name": "连携 · 特战暗影突袭", "requiredUnits": ["t_blackops_medic", "t_umojan_gorka"], "desc": "同时解锁【黑衣医疗兵 + 尤摩扬机甲】：全军攻速 +14%、技能伤害 +18%、武器伤害 +10%。"},
+    {"id": "combo_imperial_armada", "bit": 4, "icon": "🛸", "name": "连携 · 帝国末日双旗舰", "requiredUnits": ["t_bc", "t_gehenna_bc"], "desc": "同时解锁【奥古斯特格勒的骄傲 + 盖赫纳巨舰】：全军获 +80 护盾、+1 护甲、全伤害 +14%。"},
+]
+
+# 进阶难度系统 (Ascension 0..10)
+ASCENSION_TIERS: list[dict[str, Any]] = [
+    {"level": 0, "name": "A0 标准远征", "maxLives": 3, "medalBonus": 0, "desc": "标准规则 · 3 点远征续航生命，无额外限制。"},
+    {"level": 1, "name": "A1 高危哨戒", "maxLives": 3, "medalBonus": 1, "desc": "精英与 Boss 节点额外携带 +1 项挑战突变；敌军攻速/伤害微升；通关额外 +1 勋章。"},
+    {"level": 2, "name": "A2 紧缩军费", "maxLives": 3, "medalBonus": 1, "desc": "延续 A1，开局军费 -80（最低保留 100）。"},
+    {"level": 3, "name": "A3 钢铁洪流", "maxLives": 3, "medalBonus": 1, "desc": "延续 A2，全部敌军基础护甲与血量随进阶系数提升。"},
+    {"level": 4, "name": "A4 孤军奋战", "maxLives": 2, "medalBonus": 2, "desc": "远征续航生命上限降至 2；战损容错大幅下降，通关额外 +2 勋章。"},
+    {"level": 5, "name": "A5 装甲堡垒", "maxLives": 2, "medalBonus": 2, "desc": "延续 A4，全部敌军额外获得 +1 基础护甲（仍受 +4 总护甲封顶限制）。"},
+    {"level": 6, "name": "A6 黑市通胀", "maxLives": 2, "medalBonus": 2, "desc": "延续 A5，补给池与黑市商店全部价格 +15%。"},
+    {"level": 7, "name": "A7 残酷试炼", "maxLives": 2, "medalBonus": 3, "desc": "延续 A6，敌军战斗倍率进一步强化（+7 层 Scale），通关额外 +3 勋章。"},
+    {"level": 8, "name": "A8 一命悬崖", "maxLives": 1, "medalBonus": 3, "desc": "远征续航生命降至 1（单局战败即结束本次攀登，不可重试复活）。"},
+    {"level": 9, "name": "A9 终极契约", "maxLives": 1, "medalBonus": 4, "desc": "延续 A8，Boss 关最多允许并强压双战区高风险契约，通关额外 +4 勋章。"},
+    {"level": 10, "name": "A10 末日征服", "maxLives": 1, "medalBonus": 5, "desc": "全规则极限挑战：开局自带 1 项持续诅咒 + 敌军再 +1 甲 +10 进阶倍率，通关额外 +5 勋章！"},
 ]
 
 DIFFICULTIES = [
@@ -1001,6 +1255,27 @@ GAME_SPEEDS = [
     {"id": 3, "label": "标准"},
     {"id": 4, "label": "快"},
     {"id": 5, "label": "极快"},
+]
+
+AI_ALLY_MODES: list[dict[str, Any]] = [
+    {
+        "id": "off",
+        "code": 0,
+        "label": "关闭 (纯孤军)",
+        "desc": "无原生友军的 11 关保持纯孤军规则（触发全【孤军】效果；仅联军流派唤出 7 人随行小队）。",
+    },
+    {
+        "id": "light",
+        "code": 1,
+        "label": "轻量防线",
+        "desc": "11 张无原生友军建造关自动部署联军前哨：兵营 + 双防空导弹塔 + 维修工兵 + 常驻 10~14 人生化防线，主防基地、偶发半兵力试探推进。",
+    },
+    {
+        "id": "heavy",
+        "code": 2,
+        "label": "重装基地",
+        "desc": "部署完整重装联军基地：行星要塞 + 兵营 + 重工厂 + 双防空 + 双维修工兵 + 16~20 人机步混编（含攻城坦克/歌利亚），主防基地并更积极试探推进。",
+    },
 ]
 
 
@@ -1018,31 +1293,37 @@ def roll_battle_modifiers(
     elite: bool = False,
     boss: bool = False,
     floor: int = 1,
+    ascension_level: int = 0,
 ) -> tuple[list[str], list[str], str]:
     """确保每张战斗/精英/Boss图均必带随机 BUFF 与战区机制（1层温和开局，逐层平滑递增）。"""
     r = rng or random.Random()
     mission = find_mission(mission_id)
     has_ally = bool(mission and mission.get("hasAlly"))
-    ex_muts = {"mut_elite_reinforce"} if floor <= 3 else set()
+    map_style = str((mission or {}).get("mapStyle") or "")
+    ex_muts: set[str] = {"mut_elite_reinforce"} if floor <= 3 else set()
+    if map_style == "escort":
+        ex_muts.add("mut_self_destruct")
 
     if boss:
-        muts = _pick_mutators(r, 2, challenge_only=True)
+        want = 3 if ascension_level >= 1 else 2
+        muts = _pick_mutators(r, want, challenge_only=True, exclude=ex_muts)
     elif elite:
         chal = _pick_mutators(r, 1, challenge_only=True, exclude=ex_muts)
-        rest = [m["id"] for m in MUTATORS if m["id"] not in chal and m["id"] not in ex_muts]
-        muts = chal + ([r.choice(rest)] if rest else [])
+        extra_chal = _pick_mutators(r, 1, challenge_only=True, exclude=ex_muts | set(chal)) if ascension_level >= 1 else []
+        rest = [m["id"] for m in MUTATORS if m["id"] not in chal and m["id"] not in extra_chal and m["id"] not in ex_muts]
+        muts = chal + extra_chal + ([r.choice(rest)] if (rest and len(chal + extra_chal) < 3) else [])
     elif floor <= 1:
-        non_chal = [m["id"] for m in MUTATORS if m["polarity"] != "challenge"]
+        non_chal = [m["id"] for m in MUTATORS if m["polarity"] != "challenge" and m["id"] not in ex_muts]
         muts = [r.choice(non_chal)]
     elif floor <= 4:
         if r.random() < 0.45:
             muts = _pick_mutators(r, 1, challenge_only=True, exclude=ex_muts)
         else:
-            non_chal = [m["id"] for m in MUTATORS if m["polarity"] != "challenge"]
+            non_chal = [m["id"] for m in MUTATORS if m["polarity"] != "challenge" and m["id"] not in ex_muts]
             muts = [r.choice(non_chal)]
     else:
-        chal = _pick_mutators(r, 1, challenge_only=True)
-        non_chal = [m["id"] for m in MUTATORS if m["polarity"] != "challenge"]
+        chal = _pick_mutators(r, 1, challenge_only=True, exclude=ex_muts)
+        non_chal = [m["id"] for m in MUTATORS if m["polarity"] != "challenge" and m["id"] not in ex_muts]
         muts = chal + ([r.choice(non_chal)] if (non_chal and r.random() < 0.35) else [])
 
     sp_cands = [sm["id"] for sm in SPECIAL_MECHANICS if mission_id in sm["missionIds"]]
@@ -1055,12 +1336,12 @@ def roll_battle_modifiers(
     mechs: list[str] = []
     if boss:
         if not special_mech and benefit_mechs:
-            mechs.append(r.choice(ally_mechs) if (ally_mechs and r.random() < 0.55) else r.choice(benefit_mechs))
+            mechs.append(r.choice(ally_mechs) if (ally_mechs and r.random() < 0.28) else r.choice(benefit_mechs))
         if hazard_mechs:
             mechs.append(r.choice(hazard_mechs))
     elif elite:
         if not special_mech and benefit_mechs:
-            mechs.append(r.choice(ally_mechs) if (ally_mechs and r.random() < 0.55) else r.choice(benefit_mechs))
+            mechs.append(r.choice(ally_mechs) if (ally_mechs and r.random() < 0.28) else r.choice(benefit_mechs))
         if hazard_mechs and r.random() < 0.50:
             mechs.append(r.choice(hazard_mechs))
         if not mechs and benefit_mechs:
@@ -1068,7 +1349,7 @@ def roll_battle_modifiers(
     else:
         need_benefit = not special_mech or r.random() < 0.5
         if need_benefit and benefit_mechs:
-            mechs.append(r.choice(ally_mechs) if (ally_mechs and r.random() < 0.55) else r.choice(benefit_mechs))
+            mechs.append(r.choice(ally_mechs) if (ally_mechs and r.random() < 0.28) else r.choice(benefit_mechs))
         haz_prob = 0.25 if floor >= 5 else (0.15 if floor >= 2 else 0.0)
         if hazard_mechs and r.random() < haz_prob:
             mechs.append(r.choice(hazard_mechs))
@@ -1077,7 +1358,7 @@ def roll_battle_modifiers(
     return muts, mechs, special_mech
 
 
-def generate_spire_route(seed: int) -> list[dict[str, Any]]:
+def generate_spire_route(seed: int, ascension_level: int = 0) -> list[dict[str, Any]]:
     """生成 8 层 × 3 泳道无交叉平面有向无环图（22 节点，同一远征绝不重复关卡，每关必带随机BUFF与机制）。"""
     rng = random.Random(seed)
     t1_pool = [m["id"] for m in MISSIONS if m["tier"] == 1]
@@ -1104,7 +1385,9 @@ def generate_spire_route(seed: int) -> list[dict[str, Any]]:
                     boss: bool = False, bonus_pct: int = 0, grants_relic: bool = False,
                     forced_contract: str = "", title_prefix: str = "") -> dict[str, Any]:
         m = find_mission(mission_id)
-        muts, mechs, special_mech = roll_battle_modifiers(mission_id, rng=rng, elite=elite, boss=boss, floor=floor)
+        muts, mechs, special_mech = roll_battle_modifiers(
+            mission_id, rng=rng, elite=elite, boss=boss, floor=floor, ascension_level=ascension_level
+        )
         return {
             "id": nid, "floor": floor, "lane": lane,
             "type": "boss" if boss else ("elite" if elite else "combat"),
@@ -1114,6 +1397,7 @@ def generate_spire_route(seed: int) -> list[dict[str, Any]]:
             "threatLevel": floor,
             "bonusPct": bonus_pct,
             "grantsRelic": grants_relic,
+            "dualContract": bool(boss and ascension_level >= 9),
             "mutators": muts,
             "mechanics": mechs,
             "specialMechanic": special_mech,
@@ -1201,25 +1485,25 @@ def generate_spire_route(seed: int) -> list[dict[str, Any]]:
     boss_mid = pop_mission(t3_pool, t2_pool)
     nodes.append(make_combat("n_8_1", 8, 1, boss_mid, elite=True, boss=True, bonus_pct=60, grants_relic=False, forced_contract="enemy_iron", title_prefix="终极决战 · "))
 
-    # 平面无交叉连线（每层 0..2 -> 下一层 0..2，保证入度>=1 且不交叉）
+    # 平面无交叉连线（每层 0..2 -> 下一层 0..2，保证入度>=1、出度>=1、每层至少 1 条斜边且不交叉）
     by_fl = {(n["floor"], n["lane"]): n for n in nodes}
     for f in range(1, 7):
-        # 始终保留直连 l -> l，确保所有节点可达且出度>=1
         for l in range(3):
             by_fl[(f, l)]["next"].append(by_fl[(f + 1, l)]["id"])
-        # 左侧交叉口 (0<->1) 与 右侧交叉口 (1<->2) 各随机选一条单向斜边
         left_diag = rng.choice([(0, 1), (1, 0), None])
-        if left_diag:
-            s, t = left_diag
-            tid = by_fl[(f + 1, t)]["id"]
-            if tid not in by_fl[(f, s)]["next"]:
-                by_fl[(f, s)]["next"].append(tid)
         right_diag = rng.choice([(1, 2), (2, 1), None])
-        if right_diag:
-            s, t = right_diag
-            tid = by_fl[(f + 1, t)]["id"]
-            if tid not in by_fl[(f, s)]["next"]:
-                by_fl[(f, s)]["next"].append(tid)
+        if left_diag is None and right_diag is None:
+            forced = rng.choice([(0, 1), (1, 0), (1, 2), (2, 1)])
+            if forced in ((0, 1), (1, 0)):
+                left_diag = forced
+            else:
+                right_diag = forced
+        for diag in (left_diag, right_diag):
+            if diag:
+                s, t = diag
+                tid = by_fl[(f + 1, t)]["id"]
+                if tid not in by_fl[(f, s)]["next"]:
+                    by_fl[(f, s)]["next"].append(tid)
 
     # 第 7 层全部汇入第 8 层 Boss
     for l in range(3):
@@ -1307,3 +1591,65 @@ def hero_skill_index() -> dict[str, dict[str, Any]]:
 
 def hero_archetype_index() -> dict[str, dict[str, Any]]:
     return {a["id"]: a for a in HERO_CONFIG.get("archetypes", [])}
+
+
+def forge_track_index() -> dict[str, dict[str, Any]]:
+    return {t["id"]: t for t in FORGE_TRACKS}
+
+
+def squad_combo_index() -> dict[str, dict[str, Any]]:
+    return {c["id"]: c for c in SQUAD_COMBOS}
+
+
+def ascension_tier_index() -> dict[int, dict[str, Any]]:
+    return {a["level"]: a for a in ASCENSION_TIERS}
+
+
+def ai_ally_mode_index() -> dict[str, dict[str, Any]]:
+    return {m["id"]: m for m in AI_ALLY_MODES}
+
+
+_FORGE_TAG_TO_TRACK = {
+    "drop": "forge_drop",
+    "shield": "forge_shield",
+    "frenzy": "forge_frenzy",
+    "blast": "forge_splash",
+    "ace": "forge_xp",
+    "ally": "forge_ally",
+}
+
+_FORGE_EXPLICIT_TRACKS = {
+    "t_marauder_siege": "forge_pen",
+    "t_tank_barrel": "forge_pen",
+    "t_goliath_fire": "forge_pen",
+    "t_warhound_cannon": "forge_pen",
+    "t_marine_gauss": "forge_pen",
+    "doc_executioner": "forge_pen",
+    "arm_goliath_ares": "forge_pen",
+    "mod_marauder_brawler": "forge_pen",
+    "lab_auto_refinery": "forge_econ",
+    "spc_salvage_protocol": "forge_econ",
+    "mod_marine_pair": "forge_econ",
+    "doc_hero_lonewolf": "forge_econ",
+}
+
+
+def _populate_forge_metadata() -> None:
+    tmap = forge_track_index()
+    cards: list[dict[str, Any]] = []
+    for u in UNITS:
+        cards.extend(u["perks"])
+    cards.extend(DOCTRINE_PERKS)
+    cards.extend(REGULAR_UPGRADES)
+    for card in cards:
+        cid = card["id"]
+        tid = _FORGE_EXPLICIT_TRACKS.get(cid)
+        if not tid:
+            tags = card.get("tags", [])
+            tid = _FORGE_TAG_TO_TRACK.get(tags[0], "forge_frenzy") if tags else "forge_frenzy"
+        tr = tmap[tid]
+        card["forgeTrack"] = tid
+        card["forgeDesc"] = f"锻造+ [{tr['name']}]：{tr['perStack']}"
+
+
+_populate_forge_metadata()

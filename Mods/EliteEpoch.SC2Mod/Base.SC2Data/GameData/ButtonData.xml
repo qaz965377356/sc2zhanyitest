@@ -365,4 +365,78 @@
         <Name value="Button/Name/EE_Btn_R3_RoyalWarhound"/>
         <Tooltip value="Button/Tooltip/EE_Btn_R3_RoyalWarhound"/>
     </CButton>
+
+    <!-- ===== 12 项主动技能按钮 ===== -->
+    <CButton id="EE_Btn_Cmd_Bombard">
+        <Icon value="Assets\Textures\btn-ability-terran-yamatogun-color.dds"/>
+        <Name value="Button/Name/EE_Btn_Cmd_Bombard"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Cmd_Bombard"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Cmd_Bombard"/>
+    </CButton>
+    <CButton id="EE_Btn_Cmd_DropPod">
+        <Icon value="Assets\Textures\btn-unit-terran-SoKmarine.dds"/>
+        <Name value="Button/Name/EE_Btn_Cmd_DropPod"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Cmd_DropPod"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Cmd_DropPod"/>
+    </CButton>
+    <CButton id="EE_Btn_Cmd_Overdrive">
+        <Icon value="Assets\Textures\btn-ability-terran-stimpack-color.dds"/>
+        <Name value="Button/Name/EE_Btn_Cmd_Overdrive"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Cmd_Overdrive"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Cmd_Overdrive"/>
+    </CButton>
+    <CButton id="EE_Btn_Raynor_Orbital">
+        <Icon value="Assets\Textures\btn-ability-terran-snipe-color.dds"/>
+        <Name value="Button/Name/EE_Btn_Raynor_Orbital"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Raynor_Orbital"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Raynor_Orbital"/>
+    </CButton>
+    <CButton id="EE_Btn_Raynor_Rally">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_Raynor_Rally"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Raynor_Rally"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Raynor_Rally"/>
+    </CButton>
+    <CButton id="EE_Btn_Hybrid_Slam">
+        <Icon value="Assets\Textures\btn-ability-terran-yamatogun-color.dds"/>
+        <Name value="Button/Name/EE_Btn_Hybrid_Slam"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Hybrid_Slam"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Hybrid_Slam"/>
+    </CButton>
+    <CButton id="EE_Btn_Hybrid_Barrier">
+        <Icon value="Assets\Textures\btn-ability-terran-defensivematrix.dds"/>
+        <Name value="Button/Name/EE_Btn_Hybrid_Barrier"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Hybrid_Barrier"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Hybrid_Barrier"/>
+    </CButton>
+    <CButton id="EE_Btn_Hybrid_Surge">
+        <Icon value="Assets\Textures\btn-ability-terran-stimpack-color.dds"/>
+        <Name value="Button/Name/EE_Btn_Hybrid_Surge"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Hybrid_Surge"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Hybrid_Surge"/>
+    </CButton>
+    <CButton id="EE_Btn_BlackOps_Stim">
+        <Icon value="Assets\Textures\btn-ability-terran-heal-color.dds"/>
+        <Name value="Button/Name/EE_Btn_BlackOps_Stim"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_BlackOps_Stim"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_BlackOps_Stim"/>
+    </CButton>
+    <CButton id="EE_Btn_Gorka_EMP">
+        <Icon value="Assets\Textures\btn-upgrade-terran-neosteelframe.dds"/>
+        <Name value="Button/Name/EE_Btn_Gorka_EMP"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Gorka_EMP"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Gorka_EMP"/>
+    </CButton>
+    <CButton id="EE_Btn_Gehenna_Aegis">
+        <Icon value="Assets\Textures\btn-upgrade-terran-behemothreactor.dds"/>
+        <Name value="Button/Name/EE_Btn_Gehenna_Aegis"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Gehenna_Aegis"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Gehenna_Aegis"/>
+    </CButton>
+    <CButton id="EE_Btn_Warhound_Haywire">
+        <Icon value="Assets\Textures\btn-upgrade-terran-hisecautotracking.dds"/>
+        <Name value="Button/Name/EE_Btn_Warhound_Haywire"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Warhound_Haywire"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Warhound_Haywire"/>
+    </CButton>
 </Catalog>

@@ -24,8 +24,11 @@ SHOP_FORGE_COST = 130
 SHOP_PURGE_COST = 100
 SHOP_REFORGE_COST = 40
 REFORGE_REFUND_CREDITS = 100
-CARD_REWARD_SKIP_CREDITS = 55
-RELIC_SKIP_CREDITS = 65
+CARD_REWARD_SKIP_CREDITS = 40
+RELIC_SKIP_CREDITS = 50
+SHOP_RELIEVE_DRAWBACK_COST = 90
+FLOOR_BUY_BASE = 2
+FLOOR_BUY_SMUGGLER = 3
 
 
 def _default_meta() -> dict[str, Any]:
@@ -56,7 +59,14 @@ def _pick_unit_offers(unlocked: set[str], prev: list[str] | None = None, exclude
     return random.sample(pool, k=min(limit, len(pool)))
 
 
-def _pick_perk_offers(unlocked: set[str], owned: set[str], prev: list[str] | None = None, exclude: set[str] | None = None, limit: int = PERK_POOL_SIZE) -> list[str]:
+def _pick_perk_offers(
+    unlocked: set[str],
+    owned: set[str],
+    prev: list[str] | None = None,
+    exclude: set[str] | None = None,
+    limit: int = PERK_POOL_SIZE,
+    focus_unit_id: str = "",
+) -> list[str]:
     if limit <= 0:
         return []
     ex = exclude or set()
@@ -70,7 +80,23 @@ def _pick_perk_offers(unlocked: set[str], owned: set[str], prev: list[str] | Non
         return []
     prev_set = set(prev or [])
     fresh = [pid for pid in candidates if pid not in prev_set]
-    pool = fresh if len(fresh) >= min(limit, len(candidates)) else candidates
+    pool = list(fresh if len(fresh) >= min(limit, len(candidates)) else candidates)
+    if focus_unit_id and focus_unit_id in unlocked:
+        weights = [3 if pidx[pid]["unitId"] == focus_unit_id else 1 for pid in pool]
+        out: list[str] = []
+        while pool and len(out) < limit:
+            tot = sum(weights)
+            r = random.randrange(tot)
+            acc = 0
+            idx = 0
+            for i, w in enumerate(weights):
+                acc += w
+                if r < acc:
+                    idx = i
+                    break
+            out.append(pool.pop(idx))
+            weights.pop(idx)
+        return out
     return random.sample(pool, k=min(limit, len(pool)))
 
 
@@ -179,17 +205,30 @@ def _new_run_state(
     unlocked: set[str] | None = None,
     owned_perks: set[str] | None = None,
     owned_reg: set[str] | None = None,
+    ascension_level: int = 0,
 ) -> dict[str, Any]:
     s = int(seed) if seed is not None else random.randint(10000, 999999)
     ul = unlocked if unlocked is not None else set(_default_unlocked_units())
     op = owned_perks if owned_perks is not None else set()
     oreg = owned_reg if owned_reg is not None else set()
+    asc_lv = max(0, min(10, int(ascension_level)))
+    asc_info = catalog.ascension_tier_index().get(asc_lv, {"maxLives": 3})
+    max_lives = int(asc_info.get("maxLives", 3))
     return {
         "seed": s,
-        "nodes": catalog.generate_spire_route(s),
+        "ascensionLevel": asc_lv,
+        "maxLives": max_lives,
+        "lives": max_lives,
+        "failed": False,
+        "focusUnitId": "",
+        "floorBuysMax": FLOOR_BUY_BASE,
+        "floorBuysLeft": FLOOR_BUY_BASE,
+        "defeatRewardClaimed": [],
+        "nodes": catalog.generate_spire_route(s, ascension_level=asc_lv),
         "currentFloor": 1,
         "cleared": False,
         "clearRewarded": False,
+        "failRewarded": False,
         "lastClearSummary": None,
         "doctrineId": "",
         "pendingDoctrinePick": True,
@@ -216,6 +255,8 @@ def _default_profile(seed: int | None = None) -> dict[str, Any]:
         "supplyCap": 100,
         "difficulty": 2,
         "gameSpeed": 4,
+        "aiAllyMode": "light",
+        "maxUnlockedAscension": 0,
         "unlockedUnits": ul,
         "ownedPerks": [],
         "equippedPerks": [],
@@ -261,13 +302,27 @@ class ProfileStore:
                     base["supplyCap"] = 100
                     self._save_unlocked(base)
                 base.setdefault("forgedCards", [])
+                base.setdefault("maxUnlockedAscension", 0)
+                if base.get("aiAllyMode") not in ("off", "light", "heavy"):
+                    base["aiAllyMode"] = "light"
                 meta = base.setdefault("meta", _default_meta())
                 for mk, mv in _default_meta().items():
                     meta.setdefault(mk, mv)
                 run = base.setdefault("run", {})
                 run.setdefault("clearRewarded", False)
+                run.setdefault("failRewarded", False)
                 run.setdefault("lastClearSummary", None)
                 run.setdefault("doctrineId", "")
+                asc_lv = max(0, min(10, int(run.setdefault("ascensionLevel", 0))))
+                asc_info = catalog.ascension_tier_index().get(asc_lv, {"maxLives": 3})
+                run.setdefault("maxLives", int(asc_info.get("maxLives", 3)))
+                run.setdefault("lives", int(run["maxLives"]))
+                run.setdefault("failed", False)
+                run.setdefault("focusUnitId", "")
+                doc_buys = FLOOR_BUY_SMUGGLER if run.get("doctrineId") == "doc_smuggler" else FLOOR_BUY_BASE
+                run.setdefault("floorBuysMax", doc_buys)
+                run.setdefault("floorBuysLeft", int(run["floorBuysMax"]))
+                run.setdefault("defeatRewardClaimed", [])
                 if "pendingDoctrinePick" not in run:
                     run["pendingDoctrinePick"] = not bool(run.get("doctrineId")) and int(run.get("currentFloor", 1)) <= 1
                 run.setdefault("curses", [])
@@ -341,7 +396,8 @@ class ProfileStore:
 
     def _price_mult(self) -> float:
         tax_mult = 1.0 + 0.08 * self._drawback_stacks("db_player_tax")
-        return self._discount_mult() * (1.2 if self._has_curse("curse_market_inflation") else 1.0) * tax_mult
+        asc_mult = 1.15 if int(self.data.get("run", {}).get("ascensionLevel", 0)) >= 6 else 1.0
+        return self._discount_mult() * (1.2 if self._has_curse("curse_market_inflation") else 1.0) * tax_mult * asc_mult
 
     def _meta_level(self, upgrade_id: str) -> int:
         info = catalog.meta_upgrade_index().get(upgrade_id)
@@ -435,6 +491,16 @@ class ProfileStore:
                 if tid in counts:
                     counts[tid] += 1
 
+        hero = self.data.get("run", {}).get("hero", {})
+        hero_lv = int(hero.get("level", 1))
+        sk_idx = catalog.hero_skill_index()
+        for sid in hero.get("tiers", {}).values():
+            sk = sk_idx.get(sid)
+            if sk and hero_lv >= int(sk.get("unlockLevel", 1)):
+                for tid in sk.get("tags", []):
+                    if tid in counts:
+                        counts[tid] += 1
+
         synergy_mask = 0
         summary: list[dict[str, Any]] = []
         for s in catalog.SYNERGIES:
@@ -469,10 +535,66 @@ class ProfileStore:
             })
         return summary, hybrid_summary, synergy_mask
 
+    def compute_squad_combos(self) -> tuple[list[dict[str, Any]], int]:
+        unlocked = set(self.data.get("unlockedUnits", []))
+        mask = 0
+        summary: list[dict[str, Any]] = []
+        for c in catalog.SQUAD_COMBOS:
+            req = list(c["requiredUnits"])
+            have = [u for u in req if u in unlocked]
+            active = len(have) == len(req)
+            if active:
+                mask |= 1 << int(c["bit"])
+            summary.append({
+                "id": c["id"],
+                "icon": c["icon"],
+                "name": c["name"],
+                "requiredUnits": req,
+                "desc": c["desc"],
+                "ownedCount": len(have),
+                "totalCount": len(req),
+                "active": active,
+            })
+        return summary, mask
+
+    def compute_forged_spec(self) -> tuple[list[dict[str, Any]], int]:
+        forged = set(self.data.get("forgedCards", []))
+        pidx = catalog.perk_index()
+        ridx = catalog.regular_index()
+        t_counts: dict[str, int] = {t["id"]: 0 for t in catalog.FORGE_TRACKS}
+        for pid in self.data.get("equippedPerks", []):
+            if pid in forged and pid in pidx:
+                tid = pidx[pid].get("forgeTrack", "forge_frenzy")
+                if tid in t_counts:
+                    t_counts[tid] = min(7, t_counts[tid] + 1)
+        for rid in self.data.get("equippedRegular", []):
+            if rid in forged and rid in ridx:
+                tid = ridx[rid].get("forgeTrack", "forge_frenzy")
+                if tid in t_counts:
+                    t_counts[tid] = min(7, t_counts[tid] + 1)
+        mask = 0
+        summary: list[dict[str, Any]] = []
+        for t in catalog.FORGE_TRACKS:
+            cnt = int(t_counts.get(t["id"], 0))
+            if cnt > 0:
+                mask += cnt * (8 ** int(t["index"]))
+            summary.append({
+                "id": t["id"],
+                "index": t["index"],
+                "icon": t["icon"],
+                "name": t["name"],
+                "perStack": t["perStack"],
+                "desc": t["desc"],
+                "count": cnt,
+            })
+        return summary, mask
+
     def snapshot(self) -> dict[str, Any]:
         with self._lock:
             masks = self.compute_masks()
             synergies, hybrid_synergies, _ = self.compute_synergies()
+            combos, _ = self.compute_squad_combos()
+            forge_tracks, forged_spec_mask = self.compute_forged_spec()
             forged = set(self.data.get("forgedCards", []))
             forged_elite = sum(1 for pid in self.data.get("equippedPerks", []) if pid in forged)
             forged_reg = sum(1 for rid in self.data.get("equippedRegular", []) if rid in forged)
@@ -481,6 +603,9 @@ class ProfileStore:
                 "masks": masks,
                 "synergies": synergies,
                 "hybridSynergies": hybrid_synergies,
+                "squadCombos": combos,
+                "forgeTracks": forge_tracks,
+                "forgedSpecMask": forged_spec_mask,
                 "maxTechSlots": self.max_tech_slots(),
                 "usedTechSlots": self.used_tech_slots(),
                 "unitPerkLimit": UNIT_PERK_EQUIP_LIMIT,
@@ -490,6 +615,7 @@ class ProfileStore:
                 "shopForgeCost": self.shop_forge_cost(),
                 "shopPurgeCost": self.effective_cost(SHOP_PURGE_COST),
                 "shopReforgeCost": self.effective_cost(SHOP_REFORGE_COST),
+                "shopRelieveCost": self.effective_cost(SHOP_RELIEVE_DRAWBACK_COST),
                 "contractBonusPct": self.contract_bonus_pct(),
                 "effectiveSupplyCap": self.effective_supply_cap(),
                 "discountActive": self._has_relic("relic_discount"),
@@ -618,6 +744,14 @@ class ProfileStore:
         forged_reg = min(10, sum(1 for rid in self.data.get("equippedRegular", []) if rid in forged))
         forged_pack = forged_elite * 100 + forged_reg
         db_pack_a, db_pack_b = self._drawback_packs()
+        focus_uid = str(self.data.get("run", {}).get("focusUnitId") or "")
+        focus_info = uidx.get(focus_uid)
+        focus_mask = (1 << int(focus_info["unlockBit"])) if (focus_uid in unlocked_set and focus_info) else 0
+        _, forged_spec_mask = self.compute_forged_spec()
+        _, squad_combo_mask = self.compute_squad_combos()
+        asc_lv = max(0, min(10, int(self.data.get("run", {}).get("ascensionLevel", 0))))
+        ai_ally_mode = str(self.data.get("aiAllyMode") or "light")
+        ai_ally_code = int(catalog.ai_ally_mode_index().get(ai_ally_mode, {"code": 1})["code"])
 
         return {
             "unitUnlock": unlock_mask,
@@ -636,6 +770,11 @@ class ProfileStore:
             "drawbackPackA": db_pack_a,
             "drawbackPackB": db_pack_b,
             "heroPack": self._hero_pack(),
+            "focusUnitMask": focus_mask,
+            "forgedSpecMask": forged_spec_mask,
+            "ascensionLevel": asc_lv,
+            "squadComboMask": squad_combo_mask,
+            "aiAllyMode": ai_ally_code,
         }
 
     # ------------------------------------------------------------------
@@ -677,7 +816,14 @@ class ProfileStore:
             keep_regs = [x for x in draft.get("regularOffers", []) if x in locked_set and x not in owned_reg][:REGULAR_POOL_SIZE]
 
             add_units = _pick_unit_offers(unlocked, draft.get("unitOffers"), exclude=set(keep_units), limit=UNIT_POOL_SIZE - len(keep_units))
-            add_perks = _pick_perk_offers(unlocked, owned_perks, draft.get("perkOffers"), exclude=set(keep_perks), limit=PERK_POOL_SIZE - len(keep_perks))
+            add_perks = _pick_perk_offers(
+                unlocked,
+                owned_perks,
+                draft.get("perkOffers"),
+                exclude=set(keep_perks),
+                limit=PERK_POOL_SIZE - len(keep_perks),
+                focus_unit_id=str(self.data.get("run", {}).get("focusUnitId") or ""),
+            )
             add_regs = _pick_regular_offers(owned_reg, draft.get("regularOffers"), exclude=set(keep_regs), limit=REGULAR_POOL_SIZE - len(keep_regs))
 
             new_units = keep_units + add_units
@@ -720,6 +866,26 @@ class ProfileStore:
                 "profile": self.snapshot(),
             }
 
+    def _consume_floor_buy_unlocked(self) -> int:
+        run = self.data["run"]
+        left = int(run.get("floorBuysLeft", FLOOR_BUY_BASE))
+        if left <= 0:
+            raise ValueError("本层补给池购买次数已用尽（请推进到下一节点后补充配额，或前往黑市商店采购）")
+        run["floorBuysLeft"] = left - 1
+        return run["floorBuysLeft"]
+
+    def set_focus_unit(self, unit_id: str) -> dict[str, Any]:
+        with self._lock:
+            uid = unit_id.strip()
+            if uid:
+                if uid not in catalog.unit_index():
+                    raise ValueError(f"未知精锐兵种: {uid}")
+                if uid not in self.data.get("unlockedUnits", []):
+                    raise ValueError("只能将已解锁的精锐兵种设为定向专注目标")
+            self.data["run"]["focusUnitId"] = uid
+            self._save_unlocked(self.data)
+            return self.snapshot()
+
     def unlock_unit(self, unit_id: str) -> dict[str, Any]:
         uidx = catalog.unit_index()
         info = uidx.get(unit_id)
@@ -736,6 +902,7 @@ class ProfileStore:
             cost = self.effective_cost(int(info["unlockCost"]), half_price=is_half)
             if int(self.data["credits"]) < cost:
                 raise ValueError(f"军费不足（需要 {cost}，当前 {self.data['credits']}）")
+            self._consume_floor_buy_unlocked()
             self.data["credits"] = int(self.data["credits"]) - cost
             unlocked.append(unit_id)
             draft.setdefault("unitBought", []).append(unit_id)
@@ -809,6 +976,7 @@ class ProfileStore:
             cost = self.effective_cost(int(info["cost"]), half_price=is_half)
             if int(self.data["credits"]) < cost:
                 raise ValueError(f"军费不足（需要 {cost}，当前 {self.data['credits']}）")
+            self._consume_floor_buy_unlocked()
             self.data["credits"] = int(self.data["credits"]) - cost
             self._grant_card_unlocked("perk", perk_id)
             draft.setdefault("perkBought", []).append(perk_id)
@@ -852,6 +1020,7 @@ class ProfileStore:
             cost = self.effective_cost(int(info["cost"]), half_price=is_half)
             if int(self.data["credits"]) < cost:
                 raise ValueError(f"军费不足（需要 {cost}，当前 {self.data['credits']}）")
+            self._consume_floor_buy_unlocked()
             self.data["credits"] = int(self.data["credits"]) - cost
             self._grant_card_unlocked("regular", reg_id)
             draft.setdefault("regularBought", []).append(reg_id)
@@ -1050,8 +1219,9 @@ class ProfileStore:
         unlocked = set(self.data["unlockedUnits"])
         owned_perks = set(self.data["ownedPerks"])
         owned_reg = set(self.data["ownedRegular"])
+        focus_uid = str(self.data.get("run", {}).get("focusUnitId") or "")
         new_units = _pick_unit_offers(unlocked)
-        new_perks = _pick_perk_offers(unlocked, owned_perks)
+        new_perks = _pick_perk_offers(unlocked, owned_perks, focus_unit_id=focus_uid)
         new_regs = _pick_regular_offers(owned_reg)
         draft["unitOffers"] = new_units
         draft["unitBought"] = []
@@ -1091,6 +1261,9 @@ class ProfileStore:
 
         run["doctrineId"] = doctrine_id
         run["pendingDoctrinePick"] = False
+        buys_max = FLOOR_BUY_SMUGGLER if doctrine_id == "doc_smuggler" else FLOOR_BUY_BASE
+        run["floorBuysMax"] = buys_max
+        run["floorBuysLeft"] = buys_max
         self._refresh_draft_offers_unlocked()
         return f"已选定远征学派：{doc['icon']} {doc['name']}（{doc['subtitle']}）！"
 
@@ -1461,6 +1634,33 @@ class ProfileStore:
     # ------------------------------------------------------------------
     # 设置、路线推进与非战斗节点
     # ------------------------------------------------------------------
+    def relieve_drawback(self, drawback_id: str, source: str = "shop", node_id: str = "") -> dict[str, Any]:
+        with self._lock:
+            run = self.data["run"]
+            dbs: dict[str, int] = run.setdefault("drawbacks", {})
+            if int(dbs.get(drawback_id, 0)) <= 0:
+                raise ValueError("当前未携带该项负面负担")
+            info = catalog.drawback_index().get(drawback_id)
+            if source == "shop":
+                node = self._find_node_unlocked(node_id)
+                if not node or node["type"] != "shop" or node["status"] != "available":
+                    raise ValueError("无效的商店节点")
+                if node.get("shopDrawbackRelieved"):
+                    raise ValueError("每座黑市商店仅支持卸除 1 层负面负担")
+                cost = self.effective_cost(SHOP_RELIEVE_DRAWBACK_COST)
+                if int(self.data["credits"]) < cost:
+                    raise ValueError(f"军费不足 {cost}")
+                self.data["credits"] = int(self.data["credits"]) - cost
+                node["shopDrawbackRelieved"] = True
+            new_val = int(dbs[drawback_id]) - 1
+            if new_val <= 0:
+                del dbs[drawback_id]
+            else:
+                dbs[drawback_id] = new_val
+            d_name = info["name"] if info else drawback_id
+            self._save_unlocked(self.data)
+            return {"message": f"黑市整肃成功：已卸除 1 层负面负担「{d_name}」！", "profile": self.snapshot()}
+
     def update_settings(self, payload: dict[str, Any]) -> dict[str, Any]:
         with self._lock:
             if "supplyCap" in payload:
@@ -1478,6 +1678,11 @@ class ProfileStore:
                 if spd not in (0, 3, 4, 5):
                     raise ValueError("无效的游戏速度")
                 self.data["gameSpeed"] = spd
+            if "aiAllyMode" in payload:
+                mode_id = str(payload["aiAllyMode"]).strip()
+                if mode_id not in catalog.ai_ally_mode_index():
+                    raise ValueError("AI 驻防队友模式仅支持 off / light / heavy")
+                self.data["aiAllyMode"] = mode_id
             if "activeContracts" in payload:
                 cidx = catalog.contract_index()
                 raw_list = payload["activeContracts"]
@@ -1520,6 +1725,7 @@ class ProfileStore:
                 if n["type"] == "shop" and "shopStock" not in n:
                     n["shopStock"] = self._build_shop_stock_unlocked()
         run["currentFloor"] = floor + 1
+        run["floorBuysLeft"] = int(run.get("floorBuysMax", FLOOR_BUY_BASE))
         self._grant_step_rerolls_unlocked()
 
     def resolve_non_combat_node(self, node_id: str, choice_id: str = "", target_id: str = "") -> dict[str, Any]:
@@ -1556,6 +1762,27 @@ class ProfileStore:
                     self.data["credits"] += 140
                     self._grant_step_rerolls_unlocked(1)
                     msg = "后勤休整完成：获得 +140 军费与 +1 次全池免费刷新！"
+                elif choice_id == "repair_morale":
+                    run = self.data["run"]
+                    cur_lives = int(run.get("lives", 3))
+                    max_lives = int(run.get("maxLives", 3))
+                    if cur_lives >= max_lives:
+                        raise ValueError("当前远征续航生命已满，请选择其他整备项")
+                    run["lives"] = cur_lives + 1
+                    msg = f"战损整备完成：远征续航生命恢复至 {run['lives']}/{max_lives} ❤！"
+                elif choice_id == "relieve_drawback":
+                    dbs: dict[str, int] = self.data["run"].get("drawbacks", {})
+                    if not dbs:
+                        raise ValueError("当前未携带任何负面负担，请选择其他整备项")
+                    chosen_db = target_id if (target_id and int(dbs.get(target_id, 0)) > 0) else next(iter(dbs.keys()))
+                    info = catalog.drawback_index().get(chosen_db)
+                    new_lv = int(dbs[chosen_db]) - 1
+                    if new_lv <= 0:
+                        del dbs[chosen_db]
+                    else:
+                        dbs[chosen_db] = new_lv
+                    d_name = info["name"] if info else chosen_db
+                    msg = f"战地整肃卸压完成：已卸除 1 层负面负担「{d_name}」！"
                 elif choice_id == "coalition_pact":
                     self.data["run"]["nextAllyBoost"] = max(int(self.data["run"].get("nextAllyBoost", 0)), 1)
                     msg = "联军战前简报签署完成：下一关全部 AI 友军伤害/生命 +35% 且每秒回血（孤军关改为开局空投补给）！"
@@ -1807,25 +2034,57 @@ class ProfileStore:
             self._save_unlocked(self.data)
             return {"message": msg, "profile": self.snapshot()}
 
-    def new_run(self, seed: int | None = None, keep_unlocks: bool = False, doctrine_id: str = "") -> dict[str, Any]:
+    def new_run(
+        self,
+        seed: int | None = None,
+        keep_unlocks: bool = False,
+        doctrine_id: str = "",
+        ascension_level: int | None = None,
+    ) -> dict[str, Any]:
         with self._lock:
+            prev_run = self.data.get("run", {})
+            prev_asc = int(prev_run.get("ascensionLevel", 0))
+            max_asc = int(self.data.get("maxUnlockedAscension", 0))
+            if prev_run.get("cleared"):
+                max_asc = min(10, max(max_asc, prev_asc + 1))
+                self.data["maxUnlockedAscension"] = max_asc
+
+            if ascension_level is not None:
+                target_asc = int(ascension_level)
+                if target_asc < 0 or target_asc > 10:
+                    raise ValueError("进阶难度范围需在 A0 ~ A10 之间")
+                if target_asc > max_asc:
+                    raise ValueError(f"尚未解锁进阶 A{target_asc}（当前最高已解锁 A{max_asc}）")
+            elif keep_unlocks:
+                target_asc = min(10, prev_asc + 1) if prev_run.get("cleared") else min(max_asc, prev_asc)
+            else:
+                target_asc = 0
+
             start_credits = 420 + 25 * self._meta_level("meta_start_credits")
+            if target_asc >= 2:
+                start_credits = max(100, start_credits - 80)
             extra_reroll = 1 if self._meta_level("meta_reroll_discount") >= 5 else 0
             if keep_unlocks:
                 ul = set(self.data.get("unlockedUnits", _default_unlocked_units()))
                 op = set(self.data.get("ownedPerks", []))
                 oreg = set(self.data.get("ownedRegular", []))
                 old_hero = _normalize_hero(self.data.get("run", {}).get("hero"))
-                self.data["run"] = _new_run_state(seed, ul, op, oreg)
+                self.data["run"] = _new_run_state(seed, ul, op, oreg, ascension_level=target_asc)
                 self.data["run"]["hero"] = old_hero
                 self.data["credits"] = max(int(self.data["credits"]), start_credits)
             else:
                 old_hist = self.data.get("history", [])
                 old_meta = self.data.get("meta", _default_meta())
+                old_ai_ally = self.data.get("aiAllyMode", "light")
                 self.data = _default_profile(seed)
+                self.data["maxUnlockedAscension"] = max_asc
+                self.data["run"] = _new_run_state(seed, set(self.data["unlockedUnits"]), set(), set(), ascension_level=target_asc)
                 self.data["history"] = old_hist
                 self.data["meta"] = old_meta
+                self.data["aiAllyMode"] = old_ai_ally if old_ai_ally in ("off", "light", "heavy") else "light"
                 self.data["credits"] = start_credits
+            if target_asc >= 10:
+                self._add_random_curse_unlocked()
             if extra_reroll > 0:
                 d = self.data["run"]["draft"]
                 d["freeRerolls"] = int(d.get("freeRerolls", 1)) + extra_reroll
@@ -1841,8 +2100,11 @@ class ProfileStore:
         run["clearRewarded"] = True
         meta = self.data.setdefault("meta", _default_meta())
         diff = int(self.data.get("difficulty", 2))
+        asc_lv = int(run.get("ascensionLevel", 0))
+        asc_info = catalog.ascension_tier_index().get(asc_lv, {})
         base_medals = 2
         diff_bonus = max(0, diff - 1)
+        asc_bonus = int(asc_info.get("medalBonus", 0))
         contract_bonus = min(3, max(0, self.contract_bonus_pct() // 50))
         doc_id = str(run.get("doctrineId") or "")
         cleared_docs: list[str] = meta.setdefault("clearedDoctrines", [])
@@ -1850,15 +2112,18 @@ class ProfileStore:
         if doc_id and doc_id not in cleared_docs:
             cleared_docs.append(doc_id)
 
-        total = base_medals + diff_bonus + contract_bonus + first_doc_bonus
+        total = base_medals + diff_bonus + asc_bonus + contract_bonus + first_doc_bonus
         meta["medals"] = int(meta.get("medals", 0)) + total
         meta["totalMedalsEarned"] = int(meta.get("totalMedalsEarned", 0)) + total
         meta["totalClears"] = int(meta.get("totalClears", 0)) + 1
         meta["highestDifficultyCleared"] = max(int(meta.get("highestDifficultyCleared", 0)), diff)
+        self.data["maxUnlockedAscension"] = min(10, max(int(self.data.get("maxUnlockedAscension", 0)), asc_lv + 1))
         summary = {
             "medals": total,
             "base": base_medals,
             "diffBonus": diff_bonus,
+            "ascensionBonus": asc_bonus,
+            "ascensionLevel": asc_lv,
             "contractBonus": contract_bonus,
             "firstDocBonus": first_doc_bonus,
             "doctrineId": doc_id,
@@ -1877,16 +2142,50 @@ class ProfileStore:
         elapsed_sec: int,
         node_id: str = "",
         bonus_objectives: int = 0,
+        practice: bool | None = None,
     ) -> dict[str, Any]:
         mission = catalog.find_mission(mission_id)
         base_reward = int(mission["baseReward"]) if mission else 280
         bonus_obj_cnt = max(0, min(10, int(bonus_objectives)))
+        is_practice = bool(practice) if practice is not None else (not bool(node_id))
         with self._lock:
+            run = self.data["run"]
+            if is_practice:
+                if outcome == "victory" and mission_id not in self.data["completedMissions"]:
+                    self.data["completedMissions"].append(mission_id)
+                self.data["totalKills"] = int(self.data.get("totalKills", 0)) + kills
+                self.data["totalVeterans"] = int(self.data.get("totalVeterans", 0)) + veterans
+                self.data["totalAces"] = int(self.data.get("totalAces", 0)) + aces
+                entry = {
+                    "missionId": mission_id,
+                    "nodeId": "",
+                    "practice": True,
+                    "missionName": mission["name"] if mission else mission_id,
+                    "outcome": outcome,
+                    "reward": 0,
+                    "bonusObjectives": bonus_obj_cnt,
+                    "bonusObjCredits": 0,
+                    "kills": kills,
+                    "losses": losses,
+                    "veterans": veterans,
+                    "aces": aces,
+                    "elapsedSec": elapsed_sec,
+                    "supplyCap": self.effective_supply_cap(),
+                    "timestamp": int(time.time()),
+                }
+                history = self.data.setdefault("history", [])
+                history.insert(0, entry)
+                del history[30:]
+                self._save_unlocked(self.data)
+                return {"entry": entry, "profile": self.snapshot()}
+
             node = self._find_node_unlocked(node_id) if node_id else None
             node_bonus = int(node.get("bonusPct", 0)) if node else 0
             node_contract = str(node.get("forcedContract", "")) if node else ""
             node_mutators = list(node.get("mutators", [])) if node else []
             bonus_pct = self.contract_bonus_pct(extra_contract=node_contract, extra_mutators=node_mutators) + node_bonus
+            bonus_obj_credits = 0
+            reward = 0
 
             if outcome == "victory":
                 kill_bonus = min(90, int(kills) // 3)
@@ -1904,12 +2203,25 @@ class ProfileStore:
                     self._advance_route_unlocked(node_id)
                     self._award_clear_medals_unlocked()
             else:
-                bonus_obj_credits = bonus_obj_cnt * 40
-                reward = min(base_reward // 3, kills + veterans * 12 + aces * 25) + bonus_obj_credits
+                claimed: list[str] = run.setdefault("defeatRewardClaimed", [])
+                if node_id and node_id not in claimed:
+                    claimed.append(node_id)
+                    bonus_obj_credits = bonus_obj_cnt * 40
+                    reward = min(base_reward // 3, kills + veterans * 12 + aces * 25) + bonus_obj_credits
+                cur_lives = int(run.get("lives", 3))
+                new_lives = max(0, cur_lives - 1)
+                run["lives"] = new_lives
+                if new_lives <= 0:
+                    run["failed"] = True
+                    if int(run.get("currentFloor", 1)) >= 5 and not run.get("failRewarded"):
+                        run["failRewarded"] = True
+                        meta = self.data.setdefault("meta", _default_meta())
+                        meta["medals"] = int(meta.get("medals", 0)) + 1
+                        meta["totalMedalsEarned"] = int(meta.get("totalMedalsEarned", 0)) + 1
 
-            self.data["run"]["nextStartVetXP"] = 0
-            self.data["run"]["nextForcedContract"] = ""
-            self.data["run"]["nextAllyBoost"] = 0
+            run["nextStartVetXP"] = 0
+            run["nextForcedContract"] = ""
+            run["nextAllyBoost"] = 0
 
             self.data["credits"] = int(self.data["credits"]) + reward
             self.data["totalKills"] = int(self.data.get("totalKills", 0)) + kills
@@ -1918,6 +2230,7 @@ class ProfileStore:
             entry = {
                 "missionId": mission_id,
                 "nodeId": node_id,
+                "practice": False,
                 "missionName": mission["name"] if mission else mission_id,
                 "outcome": outcome,
                 "reward": reward,
