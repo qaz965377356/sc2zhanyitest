@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CValidatorUnitType id="CasterIsNotHatcheryO">
+        <WhichUnit Value="Caster"/>
+        <Find value="0"/>
+    </CValidatorUnitType>
+    <CValidatorUnitCompareBehaviorCount id="NotFrenziedO">
+        <ResultFailed value="MustTargetStructures,Error/CantTargetFrenziedUnits"/>
+        <Behavior value="Frenzy"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="NotHaveUpgradeToWarpGateAutoCastDisablerO">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="UpgradeToWarpGateAutoCastDisablerO"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitFilters id="NotMapBossAndUnstoppableO">
+        <Filters value="-;Unstoppable,MapBoss"/>
+    </CValidatorUnitFilters>
+</Catalog>

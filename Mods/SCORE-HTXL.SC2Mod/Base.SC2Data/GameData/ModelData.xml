@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CModel id="HellionDeathS" parent="HellionDeathBase">
+        <Model value="Assets\Units\Terran\Hellion_Silver_Death\Hellion_Silver_Death.m3"/>
+    </CModel>
+    <CModel id="HellionDeathRagdollS" parent="HellionDeathRagdollBase">
+        <Model value="Assets\Units\Terran\Hellion_Silver_DeathRagdoll\Hellion_Silver_DeathRagdoll.m3"/>
+    </CModel>
+    <CModel id="HellionH" parent="HellionBase">
+        <Model value="HTXL\Hellion_SilverH1.m3"/>
+    </CModel>
+    <CModel id="HellionDeathH" parent="HellionDeathBase">
+        <Model value="Assets\Units\Terran\Hellion_Silver_Death\Hellion_Silver_Death.m3"/>
+    </CModel>
+    <CModel id="HellionDeathRagdollH" parent="HellionDeathRagdollBase">
+        <Model value="Assets\Units\Terran\Hellion_Silver_DeathRagdoll\Hellion_Silver_DeathRagdoll.m3"/>
+    </CModel>
+    <CModel id="HellionS" parent="HellionBase">
+        <Model value="HTXL\Hellion_SilverH1.m3"/>
+    </CModel>
+    <CModel id="HellionPortraitH" parent="HellionPortraitBase">
+        <Model value="Assets\Portraits\Terran\Hellion_Silver_Portrait\Hellion_Silver_Portrait.m3"/>
+        <Image value="Assets\Textures\hellion_silver_portrait_static.dds"/>
+        <Lighting value="Hellion_Silver_Portrait"/>
+    </CModel>
+    <CModel id="HellionPortraitS" parent="HellionPortraitBase">
+        <Model value="Assets\Portraits\Terran\Hellion_Silver_Portrait\Hellion_Silver_Portrait.m3"/>
+        <Image value="Assets\Textures\hellion_silver_portrait_static.dds"/>
+        <Lighting value="Hellion_Silver_Portrait"/>
+    </CModel>
+    <CModel id="HellionTankH" parent="HellionHellbatBase">
+        <Model value="HTXL\Hellion_Silver_HellbatH.m3"/>
+    </CModel>
+    <CModel id="HellionTankDeathH" parent="HellionHellbatDeathBase">
+        <Model value="Assets\Units\Terran\Hellion_Silver_Hellbat_Death\Hellion_Silver_Hellbat_Death.m3"/>
+    </CModel>
+    <CModel id="HellionTankDeathRagdollH" parent="HellionHellbatDeathRagdollBase">
+        <Model value="Assets\Units\Terran\Hellion_Silver_Hellbat_DeathRagdoll\Hellion_Silver_Hellbat_DeathRagdoll.m3"/>
+    </CModel>
+    <CModel id="HellionTankMorphH" parent="HellionMorphBase">
+        <Model value="HTXL\Hellion_Silver_MorphH.m3"/>
+    </CModel>
+    <CModel id="MarauderS" parent="MarauderBase">
+        <Model value="Assets\Units\Terran\Marauder_Silver\Marauder_Silver.m3"/>
+    </CModel>
+    <CModel id="MarauderDeathS" parent="MarauderDeathBase">
+        <Model value="Assets\Units\Terran\Marauder_Silver_Death\Marauder_Silver_Death.m3"/>
+    </CModel>
+    <CModel id="MarauderDeathEviscerateS" parent="MarauderDeathEviscerateBase">
+        <Model value="Assets\Units\Terran\Marauder_Silver_DeathEviscerate\Marauder_Silver_DeathEviscerate.m3"/>
+    </CModel>
+    <CModel id="MarauderDeathRagdollS" parent="MarauderDeathRagdollBase">
+        <Model value="Assets\Units\Terran\Marauder_Silver_DeathRagdoll\Marauder_Silver_DeathRagdoll.m3"/>
+    </CModel>
+    <CModel id="MarauderPortraitS" parent="MarauderPortraitBase">
+        <Model value="Assets\Portraits\Terran\Marauder_Silver_Portrait\Marauder_Silver_Portrait.m3"/>
+        <Image value="Assets\Textures\marauder_silver_portrait_static.dds"/>
+        <Lighting value="Marauder_Silver_Portrait"/>
+    </CModel>
+    <CModel id="MarineS" parent="MarineBase">
+        <Model value="Assets\Units\Terran\Marine_Silver\Marine_Silver.m3"/>
+    </CModel>
+    <CModel id="MarineDeathS" parent="MarineDeathBase">
+        <Model value="Assets\Units\Terran\Marine_Silver_Death\Marine_Silver_Death.m3"/>
+    </CModel>
+    <CModel id="MarineDeathAcidS" parent="MarineDeathAcidBase">
+        <Model value="Assets\Units\Terran\Marine_Silver_DeathAcid\Marine_Silver_DeathAcid.m3"/>
+    </CModel>
+    <CModel id="MarineDeathBlastS" parent="MarineDeathBlastBase">
+        <Model value="Assets\Units\Terran\Marine_Silver_DeathBlast\Marine_Silver_DeathBlast.m3"/>
+    </CModel>
+    <CModel id="MarineDeathEatS" parent="UnitDeath" Race="Terran">
+        <Model value="Assets\Units\Terran\MarineDeathEat\MarineDeathEat.m3"/>
+        <LowQualityModel value="TerranBloodDeathLow"/>
+        <Occlusion value="Show"/>
+    </CModel>
+    <CModel id="MarineDeathEviscerateS" parent="MarineDeathEviscerateBase">
+        <Model value="Assets\Units\Terran\Marine_Silver_DeathEviscerate\Marine_Silver_DeathEviscerate.m3"/>
+    </CModel>
+    <CModel id="MarineDeathFireS" parent="MarineDeathFireBase">
+        <Model value="Assets\Units\Terran\Marine_Silver_DeathFire\Marine_Silver_DeathFire.m3"/>
+    </CModel>
+    <CModel id="MarineDeathRagdollS" parent="MarineDeathRagdollBase">
+        <Model value="Assets\Units\Terran\Marine_Silver_DeathRagdoll\Marine_Silver_DeathRagdoll.m3"/>
+    </CModel>
+    <CModel id="MarinePortraitS" parent="MarinePortraitBase">
+        <Model value="Assets\Portraits\Terran\Marine_Silver_Portrait\Marine_Silver_Portrait.m3"/>
+        <Image value="Assets\Textures\marine_silver_portrait_static.dds"/>
+        <Lighting value="Marine_Silver_Portrait"/>
+    </CModel>
+    <CModel id="ReaperS" parent="ReaperBase">
+        <Model value="Assets\Units\Terran\Reaper_Silver\Reaper_Silver.m3"/>
+    </CModel>
+    <CModel id="ReaperDeathS" parent="ReaperDeathBase">
+        <Model value="Assets\Units\Terran\Reaper_Silver_Death\Reaper_Silver_Death.m3"/>
+    </CModel>
+    <CModel id="ReaperDeathRagdollS" parent="ReaperDeathRagdollBase">
+        <Model value="Assets\Units\Terran\Reaper_Silver_DeathRagdoll\Reaper_Silver_DeathRagdoll.m3"/>
+    </CModel>
+    <CModel id="ReaperPortraitS" parent="ReaperPortraitBase">
+        <Model value="Assets\Portraits\Terran\Reaper_Silver_Portrait\Reaper_Silver_Portrait.m3"/>
+        <Image value="Assets\Textures\reaper_silver_portrait_static.dds"/>
+        <Lighting value="Reaper_Silver_Portrait"/>
+    </CModel>
+    <CModel id="VikingMorphEffectH" parent="ImpactFX">
+        <Model value="Assets\Effects\Zerg\Ultralisk_SpeedUpgrade\Ultralisk_SpeedUpgrade.m3"/>
+        <EditorCategories value="Race:Terran"/>
+        <Radius value="1.000000"/>
+    </CModel>
+    <CModel id="VikingAssaultH" parent="VikingAssaultBase">
+        <Model value="Assets\Units\Terran\Viking_Silver_Assault\Viking_Silver_Assault.m3"/>
+    </CModel>
+    <CModel id="VikingAssaultDeathH" parent="VikingAssaultDeathBase">
+        <Model value="Assets\Units\Terran\Viking_Silver_Assault_Death\Viking_Silver_Assault_Death.m3"/>
+    </CModel>
+    <CModel id="VikingAssaultDeathRagdollH" parent="VikingAssaultDeathRagdollBase">
+        <Model value="Assets\Units\Terran\Viking_Silver_Assault_DeathRagdoll\Viking_Silver_Assault_DeathRagdoll.m3"/>
+    </CModel>
+    <CModel id="VikingFighterH" parent="VikingFighterBase">
+        <Model value="Assets\Units\Terran\Viking_Silver_Fighter\Viking_Silver_Fighter.m3"/>
+    </CModel>
+    <CModel id="VikingFighterDeathH" parent="VikingFighterDeathBase">
+        <Model value="Assets\Units\Terran\Viking_Silver_Fighter_Death\Viking_Silver_Fighter_Death.m3"/>
+    </CModel>
+    <CModel id="VikingFighterDeathRagdollH" parent="VikingFighterDeathRagdollBase">
+        <Model value="Assets\Units\Terran\Viking_Silver_Fighter_DeathRagdoll\Viking_Silver_Fighter_DeathRagdoll.m3"/>
+    </CModel>
+    <CModel id="VikingFighterPortraitH" parent="VikingPortraitBase">
+        <Model value="Assets\Portraits\Terran\Viking_Silver_Portrait\Viking_Silver_Portrait.m3"/>
+        <Image value="Assets\Textures\viking_silver_portrait_static.dds"/>
+        <Lighting value="Viking_Silver_Portrait"/>
+    </CModel>
+    <CModel id="HellionMorphEffectH" parent="ImpactFX">
+        <Model value="Effect\Colossus_FireBeam_ImpactHH.m3"/>
+        <EditorCategories value="Race:Terran"/>
+        <Radius value="1.000000"/>
+        <ScaleMax value="2.000000,2.000000,2.000000"/>
+        <ScaleMin value="2.000000,2.000000,2.000000"/>
+    </CModel>
+    <CModel id="VikingMorphH" parent="VikingMorphBase">
+        <Model value="Assets\Units\Terran\Viking_Silver_Morph\Viking_Silver_Morph.m3"/>
+    </CModel>
+</Catalog>

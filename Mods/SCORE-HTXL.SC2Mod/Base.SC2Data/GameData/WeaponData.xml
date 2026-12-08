@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CWeaponLegacy id="GuassRifleS">
+        <EditorCategories value="Race:Terran"/>
+        <Icon value="BTN\btn-upgrade-terran-infantryweaponslevel3H.dds"/>
+        <TargetFilters value="Visible;Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <Range value="6"/>
+        <Period value="0.8608"/>
+        <DamagePoint value="0.05"/>
+        <Backswing value="0.75"/>
+        <Effect value="MarineWeaponSetS"/>
+    </CWeaponLegacy>
+</Catalog>

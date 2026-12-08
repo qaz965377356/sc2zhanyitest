@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CBehaviorBuff id="HellionMorphHellbatH">
+        <InfoIcon value="Assets\Textures\btn-unit-terran-hellbat-silver.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Duration value="2"/>
+        <Period value="0.1"/>
+        <PeriodicEffect value="HellionSlowEffectABH"/>
+        <Modification MoveSpeedBonus="2">
+            <ModifyFlags index="DisableWeapons" value="1"/>
+            <ModifyFlags index="SuppressTurning" value="1"/>
+            <StateFlags index="Invulnerable" value="1"/>
+        </Modification>
+        <DamageResponse ModifyFraction="0" ModifyMinimumDamage="1">
+            <Chance value="1"/>
+        </DamageResponse>
+        <FinalEffect value="HellionSlowEffectRBH"/>
+        <ExpireEffect value="HTXLMorphStunABH"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="HellionSlowEffectH">
+        <InfoIcon value="Assets\Textures\btn-unit-terran-hellbat-silver.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <MaxStackCount value="20"/>
+        <Modification MoveSpeedBonus="-0.1015"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="HellionFastEffectH">
+        <InfoIcon value="Assets\Textures\btn-unit-terran-hellion-silver.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <MaxStackCount value="20"/>
+        <Modification MoveSpeedBonus="0.1015"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="HellionMorphEffectH">
+        <InfoIcon value="Assets\Textures\btn-unit-terran-hellion-silver.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <DisableValidatorArray value="CasterIsMovingH"/>
+        <BuffFlags index="UpdateDurationWhileDisabled" value="1"/>
+        <Duration value="1.25"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="StimpackS">
+        <InfoIcon value="Assets\Textures\btn-upgrade-stetmann-dualqueue.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Duration value="15"/>
+        <InitialEffect value="StimSuicideS"/>
+        <Modification MoveSpeedMultiplier="1.5" AttackSpeedMultiplier="1.5"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="VikingMorphLandH">
+        <InfoIcon value="Assets\Textures\btn-unit-terran-vikingassault-silver.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Duration value="2"/>
+        <ExpireEffect value="HTXLMorphStunABH"/>
+        <Modification>
+            <ModifyFlags index="DisableWeapons" value="1"/>
+            <ModifyFlags index="SuppressTurning" value="1"/>
+            <StateFlags index="Invulnerable" value="1"/>
+            <StateFlags index="SuppressCollision" value="1"/>
+        </Modification>
+        <DamageResponse ModifyFraction="0" ModifyMinimumDamage="1">
+            <Chance value="1"/>
+        </DamageResponse>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="VikingHeightH">
+        <InfoIcon value="Assets\Textures\btn-upgrade-terran-transformationservos.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Modification Height="3.75">
+            <HeightTime index="Start" value="2"/>
+            <HeightTime index="Stop" value="2"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="HTXLMorphStunH">
+        <InfoIcon value="Assets\Textures\btn-upgrade-terran-transformationservos.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Duration value="0.0625"/>
+        <Modification>
+            <StateFlags index="Stun" value="1"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="HellionMorphHellionH">
+        <InfoIcon value="Assets\Textures\btn-unit-terran-hellion-silver.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Duration value="2"/>
+        <Modification MoveSpeedBonus="-2">
+            <ModifyFlags index="DisableWeapons" value="1"/>
+            <ModifyFlags index="SuppressTurning" value="1"/>
+            <StateFlags index="Invulnerable" value="1"/>
+        </Modification>
+        <DamageResponse ModifyFraction="0" ModifyMinimumDamage="1">
+            <Chance value="1"/>
+        </DamageResponse>
+        <Period value="0.1"/>
+        <PeriodicEffect value="HellionFastEffectABH"/>
+        <FinalEffect value="HellionFastEffectRBH"/>
+        <ExpireEffect value="HTXLMorphStunABH"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="VikingMorphLiftH">
+        <InfoIcon value="Assets\Textures\btn-unit-terran-viking-silver.dds"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Duration value="2"/>
+        <Modification>
+            <ModifyFlags index="DisableWeapons" value="1"/>
+            <ModifyFlags index="SuppressTurning" value="1"/>
+            <StateFlags index="Invulnerable" value="1"/>
+            <StateFlags index="SuppressCollision" value="1"/>
+        </Modification>
+        <DamageResponse ModifyFraction="0" ModifyMinimumDamage="1">
+            <Chance value="1"/>
+        </DamageResponse>
+    </CBehaviorBuff>
+</Catalog>

@@ -1,0 +1,86 @@
+﻿Abil/Name/AssaultModeH=机甲模式
+Abil/Name/FighterModeH=战机模式
+Abil/Name/HellionMorphHellbatH=恶火变形战甲效果
+Abil/Name/HellionMorphHellionH=恶火变形战车效果
+Abil/Name/MorphToHellionH=变形为恶火
+Abil/Name/MorphToHellionTankH=变形为恶蝠
+Abil/Name/StimpackS=强化剂
+Abil/Name/VikingLandH=维京变形机甲效果
+Abil/Name/VikingLiftH=维京变形战机效果
+Behavior/Name/HTXLMorphStunH=命运科技变形继承
+Behavior/Name/HellionFastEffectH=恶火加速行为
+Behavior/Name/HellionMorphEffectH=恶火火花特效
+Behavior/Name/HellionMorphHellbatH=恶火变形战甲行为
+Behavior/Name/HellionMorphHellionH=恶火变形战车行为
+Behavior/Name/HellionSlowEffectH=恶火减速行为
+Behavior/Name/StimpackS=骑士团强化剂
+Behavior/Name/VikingHeightH=维京高度行为
+Behavior/Name/VikingMorphLandH=维京变形机甲行为
+Behavior/Name/VikingMorphLiftH=维京变形战机行为
+Behavior/Tooltip/StimpackS=强化剂效果使该单位的移动速度和攻击速度更快。
+Button/Name/AssaultModeH=机甲模式
+Button/Name/CombatArmorSM=CSM-M型作战服
+Button/Name/CombatShieldS=仪式盾牌
+Button/Name/FighterModeH=战机模式
+Button/Name/MorphToHellionH=变形为<c val="#ColorAttackInfo">帕拉丁</c>
+Button/Name/MorphToHellionTankH=变形为<c val="#ColorAttackInfo">圣骑士</c>
+Button/Name/StimS=骑士团强化剂
+Button/Tooltip/AssaultModeH=将维京战机变形为机甲模式。该模式下的维京战机可以行走，但只能攻击地面单位。
+Button/Tooltip/CombatArmorSM=<c val="#ColorAttackInfo">骑士团队员</c>的生命值提高<c val="#ColorAttackInfo">75</c>点，但<c val="ff8080">50</c>点以上的伤害对其会更加致命。<n/><n/><c val="#ColorAttackInfo">采购而来的MME-E型作战服对轻武器能够提供无与伦比的防护能力，但面对重火力时仍然无法保护穿戴者。</c>
+Button/Tooltip/CombatShieldS=<c val="#ColorAttackInfo">骑士团队员</c>的生命值提高<c val="#ColorAttackInfo">5</c>点。<n/><n/><c val="#ColorAttackInfo">采购而来的作战服没有配套的战斗盾牌，骑士团为其配备的盾牌轻便而闪亮，主要用于阅兵与张贴徽记，缺少实际的防护作用。</c>
+Button/Tooltip/FighterModeH=将维京战机变形为战机模式。该模式下的维京战机可以飞行，但只能攻击空中单位。
+Button/Tooltip/FleetBeaconTempestPurifier=
+Button/Tooltip/HellionH=快速的侦察者，可对一条直线上的所有敌方单位造成火焰伤害。可变形为近距离战斗单位。<n/><n/><c val="#ColorAttackInfo">可以对地。</c>
+Button/Tooltip/HellionS=快速的侦察者，可对一条直线上的所有敌方单位造成火焰伤害。可变形为近距离战斗单位。<n/><n/><c val="#ColorAttackInfo">可以对地。</c>
+Button/Tooltip/HellionTankH=近距离战斗单位，对前方小范围锥形区域造成伤害。可变形为快速侦察单位。<n/><n/><c val="#ColorAttackInfo">可以对地。</c>
+Button/Tooltip/MarauderS=重型突击步兵。<n/><n/><c val="#ColorAttackInfo">可以对地</c>
+Button/Tooltip/MarineS=通用型步兵。<n/><n/><c val="#ColorAttackInfo">可以对地和对空。</c>
+Button/Tooltip/MorphToHellionH=快速的侦察者，可对一条直线上的所有敌方单位造成火焰伤害。可变形为近距离战斗单位。<n/><n/><c val="#ColorAttackInfo">可以对地。</c>
+Button/Tooltip/MorphToHellionTankH=近距离战斗单位，对前方小范围锥形区域造成伤害。可变形为快速侦察单位。<n/><n/><c val="#ColorAttackInfo">可以对地。</c>
+Button/Tooltip/ReaperS=游骑兵。能够翻越悬崖。脱离战斗后能快速回复生命值。可使用D-8型炸药。<n/><n/><c val="#ColorAttackInfo">可以对地。</c>
+Button/Tooltip/StimS=<c val="#ColorAttackInfo">骑士团队员</c>在攻击敌方单位时会自动使用强化剂，提高<c val="#ColorAttackInfo">50%</c>的攻击速度与移动速度。<n/><n/><c val="#ColorAttackInfo">骑士团特供强化剂，生产方称其没有任何副作用。口感苦涩，但稀释后微甜爽口，尝起来像一款风靡泰拉多尔的饮料。</c>
+Button/Tooltip/VikingAssaultH=坚固的火力支援型单位。进入战机模式后可攻击空中单位。<n/><n/><c val="#ColorAttackInfo">可以对地</c>
+Button/Tooltip/VikingFighterH=坚固的火力支援型空中单位，配备有强大的反主力舰飞弹。进入机甲模式后可攻击地面单位。<n/><n/><c val="#ColorAttackInfo">可以对空。</c>
+DocInfo/DescLong=欢迎来到新世界，命运科技恭候您。
+DocInfo/Name=SCORE-HTXL
+Effect/Name/GuassRifleS=Guass Rifle
+Effect/Name/HTXLMorphStunABH=HTXL Morph Stun AB
+Effect/Name/HellionFastEffectABH=Hellion Fast Effect AB
+Effect/Name/HellionFastEffectRBH=Hellion Fast Effect RB
+Effect/Name/HellionMorphEffectABH=Hellion Morph Effect AB
+Effect/Name/HellionMorphEffectCPH=Hellion Morph Effect CP
+Effect/Name/HellionMorphHellbatABH=Hellion Morph Hellbat AB
+Effect/Name/HellionMorphHellbatOrderH=Hellion Morph Hellbat Order
+Effect/Name/HellionMorphHellbatSetH=Hellion Morph Hellbat Set
+Effect/Name/HellionMorphHellionABH=Hellion Morph Hellion AB
+Effect/Name/HellionMorphHellionOrderH=Hellion Morph Hellion Order
+Effect/Name/HellionMorphHellionSetH=Hellion Morph Hellion Set
+Effect/Name/HellionSlowEffectABH=Hellion Slow Effect AB
+Effect/Name/HellionSlowEffectRBH=Hellion Slow Effect RB
+Effect/Name/MarineWeaponSetS=Marine Weapon Set
+Effect/Name/MarineWeaponTargetSetS=Marine Weapon Target Set
+Effect/Name/StimSuicideS=Stim Suicide
+Effect/Name/StimpackS=Stim Pack (Apply Buff)
+Effect/Name/VikingAssaultOrderH=Viking Assault Order
+Effect/Name/VikingFighterOrderH=Viking Fighter Order
+Effect/Name/VikingLandSetH=Viking Land Set
+Effect/Name/VikingLiftSetH=Viking Lift Set
+Effect/Name/VikingMorphLandABH=Viking Morph Land AB
+Effect/Name/VikingMorphLiftABH=Viking Morph Lift AB
+Error/MorphingH=变形系统繁忙
+Unit/Category/HTXLUnits=命运科技
+Unit/LifeArmorName/HTXLShipPlating=秘银电镀舰船护甲
+Unit/LifeArmorName/HTXLVehiclePlating=秘银电镀战车装甲
+Unit/Name/HellionH=帕拉丁
+Unit/Name/HellionS=恶火
+Unit/Name/HellionTankH=圣骑士
+Unit/Name/MarauderS=超重装劫掠者
+Unit/Name/MarineS=骑士团队员
+Unit/Name/ReaperS=骑士团骑手
+Unit/Name/VikingAssaultH=能天使
+Unit/Name/VikingAssaultH2=能天使
+Unit/Name/VikingFighterH=能天使
+UnitSubtitle/HellionH=FH-7
+UnitSubtitle/HellionS=FH-7
+UnitSubtitle/VikingH=SV-13
+Weapon/Name/GuassRifleS=CRM-M型电磁枪

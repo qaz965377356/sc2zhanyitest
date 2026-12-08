@@ -1,0 +1,5 @@
+﻿Button/Hotkey/AssaultModeH=D
+Button/Hotkey/FighterModeH=E
+Button/Hotkey/MorphToHellionH=E
+Button/Hotkey/MorphToHellionTankH=D
+Button/Hotkey/StimS=T

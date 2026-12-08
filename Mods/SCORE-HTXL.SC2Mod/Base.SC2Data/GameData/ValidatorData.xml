@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CValidatorUnitCompareSpeed id="CasterNotMovingH">
+        <WhichUnit Value="Caster"/>
+    </CValidatorUnitCompareSpeed>
+    <CValidatorUnitCompareSpeed id="CasterIsMovingH">
+        <WhichUnit Value="Caster"/>
+        <Compare value="GT"/>
+    </CValidatorUnitCompareSpeed>
+    <CValidatorUnitCompareSpeed id="CasterSpeedGE225H">
+        <WhichUnit Value="Caster"/>
+        <Compare value="GE"/>
+        <Value value="2.25"/>
+    </CValidatorUnitCompareSpeed>
+    <CValidatorUnitCompareBehaviorCount id="NotMorphingVikingFighterH">
+        <ResultFailed value="Error,Error/MorphingH"/>
+        <Behavior value="VikingMorphLiftH"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="NotMorphingHellionH">
+        <ResultFailed value="Error,Error/MorphingH"/>
+        <Behavior value="HellionMorphHellionH"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="NotMorphingHellbatH">
+        <ResultFailed value="Error,Error/MorphingH"/>
+        <Behavior value="HellionMorphHellbatH"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="NotMorphingVikingAssaultH">
+        <ResultFailed value="Error,Error/MorphingH"/>
+        <Behavior value="VikingMorphLandH"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorCombine id="NotMorphingH">
+        <Type value="And"/>
+        <CombineArray value="NotMorphingHellbatH"/>
+        <CombineArray value="NotMorphingHellionH"/>
+        <CombineArray value="NotMorphingVikingAssaultH"/>
+        <CombineArray value="NotMorphingVikingFighterH"/>
+        <ResultFailed value="Error,Error/MorphingH"/>
+    </CValidatorCombine>
+    <CValidatorUnitCompareBehaviorCount id="StimPackS">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="StimpackS"/>
+    </CValidatorUnitCompareBehaviorCount>
+</Catalog>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CAbilMorph id="UpgradeToWarpGateO" parent="UpgradeToWarpGate">
+        <Name value="Abil/Name/UpgradeToWarpGateO"/>
+        <CmdButtonArray index="Execute" Requirements="UseWarpGate"/>
+        <Flags index="AutoCast" value="1"/>
+        <Flags index="AutoCastOn" value="1"/>
+        <Alert value=""/>
+        <AutoCastValidatorArray value="NotHaveUpgradeToWarpGateAutoCastDisablerO"/>
+        <AutoCastRange value="5"/>
+        <AutoCastCountMax value="500"/>
+    </CAbilMorph>
+</Catalog>

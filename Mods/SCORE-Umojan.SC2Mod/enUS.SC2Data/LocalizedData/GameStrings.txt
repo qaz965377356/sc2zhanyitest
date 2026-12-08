@@ -1,0 +1,1214 @@
+﻿Abil/Name/ArmSiloWithNukeU=Enable Launch Silo (Fusion Strike)
+Abil/Name/AssaultModeU=Mech Mode
+Abil/Name/BansheeCloakU=Cloak Field
+Abil/Name/BarracksAddOnsU=Add-on Structure
+Abil/Name/BarracksLandU=Land
+Abil/Name/BarracksLiftOffU=Lift Off
+Abil/Name/BarracksTechLabMorphU=Tech Lab Deployment (Barracks)
+Abil/Name/BarracksTrainU=Train
+Abil/Name/BuildAutoTurretU=Deploy Auto-Turret
+Abil/Name/BuildInProgressU=Build In Progress
+Abil/Name/BunkerStopU=Stop
+Abil/Name/BunkerTransportU=Load-Unload (Blockhouse)
+Abil/Name/BunkerTransportUU=Load-Unload (Fortress)
+Abil/Name/CalldownMULEU=Orbital Drop MULE
+Abil/Name/CalldownREFMT=Orbital Drop Reinforcements
+Abil/Name/CommandCenterLandU=Land (Command Center)
+Abil/Name/CommandCenterLiftOffU=Lift Off
+Abil/Name/CommandCenterTrainU=Train
+Abil/Name/CommandCenterTransportU=Load-Unload (Command Center)
+Abil/Name/DefensiveMatrixU=Defensive Matrix
+Abil/Name/DefensiveMatrixUM=Sentry Barrier
+Abil/Name/DropToSupplyDepotU=Drop To Supply Depot
+Abil/Name/EMPU=EMP
+Abil/Name/FactoryLandU=Land
+Abil/Name/FactoryLiftOffU=Lift Off
+Abil/Name/FactoryTechLabMorphU=Tech Lab Deployment (Factory)
+Abil/Name/FactoryTrainU=Train
+Abil/Name/FighterModeU=Fighter Mode
+Abil/Name/GhostCloakU=Personal Cloaking
+Abil/Name/HercGrappleU=Grapple Assault
+Abil/Name/HerculesTransportUH=Hercules Transport
+Abil/Name/HyperjumpU=Tactical Jump
+Abil/Name/IrradiateU=Irradiation
+Abil/Name/LiberatorMorphtoAAU=Morph To Fighter Mode
+Abil/Name/LiberatorMorphtoAGU=Morph To Defense Mode
+Abil/Name/LockOnCancelU=Cyclone Lock-On Cancel
+Abil/Name/LockOnU=Lock-On
+Abil/Name/MakeVultureSpiderMinesU=Generate Spider Mine
+Abil/Name/MedicBarrierBeam=Sentry Barrier
+Abil/Name/MedicShieldUM=Sentry Field
+Abil/Name/MedivacHealU=Heal
+Abil/Name/MedivacSpeedBoostU=Emergency Thrusters
+Abil/Name/MedivacTransportU=Load-Unload (Medivac)
+Abil/Name/MindControlU=Mind Control
+Abil/Name/MorphToHellionTankU=Morph To Hellbat
+Abil/Name/MorphToHellionU=Morph To Hellion
+Abil/Name/OrbitalCommandLandU=Land (Orbital Command)
+Abil/Name/OrbitalLiftOffU=Lift Off
+Abil/Name/PerditionTurretBurrowU=Perdition Turret Rise
+Abil/Name/PerditionTurretUnburrowU=Perdition Turret Lower
+Abil/Name/ReaperCloakU=Shroud Suit
+Abil/Name/RepairRedirectU=Repair Redirect
+Abil/Name/RepairU=Repair
+Abil/Name/RobotBayTrainU=Train
+Abil/Name/SVHealU1=Passive Healing
+Abil/Name/SVHealU2=Passive Healing
+Abil/Name/SVHealU3=Passive Healing
+Abil/Name/ScannerSweepU=Orbital Scan
+Abil/Name/ScienceShipHealU=Super Heal
+Abil/Name/ScramblerMissileU=Scrambler Matrix
+Abil/Name/SeekerMissileU=Seeker Missile
+Abil/Name/SiegeModeU=Siege Mode
+Abil/Name/SnipeU=Snipe
+Abil/Name/SpiderKnightBurrow=Burrow (Spider Knight)
+Abil/Name/SpiderKnightBurrowUp=Unburrow (Spider Knight)
+Abil/Name/StarportLandU=Land
+Abil/Name/StarportLiftOffU=Lift Off
+Abil/Name/StarportTechLabMorphU=Tech Lab Deployment (Starport)
+Abil/Name/StarportTrainU=Train
+Abil/Name/StimpackRedirectU=Stimpack Redirect
+Abil/Name/StimpackRedirectUM=Stimpack Redirect
+Abil/Name/StimpackU=Suit Overload
+Abil/Name/StimpackU2=Suit Overload
+Abil/Name/StimpackUM=Suit Overload
+Abil/Name/StimpackUS=Super Overload
+Abil/Name/SupplyDepotLowerU=Lower
+Abil/Name/SupplyDepotRaiseU=Raise
+Abil/Name/SupplyDropU=Supply Drop
+Abil/Name/TYMTCM=Raven Silent Mode Off
+Abil/Name/TYMTUO=Raven Silent Mode On
+Abil/Name/TacNukeStrikeU=Fusion Strike
+Abil/Name/TechLabMorphU=Tech Lab Deployment (Detached)
+Abil/Name/TerranBuildDropU=Drop
+Abil/Name/TerranBuildU=Build (SCV)
+Abil/Name/ThorAPModeU=Thor AP Mode
+Abil/Name/ThorNormalModeU=Thor Normal Mode
+Abil/Name/TornadoMissileU=Typhoon Missile
+Abil/Name/UmojanReaperBomb=AG-5 Sticky Bomb
+Abil/Name/UnsiegeU=Unsiege Mode
+Abil/Name/UpgradeToBunkerUU=Structure Morph (Blockhouse -> Fortress)
+Abil/Name/UpgradeToOrbitalU=Structure Morph (Command Center -> Orbital Command)
+Abil/Name/UpgradeToPlanetaryFortressU=Structure Morph (Command Center -> Planetary Fortress)
+Abil/Name/UpgradeToRobotBayU=Structure Morph (Engineering Bay -> Robotics Control Bay)
+Abil/Name/VikingLaunchMissileU=Launch Missile
+Abil/Name/VoidSentryShieldRepairU=Shield Restore
+Abil/Name/VultureQueue3U=Queue Spider Mine Generation
+Abil/Name/VultureSpiderMinesU=Launch Spider Knight
+Abil/Name/WidowMineAttackU=Widow Mine Attack
+Abil/Name/WidowMineBurrowU=Widow Mine Burrow
+Abil/Name/WidowMineUnburrowU=Widow Mine Unburrow
+Abil/Name/WraithBarrierU=Wraith Barrier
+Abil/Name/WraithCloakU=Cloak Field
+Abil/Name/YamatoUU=Yamato Gun
+Abil/Name/azcgqzl=Install Sensor Array
+Abil/Name/fydU=Internal Reactor
+Abil/Name/healRedirectU=Heal Redirect
+Abil/Name/healU=Heal
+Abil/Name/nzkjsysU=Internal Tech Lab
+Abil/Name/que8CancelToSelectionU=Queue(8)(Cancel Selection)
+Abil/Name/zhzxfydU=Command Center Reactor
+Actor/AddonIndicator/TechLabU=T
+Behavior/Name/BansheeCloakU=Cloak
+Behavior/Name/BurstCapacitorsDamageBuffW=Burst Capacitors
+Behavior/Name/BurstCapacitorsDamageBuffW2=Super Capacitors
+Behavior/Name/DefensiveMatrixU=Defensive Matrix
+Behavior/Name/DefensiveMatrixUM=Sentry Barrier
+Behavior/Name/EMPDecloakU=EMP Decloak
+Behavior/Name/EMPEDU=EMP Disable
+Behavior/Name/FZMZXT=Auxiliary Aiming System
+Behavior/Name/GhostCloakU=Cloak
+Behavior/Name/HercPhasingArmorBuffU=Phase Lock Armor
+Behavior/Name/HercRebornU=Critical Response System
+Behavior/Name/HercRebornWeakU=Critical State
+Behavior/Name/IrradiateU=Irradiated
+Behavior/Name/JackhammerConcussionGrenadeU=Gravity Concussion
+Behavior/Name/LockOnU=Lock Target
+Behavior/Name/MedicShieldUM=Sentry Field
+Behavior/Name/MedivacSpeedBoostU=Afterburn Charger Activated
+Behavior/Name/MercGroundDropDelayU=Mercenary Drop Delay
+Behavior/Name/MercGroundDropU=Mercenary Drop
+Behavior/Name/MindControlU=Mind Controlled
+Behavior/Name/PsiDisruptionU=Psi Disruption
+Behavior/Name/RavenCloakU=Cloak
+Behavior/Name/ScramblerMissileU=Scrambler Matrix
+Behavior/Name/SeekerMissileU=Seeker Missile
+Behavior/Name/StimpackU=Suit Overload
+Behavior/Name/StimpackU2=Suit Overload
+Behavior/Name/StimpackUM=Suit Overload
+Behavior/Name/StimpackUS=Super Overload
+Behavior/Name/SupplyDropU=Orbital Supply Drop
+Behavior/Name/UmojanReaperBomb=AG-5 Sticky Bomb
+Behavior/Name/VikingPZHD=Deflection Shield
+Behavior/Name/ViralPlasmaU=Viral Plasma
+Behavior/Name/WraithCloakU=Cloak
+Behavior/Name/cgqzl=Sensor Array
+Behavior/Name/fydU=Internal Reactor
+Behavior/Name/kjsysU=Internal Tech Lab
+Behavior/Name/zgfU=Shroud Suit
+Behavior/Name/zhzxfydU=Command Center Reactor
+Behavior/Tooltip/BansheeCloakU=This unit is cloaked, movement speed increased by <c val="#ColorAttackInfo">30%</c>, damage taken reduced by <c val="#ColorAttackInfo">30%</c>.
+Behavior/Tooltip/BurstCapacitorsDamageBuffW=Next attack deals <c val="#ColorAttackInfo">100%</c> increased damage.
+Behavior/Tooltip/BurstCapacitorsDamageBuffW2=Next attack deals <c val="#ColorAttackInfo">200%</c> increased damage.
+Behavior/Tooltip/DefensiveMatrixU=Blocks damage and reduces damage taken by <c val="#ColorAttackInfo">5</c> points, up to a maximum of <c val="#ColorAttackInfo">300</c> damage blocked.
+Behavior/Tooltip/DefensiveMatrixUM=Blocks up to <c val="#ColorAttackInfo">50</c> damage for this unit.
+Behavior/Tooltip/EMPDecloakU=The target was just hit by an EMP blast and cannot cloak temporarily.
+Behavior/Tooltip/EMPEDU=The target was just hit by an EMP blast and cannot move, attack, or use abilities temporarily.
+Behavior/Tooltip/FZMZXT=This unit's ranged weapon range increased by <c val="#ColorAttackInfo">2</c>.
+Behavior/Tooltip/GhostCloakU=This unit is cloaked and can only be detected by detector units or detection effects.
+Behavior/Tooltip/HercPhasingArmorBuffU=Damage taken reduced by <c val="#ColorAttackInfo">100%</c>.
+Behavior/Tooltip/HercRebornU=Reduces damage taken by <c val="#ColorAttackInfo">100%</c> and restores full health, shields, and energy.
+Behavior/Tooltip/HercRebornWeakU=<c val="#ColorAttackInfo">HERC</c> has entered a critical state and cannot use Phase Lock Armor or Critical Response abilities again temporarily.
+Behavior/Tooltip/IrradiateU=This unit is afflicted by <c val="#ColorAttackInfo">Irradiation</c>. Afflicted units and nearby targets take continuous damage.<n/><n/><c val="#ColorAttackInfo">Deals double damage to biological units.</c>
+Behavior/Tooltip/JackhammerConcussionGrenadeU=Movement speed and attack speed reduced.
+Behavior/Tooltip/LockOnU=This unit is targeted by the lock-on ability of the <c val="#ColorAttackInfo">Perses Fighter Vehicle</c> and revealed to enemy vision.
+Behavior/Tooltip/MedicShieldUM=Blocks up to <c val="#ColorAttackInfo">100</c> damage for this unit and increases its energy regeneration by <c val="#ColorAttackInfo">50%</c>.
+Behavior/Tooltip/MedivacSpeedBoostU=This unit's movement speed increased by <c val="#ColorAttackInfo">100%</c>.
+Behavior/Tooltip/PsiDisruptionU=Attack speed and movement speed halved.
+Behavior/Tooltip/RavenCloakU=This unit is cloaked and can only be detected by detector units or detection effects.
+Behavior/Tooltip/SeekerMissileU=This unit is being targeted by a seeker missile.
+Behavior/Tooltip/StimpackU=This unit's movement and attack speed increased by <c val="#ColorAttackInfo">50%</c>.
+Behavior/Tooltip/StimpackU2=This unit's movement and attack speed increased by <c val="#ColorAttackInfo">50%</c>.
+Behavior/Tooltip/StimpackUM=This unit's movement speed increased by <c val="#ColorAttackInfo">50%</c>.
+Behavior/Tooltip/StimpackUS=This unit's movement and attack speed increased by <c val="#ColorAttackInfo">50%</c>.
+Behavior/Tooltip/SupplyDropU=This supply depot provides 10 additional supply and grants increased health and armor.
+Behavior/Tooltip/UmojanReaperBomb=This unit is attached with a sticky bomb that will detonate soon. The explosion deals <c val="#ColorAttackInfo">75(150 vs Structures)</c> area spell damage.
+Behavior/Tooltip/VikingPZHD=Damage taken reduced by <c val="#ColorAttackInfo">60%</c> while the shield is active.
+Behavior/Tooltip/ViralPlasmaU=Movement speed reduced by <c val="#ColorAttackInfo">50%</c> and takes continuous damage.
+Behavior/Tooltip/WraithCloakU=This unit is cloaked and can only be detected by detector units or detection effects.
+Behavior/Tooltip/cgqzl=Allows this structure to reveal enemy units across a large area.<n/><c val="#ColorAttackInfo">This area is visible to all players</c>
+Behavior/Tooltip/fydU=Allows this structure to produce two units simultaneously.
+Behavior/Tooltip/kjsysU=Unlocks additional units for this structure.
+Behavior/Tooltip/zgfU=This unit gains increased movement speed and cloaks.
+Behavior/Tooltip/zhzxfydU=Allows this <c val="#ColorAttackInfo">Command Center</c> to produce two units simultaneously.
+Button/Name/AD20U=AD-20 Defense System
+Button/Name/AD20U2=Caduceus Reactor
+Button/Name/ATsszzU=Instant Tracking
+Button/Name/AblativeScalesU=Advanced Protection
+Button/Name/AresClassWeaponsSystemU=Ares-Class Aiming System
+Button/Name/AresClassWeaponsSystemvikingU=Phobos-Class Weapon System
+Button/Name/ArmorpiercingModeU=<c val="#ColorAttackInfo">Bombardment Mode</c>
+Button/Name/ArmoryU=Build <c val="#ColorAttackInfo">Armory</c>
+Button/Name/AssaultModeU=Mech Mode
+Button/Name/AutoTurretU=Build <c val="#ColorAttackInfo">Auto-Turret</c>
+Button/Name/AutomatedRefineryU=Build <c val="#ColorAttackInfo">Automated Refinery</c>
+Button/Name/BansheeCloackAdv=Charon Cloak Module
+Button/Name/BansheeMoAtk=Smart Lock-On
+Button/Name/BansheeU=Build <c val="#ColorAttackInfo">Artemis Attack Fighter</c>
+Button/Name/BarracksU=Build <c val="#ColorAttackInfo">Barracks</c>
+Button/Name/BattlecruiserU=Build <c val="#ColorAttackInfo">Poseidon Battlecruiser</c>
+Button/Name/BuildCycloneU=Build <c val="#ColorAttackInfo">Perses Fighter Vehicle</c>
+Button/Name/BuildTechLabBarracksU=Build <c val="#ColorAttackInfo">Tech Lab</c>
+Button/Name/BunkerLoadU=Load
+Button/Name/BunkerSteelFrameBU=Steel Frame
+Button/Name/BunkerSteelFrameBUU=Reinforced Steel Frame
+Button/Name/BunkerU=Build <c val="#ColorAttackInfo">Blockhouse</c>
+Button/Name/BunkerUU=Build <c val="#ColorAttackInfo">Fortress</c>
+Button/Name/BunkerUnloadAllU=Unload All
+Button/Name/BurrowUpSpiderKnight=Unburrow
+Button/Name/CSD9DFS=CSD-9 Defense System
+Button/Name/CalldownMULEU=Orbital Drop: MULE Mk.II
+Button/Name/CalldownREFMTU=Orbital Drop Reinforcements
+Button/Name/CloakOffU=Decloak
+Button/Name/CloakOnBansheeU=Cloak
+Button/Name/CloakOnGhostU=Cloak
+Button/Name/CombatDrugsU=Medicinal Stimulant
+Button/Name/CombatShieldU=Advanced Protection
+Button/Name/CombatShieldUY=Nano Suit
+Button/Name/CommandCenterLoadU=Load
+Button/Name/CommandCenterNeoSteelFrameU=Steel Frame
+Button/Name/CommandCenterU=Build <c val="#ColorAttackInfo">Command Center</c>
+Button/Name/CommandCenterUnloadAllU=Unload All
+Button/Name/CycloneLockOnAirU=Advanced Lock-On System
+Button/Name/CycloneLockOnDamageUpgradeU=Electromagnetic Field Accelerator
+Button/Name/CycloneMoAtk=Smart Lock-On
+Button/Name/DefensiveMatrixU=Defensive Matrix
+Button/Name/DefensiveMatrixUM=Sentry Barrier
+Button/Name/DisplacementFieldU=Deflection Field
+Button/Name/DrillClawsU=Burrow Claws
+Button/Name/EMPU=EMP Charge
+Button/Name/EngineeringBayU=Build <c val="#ColorAttackInfo">Engineering Bay</c>
+Button/Name/ExplosiveModeU=<c val="#ColorAttackInfo">Normal Mode</c>
+Button/Name/FactoryU=Build <c val="#ColorAttackInfo">Factory</c>
+Button/Name/FighterModeU=Fighter Mode
+Button/Name/FirebatPowerHealU=Flame Energizer
+Button/Name/FirebatU=Train <c val="#ColorAttackInfo">Ion Bat</c>
+Button/Name/FusionCoreU=Build <c val="#ColorAttackInfo">Fusion Core</c>
+Button/Name/GFLDCFSQ=Electromagnetic Emitter
+Button/Name/GammaFalloutU=Gamma Irradiation
+Button/Name/GhostAcademyU=Build <c val="#ColorAttackInfo">National Defense Strategic Agency</c>
+Button/Name/GhostU=Train <c val="#ColorAttackInfo">Shadow Warden</c>
+Button/Name/GoliathU=Build <c val="#ColorAttackInfo">Menotius Armed Robot</c>
+Button/Name/HealBhvU=Passive Healing
+Button/Name/HealU=Heal
+Button/Name/HellBatArmor=Auxiliary Armor
+Button/Name/HellBatDamageU=Infernal Pre-Igniter
+Button/Name/HellionArmor=Auxiliary Armor
+Button/Name/HellionMoAtk=Smart Lock-On
+Button/Name/HellionTankU=Build <c val="#ColorAttackInfo">Phosphoros Hellbat</c>
+Button/Name/HellionU=Build <c val="#ColorAttackInfo">Hesperos Hellion</c>
+Button/Name/HercGrappleU=Grapple Assault
+Button/Name/HercPhasingArmorU=Phase Lock Armor
+Button/Name/HercPowerHealU=Redline Power Cell
+Button/Name/HercRebornU=Critical Response System
+Button/Name/HerculesU=Build <c val="#ColorAttackInfo">Ganymede Carrier</c>
+Button/Name/HiveMindEmulatorU=Build <c val="#ColorAttackInfo">Hive Mind Emulator</c>
+Button/Name/HunterSeekerMissileU=Hunter-Seeker Missile
+Button/Name/HyperjumpU=Tactical Jump
+Button/Name/IncineratorNozzlesU=Plasma Conduit
+Button/Name/IrradiateU=Irradiation
+Button/Name/JackhammerConcussionGrenadeU=Gravity Concussion
+Button/Name/JetPackU=Jet Pack
+Button/Name/KWDFYDU=Kovid Reactor
+Button/Name/LandU=Land
+Button/Name/LiberatorAAModeU=Fighter Mode
+Button/Name/LiberatorAGModeU=Defense Mode
+Button/Name/LiberatorMoAtk2=Smart Lock-On
+Button/Name/LiberatorU=Build <c val="#ColorAttackInfo">Athena Frigate</c>
+Button/Name/LiftU=Lift Off
+Button/Name/LockOnCancelU=Cancel Lock-On
+Button/Name/LockOnU=Lock-On
+Button/Name/LowerU=Lower
+Button/Name/MTsszzU=Instant Tracking
+Button/Name/MarauderU=Train <c val="#ColorAttackInfo">Heavy Marauder</c>
+Button/Name/MarinU=Train <c val="#ColorAttackInfo">Protectorate</c>
+Button/Name/MarineChargeWeaponU=Pulse Capacitor
+Button/Name/MarineChargeWeaponUS=Super Capacitor
+Button/Name/MedicHealU=Heal
+Button/Name/MedicHealUB=Heal
+Button/Name/MedicShieldUM=Sentry Field
+Button/Name/MedicU=Train <c val="#ColorAttackInfo">Field Support Team</c>
+Button/Name/MedivacLoadAllUH=Load All
+Button/Name/MedivacLoadU=Load
+Button/Name/MedivacLoadUH=Load
+Button/Name/MedivacSpeedBoostU=Afterburner System
+Button/Name/MedivacU=Build <c val="#ColorAttackInfo">Demeter Transport Vessel</c>
+Button/Name/MedivacUnloadAllU=Unload All
+Button/Name/MedivacUnloadAllUH=Unload All
+Button/Name/MedivacUnloadUH=Unload
+Button/Name/MercCompoundU=Build <c val="#ColorAttackInfo">Merc Compound</c>
+Button/Name/MicroBotU=Build <c val="#ColorAttackInfo">Type-244 Sentry Bot</c>
+Button/Name/MindControlU=Mind Control
+Button/Name/MissileTurretU=Build <c val="#ColorAttackInfo">Heavy Anti-Air Turret</c>
+Button/Name/MorphToHellionTankU=Armor Mode
+Button/Name/MorphToHellionU=Vehicle Mode
+Button/Name/MultiLockTargetingSystemBU=Charybdis Weapon Lock System
+Button/Name/MultiLockTargetingSystemU=Multi-Lock Weapon System
+Button/Name/NukeArmU=Deploy Fusion Missile in Silo
+Button/Name/NukeCalldownU=Precision Fusion Strike
+Button/Name/OrbitalCommandU=Upgrade to <c val="#ColorAttackInfo">Orbital Dispatch Center</c>
+Button/Name/PFsszzU=Instant Tracking
+Button/Name/PerditionTurretU=Build <c val="#ColorAttackInfo">Flame Turret</c>
+Button/Name/PlanetaryFortressLoadU=Load
+Button/Name/PredatorU=Build <c val="#ColorAttackInfo">Predator</c>
+Button/Name/ProjectileAcceleratorsU=Projectile Accelerator
+Button/Name/ProjectileAcceleratorsUU=Projectile Accelerator
+Button/Name/PsiDisruptionU=Psi Disruption
+Button/Name/PsiDisruptorU=Build <c val="#ColorAttackInfo">Psi Disrupter</c>
+Button/Name/RadarFieldU=Radar
+Button/Name/RaiseU=Raise
+Button/Name/RapidDeploymentTubesU=Rapid Deployment
+Button/Name/RapidDeploymentU=Rapid Deployment
+Button/Name/RavenFZMZXT=Auxiliary Aiming System
+Button/Name/RavenMTCM=Silent Mode Off
+Button/Name/RavenMTUO=Silent Mode On
+Button/Name/RavenU=Build <c val="#ColorAttackInfo">Hermes Support Vessel</c>
+Button/Name/ReactorU=Build <c val="#ColorAttackInfo">Reactor</c>
+Button/Name/ReaperRangeU=U-37 Smart Armor-Piercing Round
+Button/Name/ReaperU=Train <c val="#ColorAttackInfo">Reaper Troops</c>
+Button/Name/ReaperViewU=Tactical Goggles
+Button/Name/RefineryU=Build <c val="#ColorAttackInfo">Refinery</c>
+Button/Name/RepairBU=Repair
+Button/Name/RepairU=Repair
+Button/Name/RipwaveMissilesU=Ripwave Missile
+Button/Name/SCVAutoBuild=Automated Engineering
+Button/Name/SCVU=Build <c val="#ColorAttackInfo">SCV</c>
+Button/Name/SalvageU=Salvage
+Button/Name/ScanU=Orbital Scan
+Button/Name/ScienceVesselU=Build <c val="#ColorAttackInfo">Science Vessel</c>
+Button/Name/ScramblerMissileU=Scrambler Matrix
+Button/Name/SensorTowerU=Build <c val="#ColorAttackInfo">Detection Tower</c>
+Button/Name/ShapedBlastU=Shaped Blast
+Button/Name/ShapedBlastWMU=Shaped Blast
+Button/Name/SiegeModeU=Siege Mode
+Button/Name/SiegeTankU=Build <c val="#ColorAttackInfo">Imperial Siege Tank</c>
+Button/Name/SingularityAnchorU=Tomahawk Power Cell
+Button/Name/SnipeU=Snipe
+Button/Name/SpiderKnightBurrowDown=Burrow
+Button/Name/SpiderMineReplenishU=Build <c val="#ColorAttackInfo">Spider Knight</c>
+Button/Name/SpiderMineU=Launch <c val="#ColorAttackInfo">Spider Knight</c>
+Button/Name/StabilizerMedPacksMU=Nano Recovery
+Button/Name/StabilizerMedPacksMVU=Nano Recovery
+Button/Name/StabilizerMedPacksU=Stabilizer Medkit
+Button/Name/StarportU=Build <c val="#ColorAttackInfo">Starport</c>
+Button/Name/StimRedirectU=Use <c val="#ColorAttackInfo">Suit Overload</c>
+Button/Name/StimU=Suit Overload
+Button/Name/StimUM=Suit Overload
+Button/Name/StimUS=Super Overload
+Button/Name/StopPlanetaryFortressU=Stop
+Button/Name/SuperHealU=Super Heal
+Button/Name/SupplyDepotDropU=Orbital Drop: Supply Depot
+Button/Name/SupplyDepotU=Build <c val="#ColorAttackInfo">Supply Depot</c>
+Button/Name/SupplyDropU=Orbital Drop: Extra Supplies
+Button/Name/ThorArmor=Defense Barrier
+Button/Name/ThorHeal=Nano Repair
+Button/Name/ThorU=Build <c val="#ColorAttackInfo">Atlas</c>
+Button/Name/ThorWeapon=Ion Core
+Button/Name/TornadoMissileU=Typhoon Missile
+Button/Name/TrainHERCU=Train <c val="#ColorAttackInfo">HERC</c>
+Button/Name/U12Armor=Guided Missile
+Button/Name/UB4fqcbq=UB-4 Anti-Materiel Rifle
+Button/Name/UD14U=UD-14 Defense System
+Button/Name/UD15U=UD-15 Defense System
+Button/Name/UD16U=UD-16 Defense System
+Button/Name/UD16UH=UD-16 Defense System
+Button/Name/UDS14U=UDS-14 Defense System
+Button/Name/UmojanCommanderU=Train <c val="#ColorAttackInfo">Umojan Field Commander</c>
+Button/Name/UmojanGuardBotU=Build <c val="#ColorAttackInfo">Guard Bot</c>
+Button/Name/UmojanGuardBotUDouble=Build <c val="#ColorAttackInfo">Guard Bot</c>
+Button/Name/UmojanReaperBomb=AG-5 Sticky Bomb
+Button/Name/UmojanShieldU=Shield Generator
+Button/Name/UmojanSupportBotU=Build <c val="#ColorAttackInfo">2655 Gamma Auto Bot</c>
+Button/Name/UnsiegeU=Tank Mode
+Button/Name/UpgradeToBunkerUU=Upgrade to <c val="#ColorAttackInfo">Fortress</c>
+Button/Name/UpgradeToPlanetaryFortressU=Upgrade to <c val="#ColorAttackInfo">Planetary Fortress</c>
+Button/Name/UpgradeToRobotBayU=Upgrade to <c val="#ColorAttackInfo">Robotics Control Bay</c>
+Button/Name/VikingFighterU=Build <c val="#ColorAttackInfo">Ares Fighter</c>
+Button/Name/VikingLaunchMissileU=Launch Missile
+Button/Name/VikingRailGun=Railgun Upgrade
+Button/Name/VikingShield=Deflection Shield
+Button/Name/VoidSentryShieldRepairU=Shield Recharge
+Button/Name/VultureAOEMissileU=Splinter Missile
+Button/Name/VultureCliffThrowerU=Jet Engine
+Button/Name/VultureMoAtk=Smart Lock-On
+Button/Name/VultureU=Build <c val="#ColorAttackInfo">Pallas Assault Vehicle</c>
+Button/Name/WarHoundHeavyShieldU=Heavy Shield
+Button/Name/WarHoundU=Build <c val="#ColorAttackInfo">Epimetheus Company</c>
+Button/Name/WidowMineBioSplashU=Sentinel Missile
+Button/Name/WidowMineBurrowU=Activate Mine
+Button/Name/WidowMineU=Build <c val="#ColorAttackInfo">Sentinel Mine</c>
+Button/Name/WidowMineUnburrowU=Deactivate Mine
+Button/Name/WraithBarrierU=Barrier
+Button/Name/WraithCloakOnU=Cloak
+Button/Name/WraithMoAtk=Smart Lock-On
+Button/Name/WraithU=Build <c val="#ColorAttackInfo">Apollo Fighter</c>
+Button/Name/YDGDDDZX=Movable Orbital Dispatch Center
+Button/Name/YamatoGunU=Ion Cannon
+Button/Name/azcgqzl=Install <c val="#ColorAttackInfo">Sensor Array</c>
+Button/Name/azfydU=Install <c val="#ColorAttackInfo">Internal Reactor</c>
+Button/Name/azkjsysU=Install <c val="#ColorAttackInfo">Internal Tech Lab</c>
+Button/Name/azzhzxfydU=Install Command Center Reactor
+Button/Name/cncgU=Charged Railgun
+Button/Name/dwxgctkdk=Calibrated Bombardment
+Button/Name/dwxgctksh=Vortex Armor-Piercing Round
+Button/Name/dwxgctksh2=Smart Electromagnetic Piercing Round
+Button/Name/nzkjzjU=Internal Tech Module
+Button/Name/nzzhzxfyd=Command Center Reactor
+Button/Name/sgxtU=Damage Control System
+Button/Name/trzjU=Advanced Protection
+Button/Name/xjhjU=Armor-Piercing Round
+Button/Name/zgfU=Shroud Suit
+Button/Tooltip/AD20U=<c val="#ColorAttackInfo">Battle Protector</c> can consume energy to mitigate incoming damage.
+Button/Tooltip/AD20U2=<c val="#ColorAttackInfo">Battle Protector</c> energy regeneration rate increased, initial energy raised to maximum.
+Button/Tooltip/ATsszzU=Increases the range of <c val="#ColorAttackInfo">Auto-Turret</c> by <c val="#ColorAttackInfo">1</c>.
+Button/Tooltip/AblativeScalesU=<c val="#ColorAttackInfo">Heavy Marauder</c> maximum health increased by <c val="#ColorAttackInfo">30</c>, armor increased by <c val="#ColorAttackInfo">2</c>.
+Button/Tooltip/AresClassWeaponsSystemU=<c val="#ColorAttackInfo">Menotius Armed Robot</c> autocannon range increased by <c val="#ColorAttackInfo">2</c>, missile range increased by <c val="#ColorAttackInfo">3</c>.
+Button/Tooltip/AresClassWeaponsSystemvikingU=<c val="#ColorAttackInfo">Ares Fighter</c> ground weapon range increased by <c val="#ColorAttackInfo">2</c>, air weapon range increased by <c val="#ColorAttackInfo">3</c>.<n/>
+Button/Tooltip/ArmorpiercingModeU=Sets <c val="#ColorAttackInfo">Atlas</c> to <c val="#ColorAttackInfo">Bombardment Mode</c>. Range is increased and deals heavy damage to targets, but cannot move nor attack close-range targets.
+Button/Tooltip/ArmoryU=<c val="#ColorAttackInfo">Tech Structure</c><n/>Unlocks advanced Umojan mechanical units.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- Allows production of <c val="#ColorAttackInfo">Atlas</c> at the <c val="#ColorAttackInfo">Factory</c>
+Button/Tooltip/AssaultModeU=Morphs Viking into Mech Mode. Vikings in this mode can walk but may only attack ground units.
+Button/Tooltip/AutoTurretU=Automated defensive turret.<n/><n/><c val="#ColorAttackInfo">Attacks both ground and air.</c>
+Button/Tooltip/AutomatedRefineryTextKicker5U=<s val="Kicker_Refinery">+5</s><IMG path="Assets\Textures\icon-gas-terran.dds" height="32" width="32"/>
+Button/Tooltip/AutomatedRefineryU=<c val="#ColorAttackInfo">Basic Structure</c><n/>Upgraded Refinery. Built on Vespene Geysers, automatically harvests Vespene Gas.
+Button/Tooltip/BansheeCloackAdv=<c val="#ColorAttackInfo">Artemis Attack Fighter</c> movement speed increased by <c val="#ColorAttackInfo">30%</c> while cloaked, damage taken reduced by <c val="#ColorAttackInfo">30%</c>.
+Button/Tooltip/BansheeMoAtk=<c val="#ColorAttackInfo">Artemis Attack Fighter</c> can attack while moving forward.
+Button/Tooltip/BansheeU=Umojan tactical strike aircraft. Can use Cloak.<n/><n/><c val="#ColorAttackInfo">Attacks ground only.</c>
+Button/Tooltip/BarracksU=<c val="#ColorAttackInfo">Production Structure</c><n/>Trains Umojan infantry units.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- <c val="#ColorAttackInfo">Protectorate</c><n/>- <c val="#ColorAttackInfo">Reaper</c><n/>- Allows <c val="#ColorAttackInfo">Command Center</c> to upgrade into <c val="#ColorAttackInfo">Orbital Dispatch Center</c>
+Button/Tooltip/BarracksUFlying=<c val="#ColorAttackInfo">Production Structure</c><n/>Must land to start producing units.
+Button/Tooltip/BattlecruiserU=Umojan heavy capital battleship. Can use Ion Cannon and Tactical Jump.<n/><n/><c val="#ColorAttackInfo">Attacks both ground and air.</c>
+Button/Tooltip/BuildCycloneU=Mobile assault vehicle. Can use Lock-On to fire rapidly while moving.<n/><n/><c val="#ColorAttackInfo">Attacks both ground and air.</c>
+Button/Tooltip/BuildTechLabBarracksU=Infantry research structure. Tech Lab can be attached to any production structure.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- Marauder<n/>- Building a Ghost Academy unlocks Ghost
+Button/Tooltip/BunkerLoadU=Load infantry into the Bunker.
+Button/Tooltip/BunkerSteelFrameBU=Increases the capacity of <c val="#ColorAttackInfo">Blockhouse</c> by <c val="#ColorAttackInfo">2</c>.
+Button/Tooltip/BunkerSteelFrameBUU=<c val="#ColorAttackInfo">Fortress</c> health and armor improved. Capacity increased by <c val="#ColorAttackInfo">2</c>.
+Button/Tooltip/BunkerU=<c val="#ColorAttackInfo">Defensive Structure</c><n/>Basic Umojan defense work.<n/>Infantry units can enter <c val="#ColorAttackInfo">Blockhouse</c> to attack.<n/><n/><c val="#ColorAttackInfo">Garrisoned units gain +2 range and 30% increased damage.</c>
+Button/Tooltip/BunkerUU=<c val="#ColorAttackInfo">Defensive Structure</c><n/>Upgraded Umojan defense work.<n/>Infantry units can enter <c val="#ColorAttackInfo">Fortress</c> to attack.<n/><n/><c val="#ColorAttackInfo">Garrisoned units gain +2 range and 30% increased damage.</c>
+Button/Tooltip/BunkerUnloadAllU=Unload all units.
+Button/Tooltip/BurrowUpSpiderKnight=Orders <c val="#ColorAttackInfo">Spider Knight</c> to unburrow. Able to move and attack normally.
+Button/Tooltip/CSD9DFS=Allows <c val="#ColorAttackInfo">Poseidon Battlecruiser</c> to consume energy to mitigate damage.
+Button/Tooltip/CalldownMULEU=Deploys an experimental MULE to the target mineral patch. MULEs harvest minerals faster than SCVs.<n/><n/>MULE systems will shut down after operating for <c val="#ColorAttackInfo"><d time="120"/></c>.
+Button/Tooltip/CalldownREFMTU=Drops a squad of Umojan infantry reinforcements from orbit to assist on the battlefield.
+Button/Tooltip/CloakOffU=Disables cloaking for selected units, revealing them.
+Button/Tooltip/CloakOnBansheeU=Makes this unit cloaked, hidden from enemy detection and targeting. Cloaked units are only revealed by detector units or detection effects.<n/><n/><c val="f078ff">No energy cost.</c>
+Button/Tooltip/CloakOnGhostU=Makes this unit cloaked, hidden from enemy detection and targeting. Cloaked units are only revealed by detector units or detection effects.<n/><n/><c val="f078ff">No energy cost.</c>
+Button/Tooltip/CombatDrugsU=<c val="#ColorAttackInfo">Reaper</c> regenerates health during combat, and regenerates extremely fast out of combat.
+Button/Tooltip/CombatShieldU=<c val="#ColorAttackInfo">Protectorate</c> maximum health increased by <c val="#ColorAttackInfo">15</c>, armor increased by <c val="#ColorAttackInfo">2</c>.
+Button/Tooltip/CombatShieldUY=<c val="#ColorAttackInfo">Silver Dove Special Forces</c> maximum health increased by <c val="#ColorAttackInfo">50</c>, armor increased by <c val="#ColorAttackInfo">3</c>, and regenerates <c val="#ColorAttackInfo">2</c> health per second.
+Button/Tooltip/CommandCenterLoadU=Load nearby SCVs into the Command Center.
+Button/Tooltip/CommandCenterNeoSteelFrameU=Increases capacity to <c val="#ColorAttackInfo">16</c>.
+Button/Tooltip/CommandCenterU=<c val="#ColorAttackInfo">Main Structure</c><n/>Receives harvested resources. Can lift off.<n/>Can be upgraded into <c val="#ColorAttackInfo">Orbital Dispatch Center</c> or <c val="#ColorAttackInfo">Planetary Fortress</c>.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- <c val="#ColorAttackInfo">SCV</c>
+Button/Tooltip/CommandCenterUFlying=<c val="#ColorAttackInfo">Main Structure</c><n/>Must land to receive resources, produce units or cast abilities.
+Button/Tooltip/CommandCenterUnloadAllU=Unload all units.
+Button/Tooltip/CycloneLockOnAirU=Increases lock-on release range and maximum range of <c val="#ColorAttackInfo">Perses Fighter Vehicle</c>, and reveals locked enemies in the fog of war.
+Button/Tooltip/CycloneLockOnDamageUpgradeU=Lock-on damage of <c val="#ColorAttackInfo">Perses Fighter Vehicle</c> ignores armor and deals spell damage, greatly increasing firing speed while locked.
+Button/Tooltip/CycloneMoAtk=Allows <c val="#ColorAttackInfo">Perses Fighter Vehicle</c> to attack while moving.
+Button/Tooltip/CycloneU=Umojan mobile assault vehicle, excels at dealing heavy damage to single targets. Can use Lock-On to fire rapidly while moving.<n/><n/><c val="#ColorAttackInfo">Attacks both ground and air.</c>
+Button/Tooltip/DefensiveMatrixU=Generates a barrier for the target, reduces damage taken by <c val="#ColorAttackInfo">5</c> and blocks up to <c val="#ColorAttackInfo">300</c> damage.
+Button/Tooltip/DefensiveMatrixUM=Generates a barrier for the target, restores <c val="#ColorAttackInfo">30</c> shields and blocks up to <c val="#ColorAttackInfo">50</c> damage.
+Button/Tooltip/DisplacementFieldU=<c val="#ColorAttackInfo">Apollo Fighter</c> negates <c val="#ColorAttackInfo">100%</c> of one incoming damage instance.<n/><c val="#ColorAttackInfo">This effect can trigger at most once every <d ref="Behavior,CloakDistortionFieldU,DamageResponse.Cost.Cooldown.TimeUse"/> seconds.</c>
+Button/Tooltip/DrillClawsU=<c val="ffff8a">Sentinel Mine</c> burrow activation speed tripled, armor increased by <c val="#ColorAttackInfo">3</c> while burrowed.
+Button/Tooltip/EMPU=Fires an electromagnetic pulse, dealing <c val="#ColorAttackInfo">50</c> shield damage and draining <c val="#ColorAttackInfo">100</c> energy to units in the area, additionally dealing <c val="#ColorAttackInfo">25</c> damage to mechanical units and disabling them briefly. Cloaked units hit by EMP are temporarily revealed.
+Button/Tooltip/EngineeringBayU=<c val="#ColorAttackInfo">Tech Structure</c><n/>Unlocks Umojan defensive structures. Can be upgraded into <c val="#ColorAttackInfo">Robotics Control Bay</c><n/><n/><c val="ffff8a">Unlocks:</c><n/>- Allows SCV to build <c val="#ColorAttackInfo">Heavy Anti-Air Turret</c><n/>- Allows SCV to build <c val="#ColorAttackInfo">Detection Tower</c><n/>- Allows <c val="#ColorAttackInfo">Command Center</c> to upgrade into <c val="#ColorAttackInfo">Planetary Fortress</c>
+Button/Tooltip/ExplosiveModeU=Reverts <c val="#ColorAttackInfo">Atlas</c> to <c val="#ColorAttackInfo">Normal Mode</c>. Uses standard weapons and may move and attack close-range targets.
+Button/Tooltip/FactoryU=<c val="#ColorAttackInfo">Production Structure</c><n/>Umojan vehicle production facility.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- <c val="#ColorAttackInfo">Menotius Armed Robot</c><n/>- <c val="#ColorAttackInfo">Hesperos Hellion</c><n/>- Allows SCV to build <c val="#ColorAttackInfo">Stargate</c>
+Button/Tooltip/FactoryUFlying=<c val="#ColorAttackInfo">Production Structure</c><n/>Must land to start producing units.
+Button/Tooltip/FighterModeU=Morphs Viking into Fighter Mode. Vikings in this mode can fly but may only attack air units.
+Button/Tooltip/FirebatPowerHealU=<c val="#ColorAttackInfo">Ion Bat</c> converts <c val="#ColorAttackInfo">50%</c> of damage dealt into its own shields and energy.
+Button/Tooltip/FirebatU=Specialized Umojan anti-infantry unit.<n/><n/><c val="#ColorAttackInfo">Attacks ground only.</c>
+Button/Tooltip/FusionCoreU=<c val="#ColorAttackInfo">Tech Structure</c><n/>Unlocks Umojan capital warships.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- Allows production of <c val="#ColorAttackInfo">Poseidon Battlecruiser</c> at the <c val="#ColorAttackInfo">Stargate</c>
+Button/Tooltip/GFLDCFSQ=<c val="ffff8a">Sentinel Mine</c> range increased by <c val="#ColorAttackInfo">40%</c>.
+Button/Tooltip/GammaFalloutU=Attacks of <c val="#ColorAttackInfo">2655 Gamma Auto Bot</c> deal spell damage, ignore armor, and deal double damage to biological units.
+Button/Tooltip/GhostAcademyU=<c val="#ColorAttackInfo">Tech Structure</c><n/>Unlocks advanced Umojan infantry. Fabricates fusion missiles for use by <c val="#ColorAttackInfo">Shadow Warden</c>.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- Allows training of <c val="#ColorAttackInfo">Shadow Warden</c> at the <c val="#ColorAttackInfo">Barracks</c>
+Button/Tooltip/GhostU=Umojan special forces infantry. Can use Snipe, EMP Shockwave and Orbital Reinforcement Drop, and can cloak. Able to guide precision fusion missiles launched by <c val="#ColorAttackInfo">National Defense Strategic Agency</c>.<n/><n/><c val="#ColorAttackInfo">Attacks both ground and air.</c>
+Button/Tooltip/GoliathU=Umojan fire support mech.<n/><n/><c val="#ColorAttackInfo">Attacks both ground and air.</c>
+Button/Tooltip/GoliathU2=Umojan fire support unit.<n/><n/><c val="#ColorAttackInfo">Attacks both ground and air.</c>
+Button/Tooltip/HERCU=Sturdy frontline Umojan infantry. Can use Grapple Assault.<n/><n/><c val="#ColorAttackInfo">Attacks ground only.</c>
+Button/Tooltip/HealBhvU=Heal a friendly unit.<n/><n/><c val="f078ff">1 energy restores <d ref="Effect,MedivacHealU,RechargeVitalRate[0]"/> health.</c>
+Button/Tooltip/HealU=Heal a friendly unit.<n/><n/><c val="f078ff">1 energy restores <d ref="Effect,MedivacHealU,RechargeVitalRate[0]"/> health.</c>
+Button/Tooltip/HellBatArmor=<c val="#ColorAttackInfo">Phosphoros Hellbat</c> armor increased by <c val="#ColorAttackInfo">3</c>.
+Button/Tooltip/HellBatDamageU=<c val="#ColorAttackInfo">Phosphoros Hellbat</c> damage increased by <c val="#ColorAttackInfo">50%</c>.
+Button/Tooltip/HellionArmor=<c val="#ColorAttackInfo">Hesperos Hellion</c> armor increased by <c val="#ColorAttackInfo">2</c>.
+Button/Tooltip/HellionMoAtk=<c val="#ColorAttackInfo">Hesperos Hellion</c> can attack while moving.
+Button/Tooltip/HellionTankU=Sturdy Umojan mech. Can morph into a fast scout unit.<n/><n/><c val="#ColorAttackInfo">Attacks ground only.</c>
+Button/Tooltip/HellionU=Fast Umojan vehicle that deals linear area damage to enemies in a line. Can morph into a heavy combat unit.<n/><n/><c val="#ColorAttackInfo">Attacks ground only.</c>
+Button/Tooltip/HercGrappleU>Pulls <c val="#ColorAttackInfo">HERC</c> to target location and boosts its attack and movement speed by <c val="#ColorAttackInfo">50%</c> for <c val="#ColorAttackInfo"><d ref="Behavior,StimpackU,Duration"/></c> seconds.
+Button/Tooltip/HercPhasingArmorU=Upon being attacked, <c val="#ColorAttackInfo">HERC</c> negates the incoming hit and reduces all damage taken by <c val="#ColorAttackInfo">100%</c> for <c val="#ColorAttackInfo"><d ref="Behavior,HercPhasingArmorBuffU,Duration"/></c> seconds.<n/><c val="#ColorAttackInfo">This effect can trigger at most once every <d ref="Behavior,HercPhasingArmorU,DamageResponse.Cost.Cooldown.TimeUse"/> seconds.</c>
+Button/Tooltip/HercPowerHealU=<c val="#ColorAttackInfo">HERC</c> converts <c val="#ColorAttackInfo">50%</c> of damage dealt into its own shields and energy.
+Button/Tooltip/HercRebornU=Upon taking fatal damage, <c val="#ColorAttackInfo">HERC</c> temporarily reduces all damage taken by <c val="#ColorAttackInfo">100%</c>, restores full health, shields and energy, then enters a temporary critical state.
+Button/Tooltip/HerculesU=Heavy transport vessel, able to load and deploy massive numbers of units almost instantly.
+Button/Tooltip/HiveMindEmulatorU=<c val="#ColorAttackInfo">Defensive Structure</c><n/>Can cast <c val="#ColorAttackInfo">Mind Control</c> on Zerg units.
+Button/Tooltip/HunterSeekerMissileU=Launches a Hunter-Seeker Missile to pursue the target, dealing <c val="#ColorAttackInfo">120(150 vs Structures)</c> area spell damage on impact.
+Button/Tooltip/HyperjumpU=Warps to target location after <d time="6"/>. Invulnerable during warp.<n/><n/><c val="#ColorAttackInfo">Does not require vision.</c>
+Button/Tooltip/IncineratorNozzlesU=<c val="#ColorAttackInfo">Ion Bat</c> base attack damage increased, penetrates <c val="#ColorAttackInfo">50%</c> armor, slows enemy movement speed by <c val="#ColorAttackInfo">50%</c> and inflicts ongoing damage.
+Button/Tooltip/IrradiateU=Irradiates the target, dealing continuous damage to the target and nearby units for <d ref="Behavior,IrradiateU,Duration"/> seconds.<n/><n/><c val="#ColorAttackInfo">Deals double damage to biological units.</c>
+Button/Tooltip/JackhammerConcussionGrenadeU=Attacks of <c val="#ColorAttackInfo">Heavy Marauder</c> reduce enemy movement and attack speed by <c val="#ColorAttackInfo">20%</c>. Stacks up to <c val="#ColorAttackInfo">5</c> layers, 1 layer per caster.
+Button/Tooltip/JetPackU=Allows <c val="#ColorAttackInfo">Reaper</c> to traverse cliffs.
+Button/Tooltip/KWDFYDU=Increases initial energy and energy regeneration of <c val="#ColorAttackInfo">Hermes Support Ship</c>.
+Button/Tooltip/LandU=Lands the structure at target location, allowing unit production, research and ability usage again.
+Button/Tooltip/LiberatorAAModeU=Reverts <c val="#ColorAttackInfo">Athena Frigate</c> to Fighter Mode. Can deal area damage to air units while mobile.
+Button/Tooltip/LiberatorAGModeU=Deploys <c val="#ColorAttackInfo">Athena Frigate</c> into Siege Mode. Deals heavy single-target damage to ground and air units but cannot move.
+Button/Tooltip/LiberatorAGU=Immobile siege aircraft. Deals heavy single-target damage to ground units. Can switch to Fighter Mode for anti-air support.<n/><n/><c val="#ColorAttackInfo">Attacks ground only.</c>
+Button/Tooltip/LiberatorMoAtk2=Allows <c val="#ColorAttackInfo">Athena Frigate</c> to attack while moving forward.
+Button/Tooltip/LiberatorU=Heavy Umojan artillery aircraft. Armed with missiles that deal area damage to enemy air units. Can switch to Siege Mode for siege firepower.<n/><n/><c val="#ColorAttackInfo">Attacks air only.</c>
+Button/Tooltip/LiftU=Lifts the structure into a slow airborne state for redeployment. Structures cannot produce units, research upgrades or use abilities until landed.
+Button/Tooltip/LockOnCancelU=Cancels current lock-on, allowing a new target to be selected.
+Button/Tooltip/LockOnU=Locks weapons of <c val="#ColorAttackInfo">Perses Fighter Vehicle</c> onto target. Can fire up to <c val="#ColorAttackInfo">20</c> times while moving; lock-on cancels if target moves out of range.
+Button/Tooltip/LowerU=Lowers the structure, allowing ground units to pass inside and granting cloaking.
+Button/Tooltip/MTsszzU=使<c val="#ColorAttackInfo">自动机炮</c>的射程增加<c val="#ColorAttackInfo">2</c>。
+Button/Tooltip/MULEU=Prototype mineral harvesting unit with higher efficiency than SCV. The MULE system will shut down after operating continuously for <d time="90"/>.
+Button/Tooltip/MarauderU=Umojan heavy assault infantry.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/MarinU=Umojan general-purpose infantry.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/MarineChargeWeaponU=<c val="#ColorAttackInfo">Protectorate</c> deals <c val="#ColorAttackInfo">100%</c> increased damage on the next attack after remaining idle for <c val="#ColorAttackInfo"><d ref="Behavior,BurstCapacitorsChargingU,Duration"/></c> seconds.
+Button/Tooltip/MarineChargeWeaponUS=<c val="#ColorAttackInfo">Silver Dove Special Forces</c> deals <c val="#ColorAttackInfo">200%</c> increased damage on the next attack after remaining idle for <c val="#ColorAttackInfo"><d ref="Behavior,BurstCapacitorsChargingUS,Duration"/></c> seconds.
+Button/Tooltip/MarineU=Umojan general-purpose infantry.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/MedicHealU=Heal a friendly unit.<n/><n/><c val="f078ff">Consumes <d ref="Effect,healU,RechargeVitalRate * Effect,healU,DrainVitalCostFactor"/> energy to restore <d ref="Effect,healU,RechargeVitalRate"/> health points.</c>
+Button/Tooltip/MedicHealUB=Order units inside the Blockhouse to heal friendly units.<n/><n/><c val="f078ff">Consumes <d ref="Effect,healU,RechargeVitalRate * Effect,healU,DrainVitalCostFactor"/> energy to restore <d ref="Effect,healU,RechargeVitalRate"/> health points.</c>
+Button/Tooltip/MedicShieldUM=Gain a barrier that can block up to <c val="#ColorAttackInfo">100</c> damage, and self energy regeneration increases by <c val="#ColorAttackInfo">50%</c> while the barrier lasts.
+Button/Tooltip/MedicU=Umojan support infantry. Heals nearby friendly units.<c val="#ColorAttackInfo">Can heal nearby friendly units while inside a transport.</c><n/><n/><c val="#ColorAttackInfo">Cannot attack.</c>
+Button/Tooltip/MedivacLoadAllUH=Make surrounding units board the Ganymede Carrier.
+Button/Tooltip/MedivacLoadU=Load units into the medical transport.
+Button/Tooltip/MedivacLoadUH=Load units into the Ganymede Carrier.
+Button/Tooltip/MedivacSpeedBoostU=Increase the movement speed of <c val="#ColorAttackInfo">Demeter Transport Vessel</c> by <c val="#ColorAttackInfo">100%</c> for <d time="15"/>.
+Button/Tooltip/MedivacU=Umojan aerial transport unit. Heals surrounding friendly units. Can activate the Afterburner System.<n/><n/><c val="#ColorAttackInfo">Cannot attack.</c>
+Button/Tooltip/MedivacUnloadAllU=Unload all units.
+Button/Tooltip/MedivacUnloadAllUH=Unload all units.
+Button/Tooltip/MedivacUnloadUH=Unload all units.
+Button/Tooltip/MercCompoundU=<c val="#ColorAttackInfo">Production Structure</c><n/>Trains mercenary units.
+Button/Tooltip/MicroBotU=Sentry Robot 209, guarding your homeland.
+Button/Tooltip/MindControlU=Take control of the target Zerg unit.<n/><n/><c val="#ColorAttackInfo">Hero units are immune to this effect</c>
+Button/Tooltip/MissileTurretU=<c val="#ColorAttackInfo">Defensive Structure</c><n/>The primary anti-air structure of the Umojan.<n/><n/><c val="#ColorAttackInfo">Can attack air targets only.</c>
+Button/Tooltip/MorphToHellionTankU=A close-combat unit that deals damage to a small conical area in front. Can morph into a fast reconnaissance unit.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets only.</c>
+Button/Tooltip/MorphToHellionU=A fast scout that deals fire damage to all enemy units in a straight line. Can morph into a close-combat unit.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets only.</c>
+Button/Tooltip/MultiLockTargetingSystemBU=<c val="#ColorAttackInfo">Poseidon Battlecruiser</c> can attack ground and air units simultaneously.
+Button/Tooltip/MultiLockTargetingSystemU=<c val="#ColorAttackInfo">Menotius Armed Robot</c> can use autocannons and missiles at the same time.
+Button/Tooltip/NukeArmU=Deploy a fusion missile in the silo.<n/><n/>The fusion missile can deal up to <c val="#ColorAttackInfo">300(400 vs Structures)</c> damage points.<n/><n/>Requires a <c val="#ColorAttackInfo">Shadow Warden</c> to designate the target.
+Button/Tooltip/NukeCalldownU=Launch a precision fusion strike on the target area. Can deal up to <c val="#ColorAttackInfo">250(300 vs Structures)</c> damage to targets within range.
+Button/Tooltip/OrbitalCommandU=Upgrade <c val="#ColorAttackInfo">Command Center</c> into <c val="#ColorAttackInfo">Orbital Dispatch Center</c>.<n/>Unlock the skills <c val="#ColorAttackInfo">Orbital Drop: MULE Mk.II</c> and <c val="#ColorAttackInfo">Orbital Drop: Extra Supplies</c>.<n/><n/><c val="#ColorAttackInfo">Cannot load SCVs.</c>
+Button/Tooltip/OrbitalCommandUFlying=<c val="#ColorAttackInfo">Main Structure</c><n/>Must land to receive collected resources and produce units.<n/>Can use the skills <c val="#ColorAttackInfo">Orbital Drop: MULE Mk.II</c> and <c val="#ColorAttackInfo">Orbital Drop: Extra Supplies</c>.
+Button/Tooltip/OrbitalCommandUUnit=<c val="#ColorAttackInfo">Main Structure</c><n/>Used to receive collected resources. Can lift off into the air.<n/>Can use the skills <c val="#ColorAttackInfo">Orbital Drop: MULE Mk.II</c> and <c val="#ColorAttackInfo">Orbital Drop: Extra Supplies</c>.
+Button/Tooltip/PFsszzU=Increase the attack range of <c val="#ColorAttackInfo">Planetary Fortress</c> by <c val="#ColorAttackInfo">3</c>.
+Button/Tooltip/PerditionTurretU=<c val="#ColorAttackInfo">Defensive Structure</c><n/>An automated defensive turret that burrows when no enemies are nearby.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets only.</c>
+Button/Tooltip/PerditionTurretUUnderground=<c val="#ColorAttackInfo">Defensive Structure</c><n/>An automated defensive turret that burrows when no enemies are nearby.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets only.</c>
+Button/Tooltip/PlanetaryFortressLoadU=Load nearby SCVs into the Planetary Fortress.
+Button/Tooltip/PlanetaryFortressU=<c val="#ColorAttackInfo">Main Structure</c><n/>A sturdy defensive stronghold used to receive collected resources.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- <c val="#ColorAttackInfo">SCV</c>
+Button/Tooltip/PredatorU=Small anti-infantry mechanical unit.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets only.</c><n/><c val="#ColorAttackInfo">Produced four units at a time</c>
+Button/Tooltip/ProjectileAcceleratorsU=All units inside <c val="#ColorAttackInfo">Blockhouse</c> gain <c val="#ColorAttackInfo">2</c> additional range and <c val="#ColorAttackInfo">30%</c> increased damage.
+Button/Tooltip/ProjectileAcceleratorsUU=All units inside <c val="#ColorAttackInfo">Fortress</c> gain <c val="#ColorAttackInfo">2</c> additional range and <c val="#ColorAttackInfo">30%</c> increased damage.
+Button/Tooltip/PsiDisruptionU=Continuously damage nearby Zerg units and reduce their attack speed and movement speed.<n/><n/><c val="#ColorAttackInfo">Hero units are immune to this effect</c>
+Button/Tooltip/PsiDisruptorU=<c val="#ColorAttackInfo">Defensive Structure</c><n/>Continuously damages nearby Zerg units and reduces their attack speed and movement speed.<n/><n/><c val="#ColorAttackInfo">Hero units are immune to this effect</c>
+Button/Tooltip/RadarFieldU=Reveal enemy movements within its radar range. Does not reveal the map area itself.
+Button/Tooltip/RaiseU=Raise the structure to block access for ground units and become detectable.
+Button/Tooltip/RapidDeploymentTubesU=Allow <c val="#ColorAttackInfo">Demeter Transport Vessel</c> to deploy onboard units almost instantly. Onboard units will not die when the vessel is destroyed.
+Button/Tooltip/RapidDeploymentU=<c val="#ColorAttackInfo">Ganymede Carrier</c> can rapidly deploy and unload units over a wider range.
+Button/Tooltip/RavenFZMZXT=Friendly ranged weapons within a radius of <c val="#ColorAttackInfo">6</c> around <c val="#ColorAttackInfo">Hermes Support Ship</c> gain <c val="#ColorAttackInfo">2</c> additional range.
+Button/Tooltip/RavenMTCM=Turn off Silent Mode for <c val="#ColorAttackInfo">Hermes Support Ship</c>. Able to move and use active skills.
+Button/Tooltip/RavenMTUO=Set <c val="#ColorAttackInfo">Hermes Support Ship</c> to Silent Mode. Increase vision range and detection range while cloaked, but unable to move or use active skills. Can enhance the ranged weapon range of nearby allied units.
+Button/Tooltip/RavenU=Umojan aerial support unit. Can deploy Auto-Turrets, Point Defense Drones and Hunter-Seeker Missiles.<n/><n/><c val="#ColorAttackInfo">Cannot attack.</c><n/><c val="FFE303">Detector Unit</c>
+Button/Tooltip/RavenUO=Umojan aerial support unit. Can deploy Auto-Turrets, Point Defense Drones and Hunter-Seeker Missiles.<n/><n/><c val="#ColorAttackInfo">Cannot attack.</c><n/><c val="FFE303">Detector Unit</c>
+Button/Tooltip/ReactorU=Enable this structure to produce two units simultaneously.
+Button/Tooltip/ReaperRangeU=The weapon range of <c val="#ColorAttackInfo">Reaper</c> increases by <c val="#ColorAttackInfo">1</c>, attacks penetrate <c val="#ColorAttackInfo">50%</c> armor and can target air units.
+Button/Tooltip/ReaperU=Umojan ranger. Able to traverse cliffs. Can use AG-5 Sticky Bomb and Shadow Suit skills.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/ReaperViewU=The vision range of <c val="#ColorAttackInfo">Reaper</c> increases by <c val="#ColorAttackInfo">3</c> and can detect cloaked, burrowed and hallucinated units.
+Button/Tooltip/RefineryU=<c val="#ColorAttackInfo">Basic Structure</c><n/>Built on Vespene Geysers to harvest Vespene Gas.
+Button/Tooltip/RepairBU=Order SCVs inside the Blockhouse to repair the Blockhouse.
+Button/Tooltip/RepairU=Restore health points for mechanical units and structures.
+Button/Tooltip/RipwaveMissilesU=<c val="#ColorAttackInfo">Ares Fighter</c> is equipped with missiles that deal area damage.
+Button/Tooltip/RobotBayU=<c val="#ColorAttackInfo">Production Structure</c><n/>Manufactures Umojan automated mechanical forces.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- <c val="#ColorAttackInfo">Guard Bot</c><n/>- <c val="#ColorAttackInfo">2655 Gamma Auto Bot</c><n/>- Build a <c val="#ColorAttackInfo">Factory</c> to unlock <c val="#ColorAttackInfo">Sentinel Mine</c>
+Button/Tooltip/SCVAutoBuild=Structures no longer require <c val="#ColorAttackInfo">SCV</c> to sustain construction.
+Button/Tooltip/SCVU=Basic worker unit. Gathers resources, constructs Terran structures and performs repairs.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets.</c>
+Button/Tooltip/SalvageU=Salvage this structure, remove it and refund <c val="#ColorAttackInfo">100%</c> of the Minerals and Vespene Gas spent on construction. The salvage process takes <d time="5"/>.<n/><c val="#ColorAttackInfo">The salvage process cannot be canceled once started.</c>
+Button/Tooltip/ScanU=<c val="#ColorAttackInfo">Sensor Tower</c> continuously reveals an area of the map. Detects cloaked and burrowed units.
+Button/Tooltip/ScienceVesselU=Aerial support unit. Can use Irradiate and Nano Repair abilities.<n/><n/><c val="FFE303">Detector Unit</c><n/><c val="#ColorAttackInfo">Cannot attack.</c>
+Button/Tooltip/ScramblerMissileU=Paralyze the target unit, preventing it from attacking and using abilities for <c val="#ColorAttackInfo"><d ref="Behavior,ScramblerMissileU,Duration"/></c> seconds. Reveals cloaked units.
+Button/Tooltip/SensorTowerU=<c val="#ColorAttackInfo">Defensive Structure</c><n/>Provides long-range aerial vision. Can use Orbital Scanner Sweep ability. Can be upgraded with Sensor Array.<n/><c val="FFE303">Detector Unit</c>
+Button/Tooltip/ShapedBlastU=<c val="#ColorAttackInfo">Imperial Siege Tank</c> deals no splash damage to friendly units.
+Button/Tooltip/ShapedBlastWMU=<c val="#ColorAttackInfo">Sentinel Mine</c> deals no splash damage to friendly units.
+Button/Tooltip/SiegeModeU=Deploy into Siege Mode. In this mode, <c val="#ColorAttackInfo">Imperial Siege Tank</c> gains vastly increased range, deals area damage and can attack air targets, but cannot move or engage close-range targets.
+Button/Tooltip/SiegeTankSiegedU=Umojan heavy main battle tank. Can switch to Tank Mode to provide mobile tank fire support.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/SiegeTankU=Umojan main battle tank. Can switch to Siege Mode to deliver long-range artillery fire.<n/><n/><c val="FFFF8A">Can attack ground targets.</c>
+Button/Tooltip/SingularityAnchorU=Increase the initial energy and energy regeneration speed of <c val="#ColorAttackInfo">Apollo Fighter</c>, allowing cloaking to cost no energy.
+Button/Tooltip/SnipeU=Deliver a precise strike dealing <c val="#ColorAttackInfo">40(80 vs Biological)</c> damage.
+Button/Tooltip/SpiderKnightBurrowDown=Order <c val="#ColorAttackInfo">Spider Knight</c> to burrow underground. Remains cloaked while burrowed but immobile, launching self-destruct attacks against approaching enemies.
+Button/Tooltip/SpiderMineReplenishU=Resupply <c val="#ColorAttackInfo">Spider Knight</c> to the ammunition bay.<n/><n/><c val="#ColorAttackInfo">Pallas Assault Vehicle</c> can carry up to <c val="#ColorAttackInfo">3</c> <c val="#ColorAttackInfo">Spider Knight</c> at one time.
+Button/Tooltip/SpiderMineU=Launch a <c val="#ColorAttackInfo">Spider Knight</c> to the target location.<n/><c val="#ColorAttackInfo">Spider Knight</c> deals <c val="#ColorAttackInfo">80</c> area damage upon death.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/SpiderMineUD=Light quadruped combat robot. Capable of burrowing.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/SpiderMineUDBurrowed=Light quadruped combat robot.<n/><n/><c val="#ColorAttackInfo">Launches self-destruct attacks against approaching enemies.</c>
+Button/Tooltip/StabilizerMedPacksMU=<c val="#ColorAttackInfo">Battle Protector</c> gains increased healing range and can heal mechanical units and structures.
+Button/Tooltip/StabilizerMedPacksMVU=Allow <c val="#ColorAttackInfo">Demeter Transport Vessel</c> to heal mechanical units and structures.
+Button/Tooltip/StabilizerMedPacksU=<c val="#ColorAttackInfo">Battle Protector</c> gains increased healing speed and reduced energy cost per heal.
+Button/Tooltip/StarportU=<c val="#ColorAttackInfo">Production Structure</c><n/>Umojan aerial unit production facility.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- <c val="#ColorAttackInfo">Ares Fighter</c><n/>- <c val="#ColorAttackInfo">Apollo Fighter</c><n/>- <c val="#ColorAttackInfo">Demeter Transport Vessel</c>
+Button/Tooltip/StarportUFlying=<c val="#ColorAttackInfo">Production Structure</c><n/>Must land to begin producing units.
+Button/Tooltip/StimRedirectU=Order units inside the bunker to activate <c val="#ColorAttackInfo">Suit Overload</c>. Units using <c val="#ColorAttackInfo">Suit Overload</c> consume energy but gain increased attack speed.
+Button/Tooltip/StimU=Overload suit power output, increasing attack speed and movement speed by <c val="#ColorAttackInfo">50%</c> for <c val="#ColorAttackInfo"><d ref="Behavior,StimpackU,Duration"/></c> seconds.
+Button/Tooltip/StimUM=Overload suit power output, increasing movement speed by <c val="#ColorAttackInfo">50%</c> for <c val="#ColorAttackInfo"><d ref="Behavior,StimpackUM,Duration"/></c> seconds.
+Button/Tooltip/StimUS=Overload suit power output, increasing attack speed and movement speed by <c val="#ColorAttackInfo">50%</c> and vitality regeneration speed by <c val="#ColorAttackInfo">200%</c> for <c val="#ColorAttackInfo"><d ref="Behavior,StimpackUS,Duration"/></c> seconds.
+Button/Tooltip/StopBunker2=Order the selected bunker to cease firing.
+Button/Tooltip/StopPlanetaryFortressU=Order selected units to halt all commands and stop moving.
+Button/Tooltip/SuperHealU=Heal a friendly unit.<n/><n/><c val="f078ff">Each point of energy restores <d ref="Effect,MedivacHealUS,RechargeVitalRate[0]"/> health points.</c>
+Button/Tooltip/SupplyDepotDropU=Improved Supply Depot. Can be rapidly deployed after orbital drop. Saves time spent on traditional assembly by SCV.
+Button/Tooltip/SupplyDepotLoweredU=<c val="#ColorAttackInfo">Basic Structure</c><n/>Provides supply.<n/>Sufficient supply is required to produce additional units.<n/>Supply Depot can be raised to block ground unit access and become detectable.
+Button/Tooltip/SupplyDepotU=<c val="#ColorAttackInfo">Basic Structure</c><n/>Provides supply.<n/>Sufficient supply is required to produce additional units.<n/>Supply Depot can be lowered to allow ground unit access and remain undetected.
+Button/Tooltip/SupplyDropU=Deploy additional supplies, increasing the supply provided by the target Supply Depot by <c val="#ColorAttackInfo">10</c> and boosting its health and armor.
+Button/Tooltip/ThorArmor=Armor health of <c val="#ColorAttackInfo">Atlas</c> increased by <c val="#ColorAttackInfo">2</c>, shield armor increased by <c val="#ColorAttackInfo">3</c>.
+Button/Tooltip/ThorHeal=<c val="#ColorAttackInfo">Atlas</c> can regenerate health on its own, with regeneration speed doubled under <c val="#ColorAttackInfo">Bombardment Mode</c>.
+Button/Tooltip/ThorU=Umojan heavy assault mecha.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/ThorWeapon=<c val="#ColorAttackInfo">Hammer of Order</c> and <c val="#ColorAttackInfo">330mm Destroyer Cannon</c> of <c val="#ColorAttackInfo">Atlas</c> deal spell damage that ignores armor.
+Button/Tooltip/TornadoMissileU=Launch four Typhoon Missiles at the target, dealing <c val="#ColorAttackInfo">18x4</c> physical damage.
+Button/Tooltip/TrainHERCU=Sturdy Umojan frontline infantry. Can use grapple abilities.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets.</c>
+Button/Tooltip/U12Armor=Weapon range of <c val="#ColorAttackInfo">Heavy Marauder</c> increased by <c val="#ColorAttackInfo">2</c> and gains the ability to attack air units.
+Button/Tooltip/UB4fqcbq=<c val="#ColorAttackInfo">Shadow Warden</c> has slower attack speed but higher damage and longer range. Attacks penetrate <c val="#ColorAttackInfo">50%</c> armor.
+Button/Tooltip/UD14U=<c val="#ColorAttackInfo">Protectorate</c> can consume energy to mitigate incoming damage.
+Button/Tooltip/UD15U=<c val="#ColorAttackInfo">Ion Bat</c> can consume energy to mitigate incoming damage.
+Button/Tooltip/UD16U=<c val="#ColorAttackInfo">Heavy Marauder</c> can consume energy to mitigate incoming damage.
+Button/Tooltip/UD16UH=<c val="#ColorAttackInfo">HERC</c> can consume energy to mitigate incoming damage.
+Button/Tooltip/UDS14U=Energy regeneration speed of <c val="#ColorAttackInfo">Silver Dove Special Forces</c> is further enhanced and can consume energy to mitigate incoming damage.
+Button/Tooltip/UmojanCommanderU=Umojan infantry commander equipped with advanced gear.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/UmojanGuardBotU=Light Umojan ranged support robot. Capable of resource gathering.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/UmojanGuardBotUDouble=Light Umojan ranged support robot. Capable of resource gathering.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c><n/><c val="#ColorAttackInfo">Produced two units at a time</c>
+Button/Tooltip/UmojanLabMicrobotU=Automated defensive unit.
+Button/Tooltip/UmojanReaperBomb=Throw a bomb that attaches to the target and detonates after a short delay, dealing <c val="#ColorAttackInfo">75(150 vs Structures)</c> area spell damage.
+Button/Tooltip/UmojanShieldU=<c val="#ColorAttackInfo">Umojan</c> forces possess shields and can regenerate shields during combat.
+Button/Tooltip/UmojanSupportBotU=Umojan support robot. Restores shields of nearby friendly units.<c val="#ColorAttackInfo">Can restore shields of nearby friendly units while inside a transport.</c><n/><n/><c val="#ColorAttackInfo">Can attack ground targets.</c><n/><c val="FFE303">Detector Unit</c>
+Button/Tooltip/UnsiegeU=Revert to Tank Mode. In this mode, <c val="#ColorAttackInfo">Imperial Siege Tank</c> can move with reduced firepower.
+Button/Tooltip/UpgradeToBunkerUU=Upgrade this <c val="#ColorAttackInfo">Blockhouse</c> into <c val="#ColorAttackInfo">Fortress</c>. Gains weapon emplacements and increased health and armor.
+Button/Tooltip/UpgradeToPlanetaryFortressU=Upgrade <c val="#ColorAttackInfo">Command Center</c> into <c val="#ColorAttackInfo">Planetary Fortress</c>.<n/>Boost its health and armor and equip it with powerful defensive turrets.<n/><n/><c val="ffff8a">Can attack ground targets.</c><n/><n/><c val="#ColorAttackInfo">Cannot lift off.</c>
+Button/Tooltip/UpgradeToRobotBayU=Upgrade this <c val="#ColorAttackInfo">Engineering Bay</c> into <c val="#ColorAttackInfo">Robotics Control Bay</c>. Manufactures Umojan automated mechanical forces.<n/><n/><c val="ffff8a">Unlocks:</c><n/>- <c val="#ColorAttackInfo">Guard Bot</c><n/>- <c val="#ColorAttackInfo">2655 Gamma Auto Bot</c><n/>- Build a <c val="#ColorAttackInfo">Factory</c> to unlock <c val="#ColorAttackInfo">Sentinel Mine</c>
+Button/Tooltip/VikingAssaultU=Sturdy Umojan fire support unit. Can attack air units when switched to Fighter Mode.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets.</c>
+Button/Tooltip/VikingFighterU=Sturdy Umojan aerial fire support unit armed with powerful anti-capital ship missiles. Can attack ground units when switched to Mech Mode.<n/><n/><c val="#ColorAttackInfo">Can attack air targets.</c>
+Button/Tooltip/VikingLaunchMissileU=Launch four missiles at the target, dealing <c val="#ColorAttackInfo"></c> area physical damage.
+Button/Tooltip/VikingRailGun=Damage dealt by the railgun equipped on <c val="#ColorAttackInfo">Ares Fighter</c> ignores armor.
+Button/Tooltip/VikingShield=<c val="#ColorAttackInfo">Ares Fighter</c> gains <c val="#ColorAttackInfo">60</c> shield points, reducing incoming damage by <c val="#ColorAttackInfo">75%</c> while the shield holds.
+Button/Tooltip/VoidSentryShieldRepairU=Restore shield points of a friendly unit.<n/><n/><c val="f078ff">Each point of energy restores <d ref="Effect,VoidSentryShieldRepairU,RechargeVitalRate*Effect,VoidSentryShieldRepairU,DrainVitalCostFactor"/> shield points.</c>
+Button/Tooltip/VultureAOEMissileU=Weapons of <c val="#ColorAttackInfo">Pallas Assault Vehicle</c> can target air units and deal area damage.
+Button/Tooltip/VultureCliffThrowerU=Movement speed of <c val="#ColorAttackInfo">Pallas Assault Vehicle</c> increased and able to traverse cliffs.
+Button/Tooltip/VultureMoAtk=<c val="#ColorAttackInfo">Pallas Assault Vehicle</c> can attack forward while moving.
+Button/Tooltip/VultureU=Swift and agile Umojan strike vehicle. Can deploy <c val="#ColorAttackInfo">Spider Knight</c>.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/WarHoundHeavyShieldU=Health and armor of <c val="#ColorAttackInfo">Epimetheus Company</c> increased by <c val="#ColorAttackInfo">2</c>, incoming melee damage reduced by <c val="#ColorAttackInfo">6</c>, and melee damage dealt increased by <c val="#ColorAttackInfo">50%</c>.
+Button/Tooltip/WarHoundU=Umojan mecha effective against ground units. Can use Typhoon Missile ability.<n/><n/><c val="#ColorAttackInfo">Can attack ground targets.</c>
+Button/Tooltip/WidowMineBioSplashU=Launch missiles at nearby enemy ground and air units. Missiles deal <c val="#ColorAttackInfo">125</c> damage to the primary target and <c val="#ColorAttackInfo">50</c> splash damage to other nearby units.<n/><n/><c val="#ColorAttackInfo">Cooldown: <d ref="Abil,WidowMineAttackU,Cost[0].Cooldown[0].TimeUse[0]"/> seconds.</c>
+Button/Tooltip/WidowMineBurrowU=Burrow the Sentinel Mine and enter standby mode. Cannot move while activated.
+Button/Tooltip/WidowMineU=Umojan mechanical mine. While burrowed, launches missiles at nearby enemy targets, dealing damage over an area around the target.<n/><n/><c val="#ColorAttackInfo">Can attack both ground and air targets.</c>
+Button/Tooltip/WidowMineUnburrowU=Unburrow the Sentinel Mine, deactivate its weapon system and regain mobility.
+Button/Tooltip/WraithBarrierU=最多可吸收<d ref="Behavior,ImmortalBarrierBase,DamageResponse.ModifyLimit"/>点伤害，持续<d ref="Behavior,ImmortalBarrierBase,Duration"/>秒。
+Button/Tooltip/WraithCloakOnU=Cloak this unit to avoid enemy detection and attacks. Cloaked units can only be revealed by detector units or detection effects.<n/><n/><c val="f078ff">Does not consume energy.</c>
+Button/Tooltip/WraithMoAtk=<c val="#ColorAttackInfo">Apollo Fighter</c> can attack forward targets while moving.
+Button/Tooltip/WraithU=High-mobility Umojan aerial unit. Specializes in surprise raids.<n/><n/><c val="ffff8a">Can attack both ground and air targets.</c>
+Button/Tooltip/YDGDDDZX=Allow <c val="#ColorAttackInfo">Orbital Dispatch Center</c> to use abilities while airborne.
+Button/Tooltip/YamatoGunU=Bombard the target with a devastating ion cannon, dealing up to <c val="#ColorAttackInfo">400(600 vs Structures/Heavy)</c> area spell damage.
+Button/Tooltip/azcgqzl=Install a <c val="#ColorAttackInfo">Sensor Array</c> on the <c val="#ColorAttackInfo">Sensor Tower</c>, allowing the structure to reveal enemy unit positions over a wide range.<n/><c val="#ColorAttackInfo">This vision range is visible to all players</c>
+Button/Tooltip/azfydU=Equip this structure with an <c val="#ColorAttackInfo">Internal Reactor</c>, enabling it to produce two units simultaneously.
+Button/Tooltip/azkjsysU=Equip this structure with an <c val="#ColorAttackInfo">Internal Tech Lab</c>, unlocking additional unit options.
+Button/Tooltip/azzhzxfydU=Install a reactor on the <c val="#ColorAttackInfo">Command Center</c>, allowing the <c val="#ColorAttackInfo">Command Center</c> to produce two units simultaneously.
+Button/Tooltip/cncgU=The railgun attacks of <c val="#ColorAttackInfo">Athena Frigate</c> penetrate <c val="#ColorAttackInfo">100%</c> armor.
+Button/Tooltip/dwxgctkdk=<c val="#ColorAttackInfo">Imperial Siege Tank</c> gains increased range and can attack air targets while in Siege Mode.<n/><c val="#ColorAttackInfo">Deals no splash damage when attacking air targets.</c>
+Button/Tooltip/dwxgctksh=Attacks of <c val="#ColorAttackInfo">Imperial Siege Tank</c> deal increased damage to the primary target and penetrate <c val="#ColorAttackInfo">100%</c> armor.
+Button/Tooltip/dwxgctksh2=Attack damage and range of <c val="#ColorAttackInfo">Imperial Siege Tank</c> are increased, and its attacks penetrate <c val="#ColorAttackInfo">100%</c> armor.
+Button/Tooltip/nzfydU=This structure possesses an <c val="#ColorAttackInfo">Internal Reactor</c> and can produce two units simultaneously.
+Button/Tooltip/nzkjsysU=This structure possesses an <c val="#ColorAttackInfo">Internal Tech Lab</c> and unlocks additional units.
+Button/Tooltip/nzkjzjU>No need to construct a Tech Lab or Reactor.
+Button/Tooltip/nzzhzxfyd=<c val="#ColorAttackInfo">Command Center</c> can produce two units simultaneously.
+Button/Tooltip/sgxtU=All Umojan structures cannot be burned down and can repair themselves up to <c val="#ColorAttackInfo">50%</c> maximum health.
+Button/Tooltip/trzjU=Health of <c val="#ColorAttackInfo">Ion Bat</c> increased by <c val="#ColorAttackInfo">75</c> points, health armor increased by <c val="#ColorAttackInfo">3</c> points.
+Button/Tooltip/xjhjU=Weapons of <c val="#ColorAttackInfo">Protectorate</c> deal higher damage and penetrate <c val="#ColorAttackInfo">75%</c> armor.
+Button/Tooltip/zgfU=Increase movement speed by <c val="#ColorAttackInfo">50%</c> and become <c val="#ColorAttackInfo">cloaked</c>, while dodging <c val="#ColorAttackInfo">50%</c> of non-spell damage. Lasts for <c val="#ColorAttackInfo"><d ref="Behavior,zgfU,Duration"/></c> seconds.
+DocInfo/DescLong=The Protectorate is equipped with advanced technology and gear. They will defend the Umojan Protectorate until the very last moment.
+DocInfo/Name=SCORE-Umojan
+Effect/Name/90mmCannonsU=Arclite Cannon (Damage)
+Effect/Name/ATALaserBatteryLMU=ATA Laser Battery
+Effect/Name/ATALaserBatteryUU=ATA Laser Battery
+Effect/Name/ATSLaserBatteryLMU=ATS Laser Battery
+Effect/Name/ATSLaserBatteryUU=ATS Laser Battery
+Effect/Name/AutoHarvestVespeneU=Auto Harvest Vespene
+Effect/Name/AutoTurretReleaseLMU=Auto Turret Release
+Effect/Name/AutoTurretReleaseLaunchU=Auto Turret Release Launch
+Effect/Name/AutoTurretReleaseU=Auto Turret Release
+Effect/Name/AutoTurretSetU=Auto Turret (Set)
+Effect/Name/AutoTurretU=Twin Autocannons (Damage)
+Effect/Name/BLCXU=Shrike Persistence
+Effect/Name/BansheeLaserDamageL1=Banshee Laser Damage L1
+Effect/Name/BansheeLaserDamageL2=Banshee Laser Damage L2
+Effect/Name/BansheeLaserDamageL3=Banshee Laser Damage L3
+Effect/Name/BansheeLaserDamageR1=Banshee Laser Damage R1
+Effect/Name/BansheeLaserDamageR2=Banshee Laser Damage R2
+Effect/Name/BansheeLaserDamageR3=Banshee Laser Damage R3
+Effect/Name/BansheeLaserPersistent=Banshee Laser Persistent
+Effect/Name/BurstCapacitorsApplyAttackingBehaviorU=Burst Capacitors (Apply Attacking Behavior)
+Effect/Name/BurstCapacitorsApplyAttackingBehaviorUS=Burst Capacitors (Apply Attacking Behavior)
+Effect/Name/BurstCapacitorsApplyChargeBehaviorU=Burst Capacitors (Apply Charge Behavior)
+Effect/Name/BurstCapacitorsApplyChargeBehaviorUS=Burst Capacitors (Apply Charge Behavior)
+Effect/Name/BurstCapacitorsApplyDamageBuffU=Burst Capacitors (Apply Damage Buff)
+Effect/Name/BurstCapacitorsApplyDamageBuffUS=Burst Capacitors (Apply Damage Buff)
+Effect/Name/C10CanisterRifleU=C-10 Canister Rifle
+Effect/Name/CCCreateSetU=CCCreateSet
+Effect/Name/CalldownMULECreatePersistentU=Calldown MULE (Create Persistent)
+Effect/Name/CalldownMULECreateSetU=Calldown MULE (Create Set)
+Effect/Name/CalldownMULECreateUnitU=Calldown MULE (Create Unit)
+Effect/Name/CalldownMULEFinalSetU=Calldown MULE (Final Set)
+Effect/Name/CalldownMULEIssueOrderU=Calldown MULE (Issue Order)
+Effect/Name/CalldownMULEIssueOrderU2=Calldown MULE (Issue Order)
+Effect/Name/CalldownMULETimedLifeU=Calldown MULE (Timed Life)
+Effect/Name/CalldownREFMTCreatePersistentUR=Calldown REFMT (Create Persistent)
+Effect/Name/CalldownREFMTCreateSetUR=Calldown REFMT (Create Set)
+Effect/Name/CalldownREFMTCreateUnitUR=Calldown REFMT (Create Unit)
+Effect/Name/CalldownREFMTFinalSetUR=Calldown REFMT (Final Set)
+Effect/Name/CalldownREFMTIssueOrderUR=Calldown REFMT (Issue Order)
+Effect/Name/CrucioShockCannonBlastU=Crucio Shock Cannon Blast
+Effect/Name/CrucioShockCannonBlastU2=Crucio Shock Cannon Blast
+Effect/Name/CrucioShockCannonBlastU2U=Crucio Shock Cannon Blast
+Effect/Name/CrucioShockCannonBlastUU=Crucio Shock Cannon Blast
+Effect/Name/CrucioShockCannonDirectedU=Crucio Shock Cannon Directed
+Effect/Name/CrucioShockCannonDummyU=Crucio Shock Cannon Dummy
+Effect/Name/CycloneAirWeaponDamageU=CycloneAirWeaponDamage
+Effect/Name/CycloneAirWeaponLaunchMissileLeftU=Cyclone Air Weapon Launch Missile Left
+Effect/Name/CycloneAirWeaponLaunchMissileRightU=Cyclone Air Weapon Launch Missile Right
+Effect/Name/CycloneAttackWeaponDamageU=Cyclone Attack Weapon Damage
+Effect/Name/CycloneAttackWeaponLaunchMissileLeftSetU=Cyclone Attack Weapon Launch Missile Left Set
+Effect/Name/CycloneAttackWeaponLaunchMissileLeftU=Cyclone Attack Weapon Launch Missile Left
+Effect/Name/CycloneAttackWeaponLaunchMissileRightSetU=Cyclone Attack Weapon Launch Missile Right Set
+Effect/Name/CycloneAttackWeaponLaunchMissileRightU=Cyclone Attack Weapon Launch Missile Right
+Effect/Name/CycloneAttackWeaponLaunchMissileSwitchU=Cyclone Attack Weapon Launch Missile Switch
+Effect/Name/CycloneFakeWeaponDummyDamageU=Fake Weapon Dummy Damage
+Effect/Name/CycloneWeaponDamageU=Cyclone Weapon Damage
+Effect/Name/CycloneWeaponLaunchMissileAlternateABU=Cyclone Weapon Launch Missile Alternate AB
+Effect/Name/CycloneWeaponLaunchMissileAlternateABUU=Cyclone Weapon Launch Missile Alternate AB
+Effect/Name/CycloneWeaponLaunchMissileAlternateRBU=Cyclone Weapon Launch Missile Alternate RB
+Effect/Name/CycloneWeaponLaunchMissileAlternateRBUU=Cyclone Weapon Launch Missile Alternate RB
+Effect/Name/CycloneWeaponLaunchMissileLeftSetU=Cyclone Weapon Launch Missile Left Set
+Effect/Name/CycloneWeaponLaunchMissileLeftU=Cyclone Weapon Launch Missile Left
+Effect/Name/CycloneWeaponLaunchMissileRightSetU=Cyclone Weapon Launch Missile Right Set
+Effect/Name/CycloneWeaponLaunchMissileRightU=Cyclone Weapon Launch Missile Right
+Effect/Name/CycloneWeaponLaunchMissileSwitchU=Cyclone Weapon Launch Missile Switch
+Effect/Name/D8ChargeDamageU=D-8 Charge
+Effect/Name/D8ChargeLaunchMissileU=D-8 Charge
+Effect/Name/DefensiveMatrixApplyBehaviorU=Defensive Matrix Apply Behavior
+Effect/Name/DefensiveMatrixApplyBehaviorUM=Defensive Matrix Apply Behavior
+Effect/Name/EMPApplyBehaviorU=EMP
+Effect/Name/EMPApplyDecloakBehaviorU=EMP
+Effect/Name/EMPDamageU=EMP
+Effect/Name/EMPLaunchMissileU=EMP
+Effect/Name/EMPModifyUnitU=EMP
+Effect/Name/EMPSearchU=EMP
+Effect/Name/EMPSetU=EMP
+Effect/Name/FZMZAB=FZMZ AB
+Effect/Name/FZMZSearch=FZMZ Search
+Effect/Name/FirebatEU=Flame Thrower (Enum Area)
+Effect/Name/FirebatSetU=Flame Thrower (Set)
+Effect/Name/FirebatU=Flame Thrower (Persistent)
+Effect/Name/FirebatUFullU=Flame Thrower (Damage)
+Effect/Name/FlameThrowerApplyDoTBehaviorU=Flame Thrower (Apply DoT Behavior)
+Effect/Name/FlameThrowerDamageSetU=Flame Thrower (Damage Set)
+Effect/Name/FlameThrowerViralPlasmaDoTDamageU=Flame Thrower (Viral Plasma DoT Damage)
+Effect/Name/FusionCutterU=Fusion Cutter (Damage)U
+Effect/Name/GammaFalloutU=Gamma Fallout
+Effect/Name/GoliathALMU=Goliath ALM
+Effect/Name/GoliathAUU=Hellfire Missile Pack
+Effect/Name/GoliathAUUU=Hellfire Missile Pack
+Effect/Name/GoliathGU=Twin Autocannons
+Effect/Name/GrappleCasterInMotionApplyBehaviorU=Grapple Caster In Motion Apply Behavior
+Effect/Name/GrappleCasterInMotionRemoveBehaviorU=Grapple Caster In Motion Remove Behavior
+Effect/Name/GrappleCreatePlaceholderABU=Grapple Create Placeholder AB
+Effect/Name/GuardBotGU=Hurricane Laser
+Effect/Name/GuardBotLaunchMissile=Hurricane Laser (Launch Missile)
+Effect/Name/GuassRifleSetU=Guass Rifle
+Effect/Name/GuassRifleSetUS=Guass Rifle
+Effect/Name/GuassRifleU=Guass Rifle
+Effect/Name/GuassRifleUS=Guass Rifle
+Effect/Name/HERCWeaponDamageU=HERC Weapon Damage
+Effect/Name/HERCWeaponSearchU=HERC Weapon Search
+Effect/Name/HellionTankU=Hellion Tank
+Effect/Name/HercGrappleCreatePlaceholder2U=HercGrappleCreatePlaceholder
+Effect/Name/HercGrappleCreatePlaceholderRemoveU=HercGrappleCreatePlaceholderRemove
+Effect/Name/HercGrappleCreatePlaceholderSetU=HercGrappleCreatePlaceholderSet
+Effect/Name/HercGrappleImpactDummyU=HercGrappleImpactDummy
+Effect/Name/HercGrappleImpactSetU=HercGrappleImpactSet
+Effect/Name/HercGrappleLMU=HercGrappleLM
+Effect/Name/HercGrappleLaunchCasterImpactSetU=HercGrappleLaunchCasterImpactSet
+Effect/Name/HercGrappleLaunchCasterSwitchU=HercGrappleLaunchCasterSwitch
+Effect/Name/HercGrappleLaunchCasterU=HercGrappleLaunchCaster
+Effect/Name/HercPhasingArmorApplyU=Herc Phasing Armor (Apply)
+Effect/Name/HercRebornApplyU=Herc Reborn (Apply)
+Effect/Name/HercRebornRestoreU=Herc Reborn Restore
+Effect/Name/HercRebornSetU=Herc Reborn Set
+Effect/Name/HercRebornWeakApplyU=Herc Reborn Weak (Apply)
+Effect/Name/HyperjumpCreatePrecursorU=Hyperjump Create Precursor
+Effect/Name/HyperjumpTeleportABU=Hyperjump Teleport AB
+Effect/Name/HyperjumpTeleportInABU=Hyperjump Teleport In AB
+Effect/Name/HyperjumpTeleportOutABSetU=HyperjumpTeleportOutABSet
+Effect/Name/HyperjumpTeleportOutABU=Hyperjump Teleport Out AB
+Effect/Name/HyperjumpTeleportOutTargetABU=HyperjumpTeleportOutTargetAB
+Effect/Name/HyperjumpTeleportSetU=Hyperjump Teleport Set
+Effect/Name/HyperjumpTeleportU=Hyperjump Teleport
+Effect/Name/InfernalFlameThrowerCPU=Infernal Flame Thrower
+Effect/Name/InfernalFlameThrowerCPUU=Infernal Flame Thrower
+Effect/Name/InfernalFlameThrowerEU=Infernal Flame Thrower
+Effect/Name/InfernalFlameThrowerEUU=Infernal Flame Thrower
+Effect/Name/InfernalFlameThrowerU=Infernal Flame Thrower
+Effect/Name/InfernalFlameThrowerUU=Infernal Flame Thrower
+Effect/Name/IrradiateApplyBehaviorU=Irradiate Apply Behavior
+Effect/Name/IrradiateInitialDamageApplyU=Irradiate Initial Damage Apply
+Effect/Name/IrradiateInitialSearchU=Irradiate Initial Search
+Effect/Name/IrradiatePeriodicDamageU=Irradiate Periodic Damage
+Effect/Name/IrradiateSearchAreaU=Irradiate Search Area
+Effect/Name/IrradiateSetU=Irradiate Set
+Effect/Name/JavelinMissileLaunchersDamageU=Anti Air (Damage)
+Effect/Name/JavelinMissileLaunchersLMU=Anti Air (Launch Missile)
+Effect/Name/JavelinMissileLaunchersPersistentU=Anti Air (Persistent)
+Effect/Name/KillU=Kill
+Effect/Name/LanceMissileLaunchersDamageU=Lance Missile Launchers (Damage)
+Effect/Name/LanzerTorpedoesAL=Halo Rockets (Persistent)
+Effect/Name/LanzerTorpedoesDamageAL=Halo Rockets (Damage)
+Effect/Name/LanzerTorpedoesDamageU=Halo Rockets (Damage)
+Effect/Name/LanzerTorpedoesLMAL=Halo Rockets (Launch Missile)
+Effect/Name/LanzerTorpedoesLMLU=Halo Rockets (Launch Missile)
+Effect/Name/LanzerTorpedoesLMRU=Halo Rockets (Launch Missile)
+Effect/Name/LanzerTorpedoesU=Halo Rockets (Persistent)
+Effect/Name/LiberatorAGDamageU=Dreadnought AG Damage
+Effect/Name/LiberatorAGMissileLMSetU=Liberator AG Missile LM Set
+Effect/Name/LiberatorAGMissileLMU=Dreadnought AG Missile LM
+Effect/Name/LiberatorDamageMissileLMU=Liberator Damage Missile LM
+Effect/Name/LiberatorMissileBurstPersistentU=Dreadnought Missile Burst Persistent
+Effect/Name/LiberatorMissileDamageU=Dreadnought Missile Damage
+Effect/Name/LockOnABU=Lock On AB
+Effect/Name/LockOnAirInitialSetU=Lock On Air Initial Set
+Effect/Name/LockOnAirTurretStartU=Lock On Air Turret Start
+Effect/Name/LockOnCPU=Lock On CP
+Effect/Name/LockOnClearSetU=Lock On Clear Set
+Effect/Name/LockOnDisableAttackABU=Lock On Disable Attack AB
+Effect/Name/LockOnDisableAttackRBU=Lock On Disable Attack RB
+Effect/Name/LockOnFireSetU=Lock On Fire Set
+Effect/Name/LockOnGroundAirSetU=Lock On Ground Air Set
+Effect/Name/LockOnInitialABU=Lock On Initial AB
+Effect/Name/LockOnInitialSetU=Lock On Initial Set
+Effect/Name/LockOnRBU=Lock On RB
+Effect/Name/LockOnResetCooldownInitialU=Lock On Reset Cooldown Initial
+Effect/Name/LockOnResetCooldownU=Lock On Reset Cooldown
+Effect/Name/LockOnTurretClearU=Lock On Turret Clear
+Effect/Name/LockOnTurretStartU=Lock On Turret Start
+Effect/Name/LongboltMissileLMUU=Longbolt Missile
+Effect/Name/LongboltMissileUU=Longbolt Missile
+Effect/Name/LongboltMissileUUU=Longbolt Missile
+Effect/Name/MULEFateU=MULE Fate
+Effect/Name/MULEWeaponDMG=MULEWeaponDMG
+Effect/Name/MULEWeaponPer=MULEWeaponPer
+Effect/Name/MaelstromRoundsU=Maelstrom Rounds
+Effect/Name/MakePrecursorMercU=Make Precursor Merc
+Effect/Name/MarauderSlowAOE2=Slow AOE
+Effect/Name/MedicBarrierBeamCPUM=Medic Barrier Beam CP
+Effect/Name/MedicBarrierRestoreUM=Medic Barrier Restore
+Effect/Name/MedicShieldApplyBehaviorUM=Medic Shield Apply Behavior
+Effect/Name/MedivacHealU=Heal
+Effect/Name/MedivacHealUS=Heal
+Effect/Name/MedivacSpeedBoostU=Medivac Speed Boost
+Effect/Name/MercGroundDropApplyBehaviorDelayU=Merc Ground Drop Apply Behavior Delay
+Effect/Name/MercGroundDropApplyBehaviorU=Merc Ground Drop Apply Behavior
+Effect/Name/MercGroundDropU=Merc Ground Drop
+Effect/Name/MindControlKillCargoU=Mind Control Kill Cargo
+Effect/Name/MindControlU=Mind Control
+Effect/Name/NukeDamageU=Nuke
+Effect/Name/NukeDetonateU=Nuke
+Effect/Name/NukePersistentU=Nuke
+Effect/Name/NukeSuicideU=Nuke
+Effect/Name/NukeU=Nuke
+Effect/Name/OracleRevelationApplyBehaviorU=Oracle Revelation Apply Behavior
+Effect/Name/P38ScytheGuassPistolBurstU=P-38 Scythe Guass Pistol
+Effect/Name/P38ScytheGuassPistolU=P-38 Scythe Guass Pistol
+Effect/Name/PerditionTurretBurrowOrderU=Perdition Turret Burrow Order
+Effect/Name/PerditionTurretFlameThrowerCreatePersistentU=Perdition Turret Flame Thrower (Create Persistent)
+Effect/Name/PerditionTurretFlameThrowerDamageU=Perdition Turret Flame Thrower (Damage)
+Effect/Name/PerditionTurretFlameThrowerSearchAreaU=Perdition Turret Flame Thrower (Search Area)
+Effect/Name/PerditionTurretFlameThrowerSetU=Perdition Turret Flame Thrower (Set)
+Effect/Name/PredatorU=ROBOT CLAWS [PH]
+Effect/Name/ProjectileAcceleratorsRemoveU=Projectile Accelerators Remove
+Effect/Name/ProjectileAcceleratorsU=Projectile AcceleratorsU
+Effect/Name/PsiDisruptionApplyBehaviorU=Psi Disruption (Apply Behavior)
+Effect/Name/PsiDisruptionSearchAreaU=Psi Disruption (Search Area)
+Effect/Name/PsifsDamageU=Psi Disrupt Damage
+Effect/Name/PunisherGrenadesLMU=Punisher Grenades
+Effect/Name/PunisherGrenadesSetU=Punisher Grenades
+Effect/Name/PunisherGrenadesSlowU=Punisher Grenades
+Effect/Name/PunisherGrenadesUU=Punisher Grenades
+Effect/Name/ReaperRemoveDebuffsU=Reaper Remove Debuffs
+Effect/Name/RemovePrecursorMercU=Remove Precursor Merc
+Effect/Name/RenewBurrowTimerU=Renew Burrow Timer
+Effect/Name/RepairU=Repair
+Effect/Name/ReplenishMinesU=Replenish Mines
+Effect/Name/ReplenishNanoConstructorU=Replenish Nano-Constructor
+Effect/Name/RetributionFieldDamageU=Retribution Field
+Effect/Name/RetributionFieldSearchU=Retribution Field
+Effect/Name/RetributionFieldSetU=Retribution Field Set
+Effect/Name/RevelationDestroyU=Revelation (Destroy)
+Effect/Name/RevelationPersistentU=Revelation (Persistent)
+Effect/Name/RevelationSetU=Revelation (Set)
+Effect/Name/SVHealU1=Heal
+Effect/Name/SVHealU2=Heal
+Effect/Name/SVHealU3=Heal
+Effect/Name/SalvageSharedU=Salvage Shared
+Effect/Name/ScannerSweepU=Scanner Sweep
+Effect/Name/ScramblerMissileABU=Scrambler Matrix AB
+Effect/Name/ScramblerMissileLMU=Scrambler Matrix LM
+Effect/Name/SeekerMissileApplyBehaviorU=Seeker Missile (Apply Behavior)
+Effect/Name/SeekerMissileDamageU=Seeker (Damage)
+Effect/Name/SeekerMissileLaunchCPU=Seeker Missile Launch 
+Effect/Name/SeekerMissileLaunchMissileU=Seeker (Launch Missile)
+Effect/Name/SeekerMissileLaunchSetU=Seeker Missile Launch Set
+Effect/Name/SeekerMissileSuicideSetU=Seeker Missile Suicide Set
+Effect/Name/SeekerMissileSuicideU=Seeker Missile Suicide
+Effect/Name/ShrikeTurretDamageU=Shrike Turret (Damage)
+Effect/Name/SiegeTankSiegedVoidU=SiegeTankSiegedVoid
+Effect/Name/SiegeTankSiegedVoidUU=SiegeTankSiegedVoid
+Effect/Name/SnipeDamageU=Snipe (Damage)
+Effect/Name/SpawnSpiderMineSetU=Spawn Spider Mine Set
+Effect/Name/SpawnSpiderMineU=Spawn Spider Mine
+Effect/Name/SpiderKnightDamage=Spider Knight Damage
+Effect/Name/SpiderKnightLM=Spider Knight LM
+Effect/Name/SpiderKnightLMK=Spider Knight LMK
+Effect/Name/StimpackU=Stim Pack (Apply Buff)
+Effect/Name/StimpackU2=Stim Pack (Apply Buff)
+Effect/Name/StimpackUM=Stim Pack (Apply Buff)
+Effect/Name/StimpackUS=Stim Pack (Apply Buff)
+Effect/Name/SuicideRemoveHU=Suicide Remove
+Effect/Name/SuicideRemoveU=Suicide Remove
+Effect/Name/SupplyDepotDropMorphU=Supply Depot Drop Morph
+Effect/Name/SupplyDropApplyBehaviorU=Supply Drop (Apply Behavior)
+Effect/Name/SupplyDropApplyTempBehaviorU=Supply Drop (Apply Temp Behavior)
+Effect/Name/ThorsHammerDamageU=Thor Hand Gun Splash Damage Target
+Effect/Name/ThorsHammerU=Arm Cannons (Persistent)
+Effect/Name/TornadoMissileCPU=TornadoMissile CP
+Effect/Name/TornadoMissileDamageU=Tornado Missile Damage
+Effect/Name/TornadoMissileLMSetU=Tornado Missile LMSet
+Effect/Name/TornadoMissileLMU=Tornado Missile LM
+Effect/Name/TwinGatlingCannonPersistentU=Twin Gatling Cannon (Persistent)
+Effect/Name/TwinGatlingCannonsU=Twin Gatling Cannon (Damage)
+Effect/Name/TwinIbiksCannonU=Twin Ibiks Cannon
+Effect/Name/UmojanLabMicrobotU=Umojan Lab Microbot
+Effect/Name/UmojanReaperBombAB=UmojanReaperBombAB
+Effect/Name/UmojanReaperBombDamageLM=UmojanReaperBombDamageLM
+Effect/Name/UmojanReaperBombMarker=UmojanReaperBombMarker
+Effect/Name/UmojanReaperBombSet=UmojanReaperBombSet
+Effect/Name/UmojanReaperBombU=UmojanReaperBombU
+Effect/Name/UmojanReaperBombU1=UmojanReaperBombU1
+Effect/Name/UmojanReaperCloakAB=UmojanReaperCloakAB
+Effect/Name/VoidSentryShieldRepairU=Void Sentry Shield Repair
+Effect/Name/VultureCPU=Vulture Persistence
+Effect/Name/VultureSpiderMinesDamageU=Spider Mines (Damage)
+Effect/Name/VultureSpiderMinesSetU=Spider Mines (Set)
+Effect/Name/VultureUUV=Fragmentation Grenade (Damage)
+Effect/Name/VultureUV=Fragmentation Grenade (Missile)
+Effect/Name/VultureUV2=Launch Spider Knight (Missile)
+Effect/Name/WarHoundLMU=War Hound LM
+Effect/Name/WarHoundU=War Hound
+Effect/Name/WidowMineApplyAnimationU=WidowMineApplyAnimation
+Effect/Name/WidowMineAttackU=Widow Mine Attack
+Effect/Name/WidowMineExplodeDirectU=Widow Mine Explode Direct
+Effect/Name/WidowMineExplodeSetU=Widow Mine Explode Set
+Effect/Name/WidowMineExplodeSplashSearchU=Widow Mine Explode Splash Search
+Effect/Name/WidowMineExplodeSplashU=Widow Mine Explode Splash
+Effect/Name/WidowMineLMAirU=Widow Mine LM Air
+Effect/Name/WidowMineLMSwitchU=Widow Mine LM Switch
+Effect/Name/WidowMineLMU=Widow Mine LM
+Effect/Name/WidowMineTargetingBeamDummyU=Widow Mine Targeting Beam Dummy
+Effect/Name/WraithApplyBehaviorU=Wraith Apply Behavior
+Effect/Name/WraithAttackU=Wraith Attack
+Effect/Name/WraithBarrierAB=Barrier AB
+Effect/Name/WraithGDamageU=Hurricane Laser
+Effect/Name/WraithGLaunchMissileU=Hurricane Laser (Launch Missile)
+Effect/Name/YamatoMU=Yamato Cannon (Missile)
+Effect/Name/YamatoSearchU=Yamato Cannon
+Effect/Name/YamatoUU=Yamato Cannon (Damage)
+Effect/Name/cxxxsm=Persistent Scanner Sweep
+Effect/Name/glyjqcx=Goliath Machine Gun Persistent
+Effect/Name/healU=Heal
+Effect/Name/lnfsSetU=Psi Disrupt Set
+Effect/Name/wjtjddss=Viking Assault Missile Search
+Effect/Name/zlxhjddU=Battlecruiser Ground (Persistent)
+Effect/Name/zlxhjdkU=Battlecruiser Air (Persistent)
+Error/AlreadyMedicBarrierUM=Target is already protected
+Error/CannotTargetSameUnit=Target already has this effect.
+MedivacNoThor=Cannot target Atlas in Bombardment Mode
+Race/Name/TerU=Umojan
+RequirementNode/Tooltip/CountBehaviorFotressBhvCompleteOnlyAtUnit3586027310TechTreeCheat=Fortress
+RequirementNode/Tooltip/CountBehaviorfydUCompleteOnlyAtUnit4065084084TechTreeCheat=Internal Reactor
+RequirementNode/Tooltip/CountBehaviorkjsysUCompleteOnlyAtUnit3757913012TechTreeCheat=Internal Tech Lab
+RequirementNode/Tooltip/CountBehaviorzhzxfydUCompleteOnlyAtUnit223094321TechTreeCheat=Command Center Reactor
+RequirementNode/Tooltip/CountUnitNukeUCompleteOnly2572318278=Build Fusion Missile at Homeland Strategic Defense Attack and Logistics Security Agency
+RequirementNode/Tooltip/LT33579059CountUnitNukeUQueuedOrBetterAtUnit3=Maximum three warheads loaded.
+RequirementNode/Tooltip/Not3543565867CountBehaviorLockOnDisableAttackUCompleteOnlyAtUnit=Unlocked
+RequirementNode/Tooltip/Or897637127CountUnitEngineeringBayUCompleteOnlyTechTreeCheatCountUnitRobotBayUCompleteOnlyTechTreeCheat=Engineering BaySkin/Info/ArmoryU=
+Skin/Info/BarracksU=
+Skin/Info/BunkerU=
+Skin/Info/CommandCenterU=
+Skin/Info/EngineeringBayU=
+Skin/Info/FactoryU=
+Skin/Info/FusionCoreU=
+Skin/Info/GhostAcademyU=
+Skin/Info/MissileTurretU=
+Skin/Info/RefineryU=
+Skin/Info/SCVUmojanU=
+Skin/Info/SensorTowerU=
+Skin/Info/StarportU=
+Skin/Info/SupplyDepotU=
+Skin/Name/ArmoryU=Armory
+Skin/Name/BarracksU=Barracks
+Skin/Name/BunkerU=Bunker
+Skin/Name/CommandCenterU=Command Center
+Skin/Name/EngineeringBayU=Engineering Bay
+Skin/Name/FactoryU=Factory
+Skin/Name/FusionCoreU=Fusion Core
+Skin/Name/GhostAcademyU=Ghost Academy
+Skin/Name/MissileTurretU=Missile Turret
+Skin/Name/RefineryU=Refinery
+Skin/Name/SCVUmojanU=SCV
+Skin/Name/SensorTowerU=Sensor Tower
+Skin/Name/StarportU=Starport
+Skin/Name/SupplyDepotU=Supply Depot
+UI/BuildingU=Constructing
+UI/ResourceSupplyToolTip_TerU=Units consume supply. Build more Supply Depots to increase your supply limit.
+Unit/Category/UmojanUnits=Umojan
+Unit/Name/ATALaserBatteryLMWeaponU=Heavy Laser Battery
+Unit/Name/ATSLaserBatteryLMWeaponU=Light Laser Battery
+Unit/Name/ArmoryU=Armory
+Unit/Name/AutoTurretReleaseWeaponU=Auto-Turret Weapon Launch
+Unit/Name/AutoTurretU=Auto-Turret
+Unit/Name/AutomatedRefineryU=Automated Refinery
+Unit/Name/BansheeU=Artemis Attack Fighter
+Unit/Name/BarracksU=Barracks
+Unit/Name/BattlecruiserU=Poseidon Battlecruiser
+Unit/Name/BunkerU=Blockhouse
+Unit/Name/BunkerUU=Fortress
+Unit/Name/CommandCenterU=Command Center
+Unit/Name/CycloneMissileLargeAirU=CycloneMissileLargeAir
+Unit/Name/CycloneMissileLargeU=CycloneMissileLarge
+Unit/Name/CycloneMissileU=Cyclone Missile
+Unit/Name/CycloneU=Perses Fighter Vehicle
+Unit/Name/D8ChargeWeaponU=D-8 Explosive
+Unit/Name/EMP2WeaponU=EMP
+Unit/Name/EngineeringBayU=Engineering Bay
+Unit/Name/FactoryU=Factory
+Unit/Name/FirebatU=Ion Bat
+Unit/Name/FusionCoreU=Fusion Core
+Unit/Name/GhostAcademyU=National Defense Strategic Agency
+Unit/Name/GhostU=Shadow Warden
+Unit/Name/GoliathAWeaponU=Goliath Anti-Air Weapon
+Unit/Name/GoliathU=Menotius Armed Robot
+Unit/Name/GrappleWeaponU=Grapple Weapon
+Unit/Name/GuardBotWeaponU=Guard Bot Weapon
+Unit/Name/HERCPlacementU=HERC
+Unit/Name/HERCU=HERC
+Unit/Name/HellionTankU=Phosphoros Hellbat
+Unit/Name/HellionU=Hesperos Hellion
+Unit/Name/HerculesU=Ganymede Carrier
+Unit/Name/HiveMindEmulatorU=Hive Mind Emulator
+Unit/Name/HunterSeekerWeaponU=Hunter Seeker Missile
+Unit/Name/LiberatorAGMissileU=Liberator Air-To-Ground Missile
+Unit/Name/LiberatorAGU=Athena Frigate
+Unit/Name/LiberatorDamageMissileU=Liberator Damage Missile
+Unit/Name/LiberatorU=Athena Frigate
+Unit/Name/LongboltMissileWeaponUU=Longbolt Missile
+Unit/Name/MULEU=MULE Mk.II
+Unit/Name/MarauderU=Heavy Marauder
+Unit/Name/MarineU=Protectorate
+Unit/Name/MedicU=Battle Protector
+Unit/Name/MedivacU=Demeter Transport Vessel
+Unit/Name/MercCompoundU=Merc Compound
+Unit/Name/MissileTurretU=Heavy Anti-Air Turret
+Unit/Name/NukeU=Fusion Missile
+Unit/Name/OrbitalCommandU=Orbital Command
+Unit/Name/OrbitalCommandUFlying=Orbital Command
+Unit/Name/PerditionTurretU=Flame Turret
+Unit/Name/PerditionTurretUUnderground=Flame Turret
+Unit/Name/PlanetaryFortressU=Planetary Fortress
+Unit/Name/PredatorU=Predator
+Unit/Name/PsiDisruptorU=Psi Disrupter
+Unit/Name/PunisherGrenadesLMWeaponU=Punisher Grenade
+Unit/Name/RavenU=Hermes Support Vessel
+Unit/Name/RavenUO=Hermes Support Vessel
+Unit/Name/ReaperU=Reaper Troops
+Unit/Name/RefineryU=Refinery
+Unit/Name/RobotBayU=Robotics Control Bay
+Unit/Name/SCVU=SCV
+Unit/Name/ScienceVesselU=Science Vessel
+Unit/Name/ScramblerMissileU=Scrambler Missile
+Unit/Name/SensorTowerU=Detection Tower
+Unit/Name/SiegeTankSiegedU=Imperial Siege Tank
+Unit/Name/SiegeTankU=Imperial Siege Tank
+Unit/Name/SpiderKnightWeapon=Spider Knight
+Unit/Name/SpiderMineUD=Spider Knight
+Unit/Name/SpiderMineUDBurrowed=Spider Knight
+Unit/Name/StarportU=Starport
+Unit/Name/SupplyDepotDropU=Supply Depot Drop Beacon
+Unit/Name/SupplyDepotLoweredU=Supply Depot
+Unit/Name/SupplyDepotU=Supply Depot
+Unit/Name/ThorAAWeaponU=Thor Surface-To-Air
+Unit/Name/ThorAPU=Atlas
+Unit/Name/ThorU=Atlas
+Unit/Name/TornadoMissileWeaponU=Typhoon Missile
+Unit/Name/UmojanCommanderU=Silver Dove Special Forces
+Unit/Name/UmojanGuardBotU=Guard Bot
+Unit/Name/UmojanLabMicrobotU=Sentry Bot
+Unit/Name/UmojanReaperBombMissile=Umojan Reaper Bomb
+Unit/Name/UmojanSupportBotU=Model 2655 Gamma Auto Bot
+Unit/Name/VikingAssaultU=Viking
+Unit/Name/VikingFighterAssaultU=Ares Fighter
+Unit/Name/VikingFighterU=Ares Fighter
+Unit/Name/VikingFighterWeaponLU=Viking
+Unit/Name/VikingFighterWeaponRU=Viking
+Unit/Name/VikingFighterWeaponU=Viking
+Unit/Name/VultureSpiderKnightWeaponUV=Launch Spider Knight
+Unit/Name/VultureU=Pallas Assault Vehicle
+Unit/Name/VultureWeaponUV=Vulture
+Unit/Name/WarHoundU=Epimetheus Company
+Unit/Name/WarHoundWeaponU=Warhound
+Unit/Name/WidowMineAirWeaponU=Widow Mine Air
+Unit/Name/WidowMineU=Sentinel Mine
+Unit/Name/WidowMineUBurrowed=Sentinel Mine
+Unit/Name/WidowMineWeaponU=Widow Mine
+Unit/Name/WraithGroundWeaponU=Wraith Ground Weapon
+Unit/Name/WraithU=Apollo Fighter
+Unit/Name/YamatoWeaponU=Yamato Cannon
+Unit/Name/splymy=Umojan Supply Text Placeholder
+UnitKillRank/UmojanCommander=Commander
+Upgrade/Name/UmojanUpgradeU=Umojan Upgrade
+Weapon/Name/45mmCannonsU=45mm Electromagnetic Cannon
+Weapon/Name/ATALaserBatteryU=ATA Laser Battery Array
+Weapon/Name/ATSLaserBatteryU=ATS Laser Battery Array
+Weapon/Name/AutoTurretU=12mm Rapid-Fire Electromagnetic Cannon
+Weapon/Name/BansheeLaserU=Hail Laser Strike System
+Weapon/Name/C10CanisterRifleU=UB-4 Anti-Materiel Rifle
+Weapon/Name/CrucioShockCannonFalse=Electro-Pierce Shock Cannon
+Weapon/Name/CrucioShockCannonU=Electro-Pierce Shock Cannon (AG)
+Weapon/Name/CrucioShockCannonUAA=Electro-Pierce Shock Cannon (AA)
+Weapon/Name/CrucioShockCannonUAAU=Electro-Pierce Shock Cannon (AA)
+Weapon/Name/CycloneLockOnDummyU=Cyclone Lock-On
+Weapon/Name/E3ChargeU=E-3 Explosive
+Weapon/Name/FirebatU=Plasma Flamethrower
+Weapon/Name/FusionCutterU=Plasma Fusion Cutter
+Weapon/Name/GammaFalloutU=Gamma Irradiation
+Weapon/Name/GoliathAUpgradedU=Longbow Missile Launcher
+Weapon/Name/GoliathGUpgradedU=Electromagnetic Rapid-Fire Cannon
+Weapon/Name/GuardBotGU=Defense Laser Gun
+Weapon/Name/GuassRifleU=U-3 Gauss Rifle
+Weapon/Name/HERCWeaponU=H3 Flash Blaster
+Weapon/Name/InfernalFlameThrowerU=Infernal Flamethrower
+Weapon/Name/InfernalFlameThrowerUU=Infernal Flamethrower
+Weapon/Name/JavelinMissileLaunchersU=Javelin Missile Launcher
+Weapon/Name/LanceMissileLaunchersU=330mm Destroyer Cannon
+Weapon/Name/LanzerTorpedoesU=Halo Missile Pod
+Weapon/Name/LiberatorAGWeaponU=Yorktown Railgun
+Weapon/Name/LiberatorMissileLaunchersU=Saratoga Rocket Launcher
+Weapon/Name/LongboltMissileUF=Lumen Missile
+Weapon/Name/LongboltMissileUU=Lumen Missile
+Weapon/Name/MULEWeapon=Plasma Cutter
+Weapon/Name/P38ScytheGuassPistolU=U-6 Submachine Gun
+Weapon/Name/P38ScytheGuassPistolUA=U-6 Submachine Gun
+Weapon/Name/PerditionTurretFlamethrowerU=Perdition Flamethrower
+Weapon/Name/PredatorU=Mechanical Claw
+Weapon/Name/PunisherGrenadesU=Punisher Missile Launcher
+Weapon/Name/RaynorLabWeaponU=TMF-9 Photon Rifle
+Weapon/Name/ShrikeTurretU=Shrike Turret
+Weapon/Name/SpiderKnight=Magnetic Mine Launcher
+Weapon/Name/SpiderKnightK=Spider Knight Self-Destruct
+Weapon/Name/ThorsHammerU=Hammer of Order
+Weapon/Name/TwinGatlingCannonU=Twin Orbital Cannon
+Weapon/Name/TwinIbiksCannonU=Improved Ibiks Cannon
+Weapon/Name/TyphoonMissilePodU=Typhoon Missile Pod
+Weapon/Name/UmojanLabMicrobotU=Defender Cannon
+Weapon/Name/VultureUV=Splinter Missile
+Weapon/Name/WarHoundMeleeU=Shield Bash
+Weapon/Name/WarHoundU=Orbital Gun
+Weapon/Name/WidowMineDummyU=Sentinel Missile
+Weapon/Name/WraithGU=Pulse Laser Cannon
+Weapon/Name/WraithLaserU=Pulse Laser Cannon
+Weapon/Tip/45mmCannonsU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/ATALaserBatteryU=<c val="#ColorAttackInfo">66%</c> Armor Piercing
+Weapon/Tip/ATSLaserBatteryU=<c val="#ColorAttackInfo">66%</c> Armor Piercing
+Weapon/Tip/AutoTurretU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/BansheeLaserU=<c val="#ColorAttackInfo">75%</c> Armor Piercing
+Weapon/Tip/C10CanisterRifleU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/CrucioShockCannonFalse=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/CrucioShockCannonU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/CrucioShockCannonUAA=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/CrucioShockCannonUAAU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/E3ChargeU=<c val="#ColorAttackInfo">50%</c> Armor Piercing<n/>Can only target structures
+Weapon/Tip/FirebatU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/FusionCutterU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/GammaFalloutU=<c val="#ColorAttackInfo">100%</c> Armor Piercing
+Weapon/Tip/GoliathAUpgradedU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/GoliathGUpgradedU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/GuassRifleU=<c val="#ColorAttackInfo">75%</c> Armor Piercing
+Weapon/Tip/JavelinMissileLaunchersU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/LanceMissileLaunchersU=<c val="#ColorAttackInfo">100%</c> Armor Piercing
+Weapon/Tip/LanzerTorpedoesU=<c val="#ColorAttackInfo">60%</c> Armor Piercing
+Weapon/Tip/LiberatorAGWeaponU=<c val="#ColorAttackInfo">100%</c> Armor Piercing
+Weapon/Tip/LiberatorMissileLaunchersU=<c val="#ColorAttackInfo">40%</c> Armor Piercing
+Weapon/Tip/LongboltMissileUF=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/LongboltMissileUU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/MULEWeapon=<c val="#ColorAttackInfo">100%</c> Armor Piercing
+Weapon/Tip/P38ScytheGuassPistolU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/P38ScytheGuassPistolUA=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/PunisherGrenadesU=<c val="#ColorAttackInfo">75%</c> Armor Piercing
+Weapon/Tip/RaynorLabWeaponU=<c val="#ColorAttackInfo">75%</c> Armor Piercing
+Weapon/Tip/ShrikeTurretU=<c val="#ColorAttackInfo">25%</c> Armor Piercing
+Weapon/Tip/ThorsHammerU=<c val="#ColorAttackInfo">100%</c> Armor Piercing
+Weapon/Tip/TwinGatlingCannonU=<c val="#ColorAttackInfo">100%</c> Armor Piercing
+Weapon/Tip/TyphoonMissilePodU=<c val="#ColorAttackInfo">25%</c> Armor Piercing
+Weapon/Tip/VultureUV=<c val="#ColorAttackInfo">25%</c> Armor Piercing
+Weapon/Tip/WraithGU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+Weapon/Tip/WraithLaserU=<c val="#ColorAttackInfo">50%</c> Armor Piercing
+ymybbhj=Umojan Infantry Armor
+ymyhd=Plasma Shield Generator
+ymyjchj=Umojan Ship Plating
+ymyjxhj=Umojan Vehicle Armor
+ymyjzhj=Umojan Structure Armor
+ymyscv=Engineering Plating
+ymyxjbbhj=Umojan Advanced Infantry Armor
+ymyzchj=Umojan Vehicle Plating

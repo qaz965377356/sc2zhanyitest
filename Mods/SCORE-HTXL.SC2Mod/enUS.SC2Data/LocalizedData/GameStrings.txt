@@ -1,0 +1,86 @@
+Abil/Name/AssaultModeH=Mech Mode
+Abil/Name/FighterModeH=Fighter Mode
+Abil/Name/HellionMorphHellbatH=Hellbat Transformation Effect
+Abil/Name/HellionMorphHellionH=Hellion Transformation Effect
+Abil/Name/MorphToHellionH=Morph to Hellion
+Abil/Name/MorphToHellionTankH=Morph to Hellbat
+Abil/Name/StimpackS=Stimpack
+Abil/Name/VikingLandH=Viking Assault Mode Transformation Effect
+Abil/Name/VikingLiftH=Viking Fighter Mode Transformation Effect
+Behavior/Name/HTXLMorphStunH=Destiny Technology Transformation Inheritance
+Behavior/Name/HellionFastEffectH=Hellion Acceleration Behavior
+Behavior/Name/HellionMorphEffectH=Hellion Spark Visual Effect
+Behavior/Name/HellionMorphHellbatH=Hellbat Transformation Behavior
+Behavior/Name/HellionMorphHellionH=Hellion Transformation Behavior
+Behavior/Name/HellionSlowEffectH=Hellion Slow Behavior
+Behavior/Name/StimpackS=Templar Stimpack
+Behavior/Name/VikingHeightH=Viking Altitude Behavior
+Behavior/Name/VikingMorphLandH=Viking Assault Mode Behavior
+Behavior/Name/VikingMorphLiftH=Viking Fighter Mode Behavior
+Behavior/Tooltip/StimpackS=Stimpack effect makes this unit move and attack faster.
+Button/Name/AssaultModeH=Mech Mode
+Button/Name/CombatArmorSM=CSM-M Combat Suit
+Button/Name/CombatShieldS=Ceremonial Shield
+Button/Name/FighterModeH=Fighter Mode
+Button/Name/MorphToHellionH=Morph into <c val="#ColorAttackInfo">Paladin</c>
+Button/Name/MorphToHellionTankH=Morph into <c val="#ColorAttackInfo">Holy Knight</c>
+Button/Name/StimS=Templar Stimpack
+Button/Tooltip/AssaultModeH=Transforms the Viking into Assault Mode. In this mode, the Viking can walk but can only attack ground units.
+Button/Tooltip/CombatArmorSM=<c val="#ColorAttackInfo">Templar Squad Member</c> life increased by <c val="#ColorAttackInfo">75</c>, but damage over <c val="ff8080">50</c> will be more lethal to them.<n/><n/><c val="#ColorAttackInfo">The procured MME-E Combat Suit provides unparalleled protection against light weapons, but still fails to protect the wearer against heavy firepower.</c>
+Button/Tooltip/CombatShieldS=<c val="#ColorAttackInfo">Templar Squad Member</c> life increased by <c val="#ColorAttackInfo">5</c>.<n/><n/><c val="#ColorAttackInfo">The procured combat suits did not come with matching combat shields; the shields equipped by the Templar are light and shiny, primarily used for parades and displaying insignia, lacking actual protective utility.</c>
+Button/Tooltip/FighterModeH=Transforms the Viking into Fighter Mode. In this mode, the Viking can fly but can only attack air units.
+Button/Tooltip/FleetBeaconTempestPurifier=
+Button/Tooltip/HellionH=A fast scout that deals fire damage to all enemy units in a straight line. Can transform into a close-quarters combat unit.<n/><n/><c val="#ColorAttackInfo">Can attack ground.</c>
+Button/Tooltip/HellionS=A fast scout that deals fire damage to all enemy units in a straight line. Can transform into a close-quarters combat unit.<n/><n/><c val="#ColorAttackInfo">Can attack ground.</c>
+Button/Tooltip/HellionTankH=Close-quarters combat unit that deals damage in a small cone in front. Can transform into a fast scout unit.<n/><n/><c val="#ColorAttackInfo">Can attack ground.</c>
+Button/Tooltip/MarauderS=Heavy assault infantry.<n/><n/><c val="#ColorAttackInfo">Can attack ground</c>
+Button/Tooltip/MarineS=Versatile infantry.<n/><n/><c val="#ColorAttackInfo">Can target ground and air.</c>
+Button/Tooltip/MorphToHellionH=A fast scout that deals fire damage to all enemy units in a straight line. Can transform into a close-quarters combat unit.<n/><n/><c val="#ColorAttackInfo">Can attack ground.</c>
+Button/Tooltip/MorphToHellionTankH=Close-quarters combat unit that deals damage in a small cone in front. Can transform into a fast scout unit.<n/><n/><c val="#ColorAttackInfo">Can attack ground.</c>
+Button/Tooltip/ReaperS=Ranger. Can traverse cliffs. Rapidly restores life after leaving combat. Can use D-8 Explosives.<n/><n/><c val="#ColorAttackInfo">Can attack ground.</c>
+Button/Tooltip/StimS=<c val="#ColorAttackInfo">Templar Squad Member</c> automatically use stimpacks when attacking enemy units, increasing attack speed and movement speed by <c val="#ColorAttackInfo">50%</c>.<n/><n/><c val="#ColorAttackInfo">Templar special-issue stimpacks, claimed by the manufacturer to have no side effects. They have a bitter taste, but are slightly sweet and refreshing after dilution, tasting like a popular beverage from Tyrador.</c>
+Button/Tooltip/VikingAssaultH=Sturdy firepower support unit. Can attack air units after entering Fighter Mode.<n/><n/><c val="#ColorAttackInfo">Can attack Ground</c>
+Button/Tooltip/VikingFighterH=Sturdy fire-support aerial unit equipped with powerful anti-capital ship missiles. Can attack ground units after entering <c val="#ColorAttackInfo">Mech Mode</c>.<n/><n/><c val="#ColorAttackInfo">Can target air.</c>
+DocInfo/DescLong=Welcome to the new world, Destiny Technology awaits you.
+DocInfo/Name=SCORE-HTXL
+Effect/Name/GuassRifleS=Guass Rifle
+Effect/Name/HTXLMorphStunABH=HTXL Morph Stun AB
+Effect/Name/HellionFastEffectABH=Hellion Fast Effect AB
+Effect/Name/HellionFastEffectRBH=Hellion Fast Effect RB
+Effect/Name/HellionMorphEffectABH=Hellion Morph Effect AB
+Effect/Name/HellionMorphEffectCPH=Hellion Morph Effect CP
+Effect/Name/HellionMorphHellbatABH=Hellion Morph Hellbat AB
+Effect/Name/HellionMorphHellbatOrderH=Hellion Morph Hellbat Order
+Effect/Name/HellionMorphHellbatSetH=Hellion Morph Hellbat Set
+Effect/Name/HellionMorphHellionABH=Hellion Morph Hellion AB
+Effect/Name/HellionMorphHellionOrderH=Hellion Morph Hellion Order
+Effect/Name/HellionMorphHellionSetH=Hellion Morph Hellion Set
+Effect/Name/HellionSlowEffectABH=Hellion Slow Effect AB
+Effect/Name/HellionSlowEffectRBH=Hellion Slow Effect RB
+Effect/Name/MarineWeaponSetS=Marine Weapon Set
+Effect/Name/MarineWeaponTargetSetS=Marine Weapon Target Set
+Effect/Name/StimSuicideS=Stim Suicide
+Effect/Name/StimpackS=Stim Pack (Apply Buff)
+Effect/Name/VikingAssaultOrderH=Viking Assault Order
+Effect/Name/VikingFighterOrderH=Viking Fighter Order
+Effect/Name/VikingLandSetH=Viking Land Set
+Effect/Name/VikingLiftSetH=Viking Lift Set
+Effect/Name/VikingMorphLandABH=Viking Morph Land AB
+Effect/Name/VikingMorphLiftABH=Viking Morph Lift AB
+Error/MorphingH=Transformation System Busy
+Unit/Category/HTXLUnits=Destiny Technology
+Unit/LifeArmorName/HTXLShipPlating=Mithril-Plated Ship Armor
+Unit/LifeArmorName/HTXLVehiclePlating=Mithril-Plated Vehicle Armor
+Unit/Name/HellionH=Paladin
+Unit/Name/HellionS=Hellion
+Unit/Name/HellionTankH=Holy Knight
+Unit/Name/MarauderS=Super Heavy Marauder
+Unit/Name/MarineS=Templar Squad Member
+Unit/Name/ReaperS=Templar Rider
+Unit/Name/VikingAssaultH=Virtue
+Unit/Name/VikingAssaultH2=Virtue
+Unit/Name/VikingFighterH=Virtue
+UnitSubtitle/HellionH=FH-7
+UnitSubtitle/HellionS=FH-7
+UnitSubtitle/VikingH=SV-13
+Weapon/Name/GuassRifleS=CRM-M Gauss Rifle

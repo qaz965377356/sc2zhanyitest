@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CButton id="AssaultModeH">
+        <Icon value="Assets\Textures\btn-unit-terran-vikingassault-silver.dds"/>
+        <AlertIcon value="Assets\Textures\btn-unit-terran-vikingassault-silver.dds"/>
+        <EditorCategories value="Race:Terran"/>
+        <HotkeySet value="VikingModes"/>
+        <Universal value="1"/>
+        <HidesForSimpleText value="0"/>
+    </CButton>
+    <CButton id="CombatShieldS">
+        <Icon value="BTN\btn-techupgrade-terran-combatshield-colorH.dds"/>
+        <AlertIcon value="BTN\btn-techupgrade-terran-combatshield-colorH.dds"/>
+        <EditorCategories value="Race:Terran"/>
+        <HidesForSimpleText value="0"/>
+    </CButton>
+    <CButton id="CombatArmorSM">
+        <Icon value="BTN\btn-upgrade-terran-infantryarmorlevel3H.dds"/>
+        <AlertIcon value="BTN\btn-upgrade-terran-infantryarmorlevel3H.dds"/>
+        <EditorCategories value="Race:Terran"/>
+        <HidesForSimpleText value="0"/>
+    </CButton>
+    <CButton id="FighterModeH">
+        <Icon value="Assets\Textures\btn-unit-terran-viking-silver.dds"/>
+        <AlertIcon value="Assets\Textures\btn-unit-terran-viking-silver.dds"/>
+        <EditorCategories value="Race:Terran"/>
+        <HotkeySet value="VikingModes"/>
+        <Universal value="1"/>
+        <HidesForSimpleText value="0"/>
+    </CButton>
+    <CButton id="MorphToHellionH">
+        <Icon value="Assets\Textures\btn-unit-terran-hellion-silver.dds"/>
+        <AlertIcon value="Assets\Textures\btn-unit-terran-hellion-silver.dds"/>
+        <EditorCategories value="Race:Terran"/>
+        <HotkeySet value="HellionModes"/>
+        <HidesForSimpleText value="0"/>
+    </CButton>
+    <CButton id="MorphToHellionTankH">
+        <Icon value="Assets\Textures\btn-unit-terran-hellbat-silver.dds"/>
+        <AlertIcon value="Assets\Textures\btn-unit-terran-hellbat-silver.dds"/>
+        <EditorCategories value="Race:Terran"/>
+        <HotkeySet value="HellionModes"/>
+        <HidesForSimpleText value="0"/>
+    </CButton>
+    <CButton id="StimS">
+        <Icon value="Assets\Textures\btn-upgrade-stetmann-dualqueue.dds"/>
+        <AlertIcon value="Assets\Textures\btn-upgrade-stetmann-dualqueue.dds"/>
+        <EditorCategories value="Race:Terran"/>
+        <Universal value="1"/>
+        <HidesForSimpleText value="0"/>
+    </CButton>
+</Catalog>

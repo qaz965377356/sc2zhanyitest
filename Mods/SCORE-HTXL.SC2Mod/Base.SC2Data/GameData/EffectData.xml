@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CEffectDamage id="GuassRifleS" parent="DU_WEAP">
+        <EditorCategories value="Race:Terran"/>
+        <Kind value="Ranged"/>
+        <Amount value="9"/>
+    </CEffectDamage>
+    <CEffectCreatePersistent id="HellionMorphEffectCPH">
+        <EditorCategories value="Race:Terran"/>
+        <InitialDelay value="0.75"/>
+        <InitialEffect value="HellionMorphEffectABH"/>
+    </CEffectCreatePersistent>
+    <CEffectApplyBehavior id="HellionMorphEffectABH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="HellionMorphEffectH"/>
+    </CEffectApplyBehavior>
+    <CEffectRemoveBehavior id="HellionSlowEffectRBH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <BehaviorLink value="HellionSlowEffectH"/>
+    </CEffectRemoveBehavior>
+    <CEffectApplyBehavior id="HellionMorphHellbatABH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="HellionMorphHellbatH"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="HellionSlowEffectABH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="HellionSlowEffectH"/>
+    </CEffectApplyBehavior>
+    <CEffectIssueOrder id="HellionMorphHellionOrderH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Abil value="MorphToHellionH"/>
+        <CmdFlags index="Preempt" value="1"/>
+    </CEffectIssueOrder>
+    <CEffectSet id="HellionMorphHellionSetH">
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray value="HTXLMorphStunABH"/>
+        <EffectArray value="HellionMorphHellionOrderH"/>
+        <EffectArray value="HellionMorphEffectABH"/>
+        <ValidatorArray value="NotMorphingH"/>
+    </CEffectSet>
+    <CEffectApplyBehavior id="HellionFastEffectABH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="HellionFastEffectH"/>
+    </CEffectApplyBehavior>
+    <CEffectSet id="MarineWeaponTargetSetS">
+        <ValidatorArray value="IsNotFriendly"/>
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray value="StimpackS"/>
+    </CEffectSet>
+    <CEffectApplyBehavior id="StimpackS">
+        <ValidatorArray index="0" value="StimPackS"/>
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+    </CEffectApplyBehavior>
+    <CEffectDamage id="StimSuicideS">
+        <EditorCategories value="Race:Terran"/>
+        <Chance value="0.001"/>
+        <ImpactLocation Value="CasterUnit"/>
+        <Flags index="Kill" value="1"/>
+    </CEffectDamage>
+    <CEffectIssueOrder id="VikingAssaultOrderH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Abil value="AssaultModeH"/>
+        <CmdFlags index="Preempt" value="1"/>
+    </CEffectIssueOrder>
+    <CEffectIssueOrder id="HellionMorphHellbatOrderH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Abil value="MorphToHellionTankH"/>
+        <CmdFlags index="Preempt" value="1"/>
+    </CEffectIssueOrder>
+    <CEffectIssueOrder id="VikingFighterOrderH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Abil value="FighterModeH"/>
+        <CmdFlags index="Preempt" value="1"/>
+    </CEffectIssueOrder>
+    <CEffectSet id="VikingLandSetH">
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray value="HTXLMorphStunABH"/>
+        <EffectArray value="VikingAssaultOrderH"/>
+        <ValidatorArray value="NotMorphingH"/>
+    </CEffectSet>
+    <CEffectSet id="HellionMorphHellbatSetH">
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray value="HTXLMorphStunABH"/>
+        <EffectArray value="HellionMorphHellbatOrderH"/>
+        <EffectArray value="HellionMorphEffectCPH"/>
+        <ValidatorArray value="NotMorphingH"/>
+    </CEffectSet>
+    <CEffectSet id="VikingLiftSetH">
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray value="HTXLMorphStunABH"/>
+        <EffectArray value="VikingFighterOrderH"/>
+        <ValidatorArray value="NotMorphingH"/>
+    </CEffectSet>
+    <CEffectApplyBehavior id="VikingMorphLandABH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="VikingMorphLandH"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="HTXLMorphStunABH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="HTXLMorphStunH"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="HellionMorphHellionABH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="HellionMorphHellionH"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="VikingMorphLiftABH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="VikingMorphLiftH"/>
+    </CEffectApplyBehavior>
+    <CEffectRemoveBehavior id="HellionFastEffectRBH">
+        <EditorCategories value="Race:Terran"/>
+        <WhichUnit Value="Caster"/>
+        <BehaviorLink value="HellionFastEffectH"/>
+    </CEffectRemoveBehavior>
+    <CEffectSet id="MarineWeaponSetS">
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray value="MarineWeaponTargetSetS"/>
+        <EffectArray value="GuassRifleS"/>
+    </CEffectSet>
+</Catalog>
