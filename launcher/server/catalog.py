@@ -658,8 +658,8 @@ HERO_CONFIG: dict[str, Any] = {
     "levelCosts": [80, 100, 120, 150, 180, 210, 250, 290, 340],
     "perLevelDesc": "每级：+50 生命、+20 护盾、+0.8/秒回盾、+6% 伤害、+3% 攻速（Lv.5 / Lv.9 各额外 +1 护甲）",
     "commanderCalldowns": [
-        {"id": "cmd_bombard", "hotkey": "Q", "cooldown": "38s", "name": "轨道轰炸支援", "desc": "对指定 4.2 码区域倾泻 130 点技能轰炸并破除 2 点护甲（4.5秒易伤）。"},
-        {"id": "cmd_droppod", "hotkey": "W", "cooldown": "42s", "name": "轨道空投仓增援", "desc": "立即空投 1 名权重精锐 + 2 名陆战队员（超人口时转为 28s 限时突击仓）。"},
+        {"id": "cmd_bombard", "hotkey": "Q", "cooldown": "38s", "name": "轨道轰炸支援", "desc": "对指定 4.2 码区域倾泻 150 点技能轰炸并破除 2 点护甲（4.5秒易伤）。"},
+        {"id": "cmd_droppod", "hotkey": "W", "cooldown": "65s", "name": "轨道空投仓增援", "desc": "呼叫轨道空降舱空投 1 名权重精锐 + 1 名陆战队员（超人口时转为 22s 限时突击仓）。"},
         {"id": "cmd_overdrive", "hotkey": "E", "cooldown": "36s", "name": "全军战术超频", "desc": "周围 15 码友军获得 +35% 攻速、+20% 移速与 +25% 伤害持续 8 秒。"},
     ],
     "archetypes": [
@@ -676,7 +676,7 @@ HERO_CONFIG: dict[str, Any] = {
             "subtitle": "终极雷诺重甲模型 · 穿透狙击(T) + 精准轨道打击(D) + 集结旗帜(F)",
             "desc": "身着终极游骑兵动力甲：具备穿透狙击与两项主动指挥技，兼顾远程压制与阵线鼓舞。",
             "activeSkills": [
-                {"id": "raynor_orbital", "hotkey": "D", "cooldown": "18s", "name": "精准战术打击", "desc": "轰炸目标 3.2 码区域造成 105 点伤害并减速 35% 持续 4 秒。"},
+                {"id": "raynor_orbital", "hotkey": "D", "cooldown": "18s", "name": "精准战术打击", "desc": "轰炸目标 3.5 码区域造成 120 点伤害并减速 35% 持续 4 秒。"},
                 {"id": "raynor_rally", "hotkey": "F", "cooldown": "24s", "name": "战区集结旗帜", "desc": "10 码内友军获得 +25% 攻速、+2 护甲、+15% 伤害并回 60 血盾。"},
             ],
         },
@@ -720,7 +720,7 @@ HERO_CONFIG: dict[str, Any] = {
             "tier": 3, "unlockLevel": 7, "title": "第三阶 · 战术自动技",
             "skills": [
                 {"id": "h_t3_orbital", "slot": 1, "icon": "☄", "name": "轨道精准炮击", "tags": ["blast"], "desc": "每 14 秒自动锁定英雄 12 码内敌群呼叫 3.5 码 90 点高爆轰炸（每级英雄额外 +8 伤）。"},
-                {"id": "h_t3_drop", "slot": 2, "icon": "🚀", "name": "卫队紧急空降", "tags": ["drop"], "desc": "每 35 秒在英雄旁空降 2 名陆战队员与 1 名随机已解锁皇家精锐，并使周边友军狂暴 4 秒。"},
+                {"id": "h_t3_drop", "slot": 2, "icon": "🚀", "name": "卫队紧急空降", "tags": ["drop"], "desc": "每 80 秒在英雄旁空降 1 名皇家精锐与 1 名陆战队员，并使周边友军狂暴 4 秒（受全局 40s 被动空投节流）。"},
                 {"id": "h_t3_phoenix", "slot": 3, "icon": "💠", "name": "不屈重甲核心", "tags": ["shield", "ace"], "desc": "英雄生命 ≤ 35% 时触发 220 护盾与 180 生命急救（25秒冷却），且阵亡复活时间减半（60s→30s）。"},
             ],
         },
@@ -728,7 +728,7 @@ HERO_CONFIG: dict[str, Any] = {
             "tier": 4, "unlockLevel": 9, "title": "第四阶 · 英雄终极技",
             "skills": [
                 {"id": "h_t4_nova", "slot": 1, "icon": "⚡", "name": "高能离子脉冲风暴", "tags": ["blast", "frenzy"], "desc": "每 22 秒以英雄为中心引爆 8 码离子风暴，对范围内敌军造成 120 点高爆伤害并回复英雄 150 护盾。"},
-                {"id": "h_t4_hyperion", "slot": 2, "icon": "🪂", "name": "帝国精锐空降连队", "tags": ["drop", "ally"], "desc": "每 50 秒在英雄旁空降 2 名自带 ★老兵 (800 XP) 的皇家精锐，并立刻空投 +100矿/+50气。"},
+                {"id": "h_t4_hyperion", "slot": 2, "icon": "🪂", "name": "帝国精锐空降连队", "tags": ["drop", "ally"], "desc": "每 105 秒在英雄旁空降 1 名自带 ★老兵 (800 XP) 的皇家精锐与 1 名陆战队员，并空投 +100矿/+50气。"},
                 {"id": "h_t4_overlord", "slot": 3, "icon": "👑", "name": "元帅全域指挥网络", "tags": ["ace", "shield"], "desc": "全图我方与 AI 友军战斗单位永久获得 +12% 攻速、+12% 伤害与 +30 可充能护盾。"},
             ],
         },
@@ -748,9 +748,9 @@ SYNERGIES: list[dict[str, Any]] = [
     {
         "id": "drop", "name": "空投突击", "icon": "🚀", "color": "#38bdf8",
         "tiers": [
-            {"count": 2, "bit": 0, "title": "2件 · 轨道突击群", "desc": "每 50 秒在主力旁空降 2 名陆战队员，并使周边友军进入 4 秒狂暴状态。"},
-            {"count": 4, "bit": 1, "title": "4件 · 精准轨道空投炮", "desc": "每 45 秒空降 1 名随机已解锁皇家精锐，并对落点 3.5 码造成 55 点轨道震荡轰炸！"},
-            {"count": 6, "bit": 12, "title": "6件 · 宗师·天降奇兵风暴", "desc": "每 35 秒（空降师 28 秒）空降 2 名自带 ★老兵 (800 XP) 的皇家精锐，同时轰炸落点 4.5 码 90 点伤害！"},
+            {"count": 2, "bit": 0, "title": "2件 · 轨道突击群", "desc": "每 85 秒（空降师 70 秒）在主力旁空降 2 名陆战队员，并使周边友军进入 4 秒狂暴状态。"},
+            {"count": 4, "bit": 1, "title": "4件 · 精准轨道空投炮", "desc": "每 95 秒（空降师 80 秒）空降 1 名随机已解锁皇家精锐，并对落点 3.5 码造成 55 点轨道震荡轰炸！"},
+            {"count": 6, "bit": 12, "title": "6件 · 宗师·天降奇兵风暴", "desc": "每 105 秒（空降师 90 秒）空降 1 名 ★老兵皇家精锐 + 1 名陆战队员，同时轰炸落点 4.5 码 90 点伤害！"},
         ],
     },
     {
@@ -955,7 +955,7 @@ COMMANDER_DOCTRINES: list[dict[str, Any]] = [
         "supplyMod": 0, "rerollHalf": False, "extraTechSlots": 0,
         "loadoutSummary": "正面：开局 340 军费 · 2 次免费刷新 · 自带遗物「轨道先锋空降舱」",
         "drawbackSummary": "负面代价：轻装空降编制（自带 1 层「超载损耗协议」：全军生命 -7%）",
-        "passiveDesc": "局内每 55 秒在主力旁空降 2 名陆战队员，且加速轨道空投流派节奏；「空投突击」羁绊计数 +1。",
+        "passiveDesc": "局内每 100 秒在主力旁空降 2 名陆战队员，且加速轨道空投流派节奏（含全局 40s 被动空投节流）；「空投突击」羁绊计数 +1。",
     },
     {
         "id": "doc_armored", "bit": 1, "icon": "🛡", "name": "克哈重装师",
@@ -1013,7 +1013,7 @@ MUTATORS: list[dict[str, Any]] = [
     {"id": "mut_rich_veins", "bit": 0, "polarity": "mixed", "bonusPct": 10, "name": "富饶矿脉", "desc": "我方开局 +300 晶体矿，但所有敌军单位最大生命 +20%。"},
     {"id": "mut_bloodlust", "bit": 1, "polarity": "mixed", "bonusPct": 15, "name": "狂暴血潮", "desc": "敌我双方所有战斗单位攻速 +20%、移动速度 +15%。"},
     {"id": "mut_xp_surge", "bit": 2, "polarity": "mixed", "bonusPct": 15, "name": "高能战区", "desc": "我方精锐获取经验翻倍 (200%)，敌军全员护甲 +2。"},
-    {"id": "mut_airdrop", "bit": 3, "polarity": "positive", "bonusPct": 0, "name": "帝国轨道援助", "desc": "每 85 秒在主力旁空投 1 名已解锁的随机皇家精锐增援。"},
+    {"id": "mut_airdrop", "bit": 3, "polarity": "positive", "bonusPct": 0, "name": "帝国轨道援助", "desc": "每 130 秒在主力旁空投 1 名已解锁的随机皇家精锐增援。"},
     {"id": "mut_bounty_hunt", "bit": 4, "polarity": "positive", "bonusPct": 20, "name": "战地悬赏通缉", "desc": "局内每 15 杀 +30矿/+15气，且战后结算军费额外 +20%。"},
     {"id": "mut_iron_tide", "bit": 5, "polarity": "challenge", "bonusPct": 25, "name": "钢铁洪流", "desc": "【高危】敌军最大生命 +25%、伤害 +20%（战后军费 +25%）。"},
     {"id": "mut_rapid_swarm", "bit": 6, "polarity": "challenge", "bonusPct": 25, "name": "极速突进", "desc": "【高危】敌军攻击速度与移动速度 +25%（战后军费 +25%）。"},
@@ -1028,7 +1028,7 @@ MUTATORS: list[dict[str, Any]] = [
 
 # 10 种通用战区机制（所有战斗节点随机抽取，确保每关都有丰富规则变化）
 MECHANICS: list[dict[str, Any]] = [
-    {"id": "mech_orbital_supply", "bit": 0, "name": "轨降突击增援", "desc": "每隔 65 秒在主力旁免费空投 1 名随机已解锁皇家精锐与 2 名陆战队员。"},
+    {"id": "mech_orbital_supply", "bit": 0, "name": "轨降突击增援", "desc": "每隔 115 秒在主力旁免费空投 1 名随机已解锁皇家精锐与 1 名陆战队员。"},
     {"id": "mech_emp_storm", "bit": 1, "name": "EMP 磁暴脉冲", "desc": "每 50 秒剥除全图敌军 50% 当前护盾，并使我方精锐攻速 +30%（持续 8 秒）。"},
     {"id": "mech_bounty_elite", "bit": 2, "name": "战场悬赏首领", "desc": "每 75 秒随机标记 1 名强力敌军为悬赏首领；击杀即奖 +120矿/+60气 与全精锐 +250 XP。"},
     {"id": "mech_chrono_field", "bit": 3, "name": "时空超频窗口", "desc": "每 45 秒全图友军开启 12 秒超频（攻速 +35%、移动速度 +20%）。"},
@@ -1049,10 +1049,10 @@ MECHANICS: list[dict[str, Any]] = [
 SPECIAL_MECHANICS: list[dict[str, Any]] = [
     {"id": "smech_kadir_thaw", "code": 1, "missionIds": ["hots_harvest_of_screams", "hots_shoot_the_messenger"], "name": "卡迪尔热能空投", "desc": "【专属】每 40 秒抵御极寒空投 +120矿/+60气 并为全图友军回复 25 点生命与护盾。"},
     {"id": "smech_kadir_frostbite", "code": 2, "missionIds": ["hots_harvest_of_screams", "hots_shoot_the_messenger"], "name": "冰川碎裂冲击", "desc": "【专属】我方精锐每次击杀均触发 2.5 码 25 点寒冰溅射伤害。"},
-    {"id": "smech_aiur_drop", "code": 3, "missionIds": ["lotv_for_aiur", "lotv_amons_reach"], "name": "艾尔轨道折跃舱", "desc": "【专属】无惧孤军深入：每 35 秒在主力旁强行空降 2 名陆战队员与 1 名皇家精锐。"},
-    {"id": "smech_aiur_zeal", "code": 4, "missionIds": ["lotv_for_aiur", "lotv_amons_reach"], "name": "远征狂热冲锋", "desc": "【专属】全军移速 +18%，每次击杀回复 25 生命，每累计 18 杀空投 1 名皇家战地天使。"},
+    {"id": "smech_aiur_drop", "code": 3, "missionIds": ["lotv_for_aiur", "lotv_amons_reach"], "name": "艾尔轨道折跃舱", "desc": "【专属】无惧孤军深入：每 95 秒在主力旁强行空降 1 名陆战队员与 1 名皇家精锐。"},
+    {"id": "smech_aiur_zeal", "code": 4, "missionIds": ["lotv_for_aiur", "lotv_amons_reach"], "name": "远征狂热冲锋", "desc": "【专属】全军移速 +18%，每次击杀回复 25 生命，每累计 24 杀空投 1 名皇家战地天使。"},
     {"id": "smech_outbreak_napalm", "code": 5, "missionIds": ["wol_outbreak", "wol_evacuation", "wol_havens_fall", "wol_belly_of_the_beast"], "name": "凝固汽油净火", "desc": "【专属】全军攻速 +18%，每次击杀回复 10 生命并对周围 2 码造成 15 点火焰溅射。"},
-    {"id": "smech_outbreak_dawn", "code": 6, "missionIds": ["wol_outbreak", "wol_evacuation", "wol_havens_fall", "wol_belly_of_the_beast"], "name": "黎明净化小队", "desc": "【专属】每 65 秒在主力旁空投 2 名重装火焰突击兵协助清剿尸潮。"},
+    {"id": "smech_outbreak_dawn", "code": 6, "missionIds": ["wol_outbreak", "wol_evacuation", "wol_havens_fall", "wol_belly_of_the_beast"], "name": "黎明净化小队", "desc": "【专属】每 110 秒在主力旁空投火焰突击小队协助清剿尸潮。"},
     {"id": "smech_zero_bunker", "code": 7, "missionIds": ["wol_zero_hour", "wol_outlaws", "wol_safe_haven", "wol_whispers_of_doom", "wol_a_sinister_turn"], "name": "帝国预制堡垒网", "desc": "【专属】每 85 秒在基地周边空投 1 座满编陆战队员的防线碉堡。"},
     {"id": "smech_zero_counter", "code": 8, "missionIds": ["wol_zero_hour", "wol_outlaws", "wol_safe_haven", "wol_whispers_of_doom", "wol_a_sinister_turn"], "name": "反攻号角赏金", "desc": "【专属】每 12 杀奖 +60矿/+30气，每 40 杀免费空投 1 名随机皇家精锐。"},
     {"id": "smech_lava_mule", "code": 9, "missionIds": ["wol_devils_playground", "wol_welcome_to_the_jungle", "wol_cutthroat", "wol_supernova"], "name": "耐热矿螺空投", "desc": "【专属】全军移速 +18% 避险，每 30 秒在基地旁免费空投 1 台矿螺抢采高能晶体。"},
@@ -1268,13 +1268,13 @@ AI_ALLY_MODES: list[dict[str, Any]] = [
         "id": "light",
         "code": 1,
         "label": "轻量防线",
-        "desc": "11 张无原生友军建造关自动部署联军前哨：兵营 + 双防空导弹塔 + 维修工兵 + 常驻 10~14 人生化防线，主防基地、偶发半兵力试探推进。",
+        "desc": "全战役生效：建造关在基地侧翼部署联军前哨（兵营 + 双防空导弹塔 + 维修工兵 + 10~14 人生化防线），无基地关改派联军随行护卫小队。",
     },
     {
         "id": "heavy",
         "code": 2,
         "label": "重装基地",
-        "desc": "部署完整重装联军基地：行星要塞 + 兵营 + 重工厂 + 双防空 + 双维修工兵 + 16~20 人机步混编（含攻城坦克/歌利亚），主防基地并更积极试探推进。",
+        "desc": "全战役生效：建造关在基地侧翼构筑重装联军基地（行星要塞 + 兵营 + 重工厂 + 双防空 + 16~20 人机步混编与主动推进），无基地关改派重装随行特遣队。",
     },
 ]
 

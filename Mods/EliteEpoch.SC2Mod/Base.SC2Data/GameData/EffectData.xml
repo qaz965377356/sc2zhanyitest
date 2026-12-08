@@ -1,8 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Catalog>
+    <!-- ===== 空降舱动画与脚本炮击通用视觉效果触发器 ===== -->
+    <CEffectSet id="EE_Eff_DropPodVisual">
+        <TargetLocationType value="Point"/>
+    </CEffectSet>
+    <CEffectSet id="EE_Eff_DropPodImpact">
+        <TargetLocationType value="Point"/>
+    </CEffectSet>
+    <CEffectSet id="EE_Eff_ScriptBlastFX">
+        <TargetLocationType value="Point"/>
+    </CEffectSet>
+
     <!-- ===== 3 项全局指挥官战区呼叫技能效果 ===== -->
     <CEffectDamage id="EE_Eff_CmdBombardDmg">
-        <Amount value="130"/>
+        <EditorCategories value="Race:Terran"/>
+        <ImpactLocation Value="TargetUnit"/>
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <Flags index="Notification" value="1"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <Visibility value="Visible"/>
+        <ArmorReduction value="0"/>
+        <Amount value="150"/>
         <Kind value="Spell"/>
         <Death value="Blast"/>
     </CEffectDamage>
@@ -14,9 +33,18 @@
         <EffectArray value="EE_Eff_Apply_ArmShred"/>
     </CEffectSet>
     <CEffectEnumArea id="EE_Eff_CmdBombardSearch">
-        <ImpactLocation Value="TargetPoint"/>
+        <EditorCategories value="Race:Terran"/>
+        <LaunchLocation Value="TargetPoint"/>
+        <ImpactLocation Value="TargetUnitOrPoint"/>
         <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
-        <AreaArray Radius="4.2" Effect="EE_Eff_CmdBombardHit"/>
+        <SearchFlags index="ExtendByUnitRadius" value="1"/>
+        <SearchFlags index="OffsetAreaByAngle" value="0"/>
+        <SearchFlags index="SameCliff" value="0"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <RevealerParams Duration="2.0">
+            <RevealFlags index="Unfog" value="1"/>
+        </RevealerParams>
+        <AreaArray Arc="360" Radius="4.2" Effect="EE_Eff_CmdBombardHit"/>
     </CEffectEnumArea>
     <CEffectApplyBehavior id="EE_Eff_Apply_CmdBombardCast">
         <WhichUnit Value="Caster"/>
@@ -46,9 +74,67 @@
         <EffectArray value="EE_Eff_Apply_CmdOverdriveCast"/>
     </CEffectSet>
 
-    <!-- ===== 雷诺原型主动技能效果 ===== -->
+    <!-- ===== 雷诺跨战役独立穿透弹 (T) ===== -->
+    <CEffectDamage id="EE_Eff_RaynorSnipeDmg">
+        <EditorCategories value="Race:Terran"/>
+        <ImpactLocation Value="TargetUnit"/>
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <Flags index="Notification" value="1"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <Visibility value="Visible"/>
+        <ArmorReduction value="0"/>
+        <Amount value="220"/>
+        <AttributeBonus index="Massive" value="100"/>
+        <Kind value="Spell"/>
+        <Death value="Blast"/>
+        <ValidatorArray value="noMarkers"/>
+    </CEffectDamage>
+    <CEffectEnumArea id="EE_Eff_RaynorSnipeSearch">
+        <EditorCategories value="Race:Terran"/>
+        <ImpactLocation Value="TargetPoint"/>
+        <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <SearchFlags index="ExtendByUnitRadius" value="1"/>
+        <SearchFlags index="OffsetAreaByAngle" value="0"/>
+        <SearchFlags index="SameCliff" value="0"/>
+        <AreaArray Arc="360" Radius="1.1" Effect="EE_Eff_RaynorSnipeDmg"/>
+    </CEffectEnumArea>
+    <CEffectCreatePersistent id="EE_Eff_RaynorSnipePersistent">
+        <EditorCategories value="Race:Terran"/>
+        <Marker>
+            <MatchFlags index="Id" value="1"/>
+        </Marker>
+        <WhichLocation Value="CasterPoint"/>
+        <OffsetVectorStartLocation Value="CasterPoint"/>
+        <OffsetVectorEndLocation Value="TargetPoint"/>
+        <PeriodCount value="12"/>
+        <PeriodicEffectArray value="EE_Eff_RaynorSnipeSearch"/>
+        <PeriodicOffsetArray value="0,-1,0"/>
+        <PeriodicOffsetArray value="0,-2,0"/>
+        <PeriodicOffsetArray value="0,-3,0"/>
+        <PeriodicOffsetArray value="0,-4,0"/>
+        <PeriodicOffsetArray value="0,-5,0"/>
+        <PeriodicOffsetArray value="0,-6,0"/>
+        <PeriodicOffsetArray value="0,-7,0"/>
+        <PeriodicOffsetArray value="0,-8,0"/>
+        <PeriodicOffsetArray value="0,-9,0"/>
+        <PeriodicOffsetArray value="0,-10,0"/>
+        <PeriodicOffsetArray value="0,-11,0"/>
+        <PeriodicOffsetArray value="0,-12,0"/>
+        <PeriodicPeriodArray value="0.015"/>
+    </CEffectCreatePersistent>
+
+    <!-- ===== 雷诺原型主动技能效果 (D / F) ===== -->
     <CEffectDamage id="EE_Eff_RaynorOrbitalDmg">
-        <Amount value="105"/>
+        <EditorCategories value="Race:Terran"/>
+        <ImpactLocation Value="TargetUnit"/>
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <Flags index="Notification" value="1"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <Visibility value="Visible"/>
+        <ArmorReduction value="0"/>
+        <Amount value="120"/>
         <Kind value="Spell"/>
         <Death value="Blast"/>
     </CEffectDamage>
@@ -60,9 +146,18 @@
         <EffectArray value="EE_Eff_Apply_Slow35"/>
     </CEffectSet>
     <CEffectEnumArea id="EE_Eff_RaynorOrbitalSearch">
-        <ImpactLocation Value="TargetPoint"/>
+        <EditorCategories value="Race:Terran"/>
+        <LaunchLocation Value="TargetPoint"/>
+        <ImpactLocation Value="TargetUnitOrPoint"/>
         <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
-        <AreaArray Radius="3.2" Effect="EE_Eff_RaynorOrbitalHit"/>
+        <SearchFlags index="ExtendByUnitRadius" value="1"/>
+        <SearchFlags index="OffsetAreaByAngle" value="0"/>
+        <SearchFlags index="SameCliff" value="0"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <RevealerParams Duration="1.5">
+            <RevealFlags index="Unfog" value="1"/>
+        </RevealerParams>
+        <AreaArray Arc="360" Radius="3.5" Effect="EE_Eff_RaynorOrbitalHit"/>
     </CEffectEnumArea>
     <CEffectApplyBehavior id="EE_Eff_Apply_RaynorOrbitalCast">
         <WhichUnit Value="Caster"/>
@@ -89,7 +184,15 @@
 
     <!-- ===== 混合体原型主动技能效果 ===== -->
     <CEffectDamage id="EE_Eff_HybridSlamDmg">
-        <Amount value="115"/>
+        <EditorCategories value="Race:Protoss"/>
+        <ImpactLocation Value="TargetUnit"/>
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <Flags index="Notification" value="1"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <Visibility value="Visible"/>
+        <ArmorReduction value="0"/>
+        <Amount value="130"/>
         <Kind value="Spell"/>
     </CEffectDamage>
     <CEffectApplyBehavior id="EE_Eff_Apply_Slow50">
@@ -100,9 +203,14 @@
         <EffectArray value="EE_Eff_Apply_Slow50"/>
     </CEffectSet>
     <CEffectEnumArea id="EE_Eff_HybridSlamSearch">
+        <EditorCategories value="Race:Protoss"/>
+        <LaunchLocation Value="CasterPoint"/>
         <ImpactLocation Value="CasterPoint"/>
         <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
-        <AreaArray Radius="4.5" Effect="EE_Eff_HybridSlamHit"/>
+        <SearchFlags index="ExtendByUnitRadius" value="1"/>
+        <SearchFlags index="OffsetAreaByAngle" value="0"/>
+        <SearchFlags index="SameCliff" value="0"/>
+        <AreaArray Arc="360" Radius="4.5" Effect="EE_Eff_HybridSlamHit"/>
     </CEffectEnumArea>
     <CEffectApplyBehavior id="EE_Eff_Apply_HybridSlamCast">
         <WhichUnit Value="Caster"/>
@@ -154,7 +262,15 @@
     </CEffectSet>
 
     <CEffectDamage id="EE_Eff_GorkaEMPDmg">
-        <Amount value="75"/>
+        <EditorCategories value="Race:Terran"/>
+        <ImpactLocation Value="TargetUnit"/>
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <Flags index="Notification" value="1"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <Visibility value="Visible"/>
+        <ArmorReduction value="0"/>
+        <Amount value="85"/>
         <Kind value="Spell"/>
     </CEffectDamage>
     <CEffectApplyBehavior id="EE_Eff_Apply_GorkaEMPDebuff">
@@ -165,9 +281,14 @@
         <EffectArray value="EE_Eff_Apply_GorkaEMPDebuff"/>
     </CEffectSet>
     <CEffectEnumArea id="EE_Eff_GorkaEMPSearch">
-        <ImpactLocation Value="TargetPoint"/>
+        <EditorCategories value="Race:Terran"/>
+        <LaunchLocation Value="TargetPoint"/>
+        <ImpactLocation Value="TargetUnitOrPoint"/>
         <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
-        <AreaArray Radius="3.6" Effect="EE_Eff_GorkaEMPHit"/>
+        <SearchFlags index="ExtendByUnitRadius" value="1"/>
+        <SearchFlags index="OffsetAreaByAngle" value="0"/>
+        <SearchFlags index="SameCliff" value="0"/>
+        <AreaArray Arc="360" Radius="3.6" Effect="EE_Eff_GorkaEMPHit"/>
     </CEffectEnumArea>
     <CEffectApplyBehavior id="EE_Eff_Apply_GorkaEMPCast">
         <WhichUnit Value="Caster"/>
@@ -193,7 +314,16 @@
     </CEffectSet>
 
     <CEffectDamage id="EE_Eff_WarhoundHaywireDmg">
+        <EditorCategories value="Race:Terran"/>
+        <ImpactLocation Value="TargetUnit"/>
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <Flags index="Notification" value="1"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <Visibility value="Visible"/>
+        <ArmorReduction value="0"/>
         <Amount value="110"/>
+        <AttributeBonus index="Mechanical" value="40"/>
         <Kind value="Spell"/>
         <Death value="Blast"/>
     </CEffectDamage>
@@ -205,9 +335,14 @@
         <EffectArray value="EE_Eff_Apply_WarhoundHaywireDebuff"/>
     </CEffectSet>
     <CEffectEnumArea id="EE_Eff_WarhoundHaywireSearch">
-        <ImpactLocation Value="TargetPoint"/>
+        <EditorCategories value="Race:Terran"/>
+        <LaunchLocation Value="TargetPoint"/>
+        <ImpactLocation Value="TargetUnitOrPoint"/>
         <SearchFilters value="-;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
-        <AreaArray Radius="3.2" Effect="EE_Eff_WarhoundHaywireHit"/>
+        <SearchFlags index="ExtendByUnitRadius" value="1"/>
+        <SearchFlags index="OffsetAreaByAngle" value="0"/>
+        <SearchFlags index="SameCliff" value="0"/>
+        <AreaArray Arc="360" Radius="3.2" Effect="EE_Eff_WarhoundHaywireHit"/>
     </CEffectEnumArea>
     <CEffectApplyBehavior id="EE_Eff_Apply_WarhoundHaywireCast">
         <WhichUnit Value="Caster"/>

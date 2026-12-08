@@ -1758,4 +1758,51 @@
             <DamageDealtFraction index="Spell" value="0.14"/>
         </Modification>
     </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Tower_VetTier">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <MaxStackCount value="3"/>
+        <Modification AttackSpeedMultiplier="1.10" LifeArmorBonus="1">
+            <VitalMaxAdditiveMultiplierArray index="Life" value="0.10"/>
+            <DamageDealtFraction index="Melee" value="0.10"/>
+            <DamageDealtFraction index="Ranged" value="0.10"/>
+            <DamageDealtFraction index="Splash" value="0.10"/>
+            <DamageDealtFraction index="Spell" value="0.10"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Tower_VetAce">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification WeaponRange="1.0">
+            <VitalRegenArray index="Life" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Rescue_OutpostArmor">
+        <Alignment value="Positive"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Duration value="95"/>
+        <Modification LifeArmorBonus="2">
+            <VitalMaxBonus index="Life" value="250"/>
+            <VitalRegenArray index="Life" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Buff_RescueMorale">
+        <Alignment value="Positive"/>
+        <Duration value="45"/>
+        <Modification AttackSpeedMultiplier="1.15" MoveSpeedMultiplier="1.10">
+            <DamageDealtFraction index="Melee" value="0.12"/>
+            <DamageDealtFraction index="Ranged" value="0.12"/>
+            <DamageDealtFraction index="Splash" value="0.12"/>
+            <DamageDealtFraction index="Spell" value="0.12"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="EE_Hazard_BeaconBuff">
+        <Alignment value="Negative"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification LifeArmorBonus="2">
+            <VitalMaxBonus index="Life" value="500"/>
+            <VitalMaxBonus index="Shields" value="250"/>
+            <VitalRegenArray index="Shields" value="4"/>
+        </Modification>
+    </CBehaviorBuff>
 </Catalog>

@@ -61,12 +61,15 @@
     <!-- ===== 3 项全局指挥官战区呼叫主动技能 ===== -->
     <CAbilEffectTarget id="EE_Abil_Cmd_Bombard">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Alignment value="Negative"/>
         <Effect index="0" value="EE_Eff_CmdBombardSet"/>
+        <Flags index="RequireTargetVision" value="0"/>
         <Cost>
             <Cooldown TimeUse="38"/>
         </Cost>
         <Range value="18"/>
         <Arc value="360"/>
+        <CursorEffect value="EE_Eff_CmdBombardSearch"/>
         <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Cmd_Bombard"/>
     </CAbilEffectTarget>
     <CAbilEffectInstant id="EE_Abil_Cmd_DropPod">
@@ -74,7 +77,7 @@
         <Effect index="0" value="EE_Eff_Apply_CmdDropPodCast"/>
         <Flags index="Transient" value="1"/>
         <Cost>
-            <Cooldown TimeUse="42"/>
+            <Cooldown TimeUse="65"/>
         </Cost>
         <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Cmd_DropPod"/>
     </CAbilEffectInstant>
@@ -88,15 +91,32 @@
         <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Cmd_Overdrive"/>
     </CAbilEffectInstant>
 
-    <!-- ===== 雷诺原型主动技能 ===== -->
+    <!-- ===== 雷诺原型主动技能（跨 WoL/HotS/LotV 独立定义） ===== -->
+    <CAbilEffectTarget id="EE_Abil_Raynor_Snipe">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Alignment value="Negative"/>
+        <Effect index="0" value="EE_Eff_RaynorSnipePersistent"/>
+        <Flags index="RequireTargetVision" value="0"/>
+        <Cost>
+            <Cooldown TimeUse="14"/>
+        </Cost>
+        <Range value="12"/>
+        <Arc value="360"/>
+        <CastIntroTime value="0.25"/>
+        <CursorEffect value="EE_Eff_RaynorSnipeSearch"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Raynor_Snipe"/>
+    </CAbilEffectTarget>
     <CAbilEffectTarget id="EE_Abil_Raynor_Orbital">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Alignment value="Negative"/>
         <Effect index="0" value="EE_Eff_RaynorOrbitalSet"/>
+        <Flags index="RequireTargetVision" value="0"/>
         <Cost>
             <Cooldown TimeUse="18"/>
         </Cost>
-        <Range value="13"/>
+        <Range value="14"/>
         <Arc value="360"/>
+        <CursorEffect value="EE_Eff_RaynorOrbitalSearch"/>
         <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Raynor_Orbital"/>
     </CAbilEffectTarget>
     <CAbilEffectInstant id="EE_Abil_Raynor_Rally">
@@ -150,12 +170,15 @@
     </CAbilEffectInstant>
     <CAbilEffectTarget id="EE_Abil_Gorka_EMP">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Alignment value="Negative"/>
         <Effect index="0" value="EE_Eff_GorkaEMPSet"/>
+        <Flags index="RequireTargetVision" value="0"/>
         <Cost>
             <Cooldown TimeUse="18"/>
         </Cost>
         <Range value="10"/>
         <Arc value="360"/>
+        <CursorEffect value="EE_Eff_GorkaEMPSearch"/>
         <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Gorka_EMP"/>
     </CAbilEffectTarget>
     <CAbilEffectInstant id="EE_Abil_Gehenna_Aegis">
@@ -169,12 +192,15 @@
     </CAbilEffectInstant>
     <CAbilEffectTarget id="EE_Abil_Warhound_Haywire">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Alignment value="Negative"/>
         <Effect index="0" value="EE_Eff_WarhoundHaywireSet"/>
+        <Flags index="RequireTargetVision" value="0"/>
         <Cost>
             <Cooldown TimeUse="16"/>
         </Cost>
         <Range value="9"/>
         <Arc value="360"/>
+        <CursorEffect value="EE_Eff_WarhoundHaywireSearch"/>
         <CmdButtonArray index="Execute" DefaultButtonFace="EE_Btn_Warhound_Haywire"/>
     </CAbilEffectTarget>
 </Catalog>

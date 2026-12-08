@@ -142,39 +142,58 @@ def _check_galaxy_against_blizzard_natives(code_only: str) -> None:
 
 
 def _check_galaxy_c89(galaxy_text: str) -> None:
-    """静态检查 EliteEpoch.galaxy 是否存在违反 SC2 C89 或安全规则的语法。"""
+    """静态检查 EliteEpoch.galaxy 是否存在违反 SC2 C89、括号平衡或单遍编译规则的语法。"""
     code_only = "\n".join(re.sub(r"//.*$", "", ln) for ln in galaxy_text.splitlines())
-    assert not re.search(r"(?<![+-])(\+\+|--)(?![+-])", code_only), "Galaxy 禁用 ++ / -- 运算符"
-    assert not re.search(r"\bswitch\s*\(", code_only), "Galaxy 禁用 switch 语句"
-    assert not re.search(r"\bfor\s*\(\s*(?:int|string|bool|fixed|unit)\b", code_only), "Galaxy 禁用 for 内联声明"
-    assert "UnitGroupLoopBegin(" not in code_only, "禁止使用不可重入的 UnitGroupLoopBegin，请改用 UnitGroupCount/UnitGroupUnit"
+    code_nostr = re.sub(r'"(?:\\.|[^"\\])*"', '""', code_only)
+    assert not re.search(r"(?<![+-])(\+\+|--)(?![+-])", code_nostr), "Galaxy 禁用 ++ / -- 运算符"
+    assert not re.search(r"\bswitch\s*\(", code_nostr), "Galaxy 禁用 switch 语句"
+    assert not re.search(r"\bfor\s*\(\s*(?:int|string|bool|fixed|unit)\b", code_nostr), "Galaxy 禁用 for 内联声明"
+    assert "UnitGroupLoopBegin(" not in code_nostr, "禁止使用不可重入的 UnitGroupLoopBegin，请改用 UnitGroupCount/UnitGroupUnit"
+    assert code_nostr.count("(") == code_nostr.count(")"), "Galaxy 圆括号 () 不平衡"
+    assert code_nostr.count("[") == code_nostr.count("]"), "Galaxy 方括号 [] 不平衡"
 
     type_decl_re = re.compile(
-        r"^(?:int|fixed|bool|string|unit|unitgroup|point|trigger|bank|region|color)(?:\s*\[\s*\d+\s*\])?\s+[A-Za-z_]\w*\s*;"
+        r"^(?:int|fixed|bool|string|unit|unitgroup|point|trigger|bank|region|color)(?:\s*\[\s*\d+\s*\])?\s+[A-Za-z_]\w*\s*(?:=|;)"
     )
+    fn_head_re = re.compile(r"^(?:static\s+)?(?:void|bool|int|fixed|string|unit|point)\s+[A-Za-z_]\w*\s*\(.*\)\s*\{$")
     in_fn = False
     depth = 0
     seen_stmt = False
-    for lineno, raw_line in enumerate(galaxy_text.splitlines(), 1):
-        line = re.sub(r"//.*$", "", raw_line).strip()
+    for lineno, raw_line in enumerate(code_nostr.splitlines(), 1):
+        line = raw_line.strip()
         if not line:
             continue
         if not in_fn:
-            if re.match(r"^(?:static\s+)?(?:void|bool|int|fixed|string|unit)\s+[A-Za-z_]\w*\s*\(.*\)\s*\{$", line):
+            if fn_head_re.match(line):
                 in_fn = True
                 depth = 1
                 seen_stmt = False
+            else:
+                depth += line.count("{") - line.count("}")
+                assert depth == 0, f"Galaxy 顶层第 {lineno} 行括号不平衡 (depth={depth}): {line}"
             continue
+        assert not (depth > 0 and fn_head_re.match(line)), f"Galaxy 第 {lineno} 行前一个函数缺少闭合 }}: {line}"
         opens = line.count("{")
         closes = line.count("}")
-        if depth == 1 and type_decl_re.match(line):
+        if type_decl_re.match(line):
+            assert depth == 1, f"Galaxy C89 违规：第 {lineno} 行禁止在嵌套块内声明局部变量 (depth={depth}): {line}"
             assert not seen_stmt, f"Galaxy C89 违规：第 {lineno} 行在可执行语句之后声明局部变量: {line}"
         elif not (depth == 1 and line == "}"):
             seen_stmt = True
         depth += opens - closes
+        assert depth >= 0, f"Galaxy 第 {lineno} 行出现多余闭合 }}"
         if depth <= 0:
             in_fn = False
             depth = 0
+    assert depth == 0, f"Galaxy 文件末尾括号未闭合 (depth={depth})"
+
+    ee_defs: dict[str, int] = {}
+    for m in re.finditer(r"^\s*(?:static\s+)?(?:void|bool|int|fixed|string|unit|point)\s+(EE_[A-Za-z0-9_]+)\s*\([^)]*\)\s*(?:\{|;)", code_nostr, re.M):
+        ee_defs.setdefault(m.group(1), code_nostr[:m.start()].count("\n") + 1)
+    for m in re.finditer(r"\b(EE_[A-Za-z0-9_]+)\s*\(", code_nostr):
+        fn = m.group(1)
+        call_ln = code_nostr[:m.start()].count("\n") + 1
+        assert fn not in ee_defs or call_ln >= ee_defs[fn], f"Galaxy 单遍编译违规：第 {call_ln} 行调用 {fn}() 早于其首次声明/定义 (第 {ee_defs[fn]} 行)"
 
     _check_galaxy_against_blizzard_natives(code_only)
 
@@ -1188,7 +1207,21 @@ def check_bridge_http() -> None:
             assert "tab-hero" in html and "heroTierList" in html and "heroPill" in html
             assert "livesPill" in html and "ascPill" in html and "ascSelect" in html and "floorBuysTag" in html
             assert "aiAllyChoices" in html and "aiAllyDesc" in html
-        print("[PASS] 3/3 本地桥 v0.3.1 全接口（统一全池刷新 / 随机BUFF+机制 / 遗物 / 进阶A0~A10 / 连携专精锻造）校验通过")
+
+        # 重复启动检测：同端口二次拉起 bridge.py 应识别现有控制台并退出 0
+        dup_env = dict(**__import__("os").environ)
+        dup_env["PYTHONIOENCODING"] = "utf-8"
+        dup = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "launcher" / "server" / "bridge.py"), "--port", str(port), "--no-open", "--data-dir", tmp_data],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=10,
+            env=dup_env,
+        )
+        assert dup.returncode == 0 and "已在" in dup.stdout, f"重复启动端口处理异常: rc={dup.returncode}, out={dup.stdout!r}, err={dup.stderr!r}"
+        print("[PASS] 3/3 本地桥 v0.3.1 全接口（统一全池刷新 / 随机BUFF+机制 / 遗物 / 进阶A0~A10 / 连携专精锻造 / 端口重复启动）校验通过")
     finally:
         proc.terminate()
         try:

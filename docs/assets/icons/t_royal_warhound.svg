@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76" width="76" height="76">
+  <defs>
+    <linearGradient id="bgRW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a250e"/><stop offset="100%" stop-color="#080c16"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="72" height="72" rx="12" fill="url(#bgRW)" stroke="#facc15" stroke-width="2.4"/>
+  <rect x="6" y="6" width="64" height="64" rx="9" fill="none" stroke="#fb923c" stroke-opacity="0.4" stroke-width="1"/>
+  <!-- 战犬机甲双肩导弹巢与底盘 -->
+  <rect x="14" y="18" width="13" height="16" rx="3" fill="#334155" stroke="#facc15" stroke-width="1.8"/>
+  <rect x="49" y="18" width="13" height="16" rx="3" fill="#334155" stroke="#facc15" stroke-width="1.8"/>
+  <path d="M27 22 L49 22 L52 40 L45 48 L48 61 L39 61 L38 50 L37 61 L28 61 L31 48 L24 40 Z" fill="#1e293b" stroke="#fb923c" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="20.5" cy="24" r="2" fill="#f87171"/>
+  <circle cx="55.5" cy="24" r="2" fill="#f87171"/>
+  <rect x="33" y="29" width="10" height="5" rx="2" fill="#facc15"/>
+</svg>

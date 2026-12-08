@@ -74,6 +74,7 @@
         <On Terms="Signal.*.DestroySplat" Target="RaynorSnipeSplat" Send="Destroy"/>
         <On Terms="Abil.RaynorSnipe.SourcePrepStart" Send="AnimGroupApply Work Stand,Work,Start Stand,Work,End"/>
         <On Terms="Abil.RaynorSnipe.SourceCastStop" Send="$Spell NonLooping"/>
+        <On Terms="Abil.EE_Abil_Raynor_Snipe.SourceCastStart" Send="$Spell NonLooping"/>
         <On Terms="AnimDone; AnimName Spell" Send="AnimGroupRemove Work"/>
         <DeathArray index="Normal" ModelLink="EE_TerranCommander" SoundLink="Raynor_Explode"/>
         <DeathArray index="Fire" ModelLink="RaynorCommandoFire" SoundLink="Uni_DeathFXFire"/>
@@ -105,7 +106,7 @@
         <Aliases value="_UnitSmall"/>
     </CActorUnit>
 
-    <!-- 泰伦远征指挥官 T 技能 (RaynorSnipe / 穿透弹) 激光束特效：绑定至 EE_TerranCommander 武器挂点 -->
+    <!-- 泰伦远征指挥官 T 技能 (穿透弹) 激光束与命中特效：跨 WoL/HotS/LotV 战役通用 -->
     <CActorSiteOpLocalOffset id="EE_SOpRaynorSnipeOffset">
         <LocalOffset value="0.000000,-12.000000,0.000000"/>
     </CActorSiteOpLocalOffset>
@@ -114,9 +115,28 @@
         <HostLaunch Subject="EE_TerranCommander"/>
         <HostLaunchSiteOps Ops="SOpAttachWeapon" HoldPosition="1" HoldRotation="1"/>
         <HostImpact Subject="EE_TerranCommander"/>
-        <HostImpactSiteOps Ops="SOpAttachWeapon EE_SOpRaynorSnipeOffset" HoldPosition="1" HoldRotation="1"/>
+        <HostImpactSiteOps Ops="SOpAttachOrigin SOpForwardTargetPoint EE_SOpRaynorSnipeOffset" HoldPosition="1" HoldRotation="1"/>
         <On Terms="Effect.RaynorSnipeCreatePersistent.Start" Send="Create"/>
+        <On Terms="Effect.EE_Eff_RaynorSnipePersistent.Start" Send="Create"/>
     </CActorBeamSimple>
+    <CActorModel id="EE_RaynorSnipeLaunchFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_SnipeLaunch"/>
+        <HostSiteOps Ops="SOpAttachWeapon"/>
+        <On Terms="Effect.EE_Eff_RaynorSnipePersistent.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorModel id="EE_RaynorSnipeHitFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_SnipeHit"/>
+        <HostSiteOps Ops="SOpAttachCenter"/>
+        <On Terms="Effect.EE_Eff_RaynorSnipeDmg.Start; At Target" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_RaynorSnipeLaunchSound" parent="SoundOneShot">
+        <Sound value="Ghost_SnipeLaunch"/>
+        <On Terms="Effect.EE_Eff_RaynorSnipePersistent.Start; At Caster" Send="Create"/>
+    </CActorSound>
+    <CActorSound id="EE_RaynorSnipeHitSound" parent="SoundOneShot">
+        <Sound value="Ghost_SnipeImpact"/>
+        <On Terms="Effect.EE_Eff_RaynorSnipeDmg.Start; At Target" Send="Create"/>
+    </CActorSound>
 
     <!-- 同步 8 个皇家精锐兵种头像与图标（纯差量覆盖现有暴雪 CActorUnit，无 parent 属性） -->
     <CActorUnit id="KelmorianMiner">
@@ -318,4 +338,161 @@
         <SoundArray index="Turning" value="Thor_Turning"/>
         <Aliases value="_UnitLarge"/>
     </CActorUnit>
+
+    <!-- ===== 轨道空降舱动画、落地冲击波与脚本炮击特效 ===== -->
+    <CActorModel id="EE_DropPodActor" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_DropPodModel"/>
+        <On Terms="Effect.EE_Eff_DropPodVisual.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorModel id="EE_DropPodImpactActor" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_DropPodImpactModel"/>
+        <On Terms="Effect.EE_Eff_DropPodImpact.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_DropPodLaunchSound" parent="SoundOneShot">
+        <Sound value="OrbitalCommand_CalldownMuleDrop"/>
+        <On Terms="Effect.EE_Eff_DropPodVisual.Start; At Effect" Send="Create"/>
+    </CActorSound>
+    <CActorSound id="EE_DropPodImpactSound" parent="SoundOneShot">
+        <Sound value="Ghost_DropPodImpact"/>
+        <On Terms="Effect.EE_Eff_DropPodImpact.Start; At Effect" Send="Create"/>
+    </CActorSound>
+    <CActorModel id="EE_ScriptBlastActor" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_RaynorOrbital"/>
+        <On Terms="Effect.EE_Eff_ScriptBlastFX.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_ScriptBlastSound" parent="SoundOneShot">
+        <Sound value="SiegeTank_AttackImpact"/>
+        <On Terms="Effect.EE_Eff_ScriptBlastFX.Start; At Effect" Send="Create"/>
+    </CActorSound>
+
+    <!-- ===== 指挥官全局技能 Q / E 视觉与音效 ===== -->
+    <CActorSplat id="EE_CmdBombardCursorSplat" parent="TerranCursorSplat" abil="EE_Abil_Cmd_Bombard"/>
+    <CActorModel id="EE_CmdBombardFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_CmdBombard"/>
+        <On Terms="Effect.EE_Eff_CmdBombardSearch.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorModel id="EE_CmdBombardShockwaveFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_Shockwave"/>
+        <On Terms="Effect.EE_Eff_CmdBombardSearch.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_CmdBombardSound" parent="SoundOneShot">
+        <Sound value="Battlecruiser_YamatoAttackImpact"/>
+        <On Terms="Effect.EE_Eff_CmdBombardSearch.Start; At Effect" Send="Create"/>
+    </CActorSound>
+
+    <CActorModel id="EE_CmdOverdriveFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_Overdrive"/>
+        <On Terms="Effect.EE_Eff_CmdOverdriveSet.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorModel id="EE_CmdOverdriveRingFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_Shockwave"/>
+        <On Terms="Effect.EE_Eff_CmdOverdriveSet.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_CmdOverdriveSound" parent="SoundOneShot">
+        <Sound value="Marine_Stimpack"/>
+        <On Terms="Effect.EE_Eff_CmdOverdriveSet.Start; At Caster" Send="Create"/>
+    </CActorSound>
+
+    <!-- ===== 雷诺英雄主动技能 D / F 视觉与音效 ===== -->
+    <CActorSplat id="EE_RaynorOrbitalCursorSplat" parent="TerranCursorSplat" abil="EE_Abil_Raynor_Orbital"/>
+    <CActorModel id="EE_RaynorOrbitalFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_RaynorOrbital"/>
+        <On Terms="Effect.EE_Eff_RaynorOrbitalSearch.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorModel id="EE_RaynorAirStrikeFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_RaynorAirStrike"/>
+        <On Terms="Effect.EE_Eff_RaynorOrbitalSearch.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_RaynorOrbitalSound" parent="SoundOneShot">
+        <Sound value="SiegeTank_AttackImpact"/>
+        <On Terms="Effect.EE_Eff_RaynorOrbitalSearch.Start; At Effect" Send="Create"/>
+    </CActorSound>
+    <CActorSound id="EE_RaynorOrbitalLaunchSound" parent="SoundOneShot">
+        <Sound value="Battlecruiser_YamatoAttackLaunch"/>
+        <On Terms="Effect.EE_Eff_RaynorOrbitalSearch.Start; At Effect" Send="Create"/>
+    </CActorSound>
+
+    <CActorModel id="EE_RaynorRallyFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_RankUpFX"/>
+        <On Terms="Effect.EE_Eff_RaynorRallySet.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorModel id="EE_RaynorRallyShieldFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_ShieldBurst"/>
+        <On Terms="Effect.EE_Eff_RaynorRallySet.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_RaynorRallySound" parent="SoundOneShot">
+        <Sound value="Battlecruiser_DefensiveMatrixBirth"/>
+        <On Terms="Effect.EE_Eff_RaynorRallySet.Start; At Caster" Send="Create"/>
+    </CActorSound>
+
+    <!-- ===== 混合体英雄主动技能 Z / X / C 视觉与音效 ===== -->
+    <CActorModel id="EE_HybridSlamFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_HybridSlam"/>
+        <On Terms="Effect.EE_Eff_HybridSlamSearch.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorModel id="EE_HybridSlamWaveFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_Shockwave"/>
+        <On Terms="Effect.EE_Eff_HybridSlamSearch.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_HybridSlamSound" parent="SoundOneShot">
+        <Sound value="HighTemplar_PsionicStormImpact"/>
+        <On Terms="Effect.EE_Eff_HybridSlamSearch.Start; At Caster" Send="Create"/>
+    </CActorSound>
+
+    <CActorModel id="EE_HybridBarrierFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_ShieldBurst"/>
+        <On Terms="Effect.EE_Eff_HybridBarrierSet.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_HybridBarrierSound" parent="SoundOneShot">
+        <Sound value="Battlecruiser_DefensiveMatrixBirth"/>
+        <On Terms="Effect.EE_Eff_HybridBarrierSet.Start; At Caster" Send="Create"/>
+    </CActorSound>
+
+    <CActorModel id="EE_HybridSurgeFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_HybridSurge"/>
+        <On Terms="Effect.EE_Eff_HybridSurgeSet.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_HybridSurgeSound" parent="SoundOneShot">
+        <Sound value="Archon_AttackImpact"/>
+        <On Terms="Effect.EE_Eff_HybridSurgeSet.Start; At Caster" Send="Create"/>
+    </CActorSound>
+
+    <!-- ===== 4 名新增精锐主动技能视觉与音效 ===== -->
+    <CActorModel id="EE_BlackOpsStimFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_Overdrive"/>
+        <On Terms="Effect.EE_Eff_BlackOpsStimSet.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_BlackOpsStimSound" parent="SoundOneShot">
+        <Sound value="Marauder_Stimpack"/>
+        <On Terms="Effect.EE_Eff_BlackOpsStimSet.Start; At Caster" Send="Create"/>
+    </CActorSound>
+
+    <CActorSplat id="EE_GorkaEMPCursorSplat" parent="TerranCursorSplat" abil="EE_Abil_Gorka_EMP"/>
+    <CActorModel id="EE_GorkaEMPFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_GorkaEMP"/>
+        <On Terms="Effect.EE_Eff_GorkaEMPSearch.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_GorkaEMPSound" parent="SoundOneShot">
+        <Sound value="Archon_AttackImpact"/>
+        <On Terms="Effect.EE_Eff_GorkaEMPSearch.Start; At Effect" Send="Create"/>
+    </CActorSound>
+
+    <CActorModel id="EE_GehennaAegisFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_GehennaShield"/>
+        <On Terms="Effect.EE_Eff_GehennaAegisSet.Start; At Caster" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_GehennaAegisSound" parent="SoundOneShot">
+        <Sound value="Battlecruiser_DefensiveMatrixBirth"/>
+        <On Terms="Effect.EE_Eff_GehennaAegisSet.Start; At Caster" Send="Create"/>
+    </CActorSound>
+
+    <CActorSplat id="EE_WarhoundHaywireCursorSplat" parent="TerranCursorSplat" abil="EE_Abil_Warhound_Haywire"/>
+    <CActorModel id="EE_WarhoundHaywireFX" parent="ModelAnimationStyleOneShot">
+        <Model value="EE_FX_WarhoundHaywire"/>
+        <On Terms="Effect.EE_Eff_WarhoundHaywireSearch.Start; At Effect" Send="Create"/>
+    </CActorModel>
+    <CActorSound id="EE_WarhoundHaywireSound" parent="SoundOneShot">
+        <Sound value="SiegeTank_AttackImpact"/>
+        <On Terms="Effect.EE_Eff_WarhoundHaywireSearch.Start; At Effect" Send="Create"/>
+    </CActorSound>
 </Catalog>

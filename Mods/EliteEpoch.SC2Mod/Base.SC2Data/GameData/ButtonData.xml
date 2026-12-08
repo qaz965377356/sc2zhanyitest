@@ -385,6 +385,12 @@
         <Tooltip value="Button/Tooltip/EE_Btn_Cmd_Overdrive"/>
         <Hotkey value="Button/Hotkey/EE_Btn_Cmd_Overdrive"/>
     </CButton>
+    <CButton id="EE_Btn_Raynor_Snipe">
+        <Icon value="Assets\Textures\btn-ability-terran-snipe-color.dds"/>
+        <Name value="Button/Name/EE_Btn_Raynor_Snipe"/>
+        <Tooltip value="Button/Tooltip/EE_Btn_Raynor_Snipe"/>
+        <Hotkey value="Button/Hotkey/EE_Btn_Raynor_Snipe"/>
+    </CButton>
     <CButton id="EE_Btn_Raynor_Orbital">
         <Icon value="Assets\Textures\btn-ability-terran-snipe-color.dds"/>
         <Name value="Button/Name/EE_Btn_Raynor_Orbital"/>

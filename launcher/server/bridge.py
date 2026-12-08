@@ -2,12 +2,16 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import json
 import mimetypes
 import os
+import socket
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 import webbrowser
 from collections import deque
 from http import HTTPStatus
@@ -507,6 +511,32 @@ def make_handler(app: BridgeApp, ui_dir: Path):
     return Handler
 
 
+def _probe_existing_bridge(host: str, port: int) -> bool:
+    url = f"http://{host}:{port}/api/health"
+    try:
+        with urllib.request.urlopen(url, timeout=1.5) as resp:
+            if resp.status != 200:
+                return False
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+            svc_name = str(data.get("service", {}).get("name", "")).lower()
+            return bool(data.get("ok")) and svc_name.startswith("elite")
+    except Exception:
+        return False
+
+
+def _port_is_in_use(host: str, port: int) -> bool:
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        s.bind((host, port))
+        return False
+    except OSError:
+        return True
+    finally:
+        s.close()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="EliteEpoch Local Web Bridge")
     parser.add_argument("--host", default="127.0.0.1")
@@ -521,9 +551,32 @@ def main() -> int:
     if args.data_dir:
         datapath.set_override(args.data_dir)
 
-    app = BridgeApp(PACKAGE_ROOT)
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(app, UI_DIST_DIR))
     url = f"http://{args.host}:{args.port}/"
+    if _port_is_in_use(args.host, args.port):
+        if _probe_existing_bridge(args.host, args.port):
+            print(f"[EliteEpoch] 控制台已在 {url} 运行，正在直接唤起现有控制台页面...", flush=True)
+            if not args.no_open:
+                webbrowser.open(url)
+            return 0
+        print(
+            f"[ERROR] 端口 {args.port} 已被其他程序占用，请先关闭占用该端口的程序，或使用 --port 指定其他端口。",
+            file=sys.stderr,
+            flush=True,
+        )
+        return 2
+
+    app = BridgeApp(PACKAGE_ROOT)
+    try:
+        server = ThreadingHTTPServer((args.host, args.port), make_handler(app, UI_DIST_DIR))
+    except OSError as exc:
+        in_use = exc.errno in (errno.EADDRINUSE, 10048) or getattr(exc, "winerror", None) == 10048
+        if in_use and _probe_existing_bridge(args.host, args.port):
+            print(f"[EliteEpoch] 控制台已在 {url} 运行，正在直接唤起现有控制台页面...", flush=True)
+            if not args.no_open:
+                webbrowser.open(url)
+            return 0
+        print(f"[ERROR] 端口 {args.port} 绑定失败: {exc}", file=sys.stderr, flush=True)
+        return 2
     print(f"[EliteEpoch] v{VERSION} Panel listening at {url}", flush=True)
     if not args.no_open:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76" width="76" height="76">
+  <defs>
+    <linearGradient id="bgGB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b1824"/><stop offset="100%" stop-color="#090c17"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="72" height="72" rx="12" fill="url(#bgGB)" stroke="#fb923c" stroke-width="2.4"/>
+  <rect x="6" y="6" width="64" height="64" rx="9" fill="none" stroke="#facc15" stroke-opacity="0.4" stroke-width="1"/>
+  <!-- 盖赫纳巨型战列舰船体 -->
+  <path d="M16 14 L32 14 L34 22 L42 22 L44 14 L60 14 L64 29 L52 33 L52 46 L61 52 L56 62 L44 58 L41 64 L35 64 L32 58 L20 62 L15 52 L24 46 L24 33 L12 29 Z" fill="#1e293b" stroke="#fb923c" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 量子宙斯盾核心 -->
+  <circle cx="38" cy="36" r="6.5" fill="#38bdf8" stroke="#fef08a" stroke-width="1.6"/>
+  <path d="M22 21 H30 M46 21 H54 M38 45 V57" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

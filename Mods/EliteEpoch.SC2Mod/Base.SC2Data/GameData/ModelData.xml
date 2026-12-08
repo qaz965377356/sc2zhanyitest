@@ -169,4 +169,86 @@
         <ScaleMax value="1.15,1.15,1.15"/>
         <ScaleMin value="1.15,1.15,1.15"/>
     </CModel>
+
+    <!-- 轨道空降舱动画与落地冲击尘浪 -->
+    <CModel id="EE_DropPodModel" parent="PersistentSpellFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\DropPodFalling\DropPodFalling.m3"/>
+        <ScaleMax value="1.0,1.0,1.0"/>
+        <ScaleMin value="1.0,1.0,1.0"/>
+    </CModel>
+    <CModel id="EE_DropPodImpactModel" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\OrbitalDepotImpact\OrbitalDepotImpact.m3"/>
+        <ScaleMax value="1.15,1.15,1.15"/>
+        <ScaleMin value="1.15,1.15,1.15"/>
+    </CModel>
+
+    <!-- 指挥官 / 双英雄 / 新精锐主动技能特效与光标模型（100% CASC 原生通用资产） -->
+    <CModel id="EE_AOECursor" parent="PersistentSpellFX" Race="Terran">
+        <Model value="Assets\UI\Cursors\TerranAOECursor\TerranAOECursor.m3"/>
+    </CModel>
+    <CModel id="EE_FX_CmdBombard" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\YamatoMissileImpact\YamatoMissileImpact.m3"/>
+        <ScaleMax value="1.55,1.55,1.55"/>
+        <ScaleMin value="1.55,1.55,1.55"/>
+    </CModel>
+    <CModel id="EE_FX_Shockwave" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\PredatorImpactShockwave\PredatorImpactShockwave.m3"/>
+        <ScaleMax value="1.45,1.45,1.45"/>
+        <ScaleMin value="1.45,1.45,1.45"/>
+    </CModel>
+    <CModel id="EE_FX_Overdrive" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\StimpackStartImpact\StimpackStartImpact.m3"/>
+        <ScaleMax value="1.6,1.6,1.6"/>
+        <ScaleMin value="1.6,1.6,1.6"/>
+    </CModel>
+    <CModel id="EE_FX_RaynorOrbital" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\SiegeTankWeaponImpact\SiegeTankWeaponImpact.m3"/>
+        <ScaleMax value="1.75,1.75,1.75"/>
+        <ScaleMin value="1.75,1.75,1.75"/>
+    </CModel>
+    <CModel id="EE_FX_RaynorAirStrike" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\Banshee_AirStrike_Impact\Banshee_AirStrike_Impact.m3"/>
+        <ScaleMax value="1.35,1.35,1.35"/>
+        <ScaleMin value="1.35,1.35,1.35"/>
+    </CModel>
+    <CModel id="EE_FX_ShieldBurst" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\DefensiveMatrixShield\DefensiveMatrixShield.m3"/>
+        <ScaleMax value="1.25,1.25,1.25"/>
+        <ScaleMin value="1.25,1.25,1.25"/>
+    </CModel>
+    <CModel id="EE_FX_GehennaShield" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\BattlecruiserDefensiveMatrix\BattlecruiserDefensiveMatrix.m3"/>
+        <ScaleMax value="1.3,1.3,1.3"/>
+        <ScaleMin value="1.3,1.3,1.3"/>
+    </CModel>
+    <CModel id="EE_FX_HybridSlam" parent="ImpactFX" Race="Protoss">
+        <Model value="Assets\Effects\Protoss\PsiStorm\PsiStorm.m3"/>
+        <ScaleMax value="1.25,1.25,1.25"/>
+        <ScaleMin value="1.25,1.25,1.25"/>
+    </CModel>
+    <CModel id="EE_FX_HybridSurge" parent="ImpactFX" Race="Protoss">
+        <Model value="Assets\Effects\Protoss\PsiStormImpact\PsiStormImpact.m3"/>
+        <ScaleMax value="1.6,1.6,1.6"/>
+        <ScaleMin value="1.6,1.6,1.6"/>
+    </CModel>
+    <CModel id="EE_FX_GorkaEMP" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\HyperionEMP\HyperionEMP.m3"/>
+        <ScaleMax value="1.25,1.25,1.25"/>
+        <ScaleMin value="1.25,1.25,1.25"/>
+    </CModel>
+    <CModel id="EE_FX_WarhoundHaywire" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\ThorShoulderMissileImpact\ThorShoulderMissileImpact.m3"/>
+        <ScaleMax value="1.65,1.65,1.65"/>
+        <ScaleMin value="1.65,1.65,1.65"/>
+    </CModel>
+    <CModel id="EE_FX_SnipeLaunch" parent="LaunchFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\SnipeLaunch\SnipeLaunch.m3"/>
+        <ScaleMax value="1.35,1.35,1.35"/>
+        <ScaleMin value="1.35,1.35,1.35"/>
+    </CModel>
+    <CModel id="EE_FX_SnipeHit" parent="ImpactFX" Race="Terran">
+        <Model value="Assets\Effects\Terran\GhostSnipeHitSprite\GhostSnipeHitSprite.m3"/>
+        <ScaleMax value="1.45,1.45,1.45"/>
+        <ScaleMin value="1.45,1.45,1.45"/>
+    </CModel>
 </Catalog>

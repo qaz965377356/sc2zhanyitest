@@ -1579,7 +1579,7 @@ function renderArmory() {
 }
 
 function renderFreeMissions() {
-  const { catalog, launch, content } = state.data;
+  const { catalog, launch, content, profile } = state.data;
   const busy = launch.status === "launching" || launch.status === "running";
   const grid = $("missionGrid");
   grid.innerHTML = "";

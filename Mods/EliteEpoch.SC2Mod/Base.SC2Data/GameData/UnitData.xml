@@ -116,7 +116,7 @@
         <AbilArray Link="stop"/>
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
-        <AbilArray Link="RaynorSnipe"/>
+        <AbilArray Link="EE_Abil_Raynor_Snipe"/>
         <AbilArray Link="EE_Abil_Cmd_Bombard"/>
         <AbilArray Link="EE_Abil_Cmd_DropPod"/>
         <AbilArray Link="EE_Abil_Cmd_Overdrive"/>
@@ -134,7 +134,7 @@
             <LayoutButtons Face="EE_Btn_Cmd_Bombard" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_Bombard,Execute" Row="1" Column="0"/>
             <LayoutButtons Face="EE_Btn_Cmd_DropPod" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_DropPod,Execute" Row="1" Column="1"/>
             <LayoutButtons Face="EE_Btn_Cmd_Overdrive" Type="AbilCmd" AbilCmd="EE_Abil_Cmd_Overdrive,Execute" Row="1" Column="2"/>
-            <LayoutButtons Face="RaynorSnipe" Type="AbilCmd" AbilCmd="RaynorSnipe,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="EE_Btn_Raynor_Snipe" Type="AbilCmd" AbilCmd="EE_Abil_Raynor_Snipe,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="RaynorRadar" Type="Passive" Behavior="RaynorRadarDummy" Row="2" Column="1"/>
             <LayoutButtons Face="EE_Btn_Raynor_Orbital" Type="AbilCmd" AbilCmd="EE_Abil_Raynor_Orbital,Execute" Row="2" Column="2"/>
             <LayoutButtons Face="EE_Btn_Raynor_Rally" Type="AbilCmd" AbilCmd="EE_Abil_Raynor_Rally,Execute" Row="2" Column="3"/>
